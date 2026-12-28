@@ -78,6 +78,20 @@ notes.scr.OnEnterPressed(notes)
 assert(db.fieldBook.fish[fish.u] == "First catch" and not notes:IsVisible())
 print(("OK: %d %s pages rendered. Rename and journal EditBoxes saved their values."):format(#pages, LANG))
 
+assert(ns.extras.OpenZone("Teldrassil"))
+local foundPassport
+for _, row in ipairs(ns.pages.felt()) do
+    if row.title == ns.L("Fangstpas", "Fishing passport") then
+        assert(row.art == "p_tangLav" and ns.art[row.art])
+        foundPassport = true
+    end
+end
+assert(foundPassport)
+for _, zone in ipairs(ns.PLACES) do
+    assert(ns.extras.OpenZone(zone[2]), zone[2])
+end
+print("OK: every field guide zone rendered the passport reward with a valid icon.")
+
 command("foto")
 assert(window.photoOptions and not scene.water.mouse)
 Click(ns.L("Kvadrat", "Square"))

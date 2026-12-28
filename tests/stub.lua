@@ -1,5 +1,6 @@
 -- Strict WoW stand-in: unknown methods are errors. Dump writes what the window would show.
 dofile("bredder.lua")
+ADV[8212] = ADV[8212] or 1 -- The passport uses an em dash when there is no record.
 function UnitIsAFK() return AFK or false end
 C_Item = { RequestLoadItemDataByID = function() end, GetItemNameByID = function(id) return "Item " .. id end }
 function GetLocale() return LOC or "enUS" end
