@@ -23,6 +23,12 @@ GillMates turns your WoW Forever 1.60.1 fishing catches into a living pixel aqua
 - Upgrades keep your aquarium collection and progress. New fish receive IDs above those already assigned to living fish or fish set aside by an older save.
 - Megaquarium labels and tooltips update when you reopen it after switching languages. Display controls keep their spacing at high resolutions.
 - Fixed a WoW Forever text-field error that prevented Megaquarium from opening.
+- Reopening the regular aquarium now closes Megaquarium and releases its keyboard focus.
+
+## 0.9.0 RC 4
+
+- Close Megaquarium and release its keyboard focus when reopening the regular aquarium.
+- Keep the regular aquarium visible until Megaquarium has built its controls, so a failed opening leaves the regular aquarium accessible.
 
 ## 0.9.0 RC 3
 
