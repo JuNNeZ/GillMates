@@ -714,3 +714,12 @@ Uscite
 Mostra
 Percorso
 Filtri dei pesci
+Riferimento di zona
+Catture documentate
+In attesa di conferma
+Riferimento di pesca
+Acque di pesca
+Qui non sono ancora documentate specie.
+Le tue catture: %s
+Non sono ancora documentati luoghi di pesca.
+Punti di accesso

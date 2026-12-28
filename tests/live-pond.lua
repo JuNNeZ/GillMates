@@ -22,18 +22,21 @@ local db = ns.db
 local command = assert(SlashCmdList.GILLMATES)
 command("pond")
 local room = assert(GillMatesLivePond)
+local function TripText(count)
+    return ns.L("Fanget på turen: %s", "Trip catches: %s"):format(ns.Num(count))
+end
 assert(room:IsShown() and not ns.window.IsShown())
 if saved then
     assert(room:GetLeft() == 70 and room:GetTop() == 650)
     assert(room.backdrop.file == "Bag_t_i.tga" and not room.rewardArt:IsShown() and db.store.lygte == 1)
-    assert(room.count:GetText() == ns.L("Fanget på turen: 9", "Trip catches: 9"))
+    assert(room.count:GetText() == TripText(9))
     assert(db.livePond.trip.recent[1].id == 6291)
     assert(GillMates.AddCatch(6291, 1, "Elwynn Forest", 0.3))
     assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_lygte" and db.store.lygte == 1)
     print("OK: a saved 1.1 pond restores its catches and position, and keeps its Elwynn lantern without awarding it again.")
     return
 end
-assert(room.count:GetText() == ns.L("Fanget på turen: 0", "Trip catches: 0"))
+assert(room.count:GetText() == TripText(0))
 assert(not room.rewardArt:IsShown())
 local priorLanterns = db.store.lygte or 0
 
@@ -54,14 +57,14 @@ assert(not db.livePond and #FishInPond() == 0)
 Catch(6308, 1)
 local first = assert(FishInPond()[1])
 local entry = first.drawX
-assert(entry < 0 and room.count:GetText() == ns.L("Fanget på turen: 1", "Trip catches: 1"))
+assert(entry < 0 and room.count:GetText() == TripText(1))
 Tick(24)
 assert(first.drawX > entry and room.location:GetText() == "Elwynn Forest")
 local originalCatch = first.catch
 local swimmingAge = first.age
 Catch(6309, 2)
 assert(first.catch == originalCatch and first.age == swimmingAge)
-assert(room.count:GetText() == ns.L("Fanget på turen: 3", "Trip catches: 3"))
+assert(room.count:GetText() == TripText(3))
 assert(not room.rewardArt:IsShown() and (db.store.lygte or 0) == priorLanterns)
 Catch(6291, 1)
 assert(not room.rewardArt:IsShown())

@@ -714,3 +714,12 @@ Salidas
 Exposición
 Ruta
 Filtros de peces
+Referencia de la zona
+Capturas documentadas
+Pendiente de confirmación
+Referencia de pesca
+Zonas de pesca
+Aún no se han documentado especies aquí.
+Tus capturas: %s
+Aún no se han documentado lugares de pesca.
+Puntos de acceso

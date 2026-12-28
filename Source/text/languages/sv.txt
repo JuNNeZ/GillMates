@@ -714,3 +714,12 @@ Fisketurer
 Utställning
 Rutt
 Fiskfilter
+Zonöversikt
+Dokumenterade fångster
+Väntar på bekräftelse
+Fiskereferens
+Fiskevatten
+Inga arter har dokumenterats här ännu.
+Dina fångster: %s
+Inga fiskevatten har dokumenterats ännu.
+Åtkomstpunkter

@@ -5,9 +5,10 @@ local J = {}
 ns.extras = J
 
 local PASS = 3
-local editor, zone, query
+local editor, zone, query, selectedWater
 local calendarMonth, calendarDay, calendarQuery
 local canonical, waters = {}, {}
+local catalogue = ns.fishingWaters
 for _, p in ipairs(ns.PLACES) do
     canonical[p[1]] = p[2]
     waters[p[2]] = p[3]
@@ -130,6 +131,8 @@ local function Again() ns.Fire("page") end
 
 function J.OpenZone(place)
     zone = J.Zone(place)
+    if zone then zone = catalogue.Zone(zone) end
+    selectedWater = nil
     return ns.window.OpenTab("felt")
 end
 
@@ -408,24 +411,119 @@ function J.Claim(place)
     return true
 end
 
+local function WaterLabel(name)
+    return name ~= "" and name or L("Zoneoversigt", "Zone reference")
+end
+
+local function WaterEvidence(site)
+    if site.evidence == "observed" then return L("Dokumenterede fangster", "Recorded catches") end
+    if site.evidence == "lead" then return L("Afventer bekræftelse", "Awaiting confirmation") end
+    return L("Fiskereference", "Fishing reference")
+end
+
+local function WaterRows(rows, place, key, player)
+    local site = catalogue.Site(place, key)
+    local own = player[key]
+    local title = WaterLabel(site and site.name or own and own.name or key)
+    Add(rows, { title = place .. " · " .. title, sub = site and site.coords, buttons = {
+        { L("Fiskesteder", "Fishing waters"), function() J.OpenZone(place) end },
+    } })
+    local fish, names = {}, {}
+    for _, id in ipairs(site and site.fish or {}) do
+        fish[id] = true
+        names[id] = ns.species[id] and ns.species[id].name or tostring(id)
+    end
+    for id in pairs(own and own.fish or {}) do
+        if ns.species[id] then names[id] = ns.species[id].name end
+    end
+    local ordered = {}
+    for id in pairs(names) do ordered[#ordered + 1] = id end
+    table.sort(ordered, function(a, b) return names[a] < names[b] end)
+    if #ordered == 0 then
+        Add(rows, { text = L("Ingen arter dokumenteret her endnu.", "No species documented here yet.") })
+    end
+    for _, id in ipairs(ordered) do
+        local id = id
+        local count = own and own.fish[id]
+        local text = fish[id] and WaterEvidence(site) or nil
+        if count then
+            local label = L("Dine fangster: %s", "Your catches: %s"):format(ns.Num(count))
+            text = text and label .. " · " .. text or label
+        end
+        local row = { title = names[id], sub = text }
+        if ns.species[id] then
+            row.fish = { id, ns.Style(id, "nat") }
+            row.click = function() ns.albumPlus.Open(id) end
+        end
+        Add(rows, row)
+    end
+    return rows
+end
+
+local function AddWaterList(rows, place, player)
+    local sites = catalogue[place]
+    if not sites and not next(player) then return end
+    Add(rows, { head = L("Fiskesteder", "Fishing waters") })
+    local shown = {}
+    local function AddSite(key, title, source, coords)
+        local entry = player[key]
+        local text = entry and L("Dine fangster: %s", "Your catches: %s"):format(ns.Num(entry.total)) or source
+        Add(rows, { title = title, sub = coords and (text and text .. " · " or "") .. coords or text, click = function()
+            selectedWater = key
+            return ns.window.OpenTab("felt")
+        end })
+        shown[key] = true
+    end
+    local unlisted = {}
+    for _, site in ipairs(sites or {}) do
+        AddSite(site.name, WaterLabel(site.name), WaterEvidence(site), site.coords)
+    end
+    for key in pairs(player) do if not shown[key] then unlisted[#unlisted + 1] = key end end
+    table.sort(unlisted)
+    for _, key in ipairs(unlisted) do AddSite(key, WaterLabel(player[key].name)) end
+    if not next(shown) and not (sites and sites.access) then
+        Add(rows, { text = L("Ingen fiskesteder dokumenteret endnu.", "No fishing waters documented yet.") })
+    end
+    if sites and sites.access then
+        Add(rows, { head = L("Adgangspunkter", "Access points") })
+        for _, point in ipairs(sites.access) do Add(rows, { title = point[1], sub = point[2] }) end
+    end
+end
+
 local function ZoneRows()
     local s = State()
     local rows = { { head = L("Feltguide og fangstpas", "Field guide and fishing passport") } }
     if not zone then
-        local names = {}
+        local names, totals = {}, {}
         for place in pairs(waters) do names[place] = true end
+        for place, sites in pairs(catalogue) do
+            if type(sites) == "table" then names[place] = true end
+        end
+        for place in pairs(s.waterCatches or {}) do names[place] = true end
         for _, locations in pairs(ns.db.seen) do
-            for z in pairs(locations) do local place = J.Zone(z); if place then names[place] = true end end
+            for z, catch in pairs(locations) do
+                local place = J.Zone(z)
+                if place then
+                    place = catalogue.Zone(place)
+                    names[place] = true
+                    totals[place] = (totals[place] or 0) + (catch[1] or 0)
+                end
+            end
         end
         local ordered = {}
         for place in pairs(names) do ordered[#ordered + 1] = place end
         table.sort(ordered)
         for _, place in ipairs(ordered) do
             local place = place
-            Add(rows, { title = place, click = function() J.OpenZone(place) end })
+            local total = totals[place]
+            local sub = total and total > 0 and L("Dine fangster: %s", "Your catches: %s"):format(ns.Num(total)) or nil
+            if not sub and s.waterCatches and s.waterCatches[place] then sub = L("Dine fangster her", "Your catches here") end
+            Add(rows, { title = place, sub = sub, click = function() J.OpenZone(place) end })
         end
         return rows
     end
+    local player = s.waterCatches and s.waterCatches[zone] or {}
+    if selectedWater then return WaterRows(rows, zone, selectedWater, player) end
     local data = ZoneData(zone)
     local place = zone
     local p = s.passes[place] or {}
@@ -441,6 +539,7 @@ local function ZoneRows()
             ns.Fire("fishingTarget")
         end, { lit = s.pinned == zone } },
     } })
+    AddWaterList(rows, place, player)
     local prize = Prize(zone)
     local icon = ns.decorBy[prize].plant and "p_" .. prize .. "Lav" or "d_" .. prize
     Add(rows, { art = icon, title = L("Fangstpas", "Fishing passport"),
@@ -1426,6 +1525,7 @@ do
         local place, spot = CatchLocation(zone)
         trip.zone = place or trip.zone
         trip.spot = spot
+        if place and spot then catalogue.Record(State(), place, spot, SpotKey(spot), FishID(id), n) end
         local unlocked = RecordSpecies(state, SceneKey(place), id)
 
         local arrivals, visible = {}, min(n, LIMIT)
@@ -1441,7 +1541,7 @@ do
         Refresh(arrivals)
         if unlocked then
             ns.Say(L("Live Pond: %s er låst op og lagt på lager.", "Live Pond: %s was unlocked and added to storage."):format(unlocked))
-            ns.Fire("page")
         end
+        if unlocked or ns.window and ns.window.shownPage == "felt" then Again() end
     end)
 end

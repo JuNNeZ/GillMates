@@ -714,3 +714,12 @@ Fisketurer
 Utstilling
 Rute
 Fiskefiltre
+Soneoversikt
+Dokumenterte fangster
+Venter på bekreftelse
+Fiskereferanse
+Fiskevann
+Ingen arter er dokumentert her ennå.
+Dine fangster: %s
+Ingen fiskevann er dokumentert ennå.
+Adkomstpunkter

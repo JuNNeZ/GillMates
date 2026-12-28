@@ -714,3 +714,12 @@ Sorties
 Exposition
 Itinéraire
 Filtres des poissons
+Référence de la zone
+Prises documentées
+En attente de confirmation
+Référence de pêche
+Lieux de pêche
+Aucune espèce n’est encore documentée ici.
+Vos prises : %s
+Aucun lieu de pêche n’est encore documenté.
+Points d’accès

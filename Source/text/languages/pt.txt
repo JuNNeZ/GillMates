@@ -714,3 +714,12 @@ Pescarias
 Exposição
 Rota
 Filtros de peixes
+Referência da zona
+Capturas documentadas
+Aguardando confirmação
+Referência de pesca
+Águas de pesca
+Ainda não há espécies documentadas aqui.
+Suas capturas: %s
+Ainda não há locais de pesca documentados.
+Pontos de acesso

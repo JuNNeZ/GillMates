@@ -714,3 +714,12 @@ Trips
 Show
 Rut
 Fiskefilter
+Zoneoversigt
+Skrevne fangs
+Venter på bekræft
+Fiskereferens
+Fiskevands
+Ingen arter skrevet her endnu.
+Dine fangs: %s
+Ingen fiskevands skrevet endnu.
+Adgangssteds

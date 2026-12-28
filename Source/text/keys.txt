@@ -688,3 +688,12 @@ Trips
 Exhibit
 Route
 Fish filters
+Zone reference
+Recorded catches
+Awaiting confirmation
+Fishing reference
+Fishing waters
+No species documented here yet.
+Your catches: %s
+No fishing waters documented yet.
+Access points

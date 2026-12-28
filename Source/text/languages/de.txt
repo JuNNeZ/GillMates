@@ -714,3 +714,12 @@ Ausflüge
 Ausstellung
 Route
 Fischfilter
+Gebietsübersicht
+Dokumentierte Fänge
+Bestätigung ausstehend
+Angelreferenz
+Angelgewässer
+Hier sind noch keine Fischarten dokumentiert.
+Deine Fänge: %s
+Hier sind noch keine Angelgewässer dokumentiert.
+Zugangspunkte

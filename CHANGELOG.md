@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.9
+
+- The Field Guide now includes a fishing catalogue for outdoor waters, cities and instances, with named spots, approximate access coordinates and documented fish. Reference catches and unknown waters are labelled separately.
+- New catches accumulate by subzone when the client provides one. Spot pages show your species totals alongside the reference fish. Older catches with zone-level data are still listed at zone level.
+
 ## 1.1.8
 
 - Walk, cast and chat while Immersive or the Megaquarium is open. Only Escape stays with the aquarium.
