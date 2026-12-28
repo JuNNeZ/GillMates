@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.2 Beta
+
+- Press Enter in Megaquarium's species search to open a matching species card. In All Catches, a unique match can be inspected even when its share rounds down to zero fish at the selected display limit.
+- Searching saved weekly views now finds fish shown in that view, including species you no longer keep. Their cards show your catch history and records.
+- The Species Overview shows each species' catch total, share of the catch log, and number on screen. Select a row to open its species card and highlight matching fish.
+- Save and load named Megaquarium views with your display mode, catch percentage, fish limit, and natural-colour setting.
+- Light Effects reduces decorative animation and rendering work while retaining swimming, schooling, mouse reactions, and feeding.
+
 ## 0.8.1 Beta
 
 - Megaquarium's All Catches view now distributes display slots according to each species' share of your recorded catches. A species with 1% of the log receives five slots when 500 fish are displayed.

@@ -17,8 +17,9 @@ local decorPositions, critters, tracks, smudges = {}, {}, {}, {}
 local settings, placing, zoom, cameraX, cameraY, requested
 local arrival, decorScale, decorTick, viewX, viewY
 local population, archiveTotal, desiredCount, snapshot, snapshotIndex, currentDay, RefreshStatus
-local temporaryLiving, steeringStep
+local temporaryLiving, steeringStep, lightEffects
 local MAX_ARCHIVE, MAX_SNAPSHOT = 500, 350
+local MAX_VIEWS = 8
 local ripples, rays, shadows = {}, {}, {}
 local crumb, splash, nextSplash
 local bubbles, sand, friends = {}, {}, {}
@@ -48,6 +49,11 @@ local function InArchive()
     return population.archive and not temporaryLiving
 end
 
+local function SavedViews()
+    if not ns.db.megaViews then ns.db.megaViews = {} end
+    return ns.db.megaViews
+end
+
 local function AssignCatchShares(entries, seats, total)
     local remaining = seats
     for _, entry in ipairs(entries) do
@@ -75,7 +81,6 @@ local function ArchiveStock(live, total)
     AssignCatchShares(candidates, limit, total)
     for _, candidate in ipairs(candidates) do
         local g = candidate.group
-        g.shown = candidate.slots
         if candidate.slots > 0 then
             AssignCatchShares(g.variants, candidate.slots, g.caught)
             for _, variant in ipairs(g.variants) do
@@ -119,6 +124,17 @@ local function Collect()
             end
         end
     end
+    if snapshot then
+        for i, item in ipairs(snapshot.fish) do
+            if ns.species[item.id] and ns.skinBy[item.sk] then
+                local group = Group(Kin(item.id))
+                individuals[#individuals + 1] = {
+                    id = item.id, fish = { id = item.id, u = -i, sk = item.sk, look = item.look, st = item.stage, lv = 6 },
+                    group = group, archived = true, still = item,
+                }
+            end
+        end
+    end
     for id, spec in pairs(ns.species) do
         local n = ns.Caught(id)
         archiveTotal = archiveTotal + n
@@ -135,21 +151,21 @@ local function Collect()
             if best > g.best then g.best, g.zone = best, zone end
         end
     end
-    if snapshot then
-        for i, item in ipairs(snapshot.fish) do
-            if ns.species[item.id] and ns.skinBy[item.sk] then
-                local group = Group(Kin(item.id))
-                individuals[#individuals + 1] = {
-                    id = item.id, fish = { id = item.id, u = -i, sk = item.sk, look = item.look, st = item.stage, lv = 6 },
-                    group = group, archived = true, still = item,
-                }
-            end
-        end
-    elseif archive then ArchiveStock(live, archiveTotal) end
-    for _, entry in ipairs(individuals) do entry.group = entry.group or byID[Kin(entry.id)] end
+    if archive and not snapshot then ArchiveStock(live, archiveTotal) end
+    for _, entry in ipairs(individuals) do
+        local g = entry.group or byID[Kin(entry.id)]
+        entry.group = g
+        g.first = g.first or entry
+        g.shown = (g.shown or 0) + 1
+    end
 end
 
 local function Text(parent, size, color) return ns.Text(parent, size, color or C.text) end
+local function CatchShare(group)
+    local share = ("%.1f"):format(100 * group.caught / max(1, archiveTotal))
+    if ns.Lang() == "da" then share = share:gsub("%.", ",") end
+    return share
+end
 local function UpdateFollow()
     if followIndex then
         local f = swimmers[followIndex].sprite
@@ -179,21 +195,23 @@ local function Details()
         best > 0 and L("Rekord: %s", "Record: %s"):format(ns.Weight(best)) or L("Ingen registreret vægt", "No recorded weight"),
     }
     if InArchive() and not snapshot then
-        local share = ("%.1f"):format(100 * g.caught / max(1, archiveTotal))
-        if ns.Lang() == "da" then share = share:gsub("%.", ",") end
         info[#info + 1] = L("Her: %s fisk · %s %% af loggen", "Here: %s fish · %s%% of the log")
-            :format(ns.Num(g.shown or 0), share)
+            :format(ns.Num(g.shown or 0), CatchShare(g))
     elseif best > 0 and zone and zone ~= "?" then
         info[#info + 1] = zone
     end
     if selected.still then info[#info + 1] = L("Fisk fra et gemt ugeblik", "Fish in a saved weekly view")
     elseif selected.archived then info[#info + 1] = L("Fangst fra loggen · vist som eksempel", "Logged catch shown as a representative fish")
-    else info[#info + 1] = ns.FishName(f) .. " · " .. ns.SkinName(f.sk) end
+    elseif f then info[#info + 1] = ns.FishName(f) .. " · " .. ns.SkinName(f.sk) end
     panel.facts:SetText(table.concat(info, "\n"))
     panel.fish:Show()
+    panel.follow:SetShown(f ~= nil and not snapshot)
+    if not f then
+        ns.Portrait(panel.fish, g.id, ns.Style(g.id, "nat"), panel.pic, nil, 3)
+        return
+    end
     local style = selected.still and selected.still.natural and ns.Style(f.id, "nat") or ns.FishStyle(f)
     ns.Portrait(panel.fish, f.id, style, panel.pic, nil, 3)
-    panel.follow:SetShown(not snapshot)
     local following = followID == f.u
     panel.follow.Set(following and L("Stop med at følge", "Stop following")
         or L("Følg denne fisk", "Follow this fish"), panel.toggleFollow, { lit = following })
@@ -275,7 +293,8 @@ local function WaterCursor()
     local scale = tank:GetEffectiveScale()
     local x, y = cx / scale - left, top - cy / scale
     if x < 0 or x > width or y < 0 or y > bottom or not CoversPointer(frame.viewport, cx, cy) then return end
-    if CoversPointer(panel, cx, cy) or CoversPointer(frame.edit, cx, cy) or CoversPointer(frame.controls, cx, cy) then return end
+    if CoversPointer(panel, cx, cy) or CoversPointer(frame.edit, cx, cy) or CoversPointer(frame.controls, cx, cy)
+        or CoversPointer(frame.speciesPanel, cx, cy) or CoversPointer(frame.speciesButton, cx, cy) then return end
     return x, y
 end
 
@@ -516,6 +535,7 @@ local function Place(q)
 end
 
 local function SandPuff(q)
+    if lightEffects then return end
     if not crumb:IsShown() then
         crumb.x, crumb.y, crumb.untilTime = q.x + q.sprite.dir * q.mouth, q.y - 7, clock + 4
         crumb:SetAlpha(0.65)
@@ -560,8 +580,10 @@ local function DrawDecor(dt)
             art:SetPoint("BOTTOM", tank, "TOPLEFT", x, -bottom - spec[3] * decorScale)
         end
     end
-    local growth = cleaned and ns.Clamp((when - cleaned) / 43200, 0, 1) or 1
-    for _, spot in ipairs(smudges) do spot:SetAlpha(0.38 * growth) end
+    if not lightEffects then
+        local growth = cleaned and ns.Clamp((when - cleaned) / 43200, 0, 1) or 1
+        for _, spot in ipairs(smudges) do spot:SetAlpha(0.38 * growth) end
+    end
 end
 
 local function DrawCritters(dt)
@@ -592,7 +614,7 @@ local function DrawCritters(dt)
     end
 end
 
-local function DrawLightAndSplash(dt)
+local function DrawLightAndSplash()
     local night = 1 - dark * 0.9
     for i, t in ipairs(rays) do
         t:SetPoint("TOPLEFT", tank, "TOPLEFT", ns.Round(width * i / (#rays + 1) + sin(clock * 0.74 + i) * 24),
@@ -620,6 +642,9 @@ local function DrawLightAndSplash(dt)
         end
         p:SetShown(show)
     end
+end
+
+local function DrawWater(dt)
     if crumb:IsShown() then
         if clock >= crumb.untilTime then crumb:Hide()
         else
@@ -628,12 +653,7 @@ local function DrawLightAndSplash(dt)
             PlacePellet(crumb)
         end
     end
-end
-
-local function DrawWater(dt)
-    DrawLightAndSplash(dt)
     DrawDecor(dt)
-    DrawCritters(dt)
     flow = 9 * sin(clock * 0.39) + 4 * sin(clock * 0.92 + 1)
     if clock >= skyTime then
         local h, m = 12, 0
@@ -663,6 +683,9 @@ local function DrawWater(dt)
             end
         end
     end
+    if lightEffects then return end
+    DrawLightAndSplash()
+    DrawCritters(dt)
     for i, p in ipairs(bubbles) do
         p.x = p.x + flow * dt * 0.75
         p.y = p.y - dt * (12 + i % 4 * 4)
@@ -879,6 +902,19 @@ local function FloorShadows()
     for j = i + 1, #shadows do shadows[j]:Hide() end
 end
 
+local function SetEffects(light)
+    lightEffects = light == true
+    for _, pool in ipairs({ rays, bubbles, critters, smudges }) do
+        for _, p in ipairs(pool) do p:SetShown(not lightEffects) end
+    end
+    if lightEffects then
+        splash = nil
+        for _, pool in ipairs({ shadows, tracks, ripples, sand }) do
+            for _, p in ipairs(pool) do p:Hide() end
+        end
+    end
+end
+
 local function Layer(q)
     local seed = q.school and q.school.seed or q.seed
     local depth = sin(clock * 0.19 + seed * 1.17) + q.y / bottom * 0.55
@@ -897,23 +933,9 @@ local function ClearHighlights()
     end
 end
 
-local function SearchSpecies()
+local function HighlightSpecies(matches)
     ClearHighlights()
-    local query = frame.search:GetText():lower():match("^%s*(.-)%s*$")
-    frame.hint:SetShown(query == "")
-    if query == "" then
-        frame.matches:SetText("")
-        return
-    end
-    local matches, exact = {}, {}
-    for _, g in ipairs(groups) do
-        for _, name in ipairs(g.names) do
-            if name == query then exact[g] = true end
-            if name:find(query, 1, true) then matches[g] = true end
-        end
-    end
-    if next(exact) then matches = exact end
-    local count = 0
+    local count, first = 0, nil
     for i, entry in ipairs(individuals) do
         if matches[entry.group] then
             local q = swimmers[i]
@@ -924,11 +946,81 @@ local function SearchSpecies()
             end
             q.match:Show()
             count = count + 1
+            first = first or entry
         end
     end
     if count > 0 then highlightUntil = clock + 8 end
-    frame.matches:SetText(count > 0 and L("%s fisk", "%s fish"):format(ns.Num(count))
+    return count, first
+end
+
+local function OpenSpecies(entry)
+    selected = entry
+    panel:Show()
+    Details()
+end
+
+local function RefreshSpecies()
+    local overview = frame.speciesPanel
+    if not overview:IsShown() then return end
+    local shownGroups, rows = {}, {}
+    for _, g in ipairs(groups) do
+        if g.first or (InArchive() and not snapshot and g.caught > 0) then
+            shownGroups[#shownGroups + 1] = g
+        end
+    end
+    table.sort(shownGroups, function(a, b)
+        if a.caught ~= b.caught then return a.caught > b.caught end
+        return a.id < b.id
+    end)
+    for _, g in ipairs(shownGroups) do
+        rows[#rows + 1] = {
+            title = ns.species[g.id].name,
+            sub = L("%s fanget · %s %% af loggen · %s her", "%s caught · %s%% of log · %s here")
+                :format(ns.Num(g.caught), CatchShare(g), ns.Num(g.shown or 0)),
+            click = function()
+                HighlightSpecies({ [g] = true })
+                OpenSpecies(g.first or g)
+            end,
+        }
+    end
+    if #rows == 0 then
+        rows[1] = { text = L("Ingen arter i denne visning.", "No species in this view.") }
+    end
+    overview.list.Set(rows)
+end
+
+local function SearchSpecies()
+    local query = frame.search:GetText():lower():match("^%s*(.-)%s*$")
+    frame.hint:SetShown(query == "")
+    if query == "" then
+        ClearHighlights()
+        frame.matches:SetText("")
+        return
+    end
+    local matches, exact = {}, {}
+    if snapshot then
+        for _, entry in ipairs(individuals) do matches[entry.group] = false end
+    end
+    for _, g in ipairs(groups) do
+        if not snapshot or matches[g] ~= nil then
+            for _, name in ipairs(g.names) do
+                if name == query then exact[g] = true end
+                if name:find(query, 1, true) then matches[g] = true end
+            end
+        end
+    end
+    if next(exact) then matches = exact end
+    local onlyGroup, groupCount = nil, 0
+    for group, matched in pairs(matches) do
+        if matched then
+            onlyGroup = group
+            groupCount = groupCount + 1
+        end
+    end
+    local count, first = HighlightSpecies(matches)
+    frame.matches:SetText(groupCount > 0 and L("%s fisk", "%s fish"):format(ns.Num(count))
         or L("Ingen fundet", "No matches"))
+    return first or (groupCount == 1 and onlyGroup or nil)
 end
 
 local function Snapshots()
@@ -1049,15 +1141,13 @@ local function Update(_, elapsed)
         Layer(q)
         Place(q)
     end
-    FloorShadows()
+    if not lightEffects then FloorShadows() end
     if zoom then ViewCamera(dt) end
     if clock % 2 < dt then CaptureView() end
 end
 
 local function SelectFish(index)
-    selected = individuals[index]
-    panel:Show()
-    Details()
+    OpenSpecies(individuals[index])
 end
 
 local function ToggleFollow()
@@ -1103,6 +1193,69 @@ local function ClickTank()
         return
     end
     if #individuals > 0 and not SelectAt(x, y) and not snapshot then DropFood(x, y) end
+end
+
+local function RefreshViews()
+    local controls, views = frame.controls, SavedViews()
+    controls.viewIndex = ns.Clamp(controls.viewIndex or 1, 1, max(1, #views))
+    local view = views[controls.viewIndex]
+    controls.viewName:SetText(view and view.name or L("Ingen gemte visninger", "No saved views"))
+    controls.viewCount:SetText(view and ("%d/%d"):format(controls.viewIndex, #views) or "")
+    return view
+end
+
+local function StepView(step)
+    local controls = frame.controls
+    local count = #SavedViews()
+    if count < 2 then return end
+    controls.viewIndex = (controls.viewIndex - 1 + step) % count + 1
+    RefreshViews()
+end
+
+local function SaveView()
+    local controls, views = frame.controls, SavedViews()
+    local name = controls.viewInput:GetText():match("^%s*(.-)%s*$")
+    controls.viewInput:ClearFocus()
+    if name == "" then
+        controls.viewMessage:SetText(L("Skriv et navn først.", "Enter a name first."))
+        return
+    end
+    local index = #views + 1
+    for i, view in ipairs(views) do
+        if view.name:lower() == name:lower() then index = i; break end
+    end
+    if index > MAX_VIEWS then
+        controls.viewMessage:SetText(L("Slet en visning først, eller gem med samme navn.",
+            "Delete a view first or save with the same name."))
+        return
+    end
+    views[index] = {
+        name = name, archive = population.archive == true,
+        percent = population.percent, limit = population.limit, naturals = ns.db.opts.naturals == true,
+    }
+    controls.viewIndex = index
+    controls.viewInput:SetText("")
+    controls.viewMessage:SetText(L("Visning gemt.", "View saved."))
+    RefreshViews()
+end
+
+local function ApplyView()
+    local view = RefreshViews()
+    if not view then return end
+    local natural = view.naturals or nil
+    local changed = natural ~= ns.db.opts.naturals
+    ns.db.opts.naturals = natural
+    M.Population(view.archive, view.percent, view.limit)
+    if changed then ns.Fire("fish") end
+    frame.controls.viewMessage:SetText(L("Visning valgt.", "View applied."))
+end
+
+local function DeleteView()
+    local controls = frame.controls
+    if not RefreshViews() then return end
+    table.remove(SavedViews(), controls.viewIndex)
+    controls.viewMessage:SetText(L("Visning slettet.", "View deleted."))
+    RefreshViews()
 end
 
 local function Build()
@@ -1226,7 +1379,11 @@ local function Build()
     frame.matches = Text(searchBox, 13, C.soft)
     frame.matches:SetPoint("RIGHT", -33, 0)
     search:SetScript("OnTextChanged", SearchSpecies)
-    search:SetScript("OnEnterPressed", function(self) SearchSpecies(); self:ClearFocus() end)
+    search:SetScript("OnEnterPressed", function(self)
+        local match = SearchSpecies()
+        if match then OpenSpecies(match) end
+        self:ClearFocus()
+    end)
     search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     search:SetScript("OnEditFocusGained", function() frame.hint:Hide() end)
     search:SetScript("OnEditFocusLost", function(self) frame.hint:SetShown(self:GetText() == "") end)
@@ -1235,6 +1392,30 @@ local function Build()
         { tip = L("Ryd søgning", "Clear search") })
     reset:SetSize(24, 22)
     reset:SetPoint("RIGHT", -3, 0)
+    local overview = CreateFrame("Frame", nil, frame)
+    frame.speciesPanel = overview
+    overview:SetPoint("TOPLEFT", 12, -86)
+    overview:SetFrameLevel(tank:GetFrameLevel() + 16)
+    overview:EnableMouse(true)
+    ns.Box(overview, C.deep, C.line, C.ink)
+    local heading = Text(overview, 16, C.gold)
+    heading:SetPoint("TOPLEFT", 10, -8)
+    heading:SetText(L("Artsoversigt", "Species overview"))
+    overview.list = ns.List(overview)
+    overview.list:SetPoint("TOPLEFT", 8, -31)
+    overview:Hide()
+    local species = ns.Button(frame)
+    frame.speciesButton = species
+    species:SetSize(118, 24)
+    species:SetFrameLevel(tank:GetFrameLevel() + 16)
+    species:SetPoint("TOPLEFT", 12, -52)
+    species.Set(L("Artsoversigt", "Species overview"), function()
+        frame.edit:Hide()
+        frame.controls:Hide()
+        placing = nil
+        overview:SetShown(not overview:IsShown())
+        RefreshSpecies()
+    end)
     frame.marker = CreateFrame("Frame", nil, tank)
     frame.marker:SetFrameLevel(tank:GetFrameLevel() + 10)
     frame.marker:SetSize(15, 9)
@@ -1289,6 +1470,7 @@ local function Build()
         if zoom then ToggleZoom(false) end
         if snapshot then return end
         frame.controls:Hide()
+        overview:Hide()
         placing = nil
         edit.hint:SetText(L("Vælg pynt for at flytte den.", "Choose a decoration to move it."))
         edit:SetShown(not edit:IsShown())
@@ -1298,7 +1480,7 @@ local function Build()
     frame.remodel = remodel
     local controls = CreateFrame("Frame", nil, frame)
     frame.controls = controls
-    controls:SetSize(365, 150)
+    controls:SetSize(365, 306)
     controls:SetPoint("TOPLEFT", 12, -49)
     controls:SetFrameLevel(tank:GetFrameLevel() + 17)
     controls:EnableMouse(true)
@@ -1350,10 +1532,56 @@ local function Build()
     older:SetSize(92, 23); older:SetPoint("TOPLEFT", 8, -109)
     newer:SetSize(92, 23); newer:SetPoint("LEFT", older, "RIGHT", 6, 0)
     now:SetSize(120, 23); now:SetPoint("LEFT", newer, "RIGHT", 6, 0)
+    local viewHeading = Text(controls, 15, C.gold)
+    viewHeading:SetPoint("TOPLEFT", 10, -147)
+    viewHeading:SetText(L("Gemte visninger", "Saved views"))
+    local function ViewButton(label, x, y, w, click, tip)
+        local b = ns.Button(controls)
+        b:SetSize(w, 23)
+        b:SetPoint("TOPLEFT", x, y)
+        b.Set(label, click, { tip = tip })
+        return b
+    end
+    ViewButton("<", 8, -171, 24, function() StepView(-1) end, L("Forrige visning", "Previous view"))
+    ViewButton(">", 38, -171, 24, function() StepView(1) end, L("Næste visning", "Next view"))
+    controls.viewName = Text(controls, 13)
+    controls.viewName:SetPoint("TOPLEFT", 69, -174)
+    controls.viewName:SetWidth(143)
+    controls.viewName:SetWordWrap(false)
+    controls.viewCount = Text(controls, 12, C.soft)
+    controls.viewCount:SetPoint("TOPRIGHT", -123, -175)
+    ViewButton(L("Indlæs", "Load"), 250, -171, 51, ApplyView)
+    ViewButton(L("Slet", "Delete"), 307, -171, 50, DeleteView)
+    local inputLabel = Text(controls, 13, C.soft)
+    inputLabel:SetPoint("TOPLEFT", 10, -209)
+    inputLabel:SetText(L("Navn", "Name"))
+    local viewInput = CreateFrame("EditBox", nil, controls)
+    controls.viewInput = viewInput
+    viewInput:SetAutoFocus(false)
+    viewInput:SetMaxLetters(24)
+    viewInput:SetText("")
+    viewInput:SetSize(154, 23)
+    viewInput:SetPoint("TOPLEFT", 56, -204)
+    ns.SetFont(viewInput, 14)
+    viewInput:SetTextColor(1, 1, 1)
+    ns.Fill(viewInput, C.ink):SetAllPoints()
+    viewInput:SetScript("OnEnterPressed", SaveView)
+    viewInput:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    ViewButton(L("Gem nuværende", "Save current"), 217, -204, 140, SaveView,
+        L("Et eksisterende navn erstatter den gemte visning.", "Using an existing name replaces that saved view."))
+    controls.viewMessage = Text(controls, 12, C.soft)
+    controls.viewMessage:SetWidth(345)
+    controls.viewMessage:SetPoint("TOPLEFT", 10, -232)
+    controls.effects = ViewButton("", 8, -267, 140)
+    controls:SetScript("OnHide", function()
+        viewInput:ClearFocus()
+        controls.viewMessage:SetText("")
+    end)
     controls:Hide()
     local views = ns.Button(frame)
     views.Set(L("Visning og ugeblik", "View and weekly views"), function()
         frame.edit:Hide()
+        overview:Hide()
         placing = nil
         controls:SetShown(not controls:IsShown())
     end)
@@ -1371,6 +1599,7 @@ local function Build()
         if key ~= "ESCAPE" then return end
         if zoom then ToggleZoom(false)
         elseif frame.controls:IsShown() then frame.controls:Hide()
+        elseif overview:IsShown() then overview:Hide()
         elseif snapshot then M.Weekly(0)
         elseif frame.edit:IsShown() then frame.edit:Hide(); placing = nil
         else M.Close() end
@@ -1382,6 +1611,7 @@ local function Build()
         zoom, placing = false, nil
         frame.edit:Hide()
         frame.controls:Hide()
+        overview:Hide()
         frame.controls.percent:ClearFocus()
         frame.controls.cap:ClearFocus()
         for _, pair in ipairs(friends) do
@@ -1551,6 +1781,14 @@ RefreshStatus = function(keepInput)
     c.older.Set(L("Ældre ugeblik", "Older view"), function() M.Weekly(index + 1) end, { off = index >= #Snapshots() })
     c.newer.Set(L("Nyere ugeblik", "Newer view"), function() M.Weekly(index - 1) end, { off = index < 2 })
     c.now.Set(L("Tilbage til nu", "Back to live"), function() M.Weekly(0) end, { off = index == 0 })
+    c.effects.Set(L("Lette effekter", "Light effects"), function()
+        ns.db.megaLightEffects = not lightEffects or nil
+        SetEffects(ns.db.megaLightEffects)
+        RefreshStatus(true)
+    end, { lit = lightEffects, off = snapshot ~= nil,
+        tip = L("Skjuler bl.a. bobler og skygger. Fisk og fodring fortsætter.",
+            "Hides effects such as bubbles and shadows. Fish and feeding keep working.") })
+    RefreshViews()
     frame.remodel:SetShown(not snapshot)
 end
 
@@ -1582,6 +1820,7 @@ function M.Refresh()
         frame.shade:SetAlpha(dark * 0.48)
     end
     SearchSpecies()
+    RefreshSpecies()
     RefreshStatus()
 end
 
@@ -1603,6 +1842,15 @@ function M.Weekly(index)
         snapshot, snapshotIndex = view, index
     end
     M.Refresh()
+end
+
+local function PrepareView(screenWidth)
+    SetEffects(ns.db.megaLightEffects)
+    frame.searchBox:SetSize(max(148, min(420, screenWidth - 474)), 28)
+    local overview = frame.speciesPanel
+    local panelWidth, panelHeight = min(390, floor(screenWidth * 0.49)), min(420, height - 90)
+    overview:SetSize(panelWidth, panelHeight)
+    overview.list.Resize(panelWidth - 16, panelHeight - 39)
 end
 
 function M.Show()
@@ -1639,7 +1887,7 @@ function M.Show()
     end
     for i, p in ipairs(critters) do p.trackIndex, p.trackAt = i == 3 and 1 or 6, 0 end
     for _, p in ipairs(tracks) do p:Hide() end
-    frame.searchBox:SetSize(max(148, min(420, w - 474)), 28)
+    PrepareView(w)
     dark, skyTime, flow, nightActive = 0, 0, 0, false
     frame.shade:SetAlpha(0)
     for i, p in ipairs(bubbles) do
@@ -1649,7 +1897,6 @@ function M.Show()
     for _, p in ipairs(sand) do p:Hide() end
     decorScale = max(1, min(3, floor(h / 380)))
     DrawDecor(0)
-    DrawCritters(0)
     local side = min(290, floor(w * 0.32))
     panel:SetSize(side, min(350, height - 20)); panel:SetPoint("TOPRIGHT", -24, -57)
     panel.name:SetWidth(side - 46)

@@ -3,7 +3,7 @@ function dofile(path)
     if path == 'demo.lua' or path == 'stub.lua' or path == 'bredder.lua' then return load('tests/' .. path) end
     return load(path)
 end
-LANG, SW, SH = "da", 1920, 1080
+LANG, SW, SH = "da", tonumber(arg[1]) or 1920, tonumber(arg[2]) or 1080
 dofile("demo.lua")
 local create = CreateFrame
 function CreateFrame(kind, name, ...)
@@ -89,3 +89,172 @@ ns.mega.Population(false)
 n, bySpecies = Counts(true)
 assert(n == 1 and bySpecies[6308] == 1)
 print("OK: configured percentage, rare species rounding, undersized history, empty history and living mode.")
+
+local function Search(name)
+    frame.search:SetText(name)
+    frame.search.scr.OnTextChanged(frame.search)
+    frame.search.scr.OnEnterPressed(frame.search)
+end
+
+local function Card()
+    for _, o in ipairs(frame.kids) do
+        if o.facts and o:IsShown() then return o end
+    end
+end
+
+db.seen = log
+ns.mega.Population(true, 1, 500)
+Search(ns.species[6309].name)
+local result = assert(Card())
+assert(result.name:GetText() == ns.species[6308].name)
+assert(result.facts:GetText():find("Her: 0 fisk · 1,0 % af loggen", 1, true))
+assert(not result.follow:IsShown())
+assert(Counts() == 10 and db.megaPopulation.percent == 1 and db.fish[1] == live)
+
+ns.mega.Population(true, 100, 500)
+Search(ns.species[6309].name)
+result = assert(Card())
+assert(result.follow:IsShown())
+assert(result.facts:GetText():find("Her: 5 fisk", 1, true))
+
+db.fish = {}
+db.megaWeek = { { positions = {}, dark = 0, count = 1, day = 20261228,
+    fish = { { id = 6309, sk = "nat", stage = 3, x = 0.5, y = 0.5, dir = 1, level = 4 } } } }
+ns.mega.Weekly(1)
+assert(not Card())
+Search(ns.species[6291].name)
+assert(not Card() and frame.matches:GetText() == "Ingen fundet")
+Search(ns.species[6309].name)
+result = assert(Card())
+assert(result.name:GetText() == ns.species[6308].name)
+assert(result.facts:GetText():find("Fanget i alt: 10", 1, true))
+assert(not result.follow:IsShown())
+print("OK: species search opens visible and zero-slot catches and reads historical totals for saved views.")
+
+local function ClickOverviewRow(name, text)
+    for _, row in ipairs(frame.speciesPanel.list.rows) do
+        if row:IsShown() and row.item.title == name then
+            assert(row.item.sub:find(text, 1, true))
+            row.scr.OnClick(row)
+            return
+        end
+    end
+    error("Missing overview row: " .. name)
+end
+
+db.fish = { live }
+ns.mega.Population(true, 1, 500)
+Press("Artsoversigt")
+ClickOverviewRow(ns.species[6308].name, "10 fanget · 1,0 % af loggen · 0 her")
+assert(Card().name:GetText() == ns.species[6308].name and not Card().follow:IsShown())
+ns.mega.Population(true, 100, 500)
+ClickOverviewRow(ns.species[6308].name, "10 fanget · 1,0 % af loggen · 5 her")
+local highlighted = 0
+for _, entry in ipairs(Up("individuals")) do
+    local q = Up("swimmers")[entry.index]
+    if q.match and q.match:IsShown() then
+        assert(entry.group.id == 6308)
+        highlighted = highlighted + 1
+    end
+end
+assert(highlighted == 5)
+local waterCursor
+for i = 1, 20 do
+    local key, value = debug.getupvalue(tank.scr.OnClick, i)
+    if key == "WaterCursor" then waterCursor = value end
+end
+CX, CY = frame.speciesPanel:GetCenter()
+assert(not assert(waterCursor)())
+ns.mega.Weekly(1)
+assert(#frame.speciesPanel.list.items == 1)
+ClickOverviewRow(ns.species[6308].name, "10 fanget · 1,0 % af loggen · 1 her")
+print("OK: overview rows include rare catches, select the right species, highlight its fish and block water input.")
+
+Press("Visning og ugeblik")
+local controls = frame.controls
+local function Save(name)
+    controls.viewInput:SetText(name)
+    Press("Gem nuværende")
+end
+ns.mega.Population(true, 60, 300)
+Press("Kun naturfarver")
+Save("  Natur  ")
+ns.mega.Population(false, 32, 99)
+Press("Kun naturfarver")
+Save("Levende")
+assert(#db.megaViews == 2 and db.megaViews[1].name == "Natur")
+-- Round-trip the persisted view records as plain SavedVariables data.
+local saved = {}
+for i, view in ipairs(db.megaViews) do
+    local fields = {}
+    for _, key in ipairs({ "name", "archive", "percent", "limit", "naturals" }) do
+        local value = view[key]
+        fields[#fields + 1] = key .. "=" .. (type(value) == "string" and string.format("%q", value) or tostring(value))
+    end
+    saved[i] = "{" .. table.concat(fields, ",") .. "}"
+end
+ns.mega.Close(false)
+db.megaViews = assert(loadstring("return {" .. table.concat(saved, ",") .. "}"))()
+ns.mega.Show()
+Press("Visning og ugeblik")
+Press("<")
+Press("Indlæs")
+assert(db.megaPopulation.archive and db.megaPopulation.percent == 60 and db.megaPopulation.limit == 300)
+assert(db.opts.naturals and Counts() == 300 and db.seen == log and db.fish[1] == live)
+ns.mega.Population(true, 60, 250)
+Save("natur")
+assert(#db.megaViews == 2 and db.megaViews[1].limit == 250)
+assert(db.megaViews[2].name == "Levende")
+Press(">")
+Press("Indlæs")
+assert(not db.megaPopulation.archive and not db.opts.naturals and Counts() == 1)
+print("OK: saved views round-trip, apply all four settings and update by name without changing catches or fish.")
+
+ns.mega.Population(true, 100, 500)
+local function CheckEffects(enabled)
+    assert((db.megaLightEffects == true) == enabled)
+    local drawWater = Up("DrawWater")
+    for i = 1, 30 do
+        local key, pool = debug.getupvalue(drawWater, i)
+        if key == "bubbles" then
+            assert(#pool == 14 and pool[1]:IsShown() == not enabled)
+            return
+        end
+    end
+    error("Missing bubble pool")
+end
+CheckEffects(false)
+Press("Lette effekter")
+CheckEffects(true)
+Press("Visning og ugeblik")
+local function ClickEmptyWater()
+    for y = 55, tank:GetHeight() - 90, 30 do
+        for x = 20, tank:GetWidth() - 20, 30 do
+            CX, CY = tank:GetLeft() + x, tank:GetTop() - y
+            if waterCursor() then
+                local clear = true
+                local fish = Up("swimmers")
+                for i = 1, Counts() do
+                    local q = fish[i]
+                    local dx, dy = (x - q.x) / q.hitX, (y - q.y - q.hitOffset) / q.hitY
+                    if dx * dx + dy * dy <= 1 then clear = false; break end
+                end
+                if clear then tank.scr.OnClick(tank); return end
+            end
+        end
+    end
+    error("No open water found for feeding.")
+end
+ClickEmptyWater()
+assert(Up("food"))
+local swimmer = Up("swimmers")[1]
+local x, y = swimmer.x, swimmer.y
+for _ = 1, 12 do tank.scr.OnUpdate(tank, 0.1) end
+assert(Counts() == 500 and (swimmer.x ~= x or swimmer.y ~= y))
+ns.mega.Close(false)
+ns.mega.Show()
+CheckEffects(true)
+Press("Visning og ugeblik")
+Press("Lette effekter")
+CheckEffects(false)
+print("OK: light effects persist, restore bubbles and retain swimming and feeding at 500 fish.")
