@@ -819,6 +819,24 @@ do
                 ["lake nazferiti"] = { { "p_rodLav", 166 }, { "d_vrag", 231 } },
             },
         },
+        Feralas = {
+            backdrop = "Bag_t_g.tga", da = "Feralas", en = "Feralas", reward = "s_g",
+            decor = { { "p_tang", 20, 2 }, { "p_rodLav", 295, 2 }, { "d_sten", 340, 1 } },
+            accents = { "p_tangLav", "d_sten", "d_koral" },
+            spots = {
+                ["verdantis river"] = { { "p_tang", 167 }, { "d_sten", 227 } },
+                ["the forgotten coast"] = { { "d_koral", 166 }, { "d_vrag", 236 } },
+            },
+        },
+        Tanaris = {
+            backdrop = "Bag_t_o.tga", da = "Tanaris", en = "Tanaris", reward = "kiste",
+            decor = { { "d_kranie", 26, 1 }, { "d_sten", 288, 1 }, { "d_koral", 344, 1 } },
+            accents = { "d_anker", "d_vrag", "d_koral" },
+            spots = {
+                ["steamwheedle port"] = { { "d_anker", 168 }, { "d_vrag", 238 } },
+                ["wavestrider beach"] = { { "d_koral", 172 }, { "d_sten", 230 } },
+            },
+        },
     }
     local frame
     local swimmers = {}

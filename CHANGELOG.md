@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4
+
+- Live Pond adds Feralas and Tanaris with separate three-species rewards. Unlock an Ogre Totem in Feralas or a Treasure Chest in Tanaris.
+- Verdantis River and The Forgotten Coast have distinct river and coastal arrangements. Steamwheedle Port has a wreck and anchor, while Wavestrider Beach has rocks and coral. These layouts appear when the client reports the matching subzone.
+
 ## 1.1.3
 
 - Live Pond adds Loch Modan and Stranglethorn Vale. Catch three different species in each scene's waters to unlock a Dwarven Mug or Jungle Palm respectively.

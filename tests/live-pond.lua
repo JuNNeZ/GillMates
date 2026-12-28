@@ -153,11 +153,40 @@ assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_s_f" and db.store.s
 Catch(6308, 1, ZONE)
 assert(db.store.s_f == 1 and db.store.s_c == 1 and db.store.s_i == 1 and db.store.s_d == 1)
 
+local priorChests = db.store.kiste or 0
+ZONE, spot = "Feralas", "Verdantis River"
+Catch(16967, 1, ZONE)
+assert(room.backdrop.file == "Bag_t_g.tga" and room.spotArt.art == "p_tang" and room.spotExtra.art == "d_sten")
+assert(room.spotExtra:IsShown() and not room.rewardArt:IsShown())
+spot = "The Forgotten Coast"
+Catch(6358, 1, ZONE)
+assert(room.spotArt.art == "d_koral" and room.spotExtra.art == "d_vrag" and not db.store.s_g)
+
+ZONE, spot = "Tanaris", "Steamwheedle Port"
+Catch(6358, 1, ZONE)
+assert(room.backdrop.file == "Bag_t_o.tga" and room.location:GetText() == "Tanaris · Steamwheedle Port")
+assert(room.spotArt.art == "d_anker" and room.spotExtra.art == "d_vrag" and not room.rewardArt:IsShown())
+spot = "Wavestrider Beach"
+Catch(13422, 1, ZONE)
+assert(room.spotArt.art == "d_koral" and room.spotExtra.art == "d_sten" and (db.store.kiste or 0) == priorChests)
+
+ZONE, spot = "Feralas", "Verdantis River"
+Catch(6289, 1, ZONE)
+assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_s_g" and db.store.s_g == 1)
+Catch(6291, 1, ZONE)
+assert(db.store.s_g == 1 and (db.store.kiste or 0) == priorChests)
+ZONE, spot = "Tanaris", "Wavestrider Beach"
+Catch(6289, 1, ZONE)
+assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_kiste" and db.store.kiste == priorChests + 1)
+Catch(6291, 1, ZONE)
+assert(db.store.s_g == 1 and db.store.kiste == priorChests + 1 and db.store.s_f == 1)
+
 local rewardsInShop = {}
 for _, row in ipairs(ns.pages.butik()) do
     if row.art then rewardsInShop[row.art] = true end
 end
 assert(rewardsInShop.d_s_i and rewardsInShop.d_s_d and rewardsInShop.d_s_c and rewardsInShop.d_s_f)
+assert(rewardsInShop.d_s_g and rewardsInShop.d_kiste)
 
 room:ClearAllPoints()
 room:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 100, 670)
