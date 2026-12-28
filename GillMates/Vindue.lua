@@ -870,6 +870,7 @@ function W.Show(mode)
     if not win then Build() end
     if mode then W.mode = mode end
     if not win:IsShown() then
+        if W.mode == "big" and ns.Intro then ns.Intro.Prepare() end
         win:Show()
         W.Layout()
         PlaceSaved()

@@ -178,7 +178,7 @@ local function Save(name)
 end
 ns.mega.Population(true, 60, 300)
 Press("Kun naturfarver")
-Save("  Natur  ")
+Save("  |Natur|  ")
 ns.mega.Population(false, 32, 99)
 Press("Kun naturfarver")
 Save("Levende")

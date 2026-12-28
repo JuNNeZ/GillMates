@@ -18,12 +18,20 @@ local STEPS = {
 
 local function Fits(s) return not s.fish or #ns.InTank(ns.db.view) > 0 end
 
-local function Go(n)
+local function ShowPopulatedTank()
     local db = ns.db
-    if #ns.InTank(db.view) == 0 then -- show the water that has fish
+    if #ns.InTank(db.view) == 0 then
         local other = db.view == "F" and "S" or "F"
-        if #ns.InTank(other) > 0 then db.view = other; ns.Fire("size") end
+        if #ns.InTank(other) > 0 then db.view = other; return true end
     end
+end
+
+function I.Prepare()
+    if ns.db.intro == nil and not ns.guest then ShowPopulatedTank() end
+end
+
+local function Go(n)
+    if ShowPopulatedTank() then ns.Fire("size") end
     while STEPS[n] and not Fits(STEPS[n]) do n = n + 1 end
     ns.db.intro = STEPS[n] and n or 0
     local s = STEPS[n]
@@ -40,6 +48,7 @@ function I.Draw()
     local n = ns.db.intro or 1
     local s = STEPS[n]
     if not s or #ns.db.fish == 0 or not W.IsShown() or W.mode == "small" or W.photo or W.immersive or ns.guest then if box then box:Hide() end return end
+    ns.db.intro = n
     if not box then
         box = CreateFrame("Frame", nil, S.water)
         box:SetFrameLevel(S.water:GetFrameLevel() + 90)

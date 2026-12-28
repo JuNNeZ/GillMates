@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 RC 2
+
+- On a fresh profile, reopen the aquarium on the tank that contains your first fish. This also covers a first saltwater catch made while the window was closed.
+- Refresh Megaquarium labels and tooltips when reopening after a language change. Keep control text and positions on the same scale on high-resolution screens so the fish limit field stays clear of Apply.
+- Treat saved view names as plain text, consistently with names and notes elsewhere in the addon.
+
 ## 0.9.0 RC 1
 
 - Reconcile catches reported by an addon before the matching fishing loot window arrives. Ignore replayed loot chat lines and creature loot, and recognise localised stack messages with reordered format placeholders.

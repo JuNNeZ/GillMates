@@ -161,7 +161,26 @@ local function Collect()
     end
 end
 
-local function Text(parent, size, color) return ns.Text(parent, size, color or C.text) end
+-- The full-screen controls already use the aquarium frame's scale.
+local function Text(parent, size, color) return ns.Text(parent, size, color, nil, true) end
+local function Button(parent) return ns.Button(parent, nil, true) end
+local function Translate(set, da, en)
+    local function Update() set(L(da, en)) end
+    frame.translations[#frame.translations + 1] = Update
+    Update()
+end
+
+local function Label(text, da, en)
+    Translate(function(value) text:SetText(value) end, da, en)
+end
+
+local function ButtonLabel(button, da, en, click, tip, fit)
+    Translate(function(value)
+        local width = button.Set(value, click, { tip = tip and L(tip[1], tip[2]) })
+        if fit then button:SetWidth(width) end
+    end, da, en)
+end
+
 local function CatchShare(group)
     local share = ("%.1f"):format(100 * group.caught / max(1, archiveTotal))
     if ns.Lang() == "da" then share = share:gsub("%.", ",") end
@@ -1297,7 +1316,7 @@ end
 
 local function SaveView()
     local controls, views = frame.controls, SavedViews()
-    local name = controls.viewInput:GetText():match("^%s*(.-)%s*$")
+    local name = controls.viewInput:GetText():gsub("[%c|]", ""):match("^%s*(.-)%s*$")
     controls.viewInput:ClearFocus()
     if name == "" then
         controls.viewMessage:SetText(L("Skriv et navn først.", "Enter a name first."))
@@ -1343,6 +1362,7 @@ end
 
 local function Build()
     frame = CreateFrame("Frame", "GillMatesMegaAquarium", UIParent)
+    frame.translations = {}
     frame:Hide()
     frame:SetIgnoreParentScale(true)
     frame:SetAllPoints(UIParent)
@@ -1436,10 +1456,10 @@ local function Build()
     panel.fish = ns.NewFish(panel.pic)
     panel.facts = Text(panel, 14); panel.facts:SetPoint("TOPLEFT", 12, -179); panel.facts:SetSpacing(4)
     panel.toggleFollow = ToggleFollow
-    panel.follow = ns.Button(panel)
+    panel.follow = Button(panel)
     panel.follow:SetPoint("BOTTOMLEFT", 12, 12)
-    local closePanel = ns.Button(panel)
-    closePanel.Set("×", function() selected = nil; panel:Hide() end, { tip = L("Luk artskort", "Close species card") })
+    local closePanel = Button(panel)
+    ButtonLabel(closePanel, "×", "×", function() selected = nil; panel:Hide() end, { "Luk artskort", "Close species card" })
     closePanel:SetSize(25, 24); closePanel:SetPoint("TOPRIGHT", -7, -7)
     swimmers = {}
     frame.title = Text(frame, 23, C.gold); frame.title:SetPoint("TOPLEFT", 14, -10)
@@ -1452,13 +1472,13 @@ local function Build()
     frame.search = search
     search:SetAutoFocus(false)
     search:SetMaxLetters(80)
-    ns.SetFont(search, 15)
+    ns.SetFont(search, 15, true)
     search:SetTextColor(1, 1, 1)
     search:SetPoint("TOPLEFT", 9, -2)
     search:SetPoint("BOTTOMRIGHT", -119, 2)
     frame.hint = Text(searchBox, 15, C.soft)
     frame.hint:SetPoint("LEFT", 9, 0)
-    frame.hint:SetText(L("Søg efter en art", "Find a species"))
+    Label(frame.hint, "Søg efter en art", "Find a species")
     frame.matches = Text(searchBox, 13, C.soft)
     frame.matches:SetPoint("RIGHT", -33, 0)
     search:SetScript("OnTextChanged", SearchSpecies)
@@ -1470,9 +1490,9 @@ local function Build()
     search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     search:SetScript("OnEditFocusGained", function() frame.hint:Hide() end)
     search:SetScript("OnEditFocusLost", function(self) frame.hint:SetShown(self:GetText() == "") end)
-    local reset = ns.Button(searchBox)
-    reset.Set("×", function() search:SetText(""); SearchSpecies(); search:ClearFocus() end,
-        { tip = L("Ryd søgning", "Clear search") })
+    local reset = Button(searchBox)
+    ButtonLabel(reset, "×", "×", function() search:SetText(""); SearchSpecies(); search:ClearFocus() end,
+        { "Ryd søgning", "Clear search" })
     reset:SetSize(24, 22)
     reset:SetPoint("RIGHT", -3, 0)
     local overview = CreateFrame("Frame", nil, frame)
@@ -1484,16 +1504,16 @@ local function Build()
     local heading = Text(overview, 16, C.gold)
     overview.heading = heading
     heading:SetPoint("TOPLEFT", 10, -8)
-    heading:SetText(L("Artsoversigt", "Species overview"))
+    Label(heading, "Artsoversigt", "Species overview")
     overview.list = ns.List(overview)
     overview.list:SetPoint("TOPLEFT", 8, -31)
     overview:Hide()
-    local species = ns.Button(frame)
+    local species = Button(frame)
     frame.speciesButton = species
     species:SetSize(118, 24)
     species:SetFrameLevel(tank:GetFrameLevel() + 16)
     species:SetPoint("TOPLEFT", 12, -52)
-    species.Set(L("Artsoversigt", "Species overview"), function()
+    ButtonLabel(species, "Artsoversigt", "Species overview", function()
         frame.edit:Hide()
         frame.controls:Hide()
         placing = nil
@@ -1509,16 +1529,16 @@ local function Build()
     mark:SetAllPoints()
     frame.marker:Hide()
     frame.status = Text(frame, 13, C.soft); frame.status:SetPoint("BOTTOMLEFT", 14, 14)
-    local close = ns.Button(frame)
-    local closeW = close.Set(L("Luk", "Close"), M.Close)
-    close:SetSize(closeW, 24); close:SetPoint("BOTTOMRIGHT", -14, 9)
-    frame.follow = ns.Button(frame)
-    local followW = frame.follow.Set(L("Fisk du følger", "Tracked fish"), function()
+    local close = Button(frame)
+    ButtonLabel(close, "Luk", "Close", M.Close, nil, true)
+    close:SetHeight(24); close:SetPoint("BOTTOMRIGHT", -14, 9)
+    frame.follow = Button(frame)
+    ButtonLabel(frame.follow, "Fisk du følger", "Tracked fish", function()
         if followIndex then SelectFish(followIndex) end
-    end)
-    frame.follow:SetSize(followW, 24)
+    end, nil, true)
+    frame.follow:SetHeight(24)
     frame.follow:SetPoint("RIGHT", close, "LEFT", -8, 0)
-    frame.zoom = ns.Button(frame)
+    frame.zoom = Button(frame)
     frame.zoom:SetSize(108, 24)
     frame.zoom:SetPoint("RIGHT", frame.follow, "LEFT", -7, 0)
     local edit = CreateFrame("Frame", nil, frame)
@@ -1530,15 +1550,15 @@ local function Build()
     edit.hint = Text(edit, 13)
     edit.hint:SetPoint("TOPLEFT", 10, -8)
     local actions = {
-        { 1, L("Planter A", "Plants A") }, { 3, L("Planter B", "Plants B") }, { 5, L("Klippebue", "Rock arch") },
-        { 9, L("Vragtræ", "Driftwood") }, { "trim", L("Beskær", "Trim") }, { "wipe", L("Puds ruden", "Clean glass") },
+        { 1, "Planter A", "Plants A" }, { 3, "Planter B", "Plants B" }, { 5, "Klippebue", "Rock arch" },
+        { 9, "Vragtræ", "Driftwood" }, { "trim", "Beskær", "Trim" }, { "wipe", "Puds ruden", "Clean glass" },
     }
     for i, action in ipairs(actions) do
         local action = action
-        local b = ns.Button(edit)
+        local b = Button(edit)
         b:SetSize(84, 23)
         b:SetPoint("TOPLEFT", 8 + ((i - 1) % 3) * 89, -29 - floor((i - 1) / 3) * 28)
-        b.Set(action[2], function()
+        ButtonLabel(b, action[2], action[3], function()
             if type(action[1]) == "number" then
                 placing = action[1]
                 edit.hint:SetText(L("Klik i vandet for at placere.", "Click the water to place it."))
@@ -1551,8 +1571,8 @@ local function Build()
     end
     edit:SetSize(279, 87)
     edit:Hide()
-    local remodel = ns.Button(frame)
-    remodel.Set(L("Indret og plej", "Arrange and care"), function()
+    local remodel = Button(frame)
+    ButtonLabel(remodel, "Indret og plej", "Arrange and care", function()
         if zoom then ToggleZoom(false) end
         if snapshot then return end
         frame.controls:Hide()
@@ -1574,20 +1594,20 @@ local function Build()
     controls.note = Text(controls, 13)
     controls.note:SetPoint("TOPLEFT", 10, -8)
     controls.note:SetWidth(344)
-    controls.mode = ns.Button(controls)
+    controls.mode = Button(controls)
     controls.mode:SetSize(146, 23)
     controls.mode:SetPoint("TOPLEFT", 8, -43)
-    controls.natural = ns.Button(controls)
+    controls.natural = Button(controls)
     controls.natural:SetSize(165, 23)
     controls.natural:SetPoint("LEFT", controls.mode, "RIGHT", 7, 0)
-    local function TargetField(label, x, maxValue)
+    local function TargetField(da, en, x, maxValue)
         local caption = Text(controls, 13)
         caption:SetPoint("TOPLEFT", x, -77)
-        caption:SetText(label)
+        Label(caption, da, en)
         local edit = CreateFrame("EditBox", nil, controls)
         edit:SetAutoFocus(false)
         edit:SetMaxLetters(3)
-        ns.SetFont(edit, 14)
+        ns.SetFont(edit, 14, true)
         edit:SetTextColor(1, 1, 1)
         edit:SetPoint("LEFT", caption, "RIGHT", 8, 0)
         edit:SetSize(52, 23)
@@ -1603,44 +1623,43 @@ local function Build()
         end)
         return edit
     end
-    controls.percent = TargetField(L("Andel (%)", "Share (%)"), 10, 100)
-    controls.cap = TargetField(L("Maks. fisk", "Max fish"), 146, MAX_ARCHIVE)
-    local apply = ns.Button(controls)
-    apply.Set(L("Anvend", "Apply"), function()
+    controls.percent = TargetField("Andel (%)", "Share (%)", 10, 100)
+    controls.cap = TargetField("Maks. fisk", "Max fish", 146, MAX_ARCHIVE)
+    local apply = Button(controls)
+    ButtonLabel(apply, "Anvend", "Apply", function()
         controls.percent:ClearFocus()
         controls.cap:ClearFocus()
         M.Population(nil, tonumber(controls.percent:GetText()), tonumber(controls.cap:GetText()))
     end)
     apply:SetSize(67, 23)
     apply:SetPoint("TOPRIGHT", -8, -72)
-    local older, newer, now = ns.Button(controls), ns.Button(controls), ns.Button(controls)
+    local older, newer, now = Button(controls), Button(controls), Button(controls)
     controls.older, controls.newer, controls.now = older, newer, now
     older:SetSize(92, 23); older:SetPoint("TOPLEFT", 8, -109)
     newer:SetSize(92, 23); newer:SetPoint("LEFT", older, "RIGHT", 6, 0)
     now:SetSize(120, 23); now:SetPoint("LEFT", newer, "RIGHT", 6, 0)
     local viewHeading = Text(controls, 15, C.gold)
     viewHeading:SetPoint("TOPLEFT", 10, -147)
-    viewHeading:SetText(L("Gemte visninger", "Saved views"))
-    local function ViewButton(label, x, y, w, click, tip)
-        local b = ns.Button(controls)
+    Label(viewHeading, "Gemte visninger", "Saved views")
+    local function ViewButton(x, y, w)
+        local b = Button(controls)
         b:SetSize(w, 23)
         b:SetPoint("TOPLEFT", x, y)
-        b.Set(label, click, { tip = tip })
         return b
     end
-    ViewButton("<", 8, -171, 24, function() StepView(-1) end, L("Forrige visning", "Previous view"))
-    ViewButton(">", 38, -171, 24, function() StepView(1) end, L("Næste visning", "Next view"))
+    ButtonLabel(ViewButton(8, -171, 24), "<", "<", function() StepView(-1) end, { "Forrige visning", "Previous view" })
+    ButtonLabel(ViewButton(38, -171, 24), ">", ">", function() StepView(1) end, { "Næste visning", "Next view" })
     controls.viewName = Text(controls, 13)
     controls.viewName:SetPoint("TOPLEFT", 69, -174)
     controls.viewName:SetWidth(143)
     controls.viewName:SetWordWrap(false)
     controls.viewCount = Text(controls, 12, C.soft)
     controls.viewCount:SetPoint("TOPRIGHT", -123, -175)
-    ViewButton(L("Indlæs", "Load"), 250, -171, 51, ApplyView)
-    ViewButton(L("Slet", "Delete"), 307, -171, 50, DeleteView)
+    ButtonLabel(ViewButton(250, -171, 51), "Indlæs", "Load", ApplyView)
+    ButtonLabel(ViewButton(307, -171, 50), "Slet", "Delete", DeleteView)
     local inputLabel = Text(controls, 13, C.soft)
     inputLabel:SetPoint("TOPLEFT", 10, -209)
-    inputLabel:SetText(L("Navn", "Name"))
+    Label(inputLabel, "Navn", "Name")
     local viewInput = CreateFrame("EditBox", nil, controls)
     controls.viewInput = viewInput
     viewInput:SetAutoFocus(false)
@@ -1648,25 +1667,25 @@ local function Build()
     viewInput:SetText("")
     viewInput:SetSize(154, 23)
     viewInput:SetPoint("TOPLEFT", 56, -204)
-    ns.SetFont(viewInput, 14)
+    ns.SetFont(viewInput, 14, true)
     viewInput:SetTextColor(1, 1, 1)
     ns.Fill(viewInput, C.ink):SetAllPoints()
     viewInput:SetScript("OnEnterPressed", SaveView)
     viewInput:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
-    ViewButton(L("Gem nuværende", "Save current"), 217, -204, 140, SaveView,
-        L("Et eksisterende navn erstatter den gemte visning.", "Using an existing name replaces that saved view."))
+    ButtonLabel(ViewButton(217, -204, 140), "Gem nuværende", "Save current", SaveView,
+        { "Et eksisterende navn erstatter den gemte visning.", "Using an existing name replaces that saved view." })
     controls.viewMessage = Text(controls, 12, C.soft)
     controls.viewMessage:SetWidth(345)
     controls.viewMessage:SetPoint("TOPLEFT", 10, -232)
-    controls.effects = ViewButton("", 8, -267, 140)
-    controls.compare = ViewButton("", 155, -267, 202)
+    controls.effects = ViewButton(8, -267, 140)
+    controls.compare = ViewButton(155, -267, 202)
     controls:SetScript("OnHide", function()
         viewInput:ClearFocus()
         controls.viewMessage:SetText("")
     end)
     controls:Hide()
-    local views = ns.Button(frame)
-    views.Set(L("Visning og ugeblik", "View and weekly views"), function()
+    local views = Button(frame)
+    ButtonLabel(views, "Visning og ugeblik", "View and weekly views", function()
         frame.edit:Hide()
         overview:Hide()
         placing = nil
@@ -1674,11 +1693,12 @@ local function Build()
     end)
     views:SetSize(136, 24)
     views:SetPoint("LEFT", remodel, "RIGHT", 8, 0)
-    local light = ns.Button(frame)
+    local light = Button(frame)
     local function PaintLight()
         light.Set(dusk and L("Følg døgnrytme", "Follow day cycle") or L("Skumring", "Dusk"),
             function() dusk = not dusk; PaintLight() end, { lit = dusk })
     end
+    frame.paintLight = PaintLight
     PaintLight()
     light:SetSize(118, 24)
     light:SetPoint("RIGHT", frame.zoom, "LEFT", -8, 0)
@@ -1943,6 +1963,9 @@ function M.Weekly(index)
 end
 
 local function PrepareView(screenWidth)
+    ns.CheckFont()
+    for _, update in ipairs(frame.translations) do update() end
+    frame.paintLight()
     SetEffects(ns.db.megaLightEffects)
     frame.searchBox:SetSize(max(148, min(420, screenWidth - 474)), 28)
     local overview = frame.speciesPanel

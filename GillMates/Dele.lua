@@ -23,16 +23,19 @@ end
 
 -- All texts are remembered, so they can change font when the language does
 local texts = setmetatable({}, { __mode = "k" })
-function ns.SetFont(fs, size)
+local fixedFonts = setmetatable({}, { __mode = "k" })
+function ns.SetFont(fs, size, fixed)
     texts[fs] = size
+    fixedFonts[fs] = fixed
     local l = ns.Lang()
+    local pixels = fixed and size or U(size)
     fs:SetNonSpaceWrap(l == "cn" or l == "tw") -- Chinese has no spaces to break a line at
-    if fs:SetFont(ns.Font(), U(size), "") == false then fs:SetFont(STANDARD_TEXT_FONT, U(size), "") end
+    if fs:SetFont(ns.Font(), pixels, "") == false then fs:SetFont(STANDARD_TEXT_FONT, pixels, "") end
 end
 
-function ns.Text(parent, size, c, layer)
+function ns.Text(parent, size, c, layer, fixed)
     local fs = parent:CreateFontString(nil, layer or "OVERLAY")
-    ns.SetFont(fs, size)
+    ns.SetFont(fs, size, fixed)
     fs:SetShadowOffset(1, -1)
     fs:SetShadowColor(0, 0, 0, 0.7)
     fs:SetJustifyH("LEFT")
@@ -74,10 +77,10 @@ local function Paint(b)
     b.text:SetShadowColor(0, 0, 0, look == "lit" and 0 or 0.7)
 end
 
-function ns.Button(parent, size)
+function ns.Button(parent, size, fixed)
     local b = CreateFrame("Button", nil, parent)
     b.box = ns.Box(b, LOOK.plain[1], LOOK.plain[2], LOOK.plain[3])
-    b.text = ns.Text(b, size or 13)
+    b.text = ns.Text(b, size or 13, nil, nil, fixed)
     b.text:SetPoint("CENTER")
     b:SetScript("OnEnter", function() b.over = true; Paint(b); if b.tip then ns.Tip(b, b.tip) end end)
     b:SetScript("OnLeave", function() b.over = false; Paint(b); ns.Tip() end)
@@ -89,7 +92,7 @@ function ns.Button(parent, size)
         b.text:SetText(text)
         b.click, b.lit, b.off, b.tip = click, o and o.lit, o and o.off, o and o.tip
         Paint(b)
-        return ceil(b.text:GetStringWidth()) + U(18)
+        return ceil(b.text:GetStringWidth()) + (fixed and 18 or U(18))
     end
     return b
 end
@@ -160,7 +163,7 @@ function ns.CheckFont() -- called before the window is drawn
     local l = ns.Lang()
     if spoke == l then return end
     spoke, known, count = l, {}, 0
-    for fs, size in pairs(texts) do ns.SetFont(fs, size) end
+    for fs, size in pairs(texts) do ns.SetFont(fs, size, fixedFonts[fs]) end
 end
 
 local PIC = { fish = { 84, 46 }, art = { 56, 46 }, bag = { 104, 58 }, wood = { 56, 40 } }
