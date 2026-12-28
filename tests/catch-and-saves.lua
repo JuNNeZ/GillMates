@@ -31,7 +31,7 @@ end
 local function CheckSave(before, after)
     for _, key in ipairs({ "fish", "seen", "album", "skins", "free", "tanks", "pearls", "credit",
         "casts", "xp", "level", "gear", "store", "souvenirs", "fieldBook", "megaViews", "megaWeek",
-        "megaDecor", "megaPopulation" }) do
+        "megaDecor", "megaPopulation", "livePond", "livePondPosition" }) do
         Equal(after[key], before[key], key)
     end
     for key, value in pairs(before.opts or {}) do Equal(after.opts[key], value, "opts." .. key) end

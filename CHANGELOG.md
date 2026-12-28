@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Live Pond adds Darkshore and Wetlands scenes with distinct backdrops and decorations. A new catch switches the scene to its fishing waters. Locations without a dedicated scene use Elwynn, and the window still shows the recorded catch location.
+- Live Pond remembers its dragged position across reloads. Changing scenes keeps the trip counter, swimming fish, and lantern reward.
+
 ## 1.1.0
 
 - Open **Live Pond** from the aquarium or with `/gillmates pond`. This small, movable pond shows your latest catches as they swim in, reports the trip total and last catch location, and keeps up to 16 fish on screen.

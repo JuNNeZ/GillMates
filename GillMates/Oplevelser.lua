@@ -784,6 +784,14 @@ do
 
     local WIDTH, HEIGHT = 392, 174
     local LIMIT, GOAL, ARRIVAL = 16, 3, 2.4
+    local SCENES = {
+        ["Elwynn Forest"] = { "Bag_t_a.tga", "Elwynn", "Elwynn",
+            { { "p_tang", 30, 2 }, { "p_tangLav", 315, 2 }, { "d_vrag", 270, 1 } } },
+        Darkshore = { "Bag_t_i.tga", "Mørkekysten", "Darkshore",
+            { { "p_rod", 22, 2 }, { "d_anker", 294, 1 }, { "p_tangLav", 334, 2 } } },
+        Wetlands = { "Bag_t_d.tga", "Vådområderne", "Wetlands",
+            { { "p_tang", 19, 2 }, { "d_s_d", 276, 1 }, { "p_rod", 325, 2 } } },
+    }
     local frame
     local swimmers = {}
     local pending = 0
@@ -846,11 +854,27 @@ do
         Pose(fish)
     end
 
+    local function DrawScene(place)
+        local scene = SCENES[place] or SCENES[waters[place]] or SCENES["Elwynn Forest"]
+        frame.title:SetText("Live Pond · " .. L(scene[2], scene[3]))
+        if frame.scene == scene then return end
+        frame.scene = scene
+        frame.backdrop:SetTexture(ns.MEDIA .. scene[1], "CLAMP", "CLAMP", "NEAREST")
+        frame.backdrop:SetTexCoord(0, 320 / 512, (180 - HEIGHT * 320 / WIDTH) / 256, 180 / 256)
+        for i, spec in ipairs(scene[4]) do
+            local art = frame.decor[i]
+            ns.SetArt(art, spec[1])
+            art:SetSize(art.w * spec[3], art.h * spec[3])
+            art:SetPoint("BOTTOMLEFT", spec[2], 8)
+        end
+    end
+
     local function Refresh(arrivals)
         if not frame or not frame:IsShown() then return end
         local state = ns.db.livePond
         local trip = state and state.trip
         if trip and trip.character ~= ns.catch.CharKey() then trip = nil end
+        DrawScene(trip and trip.zone)
         local active, wanted = {}, {}
         local recent = trip and trip.recent or {}
         for _, catch in ipairs(recent) do wanted[catch] = true end
@@ -883,7 +907,12 @@ do
     local function Build()
         frame = CreateFrame("Frame", "GillMatesLivePond", UIParent)
         frame:SetSize(WIDTH + 16, HEIGHT + 98)
-        frame:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -28, -212)
+        local position = ns.db.livePondPosition
+        if position then
+            frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", position.x, position.y)
+        else
+            frame:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -28, -212)
+        end
         frame:SetFrameStrata("MEDIUM")
         frame:SetClampedToScreen(true)
         frame:SetMovable(true)
@@ -895,10 +924,15 @@ do
         drag:EnableMouse(true)
         drag:RegisterForDrag("LeftButton")
         drag:SetScript("OnDragStart", function() frame:StartMoving() end)
-        drag:SetScript("OnDragStop", function() frame:StopMovingOrSizing() end)
-        local title = ns.Text(drag, 19, C.gold, nil, true)
-        title:SetPoint("LEFT", 3, 0)
-        title:SetText("Live Pond")
+        drag:SetScript("OnDragStop", function()
+            frame:StopMovingOrSizing()
+            local x, y = frame:GetLeft(), frame:GetTop()
+            if x and y then ns.db.livePondPosition = { x = ns.Round(x), y = ns.Round(y) } end
+        end)
+        frame.title = ns.Text(drag, 19, C.gold, nil, true)
+        frame.title:SetPoint("LEFT", 3, 0)
+        frame.title:SetWidth(WIDTH - 34)
+        frame.title:SetWordWrap(false)
         local close = ns.Button(frame, 14, true)
         close:SetSize(25, 23)
         close:SetPoint("TOPRIGHT", -8, -7)
@@ -909,14 +943,10 @@ do
         water:SetPoint("TOPLEFT", 8, -37)
         water:SetSize(WIDTH, HEIGHT)
         water:SetClipsChildren(true)
-        local backdrop = ns.Tex(water, "Bag_t_a.tga", "BACKGROUND")
-        backdrop:SetAllPoints()
-        backdrop:SetTexCoord(0, 320 / 512, (180 - HEIGHT * 320 / WIDTH) / 256, 180 / 256)
-        for _, spec in ipairs({ { "p_tang", 30, 2 }, { "p_tangLav", 315, 2 }, { "d_vrag", 270, 1 } }) do
-            local art = ns.Art(water, spec[1], "ARTWORK")
-            art:SetSize(art.w * spec[3], art.h * spec[3])
-            art:SetPoint("BOTTOMLEFT", spec[2], 8)
-        end
+        frame.backdrop = ns.Tex(water, "Bag_t_a.tga", "BACKGROUND")
+        frame.backdrop:SetAllPoints()
+        frame.decor = {}
+        for i = 1, 3 do frame.decor[i] = ns.Art(water, "d_sten", "ARTWORK") end
         frame.lantern = ns.Art(water, "d_lygte", "ARTWORK")
         frame.lantern:SetSize(frame.lantern.w, frame.lantern.h)
         frame.lantern:SetPoint("BOTTOMLEFT", 105, 12)
