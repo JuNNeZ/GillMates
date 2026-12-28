@@ -124,11 +124,40 @@ assert(room.spotArt:IsShown() and room.location:GetText() == "Wetlands · Test R
 Catch(6289, 1, "Wetlands")
 assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_s_d" and db.store.s_d == 1)
 assert(db.store.lygte == priorLanterns + 1 and not db.souvenirs.s_i and not db.souvenirs.s_d)
+
+ZONE, spot = "Loch Modan", "Stonewrought Dam"
+Catch(6291, 1, ZONE)
+assert(room.backdrop.file == "Bag_t_c.tga" and room.spotArt.art == "d_sten" and room.spotExtra.art == "d_kiste")
+assert(room.spotExtra:IsShown() and not room.rewardArt:IsShown())
+spot = "The Loch"
+Catch(6289, 1, ZONE)
+assert(room.spotArt.art == "p_tangLav" and room.spotExtra.art == "d_vrag" and not db.store.s_c)
+spot = "Another Shore"
+Catch(6308, 1, ZONE)
+assert(room.spotArt:IsShown() and not room.spotExtra:IsShown())
+assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_s_c" and db.store.s_c == 1)
+Catch(6309, 1, ZONE)
+assert(db.store.s_c == 1 and not db.store.s_f)
+
+ZONE, spot = "Stranglethorn Vale", "Booty Bay"
+Catch(6358, 1, ZONE)
+assert(room.backdrop.file == "Bag_t_f.tga" and room.location:GetText() == "Stranglethorn Vale · Booty Bay")
+assert(room.spotArt.art == "d_anker" and room.spotExtra.art == "d_kiste" and not room.rewardArt:IsShown())
+spot = "Lake Nazferiti"
+Catch(6291, 1, ZONE)
+assert(room.spotArt.art == "p_rodLav" and room.spotExtra.art == "d_vrag" and not db.store.s_f)
+spot = ""
+Catch(6308, 1, ZONE)
+assert(not room.spotArt:IsShown() and not room.spotExtra:IsShown())
+assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_s_f" and db.store.s_f == 1)
+Catch(6308, 1, ZONE)
+assert(db.store.s_f == 1 and db.store.s_c == 1 and db.store.s_i == 1 and db.store.s_d == 1)
+
 local rewardsInShop = {}
 for _, row in ipairs(ns.pages.butik()) do
-    if row.art == "d_s_i" or row.art == "d_s_d" then rewardsInShop[row.art] = true end
+    if row.art then rewardsInShop[row.art] = true end
 end
-assert(rewardsInShop.d_s_i and rewardsInShop.d_s_d)
+assert(rewardsInShop.d_s_i and rewardsInShop.d_s_d and rewardsInShop.d_s_c and rewardsInShop.d_s_f)
 
 room:ClearAllPoints()
 room:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 100, 670)

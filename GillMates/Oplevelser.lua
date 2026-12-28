@@ -801,6 +801,24 @@ do
             decor = { { "p_tang", 19, 2 }, { "d_sten", 276, 1 }, { "p_rod", 325, 2 } },
             accents = { "p_rodLav", "p_tangLav", "d_vrag" },
         },
+        ["Loch Modan"] = {
+            backdrop = "Bag_t_c.tga", da = "Loch Modan", en = "Loch Modan", reward = "s_c",
+            decor = { { "d_sten", 20, 1 }, { "p_tangLav", 55, 2 }, { "d_anker", 330, 1 } },
+            accents = { "d_sten", "p_tangLav", "d_kiste" },
+            spots = {
+                ["stonewrought dam"] = { { "d_sten", 176 }, { "d_kiste", 233 } },
+                ["the loch"] = { { "p_tangLav", 164 }, { "d_vrag", 240 } },
+            },
+        },
+        ["Stranglethorn Vale"] = {
+            backdrop = "Bag_t_f.tga", da = "Stranglethorn", en = "Stranglethorn", reward = "s_f",
+            decor = { { "p_rodLav", 24, 2 }, { "d_kranie", 283, 1 }, { "p_tang", 326, 2 } },
+            accents = { "p_rodLav", "d_vrag", "d_kranie" },
+            spots = {
+                ["booty bay"] = { { "d_anker", 168 }, { "d_kiste", 232 } },
+                ["lake nazferiti"] = { { "p_rodLav", 166 }, { "d_vrag", 231 } },
+            },
+        },
     }
     local frame
     local swimmers = {}
@@ -917,19 +935,32 @@ do
         reward:SetSize(reward.w, reward.h)
     end
 
+    local function PlaceSpotArt(texture, key, x)
+        local art = ns.SetArt(texture, key)
+        art:SetSize(art.w, art.h)
+        art:SetPoint("BOTTOM", frame.water, "BOTTOMLEFT", x, 10)
+        art:Show()
+    end
+
     local function DrawSpot(scene, spot)
         frame.spotArt:SetShown(spot ~= nil)
         if not spot then
+            frame.spotExtra:Hide()
             frame.spotScene, frame.spot = nil, nil
             return
         end
         if frame.spotScene == scene and frame.spot == spot then return end
         frame.spotScene, frame.spot = scene, spot
+        local arrangement = scene.spots and scene.spots[spot:lower()]
+        if arrangement then
+            PlaceSpotArt(frame.spotArt, arrangement[1][1], arrangement[1][2])
+            PlaceSpotArt(frame.spotExtra, arrangement[2][1], arrangement[2][2])
+            return
+        end
+        frame.spotExtra:Hide()
         local seed = 0
         for i = 1, #spot do seed = (seed * 31 + spot:byte(i)) % 4093 end
-        local art = ns.SetArt(frame.spotArt, scene.accents[seed % #scene.accents + 1])
-        art:SetSize(art.w, art.h)
-        art:SetPoint("BOTTOM", frame.water, "BOTTOMLEFT", 176 + seed % 66, 10)
+        PlaceSpotArt(frame.spotArt, scene.accents[seed % #scene.accents + 1], 176 + seed % 66)
     end
 
     local function Refresh(arrivals)
@@ -1018,6 +1049,8 @@ do
         frame.decor = {}
         for i = 1, 3 do frame.decor[i] = ns.Art(water, "d_sten", "ARTWORK") end
         frame.spotArt = ns.Art(water, "d_sten", "ARTWORK")
+        frame.spotExtra = ns.Art(water, "d_sten", "ARTWORK")
+        frame.spotExtra:Hide()
         frame.rewardArt = ns.Art(water, "d_lygte", "ARTWORK")
         frame.rewardArt:SetPoint("BOTTOMLEFT", 105, 12)
 

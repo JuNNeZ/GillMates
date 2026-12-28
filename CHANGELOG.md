@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3
+
+- Live Pond adds Loch Modan and Stranglethorn Vale. Catch three different species in each scene's waters to unlock a Dwarven Mug or Jungle Palm respectively.
+- Stonewrought Dam, The Loch, Booty Bay, and Lake Nazferiti have their own decoration arrangements when the client reports those subzone names. Other named spots still get an arrangement based on the location.
+
 ## 1.1.2
 
 - Each Live Pond scene now has its own decoration reward after three different species caught in its waters. Elwynn keeps the Deep Sea Lantern and your existing progress. Darkshore awards a Moon Lantern and Wetlands awards a Raptor Nest. Each reward is added to aquarium storage once.
