@@ -259,6 +259,29 @@ Press("Lette effekter")
 CheckEffects(false)
 print("OK: light effects persist, restore bubbles and retain swimming and feeding at 500 fish.")
 
+Press("Visning og ugeblik")
+ns.mega.Population(true, 100, 20)
+local function VisibleFood()
+    local count = 0
+    for _, texture in ipairs(tank.kids) do
+        if texture.art == "foder" and texture:IsShown() then count = count + 1 end
+    end
+    return count
+end
+ClickEmptyWater()
+assert(VisibleFood() == 8)
+for _ = 1, 125 do tank.scr.OnUpdate(tank, 0.1) end
+assert(not Up("food") and VisibleFood() == 0)
+local digger = Up("swimmers")[1]
+digger.way, digger.school, digger.pair = "bund", nil, nil
+digger.seed = (19 - Up("clock") % 19) % 19
+digger.y, digger.digging = Up("bottom") - digger.ry, false
+tank.scr.OnUpdate(tank, 0.1)
+assert(digger.digging and VisibleFood() == 0, "A bottom fish created food after the player's pellets disappeared.")
+ClickEmptyWater()
+assert(VisibleFood() == 8)
+print("OK: food expires, digging cannot spawn new food, and the next click starts a fresh feed.")
+
 local date
 ns.Today = function() return date end
 db.megaWeek = {}

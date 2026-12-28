@@ -21,7 +21,7 @@ local temporaryLiving, steeringStep, lightEffects
 local MAX_ARCHIVE, MAX_SNAPSHOT = 500, 350
 local MAX_VIEWS = 8
 local ripples, rays, shadows = {}, {}, {}
-local crumb, splash, nextSplash
+local splash, nextSplash
 local bubbles, sand, friends = {}, {}, {}
 local dusk, dark, skyTime, flow, nightActive = false, 0, 0, 0, false
 local AMBUSH = { lur = true, hule = true }
@@ -556,12 +556,6 @@ end
 
 local function SandPuff(q)
     if lightEffects then return end
-    if not crumb:IsShown() then
-        crumb.x, crumb.y, crumb.untilTime = q.x + q.sprite.dir * q.mouth, q.y - 7, clock + 4
-        crumb:SetAlpha(0.65)
-        PlacePellet(crumb)
-        crumb:Show()
-    end
     local n = 0
     for i, p in ipairs(sand) do
         if not p:IsShown() then
@@ -665,14 +659,6 @@ local function DrawLightAndSplash()
 end
 
 local function DrawWater(dt)
-    if crumb:IsShown() then
-        if clock >= crumb.untilTime then crumb:Hide()
-        else
-            crumb.x = ns.Clamp(crumb.x + flow * dt * 0.48, 4, width - 4)
-            crumb.y = min(bottom, crumb.y + dt * 2)
-            PlacePellet(crumb)
-        end
-    end
     DrawDecor(dt)
     flow = 9 * sin(clock * 0.39) + 4 * sin(clock * 0.92 + 1)
     if clock >= skyTime then
@@ -876,15 +862,6 @@ local function StartArrival(index)
 end
 
 local function LocalMotion(q, vx, vy)
-    if not food and crumb:IsShown() and q.hitX <= 28 and q.way ~= "bund" and q.way ~= "klo" then
-        local dx, dy = crumb.x - q.x, crumb.y - q.y
-        local d = sqrt(dx * dx + dy * dy)
-        if d < 145 then
-            local w = min(0.75, (145 - d) / 90)
-            local targetX = dx - q.sprite.dir * q.mouth
-            vx, vy = vx + (ns.Clamp(targetX, -36, 36) - vx) * w, vy + (ns.Clamp(dy, -32, 32) - vy) * w
-        end
-    end
     local arch = abs(q.x - DecorX(5) * width)
     if arch < 104 and q.y > bottom * 0.77 and not food and not q.shelter then
         local influence = 1 - arch / 104
@@ -1228,12 +1205,7 @@ local function Update(_, elapsed)
             if f.dir ~= dir then f.dir = dir; f:Layout() end
         end
         f:Animate(floor(clock * q.beat + q.seed) % 4 + 1)
-        if food then Bite(q)
-        elseif crumb:IsShown() and q.hitX <= 28 and q.way ~= "bund" and q.way ~= "klo"
-            and abs(q.x + q.sprite.dir * q.mouth - crumb.x) < 10 and abs(q.y - crumb.y) < 13 then
-            crumb:Hide()
-            q.biteUntil = clock + 0.32
-        end
+        if food then Bite(q) end
         if clock < q.biteUntil or clock < q.signalUntil or i % 4 == steeringStep then
             local breath = floor(clock * 2 + q.seed) % 5
             local gape = clock < q.biteUntil and 3 or breath == 1 and 2 or breath == 2 and 3 or 1
@@ -1385,9 +1357,6 @@ local function Build()
     foreground:SetAllPoints()
     foreground:SetFrameLevel(tank:GetFrameLevel() + 6)
     for i, spec in ipairs(DECOR) do habitatArt[i] = ns.Art(foreground, spec[1], "ARTWORK") end
-    crumb = ns.Art(tank, "foder", "OVERLAY", 2)
-    crumb:SetSize(5, 3)
-    crumb:Hide()
     for i = 1, 3 do
         local p = ns.Art(tank, "vejr_ring", "OVERLAY")
         p:Hide()
@@ -1510,7 +1479,7 @@ local function Build()
     overview:Hide()
     local species = Button(frame)
     frame.speciesButton = species
-    species:SetSize(118, 24)
+    species:SetHeight(24)
     species:SetFrameLevel(tank:GetFrameLevel() + 16)
     species:SetPoint("TOPLEFT", 12, -52)
     ButtonLabel(species, "Artsoversigt", "Species overview", function()
@@ -1521,7 +1490,7 @@ local function Build()
         overview.comparing = nil
         heading:SetText(L("Artsoversigt", "Species overview"))
         RefreshSpecies()
-    end)
+    end, nil, true)
     frame.marker = CreateFrame("Frame", nil, tank)
     frame.marker:SetFrameLevel(tank:GetFrameLevel() + 10)
     frame.marker:SetSize(15, 9)
@@ -1580,9 +1549,9 @@ local function Build()
         placing = nil
         edit.hint:SetText(L("Vælg pynt for at flytte den.", "Choose a decoration to move it."))
         edit:SetShown(not edit:IsShown())
-    end)
-    remodel:SetSize(105, 24)
-    remodel:SetPoint("TOPLEFT", 210, -9)
+    end, nil, true)
+    remodel:SetHeight(24)
+    remodel:SetPoint("LEFT", frame.title, "RIGHT", 12, 0)
     frame.remodel = remodel
     local controls = CreateFrame("Frame", nil, frame)
     frame.controls = controls
@@ -1684,14 +1653,22 @@ local function Build()
         controls.viewMessage:SetText("")
     end)
     controls:Hide()
+    local function UpdateSpeciesButton()
+        species:SetShown(not edit:IsShown() and not controls:IsShown())
+    end
+    for _, menu in ipairs({ edit, controls }) do
+        menu:HookScript("OnShow", UpdateSpeciesButton)
+        menu:HookScript("OnHide", UpdateSpeciesButton)
+    end
     local views = Button(frame)
+    frame.viewsButton = views
     ButtonLabel(views, "Visning og ugeblik", "View and weekly views", function()
         frame.edit:Hide()
         overview:Hide()
         placing = nil
         controls:SetShown(not controls:IsShown())
-    end)
-    views:SetSize(136, 24)
+    end, nil, true)
+    views:SetHeight(24)
     views:SetPoint("LEFT", remodel, "RIGHT", 8, 0)
     local light = Button(frame)
     local function PaintLight()
@@ -1913,7 +1890,6 @@ end
 function M.Refresh()
     if not frame or not frame:IsShown() then return end
     ClearFood()
-    crumb:Hide()
     ClearHighlights()
     if arrival then arrival.entryMark:Hide(); arrival = nil end
     for _, pair in ipairs(friends) do if pair.heart then pair.heart:Hide() end end
@@ -1930,7 +1906,6 @@ function M.Refresh()
         frame.follow:Hide()
         frame.zoom:Hide()
         frame.shade:SetAlpha(snapshot.dark * 0.48)
-        crumb:Hide()
         for _, pool in ipairs({ shadows, ripples, sand }) do
             for _, p in ipairs(pool) do p:Hide() end
         end
@@ -1967,7 +1942,9 @@ local function PrepareView(screenWidth)
     for _, update in ipairs(frame.translations) do update() end
     frame.paintLight()
     SetEffects(ns.db.megaLightEffects)
-    frame.searchBox:SetSize(max(148, min(420, screenWidth - 474)), 28)
+    frame.speciesButton:Show()
+    local toolbar = frame.title:GetStringWidth() + frame.remodel:GetWidth() + frame.viewsButton:GetWidth()
+    frame.searchBox:SetSize(max(148, min(420, screenWidth - toolbar - 70)), 28)
     local overview = frame.speciesPanel
     local panelWidth, panelHeight = min(390, floor(screenWidth * 0.49)), min(420, height - 90)
     overview:SetSize(panelWidth, panelHeight)
@@ -1990,7 +1967,6 @@ function M.Show()
     ns.db.megaPopulation = population
     temporaryLiving = requested ~= nil and population.archive
     splash, nextSplash = nil, 10
-    crumb:Hide()
     for _, pool in ipairs({ shadows, ripples }) do for _, p in ipairs(pool) do p:Hide() end end
     settings = ns.db.megaDecor or { positions = {} }
     ns.db.megaDecor = settings
