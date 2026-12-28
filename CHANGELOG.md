@@ -25,6 +25,11 @@ GillMates turns your WoW Forever 1.60.1 fishing catches into a living pixel aqua
 - Fixed a WoW Forever text-field error that prevented Megaquarium from opening.
 - Reopening the regular aquarium now closes Megaquarium and releases its keyboard focus.
 - Megaquarium food appears only when the player feeds the fish. Bottom-dwelling fish still stir up sand, and the species button stays clear of the decoration and view panels.
+- Fixed a field guide error when opening a fishing passport that rewards a plant.
+
+## 0.9.0 RC 6
+
+- Fix a fishing passport error when a zone rewards a plant. The field guide now uses the correct plant icon for rewards such as Teldrassil's seaweed.
 
 ## 0.9.0 RC 5
 
