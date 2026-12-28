@@ -8,7 +8,12 @@ objs, SW, SH = {}, SW or 1920, SH or 1080
 local seq = 0
 local LV = { BACKGROUND = 0, BORDER = 1, ARTWORK = 2, OVERLAY = 3, HIGHLIGHT = 9 }
 local R = {}
-R.__index = function(t, k) local v = R[k]; if v == nil and type(k) == "string" and k:match("^[A-Z]") then error("ukendt metode " .. k, 2) end return v end
+R.__index = function(t, k)
+    if k == "SetNonSpaceWrap" and rawget(t, "objectType") == "EditBox" then return nil end
+    local v = R[k]
+    if v == nil and type(k) == "string" and k:match("^[A-Z]") then error("ukendt metode " .. k, 2) end
+    return v
+end
 local function new(kind, parent, name)
     seq = seq + 1
     local o = setmetatable({ _kind = kind, parent = parent, kids = {}, pts = {}, _w = 0, _h = 0, shown = true, seq = seq, _lv = parent and parent ~= UIParent and (parent._lv or 0) + 1 or 0, vo = { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }, color = { 1, 1, 1, 1 }, tc = { 0, 0, 0, 1, 1, 0, 1, 1 }, alpha = 1, scr = {}, ev = {}, text = "" }, R)
@@ -17,7 +22,12 @@ local function new(kind, parent, name)
     if name then _G[name] = o end
     return o
 end
-function CreateFrame(k, n, p, t) assert(t == nil); return new("frame", p or UIParent, n) end
+function CreateFrame(k, n, p, t)
+    assert(t == nil)
+    local object = new("frame", p or UIParent, n)
+    object.objectType = k
+    return object
+end
 function R:CreateTexture(_, l, _, s) l = l or "ARTWORK"; assert(LV[l]); s = s or 0; assert(s >= -8 and s <= 7, "sublevel " .. s); local o = new("tex", self); o.layer = LV[l] * 100 + s; return o end
 function R:SetDrawLayer(l, s) assert(s >= -8 and s <= 7); self.layer = LV[l] * 100 + s end
 function R:CreateFontString(_, l) local o = new("fs", self); o.layer = LV[l or "ARTWORK"] * 100 + 50; return o end

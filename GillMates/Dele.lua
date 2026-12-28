@@ -29,7 +29,9 @@ function ns.SetFont(fs, size, fixed)
     fixedFonts[fs] = fixed
     local l = ns.Lang()
     local pixels = fixed and size or U(size)
-    fs:SetNonSpaceWrap(l == "cn" or l == "tw") -- Chinese has no spaces to break a line at
+    if fs.SetNonSpaceWrap then
+        fs:SetNonSpaceWrap(l == "cn" or l == "tw") -- EditBox does not have FontString wrapping methods.
+    end
     if fs:SetFont(ns.Font(), pixels, "") == false then fs:SetFont(STANDARD_TEXT_FONT, pixels, "") end
 end
 

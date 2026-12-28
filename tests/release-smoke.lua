@@ -52,7 +52,7 @@ command("fordybelse")
 assert(window.immersive and GillMatesWindow.keyboard)
 GillMatesWindow.scr.OnKeyDown(GillMatesWindow, "ESCAPE")
 assert(not window.immersive and window.IsShown() and not GillMatesWindow.keyboard)
-command("mega")
+Press(ns.L("Megaakvarium", "Mega Aquarium"))
 local mega = assert(GillMatesMegaAquarium)
 assert(mega:IsShown() and mega.keyboard and not window.IsShown())
 local tank
