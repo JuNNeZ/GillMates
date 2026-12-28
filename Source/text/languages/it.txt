@@ -1,0 +1,716 @@
+Scrivi /gillmates visit e un nome.
+Bussiamo da %s ...
+%s non risponde. Dovete essere entrambi online con GillMates ed essere amici o nella stessa gilda o gruppo.
+%s sta guardando il tuo acquario.
+Impossibile leggere l'acquario. Forse avete versioni diverse.
+Benvenuto da %s: %d pesci e %d decorazioni.
+%s o %s
+-
+Segreto scoperto: %s.
+Qualcuno ha visto il mio papà?
+Dov'è che stavo andando?
+Il murloc ti ha lasciato una perla.
+Qua!
+La paperella di gomma resta con te.
+Un fantasma! Ha lasciato %d perle.
+Se leggi questo messaggio, manda altri vermi. Firmato: un pesce affamato.
+Ho cercato la grande preda per dieci anni. Era sempre dietro di me.
+Clicca dieci volte su una papera e avrai un amico per la vita.
+Anche la mappa del tesoro era nella bottiglia, ma si è bagnata.
+Balla vicino all'acquario. I pesci lo adorano.
+I murloc non bussano mai.
+Tieni d'occhio l'acqua a mezzanotte, quando le zucche brillano.
+Il 23 luglio abbocca qualcosa di molto speciale.
+Chiudi
+Qualcosa di molto antico passa lentamente.
+Oggi tutti i pesci nuotano all'indietro.
+Benvenuto! Qui vivono i pesci che hai pescato nel gioco.
+Clicca nell'acqua per dare da mangiare ai pesci.
+Le alghe rendono verde il vetro. Tieni premuto il mouse e trascina per strofinarle via.
+#30
+I pesci felici fanno perle. Passa il mouse sulla perla nella sabbia per prenderla.
+Clicca su un pesce per vedere come sta.
+Sei pronto. Vai a pescare e ne arriveranno altri. La guida completa è sotto ?
+Fatto
+Avanti
+Salta
+Le alghe crescono il %d%% più lentamente
+Raschia un quinto del vetro ogni %d ore
+Le lumache mangiano il %d%% più in fretta
+Raccoglie %d perle all'ora
+Tiene i pesci sazi almeno al %d%% con il tuo cibo
+L'acquario funziona fino a %d ore senza di te
+Acqua dolce
+Acqua salata
+Entrambe le acque
+ Gli acquari ora possono crescere fino alla dimensione %s.
+Hai raggiunto il livello acquario %d.%s
+%s: è pieno. Sposta un pesce nello stagno o amplia l'acquario nel negozio.
+%s è stato liberato. +%d punti specie e +%d perle.
+%d pesci sono stati liberati. +%d punti specie e +%d perle.
+Obiettivo raggiunto: tre pesci da %s. Lo sfondo %s è tuo.
+Obiettivo raggiunto: %s è arredato. È arrivata una lumaca (%s).
+Tutta l'attrezzatura è costruita. Ora l'acquario si cura da solo.
+%s è ora al passo %d. %s.
+%s ha ora dimensione %s con posto per %d pesci.
+Qui c'è posto solo per %d decorazioni. Un acquario più grande ne contiene di più.
+Compito del giorno fatto: %s. +%d perle.
+Tutti i compiti del giorno fatti. +%d perle e 20 di cibo extra.
+Hai trovato un ricordo a %s: %s. È nel magazzino del negozio.
+Sei atterrato e hai trovato 3 perle per l'acquario.
+#60
+Qui non vive ancora nessun pesce.
+Il cibo è finito. Ogni pesce che peschi ne dà altro.
+Ora non ci sono perle nella sabbia. I pesci felici ne fanno di più.
+%d perle raccolte.
+L'acqua è abbastanza pulita, quindi la lumaca riposa.
+La lumaca mangia alghe finché l'acqua è pulita al %d%%.
+%s è cresciuto!
+Nell'acquario
+In acqua dolce
+In acqua salata
+L'acquario è pieno.
+Nello stagno
+Indietro
+Livello %d di 10
+Esemplare, adulto
+Piccolo
+Giovane
+Adulto
+Sazietà %d%%
+Umore %d%%
+I pesci felici crescono più in fretta e fanno più perle.
+Peso: %s
+Pescato a %s
+Vive in %s
+acqua dolce
+acqua salata
+acqua dolce e salata
+Desiderio esaudito: %s.
+Desidera %s.
+Dai un nome
+#90
+Cambia aspetto
+Sicuro? Libera
+Libera
+Se lo liberi, dà %d punti specie e %d perle.
+Qui non c'è ancora nulla. Pesca un pesce nel gioco e arriverà. Il primo di ogni specie vive sempre.
+Tutti
+Dolce
+Salata
+Libera %d doppioni
+Restano quelli con un nome, i record, i rari e quelli negli acquari.
+Ogni cattura dà 1 punto alla specie. I pesci che liberi ne danno di più. I punti sbloccano nuovi aspetti.
+Nello stagno
+Livello %d
+umore %d
+%s è completo. I pesci qui fanno il 25%% di perle in più.
+Riunisci tre pesci delle stesse acque e lo sfondo è tuo. Aggiungi due decorazioni adatte e arriverà una lumaca che tiene pulito il vetro.
+%s\nPesci: %d/%d, ne hai %d\nDecorazioni: %s%s
+\nLa lumaca è arrivata
+Riunisci i pesci
+%d pesci da %s sono nell'acquario. Gli altri sono nello stagno.
+Il tuo sfondo
+Richiede il livello %d
+%d perle
+In uso
+Usa
+Compra
+Acque
+Altri sfondi
+Acquari
+Prossimo: %s, %d pesci e %d decorazioni.\n%s
+#120
+%s perle
+Dimensione massima, 14 pesci e 16 decorazioni
+Amplia
+Attrezzatura, %d passi di 30
+L'attrezzatura serve entrambi gli acquari. Ogni passo li rende un po' più autonomi, e gli ultimi richiedono migliaia di catture vere.
+Non ancora comprato
+Prossimo: 
+Servono %s catture, ne hai %s
+Migliora
+Mobili
+In uso
+Tuo
+Decorazioni, %d di %d in questo acquario
+ (%d piazzate)
+%d in magazzino
+Piazza
+Nell'acquario non c'è posto per altre decorazioni.
+Non ancora trovato
+Atterra dopo un volo a %s
+%d di %d specie, %d di %d livree e %d pesci vivi da %s catture.
+Livree
+Ricordi, %d di %d
+Segreti, %d di %d
+L'acquario nasconde dei segreti. Alcuni arrivano in certi giorni, altri devi trovarli tu.
+Le tue specie
+%s pescati%s · vivi: %s\n%s
+, record 
+%d di %d punti per %s
+Tutti e tre gli aspetti sono tuoi
+Mancano %d specie
+#150
+Non ancora pescato
+Compiti del giorno
+%d di %d, dà %d perle
+Per oggi è tutto fatto. Domani nuovi compiti.
+Finiscili tutti e tre per altre %d perle e 20 di cibo.
+Ultime catture
+Ancora nessuna nuova cattura.
+\nVivo: 
+Addon di pesca
+The Fishing Log segnala le tue catture con il loro vero peso.
+L'acquario osserva da solo le tue catture, anche quando un altro addon raccoglie il bottino in un lampo.
+Leggi le vecchie catture
+\nRicorda %s pesci
+Funziona anche con %s.
+Sì
+No
+Automatico
+Lingua
+Dimensione della finestra grande
+Dimensione della finestra piccola
+Le lumache puliscono finché l'acqua è limpida così:
+Finestra piccola mentre peschi
+Quella grande torna dopo.
+Apri durante i voli
+Si richiude quando atterri.
+Nascondi in combattimento
+Salvaschermo quando sei assente
+Pesci su tutto lo schermo finché non torni.
+Opacità dell'acqua nel salvaschermo:
+Mostra le catture
+#180
+Una piccola scheda quando arriva un pesce vivo.
+Basso
+Medio
+Alto
+Bolle
+Campane
+Del gioco
+Volume dell'acquario
+Suono per nuovi livelli e obiettivi. Quello del gioco è forte e qui non si può abbassare.
+Piccoli suoni
+Clic, cibo, perle e acquisti.
+Permetti le visite degli amici
+Vale per lista amici, gilda e gruppo.
+Pulsante della minimappa
+Versione %s. L'acquario usa %.2f ms per aggiornamento.
+Come si gioca
+Clicca nell'acqua per dare da mangiare. Tieni premuto e trascina per strofinare il vetro. Cibo, acqua pulita e decorazioni rendono felici i pesci, e i pesci felici fanno più perle.
+Mostra di nuovo l'introduzione
+Nuovi pesci
+Ogni cattura vera può diventare un pesce vivo. Il primo di ogni specie e i tuoi record vivono sempre. Se l'acquario è pieno, il pesce va nello stagno.
+Perle
+Passa il mouse sulle perle per raccoglierle. Spendile nel negozio in decorazioni, acquari più grandi e attrezzatura che pian piano impara a curare l'acquario per te.
+Temi e lumache
+Riunisci tre pesci delle stesse acque per averne lo sfondo. Aggiungi due decorazioni adatte e una lumaca verrà a pulire il vetro. Alleanza e Orda hanno ognuna la propria via per ogni tema.
+Ricordi
+Quando atterri dopo un volo puoi trovare un ricordo. L'album mostra dove.
+Aspetti
+Mentre giochi
+La finestra si rimpicciolisce mentre peschi e si nasconde in combattimento. Clic destro sul pulsante della minimappa per la finestra piccola.
+Salvaschermo
+#210
+Per lunghe cavalcate e attese: riempi lo schermo di pesci e guarda il mondo dietro di loro. Usa il pulsante o scrivi /gillmates screensaver. Finisce con Esc o in combattimento.
+Prova
+Amici
+Visita un amico che ha anche lui GillMates: scrivi /gillmates visit Nome
+%s catture lette dal tuo registro e %d pesci sono arrivati.
+%s catture lette. Scrivi /gillmates per vedere i tuoi %d pesci.
+È già stato letto tutto.
+Buona Vigilia di Grande Inverno! Un albero per l'acquario è nel magazzino del negozio.
+La tua cattura prende vita
+%d pesci, acqua %d%%, %d perle nella sabbia\nClic: apri. Clic destro: finestra piccola.
+/gillmates apre e chiude. Puoi anche aggiungere screensaver, guide, small, big, photo, night o visit Nome.
+Mentre eri via, %d perle si sono raccolte nella sabbia.
+Acqua %d%%
+Dai un bocconcino
+Torna a casa
+Gira
+Metti in magazzino
+Nutri
+Oppure clicca nell'acqua
+Raccogli %d perle
+Nessuna perla
+Oppure passaci sopra il mouse
+Disponi
+Trascina le decorazioni al loro posto. Cliccane una per girarla o metterla via.
+Foto
+Scatta un'immagine senza pulsanti
+Pesci su tutto lo schermo con il mondo dietro. Il mouse passa attraverso. Chiudi con Esc.
+Nascondi pannello
+Mostra pannello
+In visita da %s
+#240
+Finestra grande
+Finestra piccola
+L'immagine è nella cartella Screenshots.
+Chiudi il salvaschermo
+Come si chiama questo pesce?
+Salva
+Annulla
+Nuova specie nell'acquario
+Accidenti!
+È vivo!
+ · nello stagno
+%s è arrivato: %s.
+%s è arrivato nello stagno: %s.
+Nuovo aspetto sbloccato
+Benvenuto! Prendi la canna e arriverà il tuo primo pesce.
+Il vetro è verde. Tieni premuto il mouse e strofina.
+Un pesce ha fame. Clicca nell'acqua per nutrirlo.
+%d pesci hanno fame. Clicca nell'acqua per nutrirli.
+Ci sono perle nella sabbia. Passaci sopra il mouse.
+Va tutto bene. Clicca su un pesce per conoscerlo.
+Piccolo
+Grande
+Molto grande
+Gigante
+Filtro
+Raschietto magnetico
+Insalata per lumache
+Paguro
+Mangiatoia
+Orologio ad acqua
+#270
+Quercia
+Legno di mare
+Mogano
+Legno degli elfi della notte
+Blocchi di ghiaccio
+Oro goblin
+Erba marina
+Alga rossa
+Arco di pietra
+Corallo
+Forziere
+Ancora
+Statua di murloc
+Lanterna degli abissi
+Teschio di drago
+Relitto
+Castello sommerso
+Albero di Grande Inverno
+Cartello
+Cactus
+Boccale nanico
+Nido di raptor
+Costole di kodo
+Palma della giungla
+Totem ogre
+Ghiaccioli
+Lanterna lunare
+Funghi di palude
+Lago nel bosco
+Laguna
+#300
+Acqua gelida
+Mangrovia
+Abisso vulcanico
+Rovine della giungla
+Costa al chiaro di luna
+L'oasi
+Sotto il ghiaccio
+Ponte di Lakeshire
+Il fossato
+La diga
+Palude di canne
+Cimitero dei kodo
+Foresta pluviale
+Grotta di cristallo
+Il tempio sommerso
+Naturale
+Rame
+Muschio
+Crepuscolo
+Koi
+Tigre
+Leopardo
+Zebra
+Vile
+Gelo
+Arcano
+Magma
+Azerite
+Fantasma
+Fuso nell'oro
+#330
+Cielo stellato
+JuNNeZ
+Scava nella sabbia in cerca di cibo.
+Nuota liberamente.
+Si nasconde di giorno e caccia di notte.
+un relitto, un castello, un teschio, costole o un arco di pietra
+Va avanti e indietro senza sosta.
+Cammina sul fondo.
+Resta immobile, poi scatta via.
+Riposa di giorno e si sveglia di notte.
+È curioso e segue il tuo cursore.
+Fluttua tra le piante.
+alghe, corallo o una palma
+Si muove a impulsi.
+Difende una decorazione come fosse sua.
+una decorazione da difendere
+Scivola calmo nell'acqua.
+Resta vicino a rocce e grotte.
+Nuota in banco con altri pesciolini.
+almeno tre pesciolini nell'acquario
+Resta vicino alla superficie e inghiotte aria.
+Il pesce JuNNeZ
+Il murloc ospite
+La paperella di gomma
+Il pesce fantasma
+Il messaggio in bottiglia
+L'Antico
+Il trucco del nome
+La lumaca d'oro
+Venerdì 13
+#360
+Il pesce disco
+Disegno
+Gioiello
+Maestro
+Pesca %d pesci
+Fai mangiare ai pesci %d granuli
+Strofina via %d macchie di alghe
+Fai visita a %d dei tuoi pesci
+Comune
+Non comune
+Raro
+Epico
+Leggendario
+Segnala ogni cattura con il peso. Le vecchie catture vengono lette.
+Le vecchie catture vengono lette.
+Contano le nuove catture. Non conserva le vecchie.
+Contano le nuove catture. È un'opera di consultazione.
+Contano le nuove catture.
+Pesci
+Temi
+Negozio
+Album
+Registro
+Opzioni
+Curioso
+Timido
+Goloso
+Pigro
+Giocoso
+Coraggioso
+Socievole
+Dispettoso
+Deve vedere tutto da vicino.
+Si nasconde dai movimenti bruschi e dai colpetti sul vetro.
+È il primo a mangiare e ne chiede ancora.
+Se la prende comoda e riposa sul fondo.
+Nuota in cerchio per puro divertimento.
+Nuota dritto verso i pesci più grandi.
+Ama la compagnia e fa amicizia facilmente.
+Si avvicina di nascosto agli altri e pizzica loro la coda.
+%s e %s sono diventati amici.
+Migliore amico: %s.
+Sente la mancanza di %s, che vive altrove.
+Piano, stai spaventando i pesci.
+Personalità
+Ogni pesce ha un suo tratto, che si vede da come nuota. I pesci che vivono insieme possono diventare amici. Gli amici sono più felici e si fanno compagnia. Fai clic destro sull'acqua per picchiettare il vetro.
+1 perla raccolta.
+Raccogli 1 perla
+Libera 1 doppione
+Serve una lumaca
+Le grandi radici
+Il faro
+La baia dei pirati
+Il lago stregato
+Prossimi obiettivi
+Decorazioni adatte: %d di %d. Poi arriva una lumaca.
+Hai i pesci. Premi «Riunisci i pesci» in Temi.
+Pesci da %s: %d di %d. Poi lo sfondo è tuo.
+Punti specie: %d di %d. Poi ottieni l'aspetto %s.
+Meteo nell'acquario
+Segue il meteo del luogo in cui ti trovi nel gioco.
+Meteo
+Pioggia, neve e tempeste di sabbia del luogo in cui ti trovi si vedono anche nell'acquario. Con il brutto tempo i pesci nuotano un po' più in basso.
+Se lo liberi, dà %d punti specie e 1 perla.
+#424
+Data non registrata
+Specie sconosciuta
+Storia del pesce
+Luogo di cattura non registrato
+Cattura
+Crescita: %s
+Livrea originale: %s
+Aspetti sbloccati: %d/3
+Migliore amico: %s
+È cresciuto: %s
+Ha fatto amicizia con %s
+È passato a %s
+Mostra mappa
+I tuoi luoghi di cattura
+Nel tuo diario non ci sono ancora catture di questa specie.
+%s catture · il tuo diario
+\nPesce più grande registrato: %s
+\nUltima cattura con data: %s
+Zona sconosciuta
+Posti da provare
+#444
+Riferimento di Classic. Luoghi e requisiti possono essere diversi in WoW Forever. Il tuo diario è mostrato sopra.
+Missione di pesca di Nat Pagle
+Gara di pesca di Rovotorto
+Prova nelle stesse acque della specie di base.
+Accogli la lumaca: %s
+Sblocca %s
+%s · %s\nPesci in questo acquario: %d/%d
+\nDecorazioni adatte: %d/%d
+%s/%s punti specie · ne mancano %s
+Sgancia obiettivo
+Fissa obiettivo
+Torna all'album
+Nessuna specie del tuo diario o del riferimento di Classic corrisponde ancora.
+Prima vengono le tue catture. Le indicazioni di Classic possono essere diverse in WoW Forever.
+Il tuo diario
+Indicazione di Classic
+Vedi tema
+Specie adatte
+Decorazioni e ricordi
+Vedi specie
+#464
+Obiettivo di raccolta fissato
+Traguardi
+%s catture nel tuo diario
+ · record %s
+\nUltima cattura: %s
+Togli pesce cercato
+Scegli come pesce cercato
+Fase di crescita
+Livree e aspetti sbloccati
+Livrea: %s
+Aspetto: %s
+Specie: %s
+Allestimento condiviso: %s
+Scegli un pesce per vedere la sua scheda.
+Mostra dell'ospite
+%s · livello %d
+Vedi pesce
+Allestimento %d
+Allestimenti salvati
+Salva attuale
+#484
+Nascondi nomi e amici
+Condividi nomi e amici
+Salva il tema e le decorazioni con posizione e verso. Guarda l'anteprima prima di usare un allestimento.
+%d decorazioni
+Condiviso con i visitatori
+Servono decorazioni libere, un tema sbloccato o un acquario più grande.
+Chiudi anteprima
+Vedi allestimento
+L'allestimento è ora in uso.
+Non condividere più
+Condividi con i visitatori
+Eliminare ora?
+Elimina
+Anteprima
+Il tuo allestimento attuale cambia solo quando scegli Usa.
+Scegli un pesce
+Non ci sono ancora pesci vivi.
+Clicca un pesce per vedere la tua cattura e dove vive.
+Totale pescati: %s
+Vivi: %s
+#504
+Dolce: %d · Mare: %d · Stagno: %d
+Record: %s
+Nessun peso registrato
+Qui: %s pesci · %s%% del diario
+Pesce di una vista settimanale salvata
+Cattura del diario, mostrata con un pesce di esempio
+Non seguire più
+Segui questo pesce
+Tutto l'acquario
+Primo piano
+%s pescati · %s%% del diario · %s qui
+Nessuna specie in questa vista.
+%s pesci
+Nessun risultato
+Da %s a %s
+Pesci nella vista: da %s a %s
+Totali e record richiedono due viste settimanali con la storia delle catture.
+Una vista più vecchia ha salvato solo un campione. Qui i cambiamenti per specie non si possono confrontare.
+Nella vista: da %s a %s
+Nuova specie nel diario
+#524
++%s pescati
+Nuovo record: %s
+Nessun cambiamento nei totali confrontabili.
+Scegli una decorazione per spostarla.
+Nessuna vista salvata
+Scrivi prima un nome.
+Elimina prima una vista o salva con lo stesso nome.
+Vista salvata.
+Vista scelta.
+Vista eliminata.
+Elenco delle specie
+Clicca nell'acqua per metterla.
+Piante potate.
+Vetro pulito.
+Segui l'ora del giorno
+Crepuscolo
+Vista settimanale del %s · %d pesci
+Mostra %s di %s catture · richieste %s · limite %d
+%s pesci vivi · %d specie · clicca l'acqua per dare cibo o un pesce per le sue catture
+Scegli una vista. Il limite vale per le catture del diario.
+#544
+Tutte le catture
+Pesci vivi
+I posti seguono la quota di ogni specie nelle tue catture.
+Solo colori naturali
+Più vecchia
+Più recente
+Torna a ora
+Confronta settimane
+Confronta la vista scelta con quella precedente. Dal vivo usa le due più recenti.
+Effetti leggeri
+Nasconde effetti come bolle e ombre. Pesci e cibo funzionano come sempre.
+Luogo sconosciuto
+Calendario delle catture
+Catture viste da quando c'è il calendario. Ora locale. I totali contano i pesci pescati.
+%s pescati%s
+Mese precedente
+Mese seguente
+Cerca specie
+Cerca una specie
+Togli filtro
+#564
+Nessuna cattura registrata per questa vista.
+Di più in un luogo noto: %s (%s)
+Di più nella fascia %s (%s)
+%s pescati
+Nota personale
+Modifica nota
+Nota sul pesce
+Togli dalla mostra
+Aggiungi alla mostra
+La tua mostra
+Scegli fino a cinque pesci dalle loro schede.
+Modifica testo
+Testo della mostra
+Condivisa con chi visita
+Condividi con chi visita
+Togli
+Note
+Cerca nelle note
+Nessuna nota trovata.
+Guida da campo e passaporto di pesca
+#584
+%s catture · %d/%d specie per un timbro
+Scegli zona
+Sgancia zona
+Fissa zona
+Passaporto di pesca
+Prima cattura con data: %s\nRecord: %s · catture speciali: %s
+Niente di nuovo
+Decorazione ricevuta
+Prendi la decorazione della zona
+Nota sul posto di pesca
+Nota sulla zona
+Ancora da pescare · riferimento Classic
+Le tue catture qui
+Il luogo può essere diverso in WoW Forever
+Ultima uscita di pesca
+Uscita di pesca precedente
+%s · %s catture · %d nuovi record di zona
+Mappa delle catture
+Trova nel Megaquarium
+Pesca un pesce per iniziare il tuo primo rapporto.
+#604
+Togli dal percorso
+Aggiungi al percorso
+Percorso di pesca
+Aggiungi fino a tre zone dalla guida da campo.
+Guida da campo
+Riapri tappa
+Segna visitata
+Ti mancano: %s
+Nessun'altra indicazione nella guida da campo.
+Togli dal confronto
+Confronta
+Peso non registrato
+Confronta pesci
+Mostra fianco a fianco
+Scegli un altro pesce della stessa specie.
+Scegli Confronta dalla scheda di un pesce.
+Filtra la raccolta
+Pescato nella zona
+Cerca nome della zona
+Salva filtro
+#624
+Nome del filtro
+Azzera
+Nessun pesce corrisponde a questi filtri.
+Diagnostica delle catture
+Mostra le osservazioni recenti. Più fonti per lo stesso lancio contano solo fino alla quantità più alta osservata.
+Finestra bottino %d · chat %d · altro addon %d · già contati %d
+Segnalazione diretta di un addon
+Aggiunti: %d
+Catture dell'uscita: %s
+In attesa della tua prima cattura
+%s sbloccato · vedi magazzino
+%s · %d/%d specie in queste acque
+Live Pond: %s è stato sbloccato ed è in magazzino.
+Togli dai preferiti
+Preferito
+Vedi specie nell'album
+Restano i preferiti, i pesci con un nome, i record, i rari e quelli negli acquari.
+Vista tranquilla
+Attenua luce e fulmini e mostra meno particelle e meno schede di catture comuni.
+Le livree restano salvate mentre gli acquari mostrano i colori propri delle specie.
+#644
+Prossima tappa: %s
+Acque fissate: %s
+%s/%s punti al prossimo aspetto
+Tutti gli aspetti sbloccati
+%s: %d liberi
+Cercato: %s
+Ultimo: %s
+niente di recente
+Cercato
+Tappa visitata
+Immersione
+Solo l'acquario. Clicca un pesce per salutarlo o l'acqua per dare cibo. Esci con Escape.
+Megaquarium
+Tutto l'acquario
+Quadrato
+Inquadratura
+Salvata in Screenshots
+Pesce seguente
+Centra
+Blocca
+#664
+Effetti
+Scatta foto
+WoW non può fare uno screenshot qui.
+Chiudi scheda
+Cancella ricerca
+Pesce seguito
+Piante A
+Piante B
+Arco di roccia
+Pota
+Pulisci vetro
+Sistema e cura
+Quota (%)
+Max pesci
+Applica
+Viste salvate
+Vista precedente
+Vista seguente
+Carica
+Nome
+#684
+Un nome già usato sostituisce la vista salvata.
+Vista e settimane
+Ha una nota
+Uscite
+Mostra
+Percorso
+Filtri dei pesci

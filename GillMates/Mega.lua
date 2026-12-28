@@ -17,7 +17,7 @@ local decorPositions, critters, tracks, smudges = {}, {}, {}, {}
 local settings, placing, zoom, cameraX, cameraY, requested
 local arrival, decorScale, decorTick, viewX, viewY
 local population, archiveTotal, desiredCount, snapshot, snapshotIndex, currentDay, RefreshStatus
-local temporaryLiving, steeringStep, lightEffects
+local temporaryLiving, steeringStep, avoidStep, lightEffects
 local MAX_ARCHIVE, MAX_SNAPSHOT = 500, 350
 local MAX_VIEWS = 8
 local ripples, rays, shadows = {}, {}, {}
@@ -512,31 +512,40 @@ end
 
 local function Avoid(q, vx, vy)
     local ax, ay = 0, 0
+    local qx, qy, index = q.x, q.y, q.index
+    local wide, high = q.hitX * 0.78 + 7, q.hitY * 0.85 + 6
     local rangeX, rangeY = q.hitX + reachX + 115, q.hitY + reachY + 90
-    for cy = max(0, floor((q.y - rangeY) / CELL_SIZE)), min(cellRows - 1, floor((q.y + rangeY) / CELL_SIZE)) do
-        for cx = max(0, floor((q.x - rangeX) / CELL_SIZE)), min(cellColumns - 1, floor((q.x + rangeX) / CELL_SIZE)) do
+    local left, right = max(0, floor((qx - rangeX) / CELL_SIZE)), min(cellColumns - 1, floor((qx + rangeX) / CELL_SIZE))
+    for cy = max(0, floor((qy - rangeY) / CELL_SIZE)), min(cellRows - 1, floor((qy + rangeY) / CELL_SIZE)) do
+        for cx = left, right do
             local bucket = cells[cy * cellColumns + cx + 1]
             for i = 1, bucket and bucket.n or 0 do
                 local o = bucket[i]
-                if o ~= q then
-                    local dx, dy = o.x - q.x, o.y - q.y
-                    local rx, ry = (q.hitX + o.hitX) * 0.78 + 7, (q.hitY + o.hitY) * 0.85 + 6
-                    local dvx, dvy = o.vx - vx, o.vy - vy
-                    if abs(dx) < rx + abs(dvx) * 0.85 and abs(dy) < ry + abs(dvy) * 0.85 then
+                -- Most neighbors are far above or below, so the height is tested first. Plain comparisons are
+                -- used because this runs for every pair of fish.
+                local dy, ry = o.y - qy, high + o.hitY * 0.85
+                local dvy = o.vy - vy
+                local gap = ry + (dvy < 0 and -dvy or dvy) * 0.85
+                if dy < gap and dy > -gap and o ~= q then
+                    local dx, rx = o.x - qx, wide + o.hitX * 0.78
+                    local dvx = o.vx - vx
+                    gap = rx + (dvx < 0 and -dvx or dvx) * 0.85
+                    if dx < gap and dx > -gap then
                         local nx, ny = dx / rx, dy / ry
                         local ux, uy = dvx / rx, dvy / ry
-                        local approach = -(nx * ux + ny * uy) / max(0.001, ux * ux + uy * uy)
-                        local ahead = ns.Clamp(approach, 0, 0.85)
+                        local speed = ux * ux + uy * uy
+                        local ahead = -(nx * ux + ny * uy) / (speed > 0.001 and speed or 0.001)
+                        if ahead < 0 then ahead = 0 elseif ahead > 0.85 then ahead = 0.85 end
                         local fx, fy = nx + ux * ahead, ny + uy * ahead
                         local d = fx * fx + fy * fy
                         if d < 1 then
                             local pressure = (1 - d) * 23
                             local side = dy > 0 and -1 or 1
-                            if abs(dy) < 3 then
+                            if dy < 3 and dy > -3 then
                                 if vx * o.vx < 0 then side = vx >= 0 and 1 or -1
-                                else side = q.index < o.index and 1 or -1 end
+                                else side = index < o.index and 1 or -1 end
                             end
-                            ax = ax - ns.Clamp(dx / rx, -1, 1) * pressure * 0.68
+                            ax = ax - (nx < -1 and -1 or nx > 1 and 1 or nx) * pressure * 0.68
                             ay = ay + side * pressure
                         end
                     end
@@ -1148,11 +1157,12 @@ local function Update(_, elapsed)
     local mx, my
     if #schools > 0 then mx, my = WaterCursor() end
     IndexFish()
-    -- Integrate all fish every step. In a crowd, alternate predictive steering between
-    -- two batches; keep it current for the tracked fish, entries and feeding clusters.
+    -- Integrate all fish every step. In a crowd, predictive steering takes turns between
+    -- batches. It looks 0.85 seconds ahead, so a turn every quarter second is enough. Keep it
+    -- current for the tracked fish, entries and feeding clusters.
     steeringStep = (steeringStep + 1) % 4
-    local alternating = total > 250
-    local avoidPhase = steeringStep % 2
+    local batches = total > 400 and 4 or total > 200 and 3 or total > 120 and 2 or 1
+    avoidStep = (avoidStep + 1) % batches
     for i = 1, total do
         local q = swimmers[i]
         local vx, vy
@@ -1185,7 +1195,7 @@ local function Update(_, elapsed)
             if clock < q.signalUntil then vx, vy = vx * 0.5, vy * 0.5 end
         end
         local feeding = food and abs(q.x - food.x) < 110 and abs(q.y - food.y) < 95
-        if not alternating or not q.avoidX or q.index % 2 == avoidPhase or i == followIndex or arrival == q or feeding then
+        if not q.avoidX or i % batches == avoidStep or i == followIndex or arrival == q or feeding then
             q.avoidX, q.avoidY = Avoid(q, vx, vy)
         end
         q.steerX, q.steerY = ns.Clamp(vx + q.avoidX, -62, 62), ns.Clamp(vy + q.avoidY, -45, 45)
@@ -1679,15 +1689,14 @@ local function Build()
     PaintLight()
     light:SetSize(118, 24)
     light:SetPoint("RIGHT", frame.zoom, "LEFT", -8, 0)
-    frame:SetScript("OnKeyDown", function(_, key)
-        if key ~= "ESCAPE" then return end
+    function frame.escape()
         if zoom then ToggleZoom(false)
         elseif frame.controls:IsShown() then frame.controls:Hide()
         elseif overview:IsShown() then overview:Hide()
         elseif snapshot then M.Weekly(0)
         elseif frame.edit:IsShown() then frame.edit:Hide(); placing = nil
         else M.Close() end
-    end)
+    end
     frame:SetScript("OnHide", function()
         ClearFood()
         ClearHighlights()
@@ -1703,7 +1712,7 @@ local function Build()
         end
         frame.search:ClearFocus()
         frame.marker:Hide()
-        if frame.EnableKeyboard then frame:EnableKeyboard(false) end
+        ns.CatchEscape(frame)
         local restore = previous
         previous = nil
         if restore then ns.window.Show(restore) end
@@ -1754,7 +1763,7 @@ local function Stock()
     schools, cells, active, largeFish = {}, {}, {}, {}
     cellColumns, cellRows = floor(width / CELL_SIZE) + 1, floor(bottom / CELL_SIZE) + 1
     reachX, reachY = 0, 0
-    steeringStep = 0
+    steeringStep, avoidStep = 0, 0
     followIndex = nil
     local byKind, byUID = {}, {}
     friends = {}
@@ -2018,7 +2027,7 @@ function M.Show()
     frame.search:SetText("")
     SearchSpecies()
     RefreshStatus()
-    if frame.EnableKeyboard then frame:EnableKeyboard(true) end
+    ns.CatchEscape(frame, frame.escape)
     frame:Show()
 end
 

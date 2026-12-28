@@ -51,6 +51,9 @@ jobs:
           lua5.1 tests/release-ui-audit.lua
           lua5.1 tests/live-pond.lua
           lua5.1 tests/live-pond.lua en saved
+          lua5.1 tests/keyboard.lua
+          lua5.1 tests/languages.lua
+          lua5.1 tests/translations.lua
 
       - name: Package the beta
         id: package

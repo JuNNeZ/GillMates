@@ -49,7 +49,7 @@ function R:SetTexCoord(...)
     if n == 4 then t = { t[1], t[3], t[1], t[4], t[2], t[3], t[2], t[4] } else assert(n == 8) end
     self.tc = t
 end
-function R:SetSnapToPixelGrid() end function R:SetTexelSnappingBias() end
+function R:SetPropagateKeyboardInput() end function R:SetSnapToPixelGrid() end function R:SetTexelSnappingBias() end
 function R:SetVertexOffset(i, x, y) self.vo[i] = { x, y } end
 function R:ClearAllPoints() self.pts = {} end
 function R:SetAllPoints(o) o = o or self.parent; self.pts = { { "TOPLEFT", o, "TOPLEFT", 0, 0 }, { "BOTTOMRIGHT", o, "BOTTOMRIGHT", 0, 0 } } end

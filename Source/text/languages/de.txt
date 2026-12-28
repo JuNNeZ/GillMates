@@ -1,0 +1,716 @@
+Gib /gillmates visit und einen Namen ein.
+Klopfe bei %s an ...
+%s antwortet nicht. Ihr müsst beide mit GillMates online und befreundet, in derselben Gilde oder Gruppe sein.
+%s schaut sich dein Aquarium an.
+Das Aquarium konnte nicht gelesen werden. Vielleicht habt ihr verschiedene Versionen.
+Willkommen bei %s: %d Fische und %d Dekorationen.
+%s oder %s
+-
+Geheimnis gefunden: %s.
+Hat jemand meinen Papa gesehen?
+Wo wollte ich noch mal hin?
+Der Murloc hat dir eine Perle dagelassen.
+Quak!
+Die Gummiente bleibt bei dir.
+Ein Geist! Er hat %d Perlen hinterlassen.
+Wenn du das liest, schick mehr Würmer. Gruß, ein hungriger Fisch.
+Zehn Jahre lang suchte ich den großen Fang. Er war die ganze Zeit hinter mir.
+Wer zehnmal auf eine Ente klickt, hat einen Freund fürs Leben.
+Die Schatzkarte war auch in der Flasche, aber sie wurde nass.
+Tanz am Aquarium. Die Fische lieben es.
+Murlocs klopfen nie an.
+Behalte das Wasser um Mitternacht im Auge, wenn die Kürbisse leuchten.
+Am 23. Juli beißt etwas ganz Besonderes an.
+Schließen
+Etwas sehr Altes gleitet vorbei.
+Heute schwimmen alle Fische rückwärts.
+Willkommen! Hier leben die Fische, die du im Spiel gefangen hast.
+Klicke ins Wasser, um die Fische zu füttern.
+Algen färben die Scheibe grün. Halte die Maustaste und ziehe, um sie abzuschrubben.
+#30
+Glückliche Fische machen Perlen. Fahre mit der Maus über die Perle im Sand, um sie zu nehmen.
+Klicke auf einen Fisch, um zu sehen, wie es ihm geht.
+Du bist bereit. Geh angeln, dann ziehen mehr ein. Die ganze Anleitung findest du unter ?
+Fertig
+Weiter
+Überspringen
+Algen wachsen %d%% langsamer
+Schabt alle %d Stunden ein Fünftel der Scheibe
+Schnecken fressen %d%% schneller
+Sammelt %d Perlen pro Stunde
+Hält die Fische mit deinem Futter mindestens %d%% satt
+Das Aquarium läuft bis zu %d Stunden ohne dich
+Süßwasser
+Salzwasser
+Beide Gewässer
+ Die Aquarien können nun auf Größe %s wachsen.
+Du hast Aquariumstufe %d erreicht.%s
+%s ist voll. Setze einen Fisch in den Teich oder erweitere das Aquarium im Laden.
+%s wurde freigelassen. +%d Artpunkte und +%d Perlen.
+%d Fische wurden freigelassen. +%d Artpunkte und +%d Perlen.
+Ziel erreicht: drei Fische aus %s. Der Hintergrund %s gehört dir.
+Ziel erreicht: %s ist eingerichtet. Eine Schnecke ist eingezogen (%s).
+Die ganze Ausrüstung ist gebaut. Das Aquarium versorgt sich nun selbst.
+%s ist jetzt auf Stufe %d. %s.
+%s hat jetzt die Größe %s mit Platz für %d Fische.
+Hier ist nur Platz für %d Dekorationen. In ein größeres Aquarium passen mehr.
+Tagesaufgabe erledigt: %s. +%d Perlen.
+Alle Tagesaufgaben erledigt. +%d Perlen und 20 extra Futter.
+Du hast ein Andenken in %s gefunden: %s. Es liegt im Lager im Laden.
+Du bist gelandet und hast 3 Perlen für das Aquarium gefunden.
+#60
+Hier leben noch keine Fische.
+Das Futter ist alle. Jeder gefangene Fisch bringt neues.
+Gerade keine Perlen im Sand. Glückliche Fische machen mehr.
+%d Perlen gesammelt.
+Das Wasser ist sauber genug, also hat die Schnecke frei.
+Die Schnecke frisst Algen, bis das Wasser zu %d%% sauber ist.
+%s ist gewachsen!
+Ins Aquarium
+Ins Süßwasser
+Ins Salzwasser
+Das Aquarium ist voll.
+In den Teich
+Zurück
+Stufe %d von 10
+Prachtexemplar, ausgewachsen
+Jungfisch
+Halbwüchsig
+Ausgewachsen
+Sättigung %d%%
+Laune %d%%
+Glückliche Fische wachsen schneller und machen mehr Perlen.
+Gewicht: %s
+Gefangen in %s
+Lebt in %s
+Süßwasser
+Salzwasser
+Süß- und Salzwasser
+Wunsch erfüllt: %s.
+Wünscht sich %s.
+Benennen
+#90
+Aussehen ändern
+Sicher? Freilassen
+Freilassen
+Freigelassen bringt er %d Artpunkte und %d Perlen.
+Hier ist noch nichts. Fange im Spiel einen Fisch, dann zieht er ein. Der erste jeder Art überlebt immer.
+Alle
+Süß
+Salz
+%d doppelte freilassen
+Benannte, Rekorde, seltene und Fische in den Aquarien bleiben.
+Jeder Fang gibt der Art 1 Punkt. Freigelassene Fische geben mehr. Punkte schalten neue Aussehen frei.
+Im Teich
+Stufe %d
+Laune %d
+%s ist vollendet. Die Fische hier machen 25%% mehr Perlen.
+Sammle drei Fische aus demselben Gewässer und der Hintergrund gehört dir. Stelle zwei passende Dekorationen auf, dann zieht eine Schnecke ein und hält die Scheibe sauber.
+%s\nFische: %d/%d, du hast %d\nDeko: %s%s
+\nDie Schnecke ist eingezogen
+Fische sammeln
+%d Fische aus %s sind im Aquarium. Der Rest ist im Teich.
+Dein Hintergrund
+Benötigt Stufe %d
+%d Perlen
+Aktiv
+Benutzen
+Kaufen
+Gewässer
+Andere Hintergründe
+Aquarien
+Nächste: %s, %d Fische und %d Dekorationen.\n%s
+#120
+%s Perlen
+Maximale Größe, 14 Fische und 16 Dekorationen
+Erweitern
+Ausrüstung, %d von 30 Stufen
+Die Ausrüstung dient beiden Aquarien. Jede Stufe nimmt dir etwas mehr ab, und die letzten verlangen Tausende echter Fänge.
+Noch nicht gekauft
+Nächste: 
+Benötigt %s Fänge, du hast %s
+Verbessern
+Möbel
+In Benutzung
+Gehört dir
+Dekorationen, %d von %d in diesem Aquarium
+ (%d aufgestellt)
+%d im Lager
+Aufstellen
+Im Aquarium ist kein Platz für mehr Dekorationen.
+Noch nicht gefunden
+Lande nach einem Flug in %s
+%d von %d Arten, %d von %d Skins und %d lebende Fische aus %s Fängen.
+Skins
+Andenken, %d von %d
+Geheimnisse, %d von %d
+Das Aquarium birgt Geheimnisse. Manche kommen an bestimmten Tagen, andere musst du selbst finden.
+Deine Arten
+%s gefangen%s · lebend: %s\n%s
+, Rekord 
+%d von %d Punkten bis %s
+Alle drei Aussehen gehören dir
+Es fehlen %d Arten
+#150
+Noch nicht gefangen
+Tagesaufgaben
+%d von %d, bringt %d Perlen
+Für heute alles erledigt. Morgen gibt es neue Aufgaben.
+Erledige alle drei für %d weitere Perlen und 20 Futter.
+Letzte Fänge
+Noch keine neuen Fänge.
+\nLebend: 
+Angel-Addons
+The Fishing Log meldet deine Fänge mit ihrem echten Gewicht.
+Das Aquarium sieht deine Fänge selbst, auch wenn ein anderes Addon blitzschnell plündert.
+Alte Fänge einlesen
+\nErinnert sich an %s Fische
+Funktioniert auch mit %s.
+An
+Aus
+Automatisch
+Sprache
+Größe des großen Fensters
+Größe des kleinen Fensters
+Die Schnecken putzen, bis das Wasser so klar ist:
+Kleines Fenster beim Angeln
+Das große kommt danach zurück.
+Auf Flügen öffnen
+Schließt sich, wenn du landest.
+Im Kampf verbergen
+Bildschirmschoner, wenn du AFK bist
+Fische über den ganzen Bildschirm, bis du zurück bist.
+So deutlich ist das Wasser im Bildschirmschoner:
+Fänge anzeigen
+#180
+Eine kleine Karte, wenn ein lebender Fisch einzieht.
+Leise
+Mittel
+Laut
+Blasen
+Glocken
+Vom Spiel
+Lautstärke des Aquariums
+Ton bei neuer Stufe und erreichten Zielen. Der des Spiels ist laut und lässt sich hier nicht leiser stellen.
+Kleine Töne
+Klicks, Futter, Perlen und Käufe.
+Freunde dürfen dich besuchen
+Gilt für Freundesliste, Gilde und Gruppe.
+Minikartenknopf
+Version %s. Das Aquarium braucht %.2f ms pro Aktualisierung.
+So geht's
+Klicke ins Wasser, um zu füttern. Halte und ziehe, um die Scheibe zu schrubben. Futter, sauberes Wasser und Deko machen Fische glücklich, und glückliche Fische machen mehr Perlen.
+Einführung noch einmal zeigen
+Neue Fische
+Jeder echte Fang kann zu einem lebenden Fisch werden. Der erste jeder Art und deine Rekorde überleben immer. Ist das Aquarium voll, kommt der Fisch in den Teich.
+Perlen
+Fahre mit der Maus über Perlen, um sie zu sammeln. Gib sie im Laden für Deko, größere Aquarien und Ausrüstung aus, die langsam lernt, das Aquarium für dich zu pflegen.
+Themen und Schnecken
+Sammle drei Fische aus demselben Gewässer, um seinen Hintergrund zu bekommen. Mit zwei passenden Dekorationen zieht eine Schnecke ein und putzt die Scheibe. Allianz und Horde haben jeweils ihren eigenen Weg zu allen Themen.
+Andenken
+Wenn du nach einem Flug landest, kannst du ein Andenken finden. Das Album zeigt, wo.
+Aussehen
+Während du spielst
+Das Fenster wird beim Angeln klein und verschwindet im Kampf. Rechtsklick auf den Minikartenknopf öffnet das kleine Fenster.
+Bildschirmschoner
+#210
+Für lange Ritte und Wartezeiten: Fülle den ganzen Bildschirm mit Fischen und sieh die Welt dahinter. Nutze den Knopf oder gib /gillmates screensaver ein. Es endet mit Escape oder im Kampf.
+Ausprobieren
+Freunde
+Besuche einen Freund, der auch GillMates hat: /gillmates visit Name
+%s Fänge wurden aus deinem Log gelesen und %d Fische sind eingezogen.
+%s Fänge gelesen. Gib /gillmates ein, um deine %d Fische zu sehen.
+Alles wurde schon eingelesen.
+Fröhliches Winterhauchfest! Ein Baum für das Aquarium liegt im Lager im Laden.
+Dein Fang wird lebendig
+%d Fische, Wasser %d%%, %d Perlen im Sand\nKlick: öffnen. Rechtsklick: kleines Fenster.
+/gillmates öffnet und schließt. Du kannst auch screensaver, guide, small, big, photo, night oder visit Name anhängen.
+Während du weg warst, haben sich %d Perlen im Sand gesammelt.
+Wasser %d%%
+Leckerbissen geben
+Nach Hause
+Umdrehen
+Ins Lager legen
+Füttern
+Oder klicke ins Wasser
+%d Perlen sammeln
+Keine Perlen
+Oder fahre mit der Maus darüber
+Einrichten
+Ziehe die Dekorationen an ihren Platz. Klicke eine an, um sie umzudrehen oder wegzulegen.
+Foto
+Ein Bild ohne Knöpfe machen
+Fische über den ganzen Bildschirm mit der Welt dahinter. Die Maus geht einfach hindurch. Mit Escape schließen.
+Leiste verbergen
+Leiste zeigen
+Zu Besuch bei %s
+#240
+Großes Fenster
+Kleines Fenster
+Das Bild liegt im Ordner Screenshots.
+Bildschirmschoner schließen
+Wie soll der Fisch heißen?
+Speichern
+Abbrechen
+Neue Art im Aquarium
+Wahnsinn!
+Er lebt!
+ · im Teich
+%s ist eingezogen: %s.
+%s ist in den Teich gezogen: %s.
+Neues Aussehen freigeschaltet
+Willkommen! Hol die Angel raus, dann zieht dein erster Fisch ein.
+Die Scheibe ist grün. Halte die Maustaste und schrubbe.
+Ein Fisch hat Hunger. Klicke ins Wasser, um ihn zu füttern.
+%d Fische haben Hunger. Klicke ins Wasser, um sie zu füttern.
+Im Sand liegen Perlen. Fahre mit der Maus darüber.
+Alles ist gut. Klicke auf einen Fisch, um ihn kennenzulernen.
+Klein
+Groß
+Sehr groß
+Riesig
+Filter
+Magnetschaber
+Schneckensalat
+Einsiedlerkrebs
+Futterautomat
+Wasseruhr
+#270
+Eiche
+Treibholz
+Mahagoni
+Nachtelfenholz
+Eisblöcke
+Goblingold
+Seegras
+Rotalgen
+Steinbogen
+Koralle
+Schatztruhe
+Anker
+Murlocstatue
+Tiefseelaterne
+Drachenschädel
+Schiffswrack
+Versunkenes Schloss
+Winterhauchbaum
+Wegweiser
+Kaktus
+Zwergenkrug
+Raptornest
+Kodorippen
+Dschungelpalme
+Ogertotem
+Eiszapfen
+Mondlaterne
+Sumpfpilze
+Waldsee
+Lagune
+#300
+Eiswasser
+Mangrove
+Vulkantiefe
+Dschungelruinen
+Mondscheinküste
+Die Oase
+Unter dem Eis
+Brücke von Seenhain
+Der Burggraben
+Der Damm
+Schilfsumpf
+Kodofriedhof
+Regenwald
+Kristallhöhle
+Der versunkene Tempel
+Natürlich
+Kupfer
+Moos
+Zwielicht
+Koi
+Tiger
+Leopard
+Zebra
+Fel
+Frost
+Arkan
+Magma
+Azerit
+Geist
+In Gold gegossen
+#330
+Sternenhimmel
+JuNNeZ
+Gräbt im Sand nach Futter.
+Schwimmt frei umher.
+Versteckt sich am Tag und jagt bei Nacht.
+ein Wrack, ein Schloss, einen Schädel, Rippen oder einen Steinbogen
+Zieht rastlos hin und her.
+Wandert über den Grund.
+Steht still und schießt dann davon.
+Ruht am Tag und erwacht bei Nacht.
+Ist neugierig und folgt deinem Mauszeiger.
+Schwebt zwischen den Pflanzen.
+Seegras, Koralle oder eine Palme
+Bewegt sich in Stößen.
+Bewacht eine Dekoration wie seine eigene.
+eine Dekoration zum Bewachen
+Gleitet ruhig durchs Wasser.
+Bleibt nah bei Felsen und Höhlen.
+Schwimmt im Schwarm mit anderen kleinen Fischen.
+mindestens drei kleine Fische im Aquarium
+Bleibt nah an der Oberfläche und schnappt nach Luft.
+Der JuNNeZ-Fisch
+Der Murlocgast
+Die Gummiente
+Der Geisterfisch
+Die Flaschenpost
+Der Alte
+Der Namenstrick
+Die goldene Schnecke
+Freitag der 13.
+#360
+Der Discofisch
+Zeichnung
+Juwel
+Meister
+Fange %d Fische
+Lass die Fische %d Futterkugeln fressen
+Schrubbe %d Algen ab
+Schau nach %d deiner Fische
+Gewöhnlich
+Ungewöhnlich
+Selten
+Episch
+Legendär
+Meldet jeden Fang mit Gewicht. Alte Fänge werden gelesen.
+Alte Fänge werden gelesen.
+Neue Fänge zählen. Es speichert keine alten.
+Neue Fänge zählen. Es ist ein Nachschlagewerk.
+Neue Fänge zählen.
+Fische
+Themen
+Laden
+Album
+Log
+Optionen
+Neugierig
+Scheu
+Gierig
+Faul
+Verspielt
+Mutig
+Gesellig
+Frech
+Muss alles aus der Nähe sehen.
+Versteckt sich bei hastigen Bewegungen und Klopfen an der Scheibe.
+Ist als Erster beim Futter und bettelt um mehr.
+Lässt es ruhig angehen und ruht am Boden.
+Schwimmt aus lauter Freude im Kreis.
+Schwimmt direkt zu den größten Fischen.
+Mag Gesellschaft und findet leicht Freunde.
+Schleicht sich an andere heran und zwickt sie in den Schwanz.
+%s und %s sind Freunde geworden.
+Bester Freund: %s.
+Vermisst %s, wohnt woanders.
+Ruhig, du erschreckst die Fische.
+Persönlichkeit
+Jeder Fisch hat eine Eigenart, die man an seinem Schwimmen erkennt. Fische, die zusammen leben, können Freunde werden. Freunde sind glücklicher und bleiben zusammen. Klicke mit rechts ins Wasser, um an die Scheibe zu klopfen.
+1 Perle gesammelt.
+1 Perle sammeln
+1 doppelten freilassen
+Braucht eine Schnecke
+Die großen Wurzeln
+Der Leuchtturm
+Die Piratenbucht
+Der Spuksee
+Nächste Ziele
+Passende Dekorationen: %d von %d. Dann zieht eine Schnecke ein.
+Du hast die Fische. Klicke unter Themen auf „Fische sammeln“.
+Fische aus %s: %d von %d. Dann gehört der Hintergrund dir.
+Artpunkte: %d von %d. Dann bekommst du das Aussehen %s.
+Wetter im Aquarium
+Folgt dem Wetter, wo du im Spiel gerade bist.
+Wetter
+Regen, Schnee und Sandstürme an deinem Ort sind auch im Aquarium zu sehen. Bei schlechtem Wetter schwimmen die Fische etwas tiefer.
+Freigelassen bringt er %d Artpunkte und 1 Perle.
+#424
+Datum nicht erfasst
+Unbekannte Art
+Geschichte des Fisches
+Fangort nicht erfasst
+Fang
+Wachstum: %s
+Ursprünglicher Skin: %s
+Freigeschaltete Artaussehen: %d/3
+Bester Freund: %s
+Gewachsen zu: %s
+Hat sich mit %s angefreundet
+Gewechselt zu %s
+Karte zeigen
+Deine Fangorte
+In deinem Logbuch gibt es noch keinen Fang dieser Art.
+%s Fänge · dein Logbuch
+\nGrößter erfasster Fisch: %s
+\nLetzter datierter Fang: %s
+Unbekannte Zone
+Orte zum Probieren
+#444
+Classic-Referenz. Fangorte und Voraussetzungen können in WoW Forever abweichen. Dein eigenes Logbuch steht oben.
+Nat Pagles Angelquest
+Angelwettbewerb im Schlingendorntal
+Versuch es in den Gewässern der Grundart.
+Begrüße die Schnecke in %s
+%s freischalten
+%s · %s\nFische in diesem Aquarium: %d/%d
+\nPassende Dekorationen: %d/%d
+%s/%s Artpunkte · noch %s
+Ziel lösen
+Ziel anheften
+Zurück zum Album
+Noch keine passende Art in deinem Logbuch oder der Classic-Referenz.
+Deine eigenen Fänge stehen zuerst. Classic-Hinweise können in WoW Forever abweichen.
+Dein Logbuch
+Classic-Hinweis
+Thema ansehen
+Passende Arten
+Dekorationen und Andenken
+Art ansehen
+#464
+Angeheftetes Sammelziel
+Meilensteine
+%s Fänge in deinem Logbuch
+ · Rekord %s
+\nLetzter Fang: %s
+Zielfisch entfernen
+Als Zielfisch wählen
+Wachstumsstufe
+Freigeschaltete Skins und Aussehen
+Skin: %s
+Aussehen: %s
+Art: %s
+Geteilte Einrichtung: %s
+Wähle einen Fisch, um seine Karte zu sehen.
+Ausstellung des Gastgebers
+%s · Stufe %d
+Fisch ansehen
+Einrichtung %d
+Gespeicherte Einrichtungen
+Aktuelle speichern
+#484
+Namen und Freunde verbergen
+Namen und Freunde teilen
+Speichert Thema und Dekorationen mit Position und Spiegelung. Sieh dir eine Einrichtung an, bevor du sie verwendest.
+%d Dekorationen
+Mit Gästen geteilt
+Braucht freie Dekorationen, ein freigeschaltetes Thema oder ein größeres Aquarium.
+Vorschau schließen
+Einrichtung ansehen
+Die Einrichtung wird jetzt verwendet.
+Nicht mehr teilen
+Mit Gästen teilen
+Jetzt löschen?
+Löschen
+Vorschau
+Deine aktuelle Einrichtung ändert sich erst, wenn du auf Benutzen klickst.
+Wähle einen Fisch
+Es gibt noch keine lebenden Fische.
+Klick einen Fisch an, um deinen Fang und seinen Lebensraum zu sehen.
+Insgesamt gefangen: %s
+Lebend: %s
+#504
+Süß: %d · Salz: %d · Teich: %d
+Rekord: %s
+Kein Gewicht erfasst
+Hier: %s Fische · %s%% des Logbuchs
+Fisch aus einem gespeicherten Wochenbild
+Fang aus dem Logbuch, als Beispielfisch gezeigt
+Nicht mehr folgen
+Diesem Fisch folgen
+Ganzes Aquarium
+Nahaufnahme
+%s gefangen · %s%% des Logbuchs · %s hier
+Keine Arten in dieser Ansicht.
+%s Fische
+Keine Treffer
+%s zu %s
+Fische in der Ansicht: %s zu %s
+Fangzahlen und Rekorde brauchen zwei Wochenbilder mit gespeicherter Fanggeschichte.
+Ein älteres Wochenbild enthält nur eine Auswahl. Änderungen je Art lassen sich hier nicht vergleichen.
+In der Ansicht: %s zu %s
+Neue Art im Fanglogbuch
+#524
++%s gefangen
+Neuer Rekord: %s
+Keine Änderungen bei vergleichbaren Zahlen.
+Wähle eine Dekoration, um sie zu versetzen.
+Keine gespeicherten Ansichten
+Gib zuerst einen Namen ein.
+Lösche zuerst eine Ansicht oder speichere unter demselben Namen.
+Ansicht gespeichert.
+Ansicht gewählt.
+Ansicht gelöscht.
+Artenübersicht
+Klick ins Wasser, um sie zu platzieren.
+Pflanzen geschnitten.
+Scheibe geputzt.
+Tageszeit folgen
+Dämmerung
+Wochenbild vom %s · %d Fische
+Zeigt %s von %s Fängen · gewünscht %s · Grenze %d
+%s lebende Fische · %d Arten · Klick ins Wasser zum Füttern oder auf einen Fisch für die Fangzahlen
+Wähle eine Ansicht. Die Grenze gilt für Fänge aus dem Logbuch.
+#544
+Alle Fänge
+Lebende Fische
+Die Plätze richten sich nach dem Anteil der Arten an deinen Fängen.
+Nur Naturfarben
+Älteres Bild
+Neueres Bild
+Zurück zu jetzt
+Wochenbilder vergleichen
+Vergleicht das gewählte Wochenbild mit dem nächstälteren. In der Liveansicht werden die beiden neuesten verwendet.
+Leichte Effekte
+Blendet Effekte wie Blasen und Schatten aus. Fische und Füttern funktionieren weiter.
+Unbekannter Ort
+Fangkalender
+Fänge, seit es den Kalender gibt. Ortszeit. Die Zahlen zeigen gefangene Fische.
+%s gefangen%s
+Älterer Monat
+Neuerer Monat
+Art suchen
+Eine Art suchen
+Filter löschen
+#564
+Keine erfassten Fänge für diese Ansicht.
+Die meisten an einem bekannten Ort: %s (%s)
+Die meisten im Zeitraum %s (%s)
+%s gefangen
+Eigene Notiz
+Notiz bearbeiten
+Notiz zum Fisch
+Aus der Ausstellung nehmen
+In die Ausstellung
+Deine Ausstellung
+Wähle bis zu fünf Fische über ihre Fischkarten.
+Text bearbeiten
+Text der Ausstellung
+Mit Besuchern geteilt
+Mit Besuchern teilen
+Entfernen
+Notizen
+Notizen durchsuchen
+Keine Notizen gefunden.
+Feldführer und Angelpass
+#584
+%s Fänge · %d/%d Arten für einen Passstempel
+Zone wählen
+Zone lösen
+Zone anheften
+Angelpass
+Erster datierter Fang: %s\nRekord: %s · besondere Fänge: %s
+Nichts neu erfasst
+Dekoration erhalten
+Zonendekoration abholen
+Notiz zum Angelplatz
+Notiz zur Zone
+Noch nicht gefangen · Classic-Referenz
+Deine Fänge hier
+Der Fangort kann in WoW Forever abweichen
+Letzter Angelausflug
+Vorheriger Angelausflug
+%s · %s Fänge · %d neue Zonenrekorde
+Fangkarte
+Im Megaquarium finden
+Fang einen Fisch, um deinen ersten Bericht zu beginnen.
+#604
+Aus der Route nehmen
+Zur Route
+Angelroute
+Füge bis zu drei Zonen aus dem Feldführer hinzu.
+Feldführer
+Halt wieder öffnen
+Als besucht markieren
+Fehlt dir noch: %s
+Keine weiteren Hinweise im Feldführer.
+Aus dem Vergleich nehmen
+Vergleichen
+Gewicht nicht erfasst
+Fische vergleichen
+Nebeneinander zeigen
+Wähle einen weiteren Fisch derselben Art.
+Wähle Vergleichen auf einer Fischkarte.
+Sammlung filtern
+In Zone gefangen
+Nach Zonennamen suchen
+Filter speichern
+#624
+Name des Filters
+Zurücksetzen
+Kein Fisch passt zu diesen Filtern.
+Fangdiagnose
+Zeigt die letzten Beobachtungen. Mehrere Quellen für einen Wurf zählen nur bis zur höchsten beobachteten Menge.
+Beutefenster %d · Chat %d · anderes Addon %d · schon gezählt %d
+Direkte Meldung eines Addons
+Hinzugefügt: %d
+Fänge auf dem Ausflug: %s
+Wartet auf deinen ersten Fang
+%s freigeschaltet · siehe Lager
+%s · %d/%d Arten in diesen Gewässern
+Live Pond: %s wurde freigeschaltet und ins Lager gelegt.
+Favorit entfernen
+Favorit
+Art im Album ansehen
+Favoriten, benannte Fische, Rekorde, seltene Fische und die in den Aquarien bleiben.
+Ruhige Ansicht
+Dämpft Licht und Blitze und zeigt weniger Partikel und gewöhnliche Fangkarten.
+Skins bleiben erhalten, während die Aquarien die eigenen Farben der Arten zeigen.
+#644
+Nächster Halt der Route: %s
+Angeheftetes Gewässer: %s
+%s/%s Punkte bis zum nächsten Aussehen
+Alle Aussehen freigeschaltet
+%s: %d frei
+Zielfisch: %s
+Zuletzt: %s
+kein aktueller Eintrag
+Zielfisch
+Halt besucht
+Vollbild
+Nur das Aquarium. Klick einen Fisch an, um ihn zu grüßen, oder ins Wasser, um zu füttern. Beenden mit Escape.
+Megaquarium
+Ganzes Aquarium
+Quadrat
+Bildausschnitt
+In Screenshots gespeichert
+Nächster Fisch
+Zentrieren
+Einfrieren
+#664
+Effekte
+Foto machen
+WoW kann hier keinen Screenshot machen.
+Artkarte schließen
+Suche löschen
+Verfolgter Fisch
+Pflanzen A
+Pflanzen B
+Felsbogen
+Schneiden
+Glas putzen
+Einrichten und pflegen
+Anteil (%)
+Max. Fische
+Anwenden
+Gespeicherte Ansichten
+Vorherige Ansicht
+Nächste Ansicht
+Laden
+Name
+#684
+Ein vorhandener Name ersetzt die gespeicherte Ansicht.
+Ansicht und Wochenbilder
+Hat eine Notiz
+Ausflüge
+Ausstellung
+Route
+Fischfilter

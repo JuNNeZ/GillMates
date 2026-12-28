@@ -1,0 +1,690 @@
+Type /gillmates visit and a name.
+Knocking on %s's door ...
+%s does not answer. You both need to be online with GillMates, and be friends, guild mates or in the same group.
+%s is looking at your aquarium.
+The aquarium could not be read. You may have different versions.
+Welcome to %s: %d fish and %d decorations.
+%s or %s
+english
+Secret found: %s.
+Has anyone seen my dad?
+Where was I going again?
+The murloc left you a pearl.
+Quack!
+The rubber duck is staying with you.
+A ghost! It left %d pearls behind.
+If you are reading this, send more worms. Yours, a hungry fish.
+I looked for the big catch for ten years. It was behind me all along.
+Click a duck ten times and you have a friend for life.
+The treasure map was in the bottle too, but it got wet.
+Dance by the aquarium. The fish love it.
+Murlocs never knock.
+Watch the water at midnight when the pumpkins glow.
+On the 23rd of July something very special takes the hook.
+Close
+Something very old glides past.
+All fish swim backwards today.
+Welcome! This is where the fish you caught in the game live.
+Click the water to feed the fish.
+Algae turn the glass green. Hold the mouse button and drag to scrub them off.
+Happy fish make pearls. Move the mouse over the pearl on the sand to take it.
+Click a fish to see how it is doing.
+You are ready. Go fishing and more will move in. The full guide is under ?
+Done
+Next
+Skip
+Algae grow %d%% slower
+Scrapes a fifth of the glass every %d hours
+Snails eat %d%% faster
+Gathers %d pearls an hour
+Keeps fish at least %d%% full with your food
+The aquarium runs up to %d hours without you
+Freshwater
+Saltwater
+Both waters
+ The aquariums can now grow to size %s.
+You reached aquarium level %d.%s
+%s is full. Move a fish to the pond, or expand the aquarium in the shop.
+%s was set free. +%d species points and +%d pearls.
+%d fish were set free. +%d species points and +%d pearls.
+Goal reached: three fish from %s. The background %s is yours.
+Goal reached: %s is furnished. A snail moved in (%s).
+All equipment is built. The aquarium now looks after itself.
+%s is now step %d. %s.
+%s is now size %s with room for %d fish.
+There is only room for %d decorations here. A larger aquarium holds more.
+Daily job done: %s. +%d pearls.
+All daily jobs done. +%d pearls and 20 extra food.
+You found a souvenir in %s: %s. It is in storage in the shop.
+You landed and found 3 pearls for the aquarium.
+No fish live here yet.
+You are out of food. Every fish you catch gives more.
+No pearls on the sand right now. Happy fish make more.
+%d pearls gathered.
+The water is clean enough, so the snail has time off.
+The snail eats algae until the water is %d%% clean.
+%s has grown!
+To aquarium
+To fresh
+To salt
+The aquarium is full.
+To the pond
+Back
+Level %d of 10
+Specimen, fully grown
+Young
+Half grown
+Adult
+Fullness %d%%
+Mood %d%%
+Happy fish grow faster and make more pearls.
+Weight: %s
+Caught in %s
+Lives in %s
+fresh water
+salt water
+fresh and salt water
+Wish granted: %s.
+Wishes for %s.
+Name it
+Change look
+Sure? Set free
+Set free
+Set free, it gives %d species points and %d pearls.
+Nothing here yet. Catch a fish in the game and it moves in. The first of every species always lives.
+All
+Fresh
+Salt
+Set %d duplicates free
+Named fish, records, rare ones and those in the aquariums stay.
+Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks.
+In the pond
+Level %d
+mood %d
+%s is complete. The fish here make 25%% more pearls.
+Gather three fish from the same water and the background is yours. Add two matching decorations and a snail moves in to keep the glass clean.
+%s\nFish: %d/%d, you have %d\nDecor: %s%s
+\nThe snail has moved in
+Gather fish
+%d fish from %s are in the aquarium. The rest are in the pond.
+Your background
+Needs level %d
+%d pearls
+In use
+Use
+Buy
+Waters
+Other backgrounds
+Aquariums
+Next: %s, %d fish and %d decorations.\n%s
+%s pearls
+Largest size, 14 fish and 16 decorations
+Expand
+Equipment, %d of 30 steps
+Equipment serves both aquariums. Each step makes them a little more automatic, and the last ones take thousands of real catches.
+Not bought yet
+Next: 
+Needs %s catches, you have %s
+Upgrade
+Furniture
+In use
+Yours
+Decorations, %d of %d in this aquarium
+ (%d placed)
+%d in storage
+Place
+The aquarium has no room for more decorations.
+Not found yet
+Land on a flight in %s
+%d of %d species, %d of %d skins and %d living fish from %s catches.
+Skins
+Souvenirs, %d of %d
+Secrets, %d of %d
+The aquarium hides secrets. Some come on certain days, others you must find yourself.
+Your species
+%s caught%s · living: %s\n%s
+, record 
+%d of %d points to %s
+All three looks are yours
+Missing, %d species
+Not caught yet
+Daily jobs
+%d of %d, gives %d pearls
+All done for today. New jobs tomorrow.
+Finish all three for %d more pearls and 20 food.
+Latest catches
+No new catches yet.
+\nAlive: 
+Fishing addons
+The Fishing Log reports your catches with their real weight.
+The aquarium watches your catches itself, even when another addon loots in an instant.
+Read old catches
+\nRemembers %s fish
+Also works with %s.
+On
+Off
+Automatic
+Language
+Size of the large window
+Size of the small window
+Snails clean until the water is this clear:
+Small window while fishing
+The large one returns afterwards.
+Open on flights
+Closes again when you land.
+Hide in combat
+Screensaver when you are AFK
+Fish across the whole screen until you are back.
+How solid the water is in the screensaver:
+Show catches
+A small card when a living fish moves in.
+Low
+Medium
+High
+Bubbles
+Bells
+The game's
+Aquarium volume
+Sound for new levels and goals. The game's own is loud and cannot be turned down here.
+Small sounds
+Clicks, food, pearls and purchases.
+Let friends visit
+Applies to your friends list, guild and group.
+Minimap button
+Version %s. The aquarium uses %.2f ms per update.
+How to play
+Click the water to feed. Hold and drag to scrub the glass. Food, clean water and decorations make happy fish, and happy fish make more pearls.
+Show the intro again
+New fish
+Every real catch can become a living fish. The first of each species and your records always live. If the aquarium is full, the fish goes to the pond.
+Pearls
+Move the mouse over pearls to gather them. Spend them in the shop on decorations, larger aquariums and equipment that slowly learns to look after the aquarium for you.
+Themes and snails
+Gather three fish from the same water to get its background. Add two matching decorations and a snail moves in to clean the glass. Alliance and Horde each have their own way to every theme.
+Souvenirs
+You may find a souvenir when you land after a flight. The album shows where.
+Looks
+While you play
+The window shrinks while you fish and hides in combat. Right-click the minimap button for the small window.
+Screensaver
+For long rides and waiting: fill the whole screen with fish and see the world behind them. Use the button or type /gillmates screensaver. It ends with Escape or in combat.
+Try it
+Friends
+Visit a friend who also has GillMates: type /gillmates visit Name
+%s catches were read from your log and %d fish moved in.
+%s catches read. Type /gillmates to see your %d fish.
+Everything has already been read.
+Merry Winter Veil! A tree for the aquarium is in storage in the shop.
+Your Catch Comes Alive
+%d fish, water %d%%, %d pearls on the sand\nClick: open. Right-click: small window.
+/gillmates opens and closes. You can also add screensaver, guide, small, big, photo, night or visit Name.
+While you were away, %d pearls have gathered on the sand.
+Water %d%%
+Give a treat
+Go home
+Flip
+Put in storage
+Feed
+Or click the water
+Gather %d pearls
+No pearls
+Or move the mouse over them
+Arrange
+Drag decorations into place. Click one to flip it or put it away.
+Photo
+Take a picture without buttons
+Fish across the whole screen with the world behind them. The mouse goes straight through. Close with Escape.
+Hide panel
+Show panel
+Visiting %s
+Large window
+Small window
+The picture is in the Screenshots folder.
+Close the screensaver
+What is this fish called?
+Save
+Cancel
+New species in the aquarium
+Wow!
+It's alive!
+ · in the pond
+%s moved in: %s.
+%s moved in to the pond: %s.
+New look unlocked
+Welcome! Get your rod out and your first fish moves in.
+The glass is green. Hold the mouse button and scrub.
+One fish is hungry. Click the water to feed it.
+%d fish are hungry. Click the water to feed them.
+There are pearls on the sand. Move the mouse over them.
+All is well. Click a fish to get to know it.
+Small
+Large
+Very large
+Giant
+Filter
+Magnet scraper
+Snail salad
+Hermit crab
+Feeder
+Water clock
+Oak
+Driftwood
+Mahogany
+Night elf wood
+Blocks of ice
+Goblin gold
+Seagrass
+Red weed
+Stone arch
+Coral
+Treasure chest
+Anchor
+Murloc statue
+Deep sea lantern
+Dragon skull
+Shipwreck
+Sunken castle
+Winter Veil tree
+Signpost
+Cactus
+Dwarven mug
+Raptor nest
+Kodo ribs
+Jungle palm
+Ogre totem
+Icicles
+Moon lantern
+Swamp mushrooms
+Forest lake
+Lagoon
+Ice water
+Mangrove
+Volcanic deep
+Jungle ruins
+Moonlit coast
+The oasis
+Under the ice
+Lakeshire bridge
+The moat
+The dam
+Reed marsh
+Kodo graveyard
+Rainforest
+Crystal cave
+The sunken temple
+Natural
+Copper
+Moss
+Twilight
+Koi
+Tiger
+Leopard
+Zebra
+Fel
+Frost
+Arcane
+Magma
+Azerite
+Ghost
+Cast in gold
+Starry sky
+JuNNeZ
+Digs in the sand for food.
+Swims about freely.
+Hides by day and hunts at night.
+a wreck, castle, skull, ribs or stone arch
+Cruises restlessly back and forth.
+Walks along the bottom.
+Hangs still, then darts off.
+Rests by day and wakes at night.
+Is curious and follows your cursor.
+Hovers among the plants.
+weed, coral or a palm
+Moves in pulses.
+Guards a decoration as its own.
+a decoration to guard
+Glides calmly through the water.
+Stays close to rocks and caves.
+Schools with other small fish.
+at least three small fish in the aquarium
+Stays near the surface and gulps air.
+The JuNNeZ fish
+The murloc guest
+The rubber duck
+The ghost fish
+Message in a bottle
+The Old One
+The name trick
+The golden snail
+Friday the 13th
+Disco fish
+Markings
+Jewel
+Master
+Catch %d fish
+Let the fish eat %d pellets
+Scrub %d patches of algae
+Look in on %d of your fish
+Common
+Uncommon
+Rare
+Epic
+Legendary
+Reports each catch with its weight. Old catches are read.
+Old catches are read.
+New catches count. It keeps no old ones.
+New catches count. It is a reference book.
+New catches count.
+Fish
+Themes
+Shop
+Album
+Log
+Options
+Curious
+Shy
+Greedy
+Lazy
+Playful
+Brave
+Sociable
+Cheeky
+Has to see everything up close.
+Hides from sudden moves and taps on the glass.
+First to the food, and begs for more.
+Takes it easy and rests on the bottom.
+Swims in circles just for fun.
+Swims right up to the biggest fish.
+Likes company and makes friends easily.
+Sneaks up on others and nips their tails.
+%s and %s have become friends.
+Best friend: %s.
+Misses %s, who lives elsewhere.
+Easy now, you are scaring the fish.
+Personality
+Every fish has a trait of its own that shows in the way it swims. Fish that live together can become friends. Friends are happier and keep each other company. Right-click the water to tap the glass.
+1 pearl gathered.
+Gather 1 pearl
+Set 1 duplicate free
+Needs a snail
+The great roots
+The lighthouse
+Pirate cove
+The haunted lake
+Next goals
+Matching decorations: %d of %d. Then a snail moves in.
+You have the fish. Press Gather fish under Themes.
+Fish from %s: %d of %d. Then the background is yours.
+Species points: %d of %d. Then you get the look %s.
+Weather in the aquarium
+Follows the weather where you are in the game.
+Weather
+Rain, snow and sandstorms where you are can be seen in the aquarium too. The fish go a little deeper in bad weather.
+Set free, it gives %d species points and 1 pearl.
+Date not recorded
+Unknown species
+Fish history
+Catch location not recorded
+Catch
+Growth: %s
+Original skin: %s
+Unlocked species looks: %d/3
+Best friend: %s
+Grew to %s
+Became friends with a %s
+Changed to %s
+Show map
+Your catch locations
+Your log has no catches of this species yet.
+%s catches · your log
+\nLargest recorded fish: %s
+\nLatest dated catch: %s
+Unknown zone
+Places to try
+Classic reference. Catch locations and requirements may differ in WoW Forever. Your own log is shown above.
+Nat Pagle’s fishing quest
+Stranglethorn fishing event
+Try the same waters as the base fish.
+Welcome the snail in %s
+Unlock %s
+%s · %s\nFish in this aquarium: %d/%d
+\nMatching decorations: %d/%d
+%s/%s species points · %s to go
+Unpin goal
+Pin goal
+Back to album
+No species in your log or the Classic reference match yet.
+Your logged catches come first. Classic leads may differ in WoW Forever.
+Your log
+Classic lead
+View theme
+Matching species
+Decorations and souvenirs
+View species
+Pinned collecting goal
+Milestones
+%s catches in your log
+ · record %s
+\nLatest catch: %s
+Clear target fish
+Set as target fish
+Growth stage
+Unlocked skins and looks
+Skin: %s
+Look: %s
+Species: %s
+Shared layout: %s
+Select a fish to see its card.
+Host's exhibit
+%s · level %d
+View fish
+Layout %d
+Saved layouts
+Save current
+Hide names and friends
+Share names and friends
+Save the theme and decorations with their positions and flips. Preview a layout before using it.
+%d decorations
+Shared with guests
+Requires available decorations, an unlocked theme or a larger tank.
+Close preview
+Preview layout
+The layout is now in use.
+Stop sharing
+Share with guests
+Delete now?
+Delete
+Preview
+Your current layout changes when you select Use.
+Choose a fish
+There are no living fish yet.
+Click a fish to see your catch and where it lives.
+Total caught: %s
+Living: %s
+Fresh: %d · Salt: %d · Pond: %d
+Record: %s
+No recorded weight
+Here: %s fish · %s%% of the log
+Fish in a saved weekly view
+Logged catch shown as a representative fish
+Stop following
+Follow this fish
+Full aquarium
+Close-up
+%s caught · %s%% of log · %s here
+No species in this view.
+%s fish
+No matches
+%s to %s
+Fish in view: %s to %s
+Catch totals and records require two snapshots that saved catch history.
+An older snapshot stored a sample. Changes by species are unavailable for this pair.
+In view: %s to %s
+New species in catch log
++%s caught
+New record: %s
+No changes in comparable totals.
+Choose a decoration to move it.
+No saved views
+Enter a name first.
+Delete a view first or save with the same name.
+View saved.
+View applied.
+View deleted.
+Species overview
+Click the water to place it.
+Plants trimmed.
+Glass cleaned.
+Follow day cycle
+Dusk
+Weekly view from %s · %d fish
+Showing %s of %s catches · requested %s · cap %d
+%s living fish · %d species · click the water to feed or a fish for catch totals
+Choose a view. The cap applies to logged catches.
+All catches
+Living fish
+Display slots follow the species shares in your catch history.
+Natural colours only
+Older view
+Newer view
+Back to live
+Compare weekly views
+Compares the selected snapshot with the next older one. From the live view it uses the two newest snapshots.
+Light effects
+Hides effects such as bubbles and shadows. Fish and feeding keep working.
+Unknown location
+Catch calendar
+Catches observed since the calendar was added. Times are local. Totals count fish caught.
+%s caught%s
+Older month
+Newer month
+Find species
+Find a species
+Clear filter
+No observed catches for this view.
+Most at a known location: %s (%s)
+Most during %s (%s)
+%s caught
+Personal note
+Edit note
+Fish note
+Remove from exhibit
+Add to exhibit
+Your exhibit
+Choose up to five fish from their fish cards.
+Edit caption
+Exhibit caption
+Shared with visitors
+Share with visitors
+Remove
+Notes
+Search notes
+No notes found.
+Field guide and fishing passport
+%s catches · %d/%d species for a passport stamp
+Choose zone
+Unpin zone
+Pin zone
+Fishing passport
+First dated catch: %s\nRecord: %s · special catches: %s
+None newly recorded
+Decoration collected
+Claim zone decoration
+Fishing spot note
+Zone note
+Uncaught leads · Classic reference
+Your catches here
+Catch location may differ in WoW Forever
+Latest fishing trip
+Previous fishing trip
+%s · %s catches · %d new zone records
+Catch map
+Find in Megaquarium
+Catch a fish to start your first report.
+Remove from route
+Add to route
+Fishing route
+Add up to three zones from the field guide.
+Field guide
+Reopen stop
+Mark visited
+Uncaught leads: %s
+No further leads in the field guide.
+Remove from comparison
+Compare
+Weight not recorded
+Compare fish
+View side by side
+Choose another fish of the same species.
+Choose Compare from a fish card.
+Filter the collection
+Caught in zone
+Match zone name
+Save filter
+Filter name
+Reset
+No fish match these filters.
+Catch diagnostics
+Shows recent observations. Multiple sources for one cast count only up to the largest observed amount.
+Loot window %d · chat %d · other addon %d · already counted %d
+Direct addon report
+Added: %d
+Trip catches: %s
+Waiting for your first catch
+%s unlocked · check storage
+%s · %d/%d species in these waters
+Live Pond: %s was unlocked and added to storage.
+Remove favourite
+Favourite
+View species in album
+Favourites, named fish, records, rare ones and those in the aquariums stay.
+Calm viewing
+Dims light and lightning and shows fewer particles and common catch cards.
+Skins are kept while the tanks show the species' own colours.
+Next route stop: %s
+Pinned waters: %s
+%s/%s points to next look
+All looks unlocked
+%s: %d free
+Target: %s
+Latest: %s
+no recent record
+Target
+Stop visited
+Immersive
+Just the aquarium. Click a fish to greet it or the water to feed. Exit with Escape.
+Mega Aquarium
+Full tank
+Square
+Photo composition
+Saved to Screenshots
+Next fish
+Recenter
+Freeze
+Effects
+Take photo
+WoW cannot take a screenshot here.
+Close species card
+Clear search
+Tracked fish
+Plants A
+Plants B
+Rock arch
+Trim
+Clean glass
+Arrange and care
+Share (%)
+Max fish
+Apply
+Saved views
+Previous view
+Next view
+Load
+Name
+Using an existing name replaces that saved view.
+View and weekly views
+Has a note
+Trips
+Exhibit
+Route
+Fish filters

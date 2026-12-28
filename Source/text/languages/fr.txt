@@ -1,0 +1,716 @@
+Tapez /gillmates visit et un nom.
+On frappe chez %s ...
+%s ne répond pas. Vous devez tous deux être en ligne avec GillMates et être amis, dans la même guilde ou le même groupe.
+%s regarde votre aquarium.
+Impossible de lire l'aquarium. Vos versions sont peut-être différentes.
+Bienvenue chez %s : %d poissons et %d décorations.
+%s ou %s
+-
+Secret découvert : %s.
+Quelqu'un a vu mon papa ?
+Où est-ce que j'allais, déjà ?
+Le murloc vous a laissé une perle.
+Coin !
+Le canard en plastique reste chez vous.
+Un fantôme ! Il a laissé %d perles.
+Si vous lisez ceci, envoyez plus de vers. Signé : un poisson affamé.
+J'ai cherché la grosse prise pendant dix ans. Elle était derrière moi.
+Cliquez dix fois sur un canard et vous aurez un ami pour la vie.
+La carte au trésor était aussi dans la bouteille, mais elle a pris l'eau.
+Dansez près de l'aquarium. Les poissons adorent ça.
+Les murlocs ne frappent jamais à la porte.
+Surveillez l'eau à minuit, quand les citrouilles brillent.
+Le 23 juillet, quelque chose de très spécial mord à l'hameçon.
+Fermer
+Quelque chose de très ancien passe lentement.
+Tous les poissons nagent à reculons aujourd'hui.
+Bienvenue ! Ici vivent les poissons que vous avez pêchés dans le jeu.
+Cliquez dans l'eau pour nourrir les poissons.
+Les algues verdissent la vitre. Maintenez le bouton et faites glisser pour les frotter.
+#30
+Les poissons heureux font des perles. Passez la souris sur la perle dans le sable pour la prendre.
+Cliquez sur un poisson pour voir comment il va.
+Vous êtes prêt. Allez pêcher et d'autres viendront. Le guide complet se trouve sous ?
+Terminé
+Suivant
+Passer
+Les algues poussent %d%% moins vite
+Racle un cinquième de la vitre toutes les %d heures
+Les escargots mangent %d%% plus vite
+Ramasse %d perles par heure
+Garde les poissons rassasiés à %d%% au moins avec votre nourriture
+L'aquarium tourne jusqu'à %d heures sans vous
+Eau douce
+Eau salée
+Les deux eaux
+ Les aquariums peuvent maintenant atteindre la taille %s.
+Vous avez atteint le niveau d'aquarium %d.%s
+%s : c'est plein. Mettez un poisson dans l'étang ou agrandissez l'aquarium à la boutique.
+%s a été relâché. +%d points d'espèce et +%d perles.
+%d poissons ont été relâchés. +%d points d'espèce et +%d perles.
+Objectif atteint : trois poissons de %s. Le décor %s est à vous.
+Objectif atteint : %s est aménagé. Un escargot s'est installé (%s).
+Tout l'équipement est construit. L'aquarium s'occupe désormais de lui-même.
+%s est maintenant au palier %d. %s.
+%s a maintenant la taille %s avec de la place pour %d poissons.
+Il n'y a de place que pour %d décorations ici. Un plus grand aquarium en contient plus.
+Tâche du jour accomplie : %s. +%d perles.
+Toutes les tâches du jour sont faites. +%d perles et 20 nourritures en plus.
+Vous avez trouvé un souvenir à %s : %s. Il est en réserve à la boutique.
+Vous avez atterri et trouvé 3 perles pour l'aquarium.
+#60
+Aucun poisson ne vit encore ici.
+Vous n'avez plus de nourriture. Chaque poisson pêché en rapporte.
+Pas de perles dans le sable pour l'instant. Les poissons heureux en font plus.
+%d perles ramassées.
+L'eau est assez propre, l'escargot est donc en congé.
+L'escargot mange des algues jusqu'à ce que l'eau soit propre à %d%%.
+%s a grandi !
+Dans l'aquarium
+En eau douce
+En eau salée
+L'aquarium est plein.
+Dans l'étang
+Retour
+Niveau %d sur 10
+Spécimen, adulte
+Alevin
+Jeune
+Adulte
+Satiété %d%%
+Humeur %d%%
+Les poissons heureux grandissent plus vite et font plus de perles.
+Poids : %s
+Pêché à %s
+Vit en %s
+eau douce
+eau salée
+eau douce et salée
+Souhait exaucé : %s.
+Souhaite %s.
+Nommer
+#90
+Changer d'aspect
+Sûr ? Relâcher
+Relâcher
+Relâché, il donne %d points d'espèce et %d perles.
+Rien ici pour l'instant. Pêchez un poisson dans le jeu et il s'installera. Le premier de chaque espèce survit toujours.
+Tous
+Douce
+Salée
+Relâcher %d doublons
+Les poissons nommés, records, rares et ceux des aquariums restent.
+Chaque prise donne 1 point à l'espèce. Les poissons relâchés en donnent plus. Les points débloquent de nouveaux aspects.
+Dans l'étang
+Niveau %d
+humeur %d
+%s est achevé. Les poissons y font 25%% de perles en plus.
+Réunissez trois poissons des mêmes eaux et le décor est à vous. Ajoutez deux décorations assorties et un escargot viendra garder la vitre propre.
+%s\nPoissons : %d/%d, vous en avez %d\nDécor : %s%s
+\nL'escargot s'est installé
+Réunir
+%d poissons de %s sont dans l'aquarium. Les autres sont dans l'étang.
+Votre décor
+Niveau %d requis
+%d perles
+Utilisé
+Utiliser
+Acheter
+Eaux
+Autres décors
+Aquariums
+Suivant : %s, %d poissons et %d décorations.\n%s
+#120
+%s perles
+Taille maximale, 14 poissons et 16 décorations
+Agrandir
+Équipement, %d paliers sur 30
+L'équipement sert aux deux aquariums. Chaque palier les rend un peu plus autonomes, et les derniers demandent des milliers de vraies prises.
+Pas encore acheté
+Suivant : 
+Il faut %s prises, vous en avez %s
+Améliorer
+Meubles
+Utilisé
+À vous
+Décorations, %d sur %d dans cet aquarium
+ (%d placées)
+%d en réserve
+Placer
+L'aquarium n'a plus de place pour des décorations.
+Pas encore trouvé
+Atterrissez après un vol à %s
+%d espèces sur %d, %d apparences sur %d et %d poissons vivants pour %s prises.
+Apparences
+Souvenirs, %d sur %d
+Secrets, %d sur %d
+L'aquarium cache des secrets. Certains viennent à des jours précis, les autres sont à trouver.
+Vos espèces
+%s pêchés%s · vivants : %s\n%s
+, record 
+%d points sur %d pour %s
+Les trois aspects sont à vous
+Il manque %d espèces
+#150
+Pas encore pêché
+Tâches du jour
+%d sur %d, rapporte %d perles
+Tout est fait pour aujourd'hui. Nouvelles tâches demain.
+Finissez les trois pour %d perles de plus et 20 nourritures.
+Dernières prises
+Pas encore de nouvelles prises.
+\nVivant : 
+Addons de pêche
+The Fishing Log signale vos prises avec leur vrai poids.
+L'aquarium surveille vos prises lui-même, même si un autre addon ramasse le butin en un éclair.
+Lire les anciennes prises
+\nSe souvient de %s poissons
+Fonctionne aussi avec %s.
+Oui
+Non
+Automatique
+Langue
+Taille de la grande fenêtre
+Taille de la petite fenêtre
+Les escargots nettoient jusqu'à ce que l'eau soit claire à :
+Petite fenêtre pendant la pêche
+La grande revient ensuite.
+Ouvrir pendant les vols
+Se referme à l'atterrissage.
+Cacher en combat
+Écran de veille quand vous êtes ABS
+Des poissons sur tout l'écran jusqu'à votre retour.
+Opacité de l'eau de l'écran de veille :
+Montrer les prises
+#180
+Une petite carte quand un poisson vivant s'installe.
+Faible
+Moyen
+Fort
+Bulles
+Cloches
+Du jeu
+Volume de l'aquarium
+Son des nouveaux niveaux et des objectifs. Celui du jeu est fort et ne peut pas être baissé ici.
+Petits sons
+Clics, nourriture, perles et achats.
+Laisser les amis vous rendre visite
+Vaut pour vos amis, votre guilde et votre groupe.
+Bouton de la minicarte
+Version %s. L'aquarium utilise %.2f ms par mise à jour.
+Comment jouer
+Cliquez dans l'eau pour nourrir. Maintenez et glissez pour frotter la vitre. Nourriture, eau propre et décorations rendent les poissons heureux, et les poissons heureux font plus de perles.
+Revoir l'introduction
+Nouveaux poissons
+Chaque vraie prise peut devenir un poisson vivant. Le premier de chaque espèce et vos records survivent toujours. Si l'aquarium est plein, le poisson va dans l'étang.
+Perles
+Passez la souris sur les perles pour les ramasser. Dépensez-les à la boutique en décorations, aquariums plus grands et équipement qui apprend peu à peu à s'occuper de l'aquarium.
+Thèmes et escargots
+Réunissez trois poissons des mêmes eaux pour obtenir leur décor. Avec deux décorations assorties, un escargot vient nettoyer la vitre. L'Alliance et la Horde ont chacune leur chemin vers chaque thème.
+Souvenirs
+En atterrissant après un vol, vous pouvez trouver un souvenir. L'album montre où.
+Aspects
+Pendant que vous jouez
+La fenêtre rétrécit pendant la pêche et se cache en combat. Clic droit sur le bouton de la minicarte pour la petite fenêtre.
+Écran de veille
+#210
+Pour les longues chevauchées et l'attente : remplissez l'écran de poissons et voyez le monde derrière. Utilisez le bouton ou tapez /gillmates screensaver. Échap ou un combat y met fin.
+Essayer
+Amis
+Rendez visite à un ami qui a aussi GillMates : tapez /gillmates visit Nom
+%s prises ont été lues dans votre journal et %d poissons se sont installés.
+%s prises lues. Tapez /gillmates pour voir vos %d poissons.
+Tout a déjà été lu.
+Joyeux Voile d'hiver ! Un sapin pour l'aquarium est en réserve à la boutique.
+Votre prise prend vie
+%d poissons, eau %d%%, %d perles dans le sable\nClic : ouvrir. Clic droit : petite fenêtre.
+/gillmates ouvre et ferme. Vous pouvez ajouter screensaver, guide, small, big, photo, night ou visit Nom.
+Pendant votre absence, %d perles se sont amassées dans le sable.
+Eau %d%%
+Offrir une friandise
+Rentrer
+Retourner
+Mettre en réserve
+Nourrir
+Ou cliquez dans l'eau
+Ramasser %d perles
+Pas de perles
+Ou passez la souris dessus
+Arranger
+Faites glisser les décorations. Cliquez sur l'une d'elles pour la retourner ou la ranger.
+Photo
+Prendre une image sans boutons
+Des poissons sur tout l'écran avec le monde derrière. La souris passe au travers. Fermez avec Échap.
+Cacher le panneau
+Montrer le panneau
+En visite chez %s
+#240
+Grande fenêtre
+Petite fenêtre
+L'image est dans le dossier Screenshots.
+Fermer l'écran de veille
+Comment s'appelle ce poisson ?
+Enregistrer
+Annuler
+Nouvelle espèce dans l'aquarium
+Waouh !
+Il est vivant !
+ · dans l'étang
+%s s'est installé : %s.
+%s s'est installé dans l'étang : %s.
+Nouvel aspect débloqué
+Bienvenue ! Sortez votre canne et votre premier poisson s'installera.
+La vitre est verte. Maintenez le bouton et frottez.
+Un poisson a faim. Cliquez dans l'eau pour le nourrir.
+%d poissons ont faim. Cliquez dans l'eau pour les nourrir.
+Il y a des perles dans le sable. Passez la souris dessus.
+Tout va bien. Cliquez sur un poisson pour le connaître.
+Petit
+Grand
+Très grand
+Géant
+Filtre
+Racloir magnétique
+Salade d'escargot
+Bernard-l'ermite
+Distributeur
+Horloge à eau
+#270
+Chêne
+Bois flotté
+Acajou
+Bois elfe de la nuit
+Blocs de glace
+Or gobelin
+Herbes marines
+Algue rouge
+Arche de pierre
+Corail
+Coffre au trésor
+Ancre
+Statue de murloc
+Lanterne abyssale
+Crâne de dragon
+Épave
+Château englouti
+Sapin du Voile d'hiver
+Panneau
+Cactus
+Chope naine
+Nid de raptor
+Côtes de kodo
+Palmier de la jungle
+Totem ogre
+Stalactites
+Lanterne lunaire
+Champignons des marais
+Lac forestier
+Lagon
+#300
+Eau glacée
+Mangrove
+Abysse volcanique
+Ruines de la jungle
+Côte au clair de lune
+L'oasis
+Sous la glace
+Pont de Comté-du-Lac
+Les douves
+Le barrage
+Marais aux roseaux
+Cimetière des kodos
+Forêt tropicale
+Grotte de cristal
+Le temple englouti
+Naturel
+Cuivre
+Mousse
+Crépuscule
+Koï
+Tigre
+Léopard
+Zèbre
+Gangrené
+Givre
+Arcanes
+Magma
+Azérite
+Fantôme
+Coulé dans l'or
+#330
+Ciel étoilé
+JuNNeZ
+Fouille le sable pour se nourrir.
+Nage librement.
+Se cache le jour et chasse la nuit.
+une épave, un château, un crâne, des côtes ou une arche de pierre
+Va et vient sans repos.
+Marche au fond.
+Reste immobile, puis file d'un trait.
+Se repose le jour et s'éveille la nuit.
+Est curieux et suit votre curseur.
+Flotte parmi les plantes.
+des algues, du corail ou un palmier
+Avance par à-coups.
+Garde une décoration comme si elle était à lui.
+une décoration à garder
+Glisse calmement dans l'eau.
+Reste près des rochers et des grottes.
+Nage en banc avec d'autres petits poissons.
+au moins trois petits poissons dans l'aquarium
+Reste près de la surface et gobe de l'air.
+Le poisson JuNNeZ
+Le murloc de passage
+Le canard en plastique
+Le poisson fantôme
+Le message dans la bouteille
+L'Ancien
+Le tour des noms
+L'escargot d'or
+Vendredi 13
+#360
+Le poisson disco
+Motif
+Joyau
+Maître
+Pêcher %d poissons
+Faire manger %d granulés aux poissons
+Frotter %d taches d'algues
+Rendre visite à %d de vos poissons
+Commun
+Inhabituel
+Rare
+Épique
+Légendaire
+Signale chaque prise avec son poids. Les anciennes prises sont lues.
+Les anciennes prises sont lues.
+Les nouvelles prises comptent. Il ne garde pas les anciennes.
+Les nouvelles prises comptent. C'est un ouvrage de référence.
+Les nouvelles prises comptent.
+Poissons
+Thèmes
+Boutique
+Album
+Journal
+Options
+Curieux
+Timide
+Gourmand
+Paresseux
+Joueur
+Courageux
+Sociable
+Taquin
+Doit tout voir de près.
+Se cache des gestes brusques et des coups sur la vitre.
+Premier arrivé à la nourriture, il en redemande.
+Prend son temps et se repose au fond.
+Nage en rond juste pour le plaisir.
+Nage droit vers les plus gros poissons.
+Aime la compagnie et se fait vite des amis.
+S'approche des autres en douce et leur pince la queue.
+%s et %s sont devenus amis.
+Meilleur ami : %s.
+%s lui manque et vit ailleurs.
+Doucement, vous effrayez les poissons.
+Personnalité
+Chaque poisson a son trait de caractère, visible dans sa façon de nager. Les poissons qui vivent ensemble peuvent devenir amis. Les amis sont plus heureux et restent ensemble. Clic droit dans l'eau pour tapoter la vitre.
+1 perle ramassée.
+Ramasser 1 perle
+Relâcher 1 doublon
+Nécessite un escargot
+Les grandes racines
+Le phare
+La crique des pirates
+Le lac hanté
+Prochains objectifs
+Décorations assorties : %d sur %d. Ensuite, un escargot s'installe.
+Vous avez les poissons. Cliquez sur « Réunir » sous Thèmes.
+Poissons de %s : %d sur %d. Ensuite, le décor est à vous.
+Points d'espèce : %d sur %d. Ensuite, vous obtenez l'aspect %s.
+Météo dans l'aquarium
+Suit la météo du lieu où vous êtes dans le jeu.
+Météo
+La pluie, la neige et les tempêtes de sable du lieu où vous êtes se voient aussi dans l'aquarium. Par mauvais temps, les poissons descendent un peu.
+Relâché, il donne %d points d'espèce et 1 perle.
+#424
+Date non enregistrée
+Espèce inconnue
+Histoire du poisson
+Lieu de prise non enregistré
+Prise
+Croissance : %s
+Apparence d'origine : %s
+Aspects débloqués : %d/3
+Meilleur ami : %s
+A grandi : %s
+Est devenu ami avec : %s
+Est passé à : %s
+Voir la carte
+Vos lieux de prise
+Votre journal ne contient encore aucune prise de cette espèce.
+%s prises · votre journal
+\nPlus gros poisson enregistré : %s
+\nDernière prise datée : %s
+Zone inconnue
+Lieux à essayer
+#444
+Référence Classic. Les lieux et les conditions peuvent différer dans WoW Forever. Votre propre journal est affiché au-dessus.
+Quête de pêche de Nat Pagle
+Concours de pêche de Strangleronce
+Essayez les mêmes eaux que l'espèce de base.
+Accueillez l'escargot : %s
+Débloquer %s
+%s · %s\nPoissons dans cet aquarium : %d/%d
+\nDécorations assorties : %d/%d
+%s/%s points d'espèce · encore %s
+Détacher l'objectif
+Épingler l'objectif
+Retour à l'album
+Aucune espèce de votre journal ou de la référence Classic ne correspond encore.
+Vos prises viennent en premier. Les pistes Classic peuvent différer dans WoW Forever.
+Votre journal
+Piste Classic
+Voir le thème
+Espèces assorties
+Décorations et souvenirs
+Voir l'espèce
+#464
+Objectif de collection épinglé
+Étapes
+%s prises dans votre journal
+ · record %s
+\nDernière prise : %s
+Retirer le poisson visé
+Choisir comme poisson visé
+Stade de croissance
+Apparences et aspects débloqués
+Apparence : %s
+Aspect : %s
+Espèce : %s
+Aménagement partagé : %s
+Choisissez un poisson pour voir sa fiche.
+Exposition de l'hôte
+%s · niveau %d
+Voir le poisson
+Aménagement %d
+Aménagements enregistrés
+Enregistrer l'actuel
+#484
+Masquer noms et amis
+Partager noms et amis
+Enregistre le thème et les décorations avec leur place et leur sens. Regardez un aperçu avant d'utiliser un aménagement.
+%d décorations
+Partagé avec les visiteurs
+Il faut des décorations libres, un thème débloqué ou un aquarium plus grand.
+Fermer l'aperçu
+Voir l'aménagement
+L'aménagement est maintenant utilisé.
+Ne plus partager
+Partager avec les visiteurs
+Effacer ?
+Effacer
+Aperçu
+Votre aménagement actuel ne change que lorsque vous choisissez Utiliser.
+Choisissez un poisson
+Il n'y a pas encore de poisson vivant.
+Cliquez sur un poisson pour voir votre prise et où il vit.
+Total pêché : %s
+Vivants : %s
+#504
+Douce : %d · Mer : %d · Étang : %d
+Record : %s
+Aucun poids enregistré
+Ici : %s poissons · %s%% du journal
+Poisson d'une vue de la semaine enregistrée
+Prise du journal, montrée par un poisson exemple
+Ne plus suivre
+Suivre ce poisson
+Aquarium entier
+Gros plan
+%s pêchés · %s%% du journal · %s ici
+Aucune espèce dans cette vue.
+%s poissons
+Aucun résultat
+%s à %s
+Poissons dans la vue : %s à %s
+Pour les totaux et les records, il faut deux vues de la semaine avec l'historique des prises.
+Une ancienne vue ne contient qu'un échantillon. Les changements par espèce ne peuvent pas être comparés ici.
+Dans la vue : %s à %s
+Nouvelle espèce dans le journal
+#524
++%s pêchés
+Nouveau record : %s
+Aucun changement dans les totaux comparables.
+Choisissez une décoration pour la déplacer.
+Aucune vue enregistrée
+Entrez d'abord un nom.
+Supprimez d'abord une vue ou enregistrez sous le même nom.
+Vue enregistrée.
+Vue choisie.
+Vue supprimée.
+Liste des espèces
+Cliquez dans l'eau pour la placer.
+Plantes taillées.
+Vitre nettoyée.
+Suivre l'heure du jour
+Crépuscule
+Vue de la semaine du %s · %d poissons
+%s prises montrées sur %s · demandé %s · limite %d
+%s poissons vivants · %d espèces · cliquez dans l'eau pour nourrir ou sur un poisson pour ses prises
+Choisissez une vue. La limite concerne les prises du journal.
+#544
+Toutes les prises
+Poissons vivants
+Les places suivent la part de chaque espèce dans vos prises.
+Couleurs naturelles
+Plus ancienne
+Plus récente
+Retour au direct
+Comparer les semaines
+Compare la vue choisie avec la précédente. En direct, les deux plus récentes sont utilisées.
+Effets légers
+Masque des effets comme les bulles et les ombres. Les poissons et le nourrissage continuent.
+Lieu inconnu
+Calendrier des prises
+Prises observées depuis l'ajout du calendrier. Heures locales. Les totaux comptent les poissons pêchés.
+%s pêchés%s
+Mois précédent
+Mois suivant
+Chercher espèce
+Chercher une espèce
+Effacer le filtre
+#564
+Aucune prise observée pour cette vue.
+Le plus en un lieu connu : %s (%s)
+Le plus pendant : %s (%s)
+%s pêchés
+Note personnelle
+Modifier la note
+Note sur le poisson
+Retirer de l'exposition
+Ajouter à l'exposition
+Votre exposition
+Choisissez jusqu'à cinq poissons depuis leur fiche.
+Modifier le texte
+Texte de l'exposition
+Partagée avec les visiteurs
+Partager avec les visiteurs
+Retirer
+Notes
+Chercher une note
+Aucune note trouvée.
+Guide de terrain et passeport de pêche
+#584
+%s prises · %d/%d espèces pour un tampon
+Choisir la zone
+Détacher la zone
+Épingler la zone
+Passeport de pêche
+Première prise datée : %s\nRecord : %s · prises spéciales : %s
+Rien de nouveau
+Décoration reçue
+Prendre la décoration de la zone
+Note sur le lieu de pêche
+Note sur la zone
+À pêcher encore · référence Classic
+Vos prises ici
+Le lieu peut différer dans WoW Forever
+Dernière sortie de pêche
+Sortie de pêche précédente
+%s · %s prises · %d nouveaux records de zone
+Carte des prises
+Trouver dans le Megaquarium
+Pêchez un poisson pour commencer votre premier rapport.
+#604
+Retirer de l'itinéraire
+Ajouter à l'itinéraire
+Itinéraire de pêche
+Ajoutez jusqu'à trois zones depuis le guide de terrain.
+Guide de terrain
+Rouvrir l'étape
+Marquer visitée
+Il vous manque : %s
+Pas d'autre piste dans le guide de terrain.
+Retirer de la comparaison
+Comparer
+Poids non enregistré
+Comparer des poissons
+Voir côte à côte
+Choisissez un autre poisson de la même espèce.
+Choisissez Comparer sur une fiche de poisson.
+Filtrer la collection
+Pêché dans la zone
+Chercher un nom de zone
+Enregistrer le filtre
+#624
+Nom du filtre
+Réinitialiser
+Aucun poisson ne correspond à ces filtres.
+Diagnostic des prises
+Montre les observations récentes. Plusieurs sources pour un même lancer ne comptent que jusqu'à la plus grande quantité observée.
+Fenêtre de butin %d · chat %d · autre addon %d · déjà compté %d
+Signalé directement par un addon
+Ajoutés : %d
+Prises de la sortie : %s
+En attente de votre première prise
+%s débloqué · voir la réserve
+%s · %d/%d espèces dans ces eaux
+Live Pond : %s est débloqué et mis en réserve.
+Retirer des favoris
+Favori
+Voir l'espèce dans l'album
+Les favoris, les poissons nommés, les records, les rares et ceux des aquariums restent.
+Vue calme
+Adoucit la lumière et les éclairs, et montre moins de particules et de fiches de prises communes.
+Les apparences sont gardées pendant que les aquariums montrent les couleurs propres aux espèces.
+#644
+Prochaine étape : %s
+Eaux épinglées : %s
+%s/%s points avant le prochain aspect
+Tous les aspects sont débloqués
+%s : %d libres
+Poisson visé : %s
+Dernier : %s
+rien de récent
+Poisson visé
+Étape visitée
+Immersion
+Rien que l'aquarium. Cliquez sur un poisson pour le saluer ou dans l'eau pour nourrir. Quittez avec Escape.
+Megaquarium
+Aquarium entier
+Carré
+Cadrage de la photo
+Enregistré dans Screenshots
+Poisson suivant
+Recentrer
+Figer
+#664
+Effets
+Prendre la photo
+WoW ne peut pas faire de capture d'écran ici.
+Fermer la fiche
+Effacer la recherche
+Poisson suivi
+Plantes A
+Plantes B
+Arche
+Tailler
+Nettoyer
+Aménager et entretenir
+Part (%)
+Max. poissons
+Appliquer
+Vues enregistrées
+Vue précédente
+Vue suivante
+Charger
+Nom
+#684
+Un nom déjà utilisé remplace la vue enregistrée.
+Vue et semaines
+A une note
+Sorties
+Exposition
+Itinéraire
+Filtres des poissons

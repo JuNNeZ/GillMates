@@ -610,8 +610,7 @@ local function EndImmersive(restore)
     if not previous then return end
     W.immersive = nil
     immersiveMatte:Hide()
-    if win.EnableKeyboard then win:EnableKeyboard(false) end
-    win:SetScript("OnKeyDown", nil)
+    ns.CatchEscape(win)
     win:SetFrameStrata("MEDIUM")
     W.mode = previous.mode
     if restore and previous.shown then
@@ -646,10 +645,7 @@ function W.Immerse(on)
     ns.Tip()
     immersiveMatte:Show()
     win:SetFrameStrata("FULLSCREEN_DIALOG")
-    win:SetScript("OnKeyDown", function(_, key)
-        if key == "ESCAPE" then W.Immerse(false) end
-    end)
-    if win.EnableKeyboard then win:EnableKeyboard(true) end
+    ns.CatchEscape(win, function() W.Immerse(false) end)
     W.Layout()
 end
 

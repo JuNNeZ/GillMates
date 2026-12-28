@@ -36,6 +36,11 @@ local PLACES = {
     { 1427, "Searing Gorge", "Desolace", more = true }, { 1428, "Burning Steppes", "Desolace", more = true },
 }
 ns.PLACES = PLACES
+-- Zones new in Forever. They have a Live Pond of their own and no themed water in the big tanks.
+local NEW_PLACES = {
+    { 2548, "Riverglades" }, { 2521, "Zephras Isle" }, { 2665, "Zephras Isle" }, { 2652, "Shen'dralas" }, { 2482, "Mount Hyjal" },
+}
+ns.NEW_PLACES = NEW_PLACES
 local waters, ids
 local function PlaceName(p)
     local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(p[1])
@@ -48,8 +53,23 @@ function ns.Zone(name)
         for _, p in ipairs(PLACES) do
             for _, n in ipairs({ p[2], PlaceName(p) }) do waters[n], ids[n] = p[3], p[1] end
         end
+        for _, p in ipairs(NEW_PLACES) do
+            for _, n in ipairs({ p[2], PlaceName(p) }) do waters[n], ids[n] = p[2], ids[n] or p[1] end
+        end
     end
     return waters[name] or name, ids[name]
+end
+
+-- A zone's English name in the language of the game.
+local labels
+function ns.ZoneLabel(name)
+    if not labels then
+        labels = {}
+        for _, list in ipairs({ PLACES, NEW_PLACES }) do
+            for _, p in ipairs(list) do labels[p[2]] = PlaceName(p) end
+        end
+    end
+    return labels[name] or name
 end
 
 -- Where the player finds a water, the own faction's zone first. landing: only where a flight can end.

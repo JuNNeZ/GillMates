@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<title>Fiskeakvariet prototype</title>
+<meta name="claude:search" content="A playable pixel art aquarium game with a 16-bit and a full-colour 24-bit look in Danish, a concept for a World of Warcraft fishing addon. Its fish come from a real catch log: each logged catch can become a live fish with a rarity and a skin. The player imports new catches from a file, feeds fish, cleans algae, collects pearls and places decorations. Each species swims in its own way, such as schooling, hiding in a wreck or resting by day, and releasing duplicates earns points that unlock three looks per species. Freshwater and saltwater are separate aquariums that start small and can be expanded in five sizes; a few species live in both. Themed aquariums per fishing zone unlock backgrounds and snails that slowly clean the glass. Equipment in 30 slow steps gradually automates feeding, pearl collecting and cleaning. Includes an album and a drop rate simulator. It has three play situations: a small quiet tank while fishing, a large one with travel souvenirs during flights, and short tasks while waiting. Similar to a virtual pet or old aquarium screensaver game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jersey+10&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#8fd6c8,#0b3034);--ink:light-dark(#0c2a2e,#e4f6f0);--card:light-dark(#f4fffb,#134349);--line:light-dark(#0c2a2e,#04181b);--soft:light-dark(#cdeee6,#0e383d);--mut:light-dark(#3a5c5f,#a4cbc6);--hot:#ff6b4a;--wood:#8a4f2d;--wood2:#5d3019;--wood3:#b06c40;
+--r0:light-dark(#4d6266,#c3d3d2);--r1:light-dark(#147a2e,#5fe07a);--r2:light-dark(#0b5fc0,#6db6ff);--r3:light-dark(#8a2fc4,#d79bff);--r4:light-dark(#b34700,#ffa24d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.px{font-family:"Jersey 10","Courier New",monospace}
+h1,h2,h3{font-weight:400}h1{font-size:clamp(40px,5vw,52px);line-height:1.05;margin:0}h2{font-size:clamp(32px,3.6vw,42px);line-height:1.1;margin:0 0 16px}h3{font-size:26px;line-height:1.2;margin:0 0 6px}p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:auto;padding:20px max(16px,3vw) 28px}
+header{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between;margin-bottom:16px}
+#stats{display:flex;flex-wrap:wrap;gap:0 22px;font-size:23px}#stats b{font-size:30px;font-weight:400}
+.game{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:18px;align-items:start}
+@media(max-width:980px){.game{grid-template-columns:minmax(0,1fr)}}
+.tank{background:var(--wood);border:4px solid var(--line);box-shadow:inset 0 6px 0 var(--wood3),inset 0 -8px 0 var(--wood2);padding:14px 12px 16px}
+.glass{position:relative;border:4px solid var(--line);background:#0a4a5a}
+canvas{display:block;image-rendering:pixelated}
+#tank{width:100%;aspect-ratio:16/9;touch-action:none;cursor:pointer}
+#tank.pan{touch-action:pan-y}
+button{font-size:22px;line-height:1;font-weight:400;min-height:44px;padding:6px 14px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 -4px 0 var(--soft);border-radius:0}
+button:hover:not(:disabled){background:var(--soft)}button:active:not(:disabled){transform:translateY(2px)}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],button[aria-selected=true],button.go{background:var(--hot);color:#2a0a02;box-shadow:inset 0 -4px 0 #d9482a}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.tank :focus-visible{outline-color:#fff}
+.tank{transition:width .7s}#waters{margin:0 0 10px}#waters button{flex:1 1 0;padding-inline:6px}[data-sit=fish] #waters{gap:6px;margin-bottom:6px}[data-sit=fish] #waters button{font-size:18px;min-height:34px;padding:2px 4px}
+@media(min-width:761px){body:not([data-sit=fish]) .tank{width:var(--tw,100%);margin-inline:auto}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bar .sp{flex:1}
+select,input[type=text]{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border:3px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px;border-radius:0;max-width:100%}
+input[type=range]{width:100%;accent-color:var(--hot);height:32px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot)}
+label.ck{display:flex;gap:8px;align-items:center;min-height:44px}
+#hint{color:#fff3e6;margin:10px 0 0;min-height:24px}
+.panel{background:var(--card);border:4px solid var(--line);padding:0 0 14px}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:4px solid var(--line)}.tabs button{flex:1 0 auto;border:0;padding:6px 9px;font-size:20px;box-shadow:none}
+.body{padding:14px;max-height:640px;overflow-y:auto}@media(max-width:980px){.body{max-height:none}}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:2px solid var(--soft)}.row small,.mut{color:var(--mut);font-size:14px}
+.row canvas,.cell canvas{margin:auto;max-width:100%}
+.r0{color:var(--r0)}.r1{color:var(--r1)}.r2{color:var(--r2)}.r3{color:var(--r3)}.r4{color:var(--r4)}
+.m{height:12px;background:var(--soft);border:2px solid var(--line)}.m i{display:block;height:100%;background:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.cell{background:var(--soft);padding:8px 4px;text-align:center;font-size:13px;line-height:1.2}.cell canvas{height:42px;object-fit:contain}
+.pips{display:flex;gap:3px;justify-content:center;margin-top:6px}.pips i{width:12px;height:12px;border:2px solid var(--line)}
+.fields{display:grid;gap:10px;margin-bottom:12px}
+#pond{width:100%;border:3px solid var(--line);margin-bottom:12px}
+#log{list-style:none;margin:12px 0 0;padding:0}#log li{padding:5px 0;border-top:2px solid var(--soft)}
+#pop{position:absolute;inset:0;background:rgba(3,24,30,.9);display:grid;place-content:center;justify-items:center;text-align:center;color:#fff;padding:8px;gap:4px;overflow:auto}#pop[hidden]{display:none}
+#pop canvas{max-width:70%;max-height:26vw}#pop .nm{font-size:clamp(26px,3.6vw,40px);line-height:1.1}#pop p{margin:0}
+.info{position:static;background:var(--card);color:var(--ink);border:4px solid var(--line);padding:12px;margin-top:12px}.info[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:6px 4px;border-bottom:2px solid var(--soft)}td:first-child,th:first-child{text-align:left}
+.how{background:light-dark(#0f4a50,#072226);color:#e9fbf5}.how .wrap{padding-block:40px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 34px;margin-bottom:22px}.pts p{margin:0;max-width:60ch}
+pre{overflow-x:auto;background:#04181b;color:#d5f5ec;padding:16px;font-size:14px;margin:0}
+#sits{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#sits button{flex:1 1 120px}
+#stage{position:relative;border:4px solid var(--line);overflow:hidden;background:#123}#world{width:100%;height:100%;object-fit:cover}
+#hud{background:var(--card);border:4px solid var(--line);border-top:0;padding:12px 14px}#hud .bar{margin-top:0;align-items:center}#msg{margin:8px 0 0;min-height:24px}
+[data-sit=home] #stage,[data-sit=home] #hud{display:none}
+[data-sit=fish] .game,[data-sit=wait] .game{grid-template-columns:minmax(0,1fr)}[data-sit=fish] .panel,[data-sit=wait] .panel{display:none}
+[data-sit=fish] #stage{aspect-ratio:2.2}[data-sit=fish] .tank{position:absolute;right:1.5%;top:3%;width:36%;padding:7px}[data-sit=fish] .tank .bar{margin-top:6px}[data-sit=fish] #tools button{flex:1;padding:4px 6px}
+[data-sit=fly] #stage{padding:16px 11% 156px}[data-sit=wait] #stage{padding:16px 16px 16px 43%;min-height:430px}
+[data-sit=fly] #world,[data-sit=wait] #world{position:absolute;inset:0;object-position:50% 100%}
+[data-sit=fly] .tank,[data-sit=wait] .tank{position:relative}[data-sit=wait] .tank{cursor:move}
+#stage .tank #hint{display:none}.shut{visibility:hidden}.task{font-size:18px;flex:1 1 220px}
+@media(max-width:760px){[data-sit] #stage{padding:0;min-height:0;aspect-ratio:auto}[data-sit] #world{position:static;height:auto;aspect-ratio:2}[data-sit] #stage .tank{position:relative;inset:auto;width:100%;transform:none!important}[data-sit=fish] #stage .tank{width:72%;margin-left:28%}.tank.shut{display:none}}
+details.sp{border-bottom:2px solid var(--line)}details.sp>summary{list-style:none;cursor:pointer}details.sp>summary::-webkit-details-marker{display:none}details.sp>summary .row{border:0}details.sp>.sub{padding-left:12px;border-left:4px solid var(--line);margin-bottom:10px}
+.tm{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;align-items:center;padding:14px 0;border-bottom:2px solid var(--line)}.tm>canvas{width:96px;height:54px;image-rendering:pixelated}.tm>small,.tm>.bar{grid-column:1/-1;margin-top:0}
+.looks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.looks button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;min-width:120px;flex:1}.looks canvas{image-rendering:pixelated}.note{background:color-mix(in srgb,var(--line) 45%,transparent);padding:10px 12px;margin:0 0 12px}
+</style></head><body>
+<div class="wrap">
+<header><h1>Fiskeakvariet</h1><div id="stats" class="px"></div></header>
+<div class="px" style="font-size:22px">Hvad laver du i spillet?</div><div id="sits"></div>
+<div class="game">
+<div id="left">
+<div id="stage"><canvas id="world" width="320" height="180" aria-hidden="true"></canvas></div><div id="hud"><div class="bar" id="act"></div><p id="msg" role="status"></p></div>
+<div class="tank"><div class="bar" id="waters" role="group" aria-label="Vælg akvarie"></div><div class="glass"><canvas id="tank" width="320" height="180" tabindex="0" aria-label="Akvariet. Klik på en fisk for at se den."></canvas>
+<div id="pop" hidden role="dialog" aria-label="Levende fangst"></div></div>
+<div class="bar" id="tools"></div><p id="hint" role="status"></p></div>
+<div id="info" class="info" hidden></div>
+<div class="bar"><label class="ck">Testfart <select id="speed"><option value="1">1× (som i spillet)</option><option value="60">60×</option><option value="600">600×</option></select></label>
+<label>Farver <select id="clr"><option value="">16-bit</option><option value="1">24-bit</option></select></label><button id="night">Skift dag/nat</button><button id="snd" aria-pressed="true">Lyd</button><span class="sp"></span><button id="reset">Start fra nul</button></div>
+</div>
+<div class="panel"><div class="tabs" role="tablist" id="tabs"></div><div class="body" id="body"></div></div>
+</div></div>
+<div class="how"><div class="wrap"><h2>Sådan kan det blive til en addon</h2>
+<div class="pts">
+<div><h3>Selvstændig udvidelse</h3><p>Fishing Log melder hver fangst som TFL_CATCH med fisk, vægt, specimen og frenzy. Akvariet kan lytte med uden at ændre en linje i Fishing Log.</p></div>
+<div><h3>Rigtige navne og udseende</h3><p>Hver fisk hedder det samme som fangsten, blot uden “Raw”. Farver og form er tegnet efter fiskens ikon i spillet, og først skins fra Uncommon og op skifter farve.</p></div>
+<div><h3>Grafik af lag</h3><p>Hver fisk er krop, mønster, finner og omrids. Et skin er nye farver på de samme lag, så hver art kun skal tegnes én gang.</p></div>
+<div><h3>To slags vand</h3><p>Ferskvand og saltvand er hver sit akvarie med egne fisk, pynt, alger og perler. Laks, ål og et par andre kan bo i begge. Spillet oplyser ikke vandtypen, så fordelingen er et skøn.</p></div>
+<div><h3>Starter småt</h3><p>Begge akvarier begynder med plads til 4 fisk. De kan udvides fire gange, hver for sig, til plads til 14. Det kræver både perler og niveau.</p></div>
+<div><h3>Egen XP</h3><p>I Fishing Log er fiskeri den eneste vej til XP. Derfor har akvariet sit eget niveau og rører ikke spillerens rang.</p></div>
+<div><h3>Ingen straf</h3><p>Fisk dør aldrig. En sulten fisk svømmer langsomt og giver færre perler. Tid væk fra spillet tæller højst 12 timer, og op til 48 med udstyr.</p></div>
+<div><h3>Skifter selv størrelse</h3><p>Fishing Log ved allerede, hvornår du fisker, og hvornår du flyver. Akvariet bliver lille og lydløst, mens linen er ude, og lukker sig, når en kamp starter.</p></div>
+<div><h3>Dubletter tæller</h3><p>Hver fangst giver arten et point, og fisk, du sætter fri, giver flere. Pointene låser op for tre udseender i artens egne farver: Aftegning, Juvel og Mester.</p></div>
+<div><h3>Egen opførsel</h3><p>Ål gemmer sig i vraget om dagen, småfisk svømmer i stime, og maller roder i sandet. Nogle arter ønsker sig bestemt pynt og er gladere, når de får det.</p></div>
+<div><h3>Temaer og snegle</h3><p>Hvert farvand har et tema. Tre fisk derfra giver baggrunden, og to slags passende pynt giver en snegl, der langsomt holder glasset rent. Fishing Log gemmer farvandet for hver fangst.</p></div>
+<div><h3>Langsom automatik</h3><p>Seks slags udstyr i fem trin overtager lidt efter lidt fodring, perler og rengøring. De sidste trin kræver tusindvis af rigtige fangster, så fiskeriet driver det hele.</p></div>
+<div><h3>Kun dine egne fangster</h3><p>Første gang henter akvariet alt fra din log, og derefter tæller hver ny fangst. Flyveture giver souvenirs, og ventetid giver perler, men aldrig fisk.</p></div>
+
+</div>
+<pre><code>local TFL = TheFishingLog
+if not TFL or TFL.inert then return end
+
+-- Alt, du allerede har fanget
+TFL:On("TFL_LOGIN", function(self)
+    for itemID, waters in pairs(self.cdb.caughtIn) do
+        for zone, w in pairs(waters) do
+            Aquarium:ImportPast(itemID, zone, w.c, w.b, w.s)
+        end
+    end
+end)
+
+-- Hver ny fangst
+TFL:On("TFL_CATCH", function(_, c)
+    if c.test or c.junk then return end
+    Aquarium:AddCatch(c.itemID, c.zone, c.weight, c.specimen, c.at)
+end)
+TFL:On("TFL_FISHING_CAST", function() Aquarium:SetMode("fishing") end)
+TFL:On("TFL_FISHING_DONE", function() Aquarium:Unmute() end)
+TFL:On("PLAYER_REGEN_DISABLED", function() Aquarium:Close() end)
+TFL:OnTick(function() Aquarium:SetFlying(TFL:OnFlight()) end)</code></pre></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[R()*a.length|0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RN=['Common','Uncommon','Rare','Epic','Legendary'],RC=['#c3d3d2','#5fe07a','#6db6ff','#d79bff','#ffa24d'];
+const ZN={a:'Elwynn Forest',b:'The Barrens',c:'Loch Modan',d:'Wetlands',e:'Desolace',f:'Stranglethorn Vale',g:'Feralas',h:'Winterspring',i:'Darkshore',j:'Swamp of Sorrows'};
+const ALL='abcdefghij';
+/* Arter: id, navn, min, max, farvande, form, ryg, bug, finne, mønsterfarve, mønster, døgn, specimen. Tal og navne fra Fish.lua i Fishing Log, farver og form efter spillets ikoner. */
+const FISH=[
+[6291,'Brilliant Smallfish',.2,1.5,'a','slim','#7fc0cc','#f4f8f4','#e8927a','#4f8fa6','scale'],
+[6303,'Slitherskin Mackerel',.3,1.8,'bi','slim','#1fa898','#f4c4dc','#2f7f80','#0f4f5c','line'],
+[6289,'Longjaw Mud Snapper',.5,3,'bcdi','jaw','#4a6a86','#b4cfe4','#34506a','#2c445c','spots'],
+[6317,'Loch Frenzy',.8,3.5,'c','bass','#d8b82a','#fff3a0','#8a7a1e','#7a5a10','spots'],
+[1467,'Spotted Sunfish',.5,3,ALL,'bass','#3f8f94','#e4f7f2','#d8b84a','#256468','spots'],
+[6299,'Sickly Looking Fish',.1,.8,ALL,'cat','#9a9660','#dcd8a0','#77744a','#5c5a38','plain'],
+[6458,'Oil Covered Fish',.5,3,ALL,'monster','#2230a0','#3aa890','#161e5c','#0e1238','koi'],
+[6360,'Steelscale Crushfish',2,8,ALL,'spiny','#5a9a68','#dff2b0','#e8782a','#3a7048','scale'],
+[6522,'Deviate Fish',.5,2.5,'b','round','#e8c828','#fff08a','#d83a24','#d83a24','bars','',4,7],
+[6358,'Oily Blackmouth',1,6,'bdi','monster','#54407e','#8a76b0','#3a2c5c','#2a2046','scale'],
+[6361,'Rainbow Fin Albacore',1,5,'bdi','tuna','#7a8a5a','#eef0e0','#e83a8a','#e05a9a','line'],
+[12238,'Darkshore Grouper',1,6,'i','bass','#6a78a8','#d8e4f0','#3fae7a','#2f3a5c','koi'],
+[6308,'Bristle Whisker Catfish',1.5,7,'d','cat','#4a7274','#d8b4b0','#3a5658','#2e4648','plain','',12,20],
+[21071,'Sagefish',1,5,'d','frill','#3a7fc4','#d8e4a8','#7ab0d8','#2a5c98','plain'],
+[21153,'Greater Sagefish',2,9,'efgj','frill','#7a4ac0','#d8c8f4','#a88ae0','#553090','plain'],
+[6359,'Firefin Snapper',1.5,6.5,'def','round','#e8a81e','#ffe680','#e8401e','#e8401e','koi'],
+[6362,'Rockscale Cod',2,8,'ef','spiny','#7a9a4a','#f0f0b0','#f08a2a','#50702e','scale'],
+[8365,'Mithril Head Trout',2,9,'efgj','salmon','#4a929c','#f0fbfa','#c8b45a','#2c6670','spots'],
+[16968,"Sar'theris Striker",3,12,'e','jaw','#44627e','#c4dcee','#2c4660','#223850','bars'],
+[16970,'Misty Reed Mahi Mahi',3,12,'j','mahi','#7a4ac0','#e0d4f8','#a88ae0','#553090','line'],
+[4603,'Spotted Yellowtail',3,12,'fg','pike','#3f7f8a','#f4faff','#e8dc3a','#e8dc3a','line'],
+[13422,'Stonescale Eel',2,10,'fg','eel','#7a7430','#b8ae5a','#5a5522','#55501f','scale','',16,25],
+[13757,'Lightning Eel',2,10,'fg','eel','#3a3058','#8a7ab0','#4ad0ff','#6ae4ff','vein','N'],
+[13754,'Glossy Mightfish',3,14,'fg','monster','#2fa04a','#a8e890','#1f6e38','#58cc6a','koi'],
+[13893,'Large Mightfish',8,40,'fg','monster','#2a3cc4','#3fc8a0','#1f2a80','#38c4d0','koi','',55,90],
+[13755,'Winter Squid',2,10,'fg','squid','#b03ab4','#f0a0ec','#7c2488','#d870d8','line','N',18,30],
+[13756,'Summer Bass',3,12,'fg','bass','#d4b026','#fdf2a8','#7c8a2a','#a88a1a','line','D'],
+[13888,'Darkclaw Lobster',1,6,'fg','lobster','#c23a2c','#f08a70','#9a2a22','#7a1e1a','plain','',9,14],
+[13890,'Plated Armorfish',3,14,'fg','spiny','#4f9a6a','#e4f4c0','#f0a030','#2f6e48','scale'],
+[16967,'Feralas Ahi',3,12,'g','monster','#2f48b8','#5ad4b0','#223088','#48d0d8','spots'],
+[16969,'Savage Coast Blue Sailfin',4,15,'f','sail','#5fb0d0','#f0f8f4','#e8927a','#3f86a8','scale'],
+[19803,"Brownell's Blue Striped Racer",5,25,'f','tuna','#3a6ac8','#5a8ae0','#8a3ab8','#f8ecd0','clown'],
+[19805,"Keefer's Angelfish",5,25,'f','angel','#88c8d0','#fbfaf0','#f0a080','#5a9cac','scale'],
+[19806,'Dezian Queenfish',5,25,'f','round','#f07a1e','#ff9a3e','#d85410','#ffffff','clown'],
+[19807,'Speckled Tastyfish',1,4,'f','frill','#8456c4','#e4d8f8','#b498e4','#4c2a84','spots'],
+[19808,'Rockhide Strongfish',5,25,'f','monster','#8a4a3a','#f4e4d8','#d83aa0','#4a2420','koi'],
+[19975,'Zulian Mudskunk',3,12,'f','salmon','#6a3f36','#e8b4a4','#4a2a26','#f07a2a','line'],
+[13758,'Redgill',3,13,'gh','salmon','#b84a42','#ffe0d8','#8a2c2a','#e83a30','gill'],
+[13759,'Nightfin Snapper',3,13,'gh','slim','#3040a8','#e8e4b8','#1e2a6c','#8a9af0','line','N'],
+[13760,'Sunscale Salmon',3,13,'gh','frill','#b8902a','#fff0a0','#e0bc4a','#8a6618','scale','D'],
+[13889,'Whitescale Salmon',4,15,'h','frill','#6aa4dc','#f8faea','#a8ccec','#4a80b8','scale']
+].map(a=>({id:a[0],lk:a[0],n:a[1],min:a[2],max:a[3],z:a[4],sh:a[5],c:a.slice(6,10),pt:a[10],dn:a[11]||'',s0:a[12]||a[3]*1.3,s1:a[13]||a[3]*2}));
+const SP=Object.fromEntries(FISH.map(f=>[f.id,f]));
+/* "Pound"-fisk og Bloated-fisk: navn og vægt fra Fish.lua, udseende efter ikonet, som ofte er en anden arts */
+const SNR=['#7a3040','#f0c8a8','#5a2230','#4a1a26'],SNG=['#6a645c','#d8d0b0','#4c4840','#3c3830'];
+for(const[b,n,l]of[[6289,'Mud Snapper',{6292:10,6294:12,6295:15}],[6308,'Catfish',{6309:17,6310:19,6311:22,6363:26,6364:32}],[13758,'Yellowtail',{13876:40,13877:47,13878:53,13879:59,13880:68}],[13758,'Redgill',{13885:34,13886:37,13882:42,13883:45,13884:49,13887:52}],[8365,'Salmon',{13901:15,13902:18,13903:22,13904:25,13905:29,13906:32}],[13888,'Lobster',{13907:7,13908:9,13909:12,13910:15,13911:19,13912:21,13913:22}],[13893,'Mightfish',{13914:70,13915:85,13916:92}]])
+ for(const i in l)SP[i]={...SP[b],id:+i,n:`${l[i]} Pound ${n}`,min:l[i],max:l[i]+.99,tr:1,...(b===6289?{c:SNR}:{})};
+for(const[i,b,n]of[[6643,6291,'Brilliant Smallfish'],[6645,6289,'Mud Snapper'],[6647,6308,'Bristle Whisker Catfish'],[8366,8365,'Mithril Head Trout'],[13881,13758,'Redgill'],[13891,13889,'Whitescale Salmon']])SP[i]={...SP[b],id:i,n:'Bloated '+n,fat:1.5,...(i===6645?{c:SNG}:{})};
+/* Vandtype: F ferskvand, S saltvand, B kan bo i begge. Skoen ud fra navn, rigtige slaegtninge og fangststeder. */
+const WN={F:'Ferskvand',S:'Saltvand'},WB={F:'ferskvand',S:'saltvand'},WT={F:'ferskvandsakvariet',S:'saltvandsakvariet'};
+{const F=[6291,6289,6317,1467,6308,21071,21153,8365,6522,13758,13759,19975],B=[13760,13889,13422,13757,6299,6360,6458];for(const i in SP){const n=SP[i].n,k=SP[i].lk;SP[i].wt=/Pound Yellowtail/.test(n)?'S':/Pound Salmon/.test(n)||B.includes(k)?'B':F.includes(k)?'F':'S'}}
+/* Dine fangster: [art, farvand, antal, rekord i lb, specimen i lb] */
+const LOG=[[4603,"Stranglethorn Vale",71,11.93,0],[6289,"Dun Morogh",13,2.47,0],[6289,"Redridge Mountains",10,2.99,0],[6291,"Dun Morogh",12,2.54,2.54],[6294,"Dun Morogh",1,12.38,0],[6303,"Darkshore",2,0.73,0],[6303,"The Barrens",6,1.41,0],[6308,"Redridge Mountains",18,6.65,0],[6308,"Stranglethorn Vale",19,6.82,0],[6358,"Darkshore",2,1.25,0],[6358,"Stranglethorn Vale",64,5.91,0],[6358,"The Barrens",3,5.14,0],[6359,"Stranglethorn Vale",59,8.92,8.92],[6361,"Darkshore",5,4.55,0],[6361,"The Barrens",4,4.53,0],[6362,"Stranglethorn Vale",143,13.5,13.5],[8365,"Stranglethorn Vale",26,8.08,0],[12238,"Darkshore",7,11.15,11.15],[13422,"Stranglethorn Vale",41,9.51,0]];
+/* Skins: r, navn, farver, mønster, effekt */
+const SK={
+nat:{r:0,n:'Naturlig'},
+kob:{r:1,n:'Kobber',c:['#b5622e','#f6c79a','#8a3f1d','#8a3f1d']},mos:{r:1,n:'Mos',c:['#4f8a3c','#dcefa6','#2f6030','#2f6030']},
+kor:{r:1,n:'Koral',c:['#ee6f7c','#ffe0d4','#c8465e','#c8465e']},sky:{r:1,n:'Tusmørke',c:['#6a5ac8','#d8d0ff','#43369a','#43369a']},
+koi:{r:2,n:'Koi',c:['#fbf6ee','#ffffff','#ffd9c4','#ee5a24'],p:'koi'},tig:{r:2,n:'Tiger',c:['#f58a1f','#ffe0a4','#c85a10','#2c1c18'],p:'bars'},
+leo:{r:2,n:'Leopard',c:['#eccb62','#fff6cc','#b98a2c','#6a3a14'],p:'spots'},zeb:{r:2,n:'Zebra',c:['#f3f5f8','#ffffff','#30364a','#30364a'],p:'bars'},
+fel:{r:3,n:'Fel',c:['#1f3b22','#3d6b2a','#7cf03a','#9dff4a'],p:'vein',g:'#9dff4a'},fro:{r:3,n:'Frost',c:['#3f8fd0','#d8f6ff','#a6ecff','#ffffff'],p:'vein',g:'#d8f6ff'},
+ark:{r:3,n:'Arkan',c:['#4b2390','#a868f0','#f07aff','#ffb4ff'],p:'vein',g:'#f29aff'},mag:{r:3,n:'Magma',c:['#3a1a1c','#7a2a1c','#ff6a1e','#ffb02e'],p:'vein',g:'#ff8a2e'},
+aze:{r:4,n:'Azerit',c:['#1c5f9a','#8ff0ff','#ffd35a','#ffe88a'],p:'vein',g:'#7ff0ff',a:'cyc',c2:['#d8982a','#fff0a0','#5fe0ff','#c4fbff']},
+spo:{r:4,n:'Spøgelse',c:['#9fe8dc','#f0fffb','#cffff4','#ffffff'],p:'plain',g:'#cffff4',a:'ghost'},
+gul:{r:4,n:'Guldstøbt',c:['#e0a21c','#fff2a0','#f7cf3e','#fffbe0'],p:'scale',g:'#fff2a0',a:'shine'},
+stj:{r:4,n:'Stjernehimmel',c:['#1a1f52','#3f3a8c','#5a4fc0','#ffffff'],p:'star',g:'#ffffff',a:'star'}};
+const byR=r=>Object.keys(SK).filter(k=>SK[k].r===r);
+
+/* ---------- pixelgrafik ---------- */
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const W0=[255,255,255],B0=[8,12,40];
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const lp=(p,u)=>{for(let i=1;i<p.length;i++)if(u<=p[i][0]){const a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0])}return p[p.length-1][1]};
+const cache=new Map();
+const S0=()=>S,ss=(a,b,x)=>{const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+/* Udseende pr. art: kroppen foelger den rigtige fisketype, ansigtet foelger spillets ikon.
+h hoejde/laengde, t/b profil oeverst/nederst, d/a finner [fra,til,hoejde,type], tt haletype, tl halelaengde, ts halebredde, e oeje [u,v,stoerrelse,farve],
+m mund [type,laengde,v], ck kindfarve, g gaelle [u,farve], p brystfinne [u,v,laengde], fl smaafinner, ad fedtfinne, wh skaegtraade, pt moenster, wd tykkelse */
+const P_={slank:[[0,.12],[.12,.55],[.4,1],[.75,.6],[1,.22]],spids:[[0,.06],[.15,.55],[.4,1],[.75,.5],[1,.12]],tung:[[0,.42],[.12,.82],[.36,1],[.7,.66],[1,.26]],pande:[[0,.34],[.07,.82],[.25,1],[.6,.74],[1,.24]],rund:[[0,.12],[.14,.62],[.42,1],[.75,.72],[1,.2]],kaebe:[[0,.62],[.1,.92],[.32,1],[.65,.66],[1,.22]]};
+const K_={
+sage:{h:.36,t:P_.slank,b:P_.slank,d:[[.13,.86,.24,'pig']],a:[[.56,.82,.12,'bloed']],tt:'gaffel',tl:.28,ts:1.15,e:[.13,-.25,.042,'#f4f0d0'],m:['lille',.09,.15],g:[.25],p:[.3,.3,.3]},
+magt:{h:.6,t:P_.pande,b:P_.kaebe,d:[[.2,.8,.15,'tak']],a:[[.55,.8,.13,'bloed']],tt:'vifte',tl:.24,ts:.8,e:[.19,-.32,.085,'#c02848'],m:['underbid',.24,.3],g:[.38],p:[.42,.3,.16],wd:.22},
+gab:{h:.5,t:P_.tung,b:P_.tung,d:[[.26,.55,.16,'tak'],[.56,.8,.13,'bloed']],a:[[.58,.78,.12,'bloed']],tt:'rund',tl:.22,ts:.85,e:[.23,-.42,.055,'#e8e0d0'],m:['gab',.2,.12],g:[.36],p:[.4,.3,.2]},
+klovn:{h:.5,t:P_.rund,b:P_.rund,d:[[.24,.56,.13,'bloed'],[.58,.82,.15,'rund']],a:[[.58,.8,.14,'rund']],tt:'rund',tl:.22,ts:.85,e:[.13,-.25,.038,'#f0e8d0'],m:['lille',.07,.15],p:[.36,.3,.2],pt:'klovn',wd:.2},
+kam:{h:.46,t:P_.slank,b:P_.slank,d:[[.06,.5,.17,'tak'],[.53,.82,.13,'tak']],a:[[.56,.8,.11,'bloed']],tt:'vifte',tl:.24,ts:.95,e:[.15,-.32,.05,'#f4f4e0'],m:['op',.1,-.02],g:[.29],p:[.34,.3,.2],pt:'skael'},
+frosk:{h:.42,t:[[0,.3],[.08,.75],[.2,.95],[.4,.95],[.75,.55],[1,.24]],b:[[0,.62],[.1,1],[.3,1],[.7,.6],[1,.24]],d:[[.34,.56,.14,'tak'],[.6,.82,.12,'bloed']],a:[[.6,.8,.1,'bloed']],tt:'rund',tl:.24,ts:.95,e:[.14,-.85,.06,'#e8e8b0'],m:['froe',.27,0],p:[.36,.35,.2],ck:'#c8d8ee'}};
+const KR={
+6291:{h:.33,t:P_.slank,b:P_.slank,d:[[.36,.66,.2,'straale']],a:[[.6,.78,.1,'bloed']],tt:'gaffel',tl:.3,ts:1.2,e:[.13,-.2,.075,'#f0f4f4'],m:['lille',.06,.1],p:[.3,.35,.24],pt:'skael'},
+6303:{h:.27,t:P_.spids,b:P_.spids,d:[[.3,.42,.13,'trekant'],[.6,.7,.08,'trekant']],a:[[.62,.72,.08,'trekant']],fl:1,tt:'segl',tl:.28,ts:1.7,e:[.13,-.2,.065,'#f0e048'],m:['lille',.1,.2],ck:'#48f0d0',g:[.28],p:[.32,.2,.14],pt:'makrel'},
+6289:{...K_.frosk,pt:'spots'},
+16968:{...K_.frosk,h:.34,d:[[.32,.5,.17,'trekant'],[.62,.8,.1,'bloed']],tt:'gaffel',tl:.28,ts:1.15,m:['froe',.2,.05],pt:'bars'},
+6317:{h:.54,t:P_.rund,b:P_.kaebe,d:[[.3,.55,.15,'tak'],[.56,.8,.13,'bloed']],a:[[.55,.82,.13,'bloed']],tt:'gaffel',tl:.24,ts:.8,e:[.18,-.35,.075,'#fffbe0'],m:['underbid',.18,.18],g:[.33],p:[.37,.3,.18],pt:'spots'},
+13756:{h:.38,t:[[0,.42],[.12,.7],[.38,1],[.72,.64],[1,.24]],b:P_.tung,d:[[.28,.5,.16,'tak'],[.55,.76,.13,'bloed']],a:[[.6,.78,.12,'bloed']],tt:'gaffel',tl:.25,ts:1.1,e:[.16,-.38,.045,'#fffbe0'],m:['gab',.12,.05],g:[.29],p:[.34,.3,.17],pt:'striber'},
+1467:{h:.62,t:P_.rund,b:P_.rund,d:[[.28,.56,.14,'tak'],[.57,.84,.16,'rund']],a:[[.56,.84,.15,'rund']],tt:'vifte',tl:.22,ts:.6,e:[.16,-.22,.075,'#eef4f0'],m:['lille',.07,.05],ck:'#e4f4f4',g:[.31],p:[.36,.25,.2],pt:'spots',wd:.2},
+8365:{h:.29,t:P_.slank,b:P_.slank,d:[[.4,.58,.13,'bloed']],a:[[.66,.78,.1,'bloed']],ad:1,tt:'vifte',tl:.22,ts:1.25,e:[.12,-.25,.045,'#eef4f4'],m:['lille',.11,.2],ck:'#e4f2f6',g:[.24],p:[.28,.4,.13],pt:'prikker'},
+6308:{h:.31,t:[[0,.42],[.1,.75],[.28,1],[.6,.68],[1,.24]],b:[[0,.5],[.1,.9],[.3,1],[.65,.62],[1,.22]],d:[[.3,.42,.2,'trekant']],a:[[.5,.88,.12,'bloed']],ad:1,tt:'gaffel',tl:.24,ts:1.15,e:[.12,-.35,.04,'#c89a80'],m:['lille',.1,.25],wh:3,g:[.25],p:[.28,.5,.16],pt:'plain'},
+6299:{h:.26,t:[[0,.4],[.12,.8],[.28,1],[.5,.55],[1,.18]],b:[[0,.45],[.12,.9],[.3,.9],[.5,.45],[1,.16]],d:[[.3,.44,.14,'tak']],a:[[.5,.8,.08,'tak']],tt:'gaffel',tl:.22,ts:1.1,e:[.13,-.25,.09,'#e8e8c0'],m:['op',.1,.1],wh:2,pt:'plain'},
+6458:{...K_.magt,h:.56,pt:'olie'},
+13893:{...K_.magt,pt:'plet'},
+13754:{...K_.magt,h:.54,d:[[.16,.82,.17,'tak']],e:[.19,-.32,.085,'#30508c'],pt:'plet'},
+6358:{...K_.magt,h:.5,t:P_.tung,e:[.2,-.4,.085,'#b4b83c'],m:['underbid',.27,.2],d:[[.42,.8,.14,'tak']],lok:1,pt:'plain'},
+16967:{h:.36,t:P_.pande,b:P_.kaebe,d:[[.32,.44,.15,'trekant'],[.56,.63,.25,'segl']],a:[[.58,.65,.25,'segl']],fl:1,tt:'segl',tl:.24,ts:1.55,e:[.15,-.3,.07,'#c02848'],m:['underbid',.15,.25],g:[.3],p:[.34,.1,.24],pt:'plet'},
+6361:{h:.35,t:[[0,.5],[.12,.78],[.38,1],[.75,.5],[1,.12]],b:[[0,.55],[.12,.8],[.38,1],[.75,.5],[1,.12]],d:[[.32,.44,.15,'trekant'],[.6,.68,.13,'trekant']],a:[[.62,.7,.13,'trekant']],fl:1,tt:'segl',tl:.25,ts:1.55,e:[.16,-.35,.05,'#e8e0d0'],m:['gab',.13,.05],g:[.28,'#f0489a'],p:[.31,.1,.4],pt:'line'},
+12238:{...K_.gab,g:[.36,'#3fd08a'],pt:'plet'},
+19808:{...K_.gab,h:.56,m:['gab',.24,.12],e:[.26,-.42,.055,'#e8e0d0'],g:[.38,'#e83aa8'],pt:'sten',wd:.26},
+6362:{...K_.kam,h:.38,d:[[.07,.34,.16,'tak'],[.38,.58,.13,'tak'],[.62,.8,.11,'bloed']],a:[[.5,.62,.1,'bloed'],[.66,.8,.09,'bloed']],hs:1},
+6360:{...K_.kam,h:.6,d:[[.05,.84,.17,'tak']],m:['op',.13,-.02],wd:.24},
+13890:{...K_.kam,h:.48,d:[[.08,.8,.1,'tak']],pt:'plader',wd:.24},
+6522:{h:.6,t:P_.pande,b:P_.kaebe,d:[[.04,.84,.2,'tak']],a:[[.55,.82,.14,'tak']],tt:'vifte',tl:.24,ts:.7,e:[.2,-.22,.12,'#2a48e0'],m:['underbid',.2,.35],p:[.42,.3,.2],pt:'bars',wd:.22},
+6359:{h:.48,t:P_.pande,b:P_.kaebe,d:[[.08,.84,.2,'tak']],a:[[.56,.82,.14,'bloed']],tt:'gaffel',tl:.27,ts:1,e:[.18,-.28,.09,'#2a48e0'],m:['underbid',.17,.32],g:[.36],p:[.4,.3,.22],pt:'flamme',wd:.22},
+21071:{...K_.sage,pt:'plain'},21153:{...K_.sage,h:.4,d:[[.1,.88,.28,'pig']],p:[.3,.3,.36],pt:'plain'},
+19807:{...K_.sage,h:.44,pt:'prikker'},
+13760:{...K_.sage,h:.31,d:[[.3,.6,.18,'pig']],ad:1,tt:'vifte',tl:.23,ts:1.2,m:['krog',.13,.1],p:[.28,.4,.17],pt:'skael'},
+13889:{...K_.sage,h:.3,d:[[.34,.62,.17,'pig']],ad:1,tt:'vifte',tl:.23,ts:1.2,m:['krog',.13,.1],p:[.28,.4,.17],pt:'prikker'},
+16970:{h:.36,t:[[0,.55],[.05,1],[.25,1],[.6,.6],[1,.16]],b:[[0,.3],[.1,.72],[.3,.9],[.65,.52],[1,.14]],d:[[.04,.92,.16,'bloed']],a:[[.48,.9,.08,'bloed']],tt:'segl',tl:.28,ts:1.35,e:[.12,.02,.045,'#f4f0d0'],m:['lille',.1,.35],g:[.24],p:[.28,.25,.2],pt:'prikker'},
+4603:{h:.19,wd:.16,t:[[0,.12],[.2,.42],[.32,.85],[.45,1],[.8,.7],[1,.3]],b:[[0,.22],[.2,.5],[.32,.85],[.45,1],[.8,.7],[1,.3]],d:[[.42,.52,.1,'trekant'],[.7,.82,.1,'trekant']],a:[[.7,.82,.09,'trekant']],tt:'gaffel',tl:.22,ts:2,e:[.25,-.35,.04,'#d8f048'],m:['gedde',.22,.15],g:[.34],p:[.37,.4,.09],pt:'line'},
+13422:{h:.13,t:[[0,.55],[.05,1],[.14,1.3],[.26,1],[.65,.72],[1,.15]],b:[[0,.65],[.06,1.05],[.2,1.3],[.36,.9],[.65,.68],[1,.15]],d:[[.14,1,.05,'bloed']],a:[[.45,1,.035,'bloed']],wv:3.4,tt:'rund',tl:.03,ts:.7,e:[.1,-.45,.026,'#ff7050'],m:['muraene',.075,.1],pt:'marmor',wd:.13},
+13757:{h:.13,t:[[0,.55],[.05,1],[.14,1.3],[.26,1],[.65,.72],[1,.15]],b:[[0,.65],[.06,1.05],[.2,1.3],[.36,.9],[.65,.68],[1,.15]],d:[[.14,1,.06,'gnist']],a:[[.45,1,.04,'gnist']],wv:3.4,tt:'rund',tl:.03,ts:.7,e:[.1,-.45,.026,'#ff8a78'],m:['muraene',.075,.1],pt:'vein',wd:.13},
+13755:{h:.34,t:[[0,.05],[.25,.6],[.6,1],[.85,.85],[1,.7]],b:[[0,.05],[.25,.6],[.6,1],[.85,.85],[1,.7]],d:[[.0,.34,.2,'pil']],a:[[.0,.34,.2,'pil']],sq:1,tl:.6,e:[.88,.05,.07,'#f8f4ff'],pt:'line'},
+13888:{h:.3,t:[[0,.4],[.2,1],[.42,1],[.5,.82],[.9,.6],[1,.55]],b:[[0,.4],[.2,1],[.42,1],[.5,.82],[.9,.6],[1,.55]],lo:1,tt:'vifte',tl:.2,ts:1.5,e:[.1,-.5,.05,'#201018'],pt:'led',wd:.3},
+19806:{...K_.klovn},
+19803:{...K_.klovn,h:.36,d:[[.3,.44,.17,'trekant'],[.6,.8,.1,'bloed']],a:[[.6,.78,.12,'trekant']],tt:'segl',tl:.28,ts:1.3},
+19805:{h:.8,t:[[0,.08],[.16,.42],[.46,1],[.78,.66],[1,.17]],b:[[0,.08],[.16,.42],[.46,1],[.78,.66],[1,.17]],d:[[.4,.92,.42,'slaeb']],a:[[.4,.92,.42,'slaeb']],tt:'vifte',tl:.22,ts:.45,e:[.15,-.12,.06,'#f0f4f4'],m:['lille',.05,.02],p:[.32,.2,.24],pt:'engel',wd:.14},
+16969:{h:.25,t:[[0,.05],[.2,.14],[.3,.8],[.5,1],[.8,.55],[1,.16]],b:[[0,.02],[.2,.08],[.3,.75],[.5,1],[.8,.55],[1,.16]],d:[[.28,.84,.36,'sejl']],a:[[.66,.78,.12,'trekant']],tt:'segl',tl:.26,ts:2.1,e:[.27,-.3,.04,'#f0f4f4'],m:['lille',.05,.4],g:[.36],p:[.38,.35,.2],pt:'skael'},
+19975:{h:.31,t:[[0,.35],[.1,.88],[.25,1],[.65,.75],[1,.32]],b:[[0,.3],[.12,.7],[.35,.9],[.65,.7],[1,.3]],d:[[.27,.46,.18,'tak'],[.52,.86,.12,'bloed']],a:[[.56,.84,.09,'bloed']],tt:'rund',tl:.22,ts:1.15,e:[.12,-.72,.045,'#ffb060'],m:['lille',.12,.25],p:[.3,.35,.2],pt:'skunk'},
+13758:{h:.4,t:P_.slank,b:P_.slank,d:[[.27,.82,.14,'tak']],a:[[.58,.78,.12,'bloed']],tt:'gaffel',tl:.25,ts:1,e:[.15,-.3,.045,'#f8d8c8'],m:['lille',.1,.15],ck:'#ffe8e4',g:[.31,'#ff3426'],p:[.36,.3,.18],pt:'plain'},
+13759:{h:.37,t:P_.spids,b:P_.tung,d:[[.3,.84,.16,'tak']],a:[[.58,.8,.12,'bloed']],tt:'gaffel',tl:.3,ts:1.2,e:[.16,-.3,.045,'#c8d0ff'],m:['lille',.1,.25],ck:'#5a72f0',g:[.32],p:[.36,.3,.26],pt:'plain'}};
+/* Laengde efter vaegt: en fisk med samme form vejer 8 gange mere, naar den er dobbelt saa lang. */
+const FL=s=>{const S=KR[s.lk],w=(s.min+s.max)/2;return Math.cbrt(w/(.0141*S.h*(S.wd||Math.min(.2,S.h*.5))))},NAT_A={scale:.55,skael:.42,engel:.42,marmor:.6,plader:.6,prikker:.75,striber:.6,led:.6};
+// Kun de tre grundarter i forsoget. Trofaeer og oppustede varianter bruger stadig KR.
+const pilotAnatomy={
+ 6308:{d:[[.27,.46,.20,'trekant']],a:[[.46,.57,.10,'rund'],[.56,.86,.12,'bloed']],
+   t:[[0,.16],[.045,.44],[.13,.77],[.28,1],[.55,.76],[.8,.47],[1,.24]],
+   b:[[0,.20],[.045,.48],[.15,.85],[.31,1],[.61,.71],[.83,.40],[1,.22]],
+   e:[.135,-.43,.047,'#c89a80'],m:['lille',.13,.23],g:[.27],p:[.29,.43,.20]},
+ 13758:{d:[[.30,.57,.14,'trekant']],a:[[.43,.53,.10,'rund'],[.63,.8,.12,'bloed']],ad:1,
+   t:[[0,.12],[.045,.37],[.14,.65],[.38,1],[.59,.78],[.83,.40],[1,.22]],
+   b:[[0,.12],[.06,.40],[.18,.74],[.39,1],[.63,.73],[.84,.38],[1,.22]],
+   e:[.15,-.38,.047,'#f8d8c8'],m:['lille',.11,.17],g:[.31,'#ff3426'],p:[.34,.34,.19]},
+ 6362:{d:[[.21,.41,.13,'trekant'],[.46,.65,.105,'rund'],[.69,.86,.09,'rund']],
+   a:[[.15,.25,.10,'trekant'],[.43,.62,.10,'bloed'],[.68,.86,.09,'bloed']],
+   t:[[0,.21],[.045,.49],[.14,.78],[.31,1],[.55,.81],[.80,.46],[1,.22]],
+   b:[[0,.15],[.06,.47],[.16,.83],[.33,1],[.57,.79],[.81,.42],[1,.22]],
+   e:[.16,-.37,.05,'#f4f4e0'],m:['lille',.13,.12],g:[.31],p:[.34,.34,.22],tt:'torsk'}};
+
+// Artskendemærker fra ikonerne og de nærmeste naturtyper. Bevar grundmål og paletter.
+const anatomyDetails={
+ 6291:{d:[[.38,.64,.20,'straale']]},
+ 6303:{d:[[.28,.43,.13,'trekant'],[.56,.69,.08,'trekant']]},
+ 6289:{d:[[.28,.55,.14,'tak'],[.59,.81,.12,'rund']]},
+ 6317:{d:[[.26,.55,.15,'tak'],[.57,.79,.13,'rund']]},
+ 13756:{d:[[.25,.49,.16,'tak'],[.51,.83,.13,'rund']]},
+ 1467:{d:[[.24,.57,.15,'tak'],[.56,.84,.16,'rund']]},
+ 8365:{d:[[.36,.55,.13,'rund']]},
+ 6299:{d:[[.28,.46,.14,'trekant']],ad:1},
+ 6458:{d:[[.19,.54,.15,'tak'],[.55,.80,.13,'rund']]},
+ 13893:{d:[[.19,.58,.15,'tak'],[.59,.80,.13,'bloed']]},
+ 13754:{d:[[.16,.52,.17,'tak'],[.52,.82,.14,'rund']]},
+ 6358:{d:[[.34,.62,.17,'tak'],[.63,.82,.13,'rund']]},
+ 16967:{d:[[.27,.45,.16,'trekant'],[.56,.67,.23,'segl']]},
+ 6361:{d:[[.28,.46,.15,'trekant'],[.56,.69,.14,'segl']],p:[.32,.21,.33]},
+ 12238:{tt:'rund',d:[[.23,.57,.16,'tak'],[.56,.85,.13,'rund']]},
+ 19808:{tt:'vifte',d:[[.22,.55,.16,'tak'],[.56,.83,.13,'rund']]},
+ 6360:{d:[[.06,.50,.17,'tak'],[.50,.84,.15,'rund']]},
+ 13890:{d:[[.10,.51,.10,'tak'],[.54,.81,.09,'rund']]},
+ 6522:{d:[[.08,.54,.20,'tak'],[.54,.84,.17,'rund']]},
+ 6359:{d:[[.12,.51,.17,'tak'],[.51,.82,.14,'rund']]},
+ 21071:{d:[[.22,.69,.24,'straale']]},
+ 21153:{d:[[.16,.85,.28,'pig']]},
+ 19807:{d:[[.19,.75,.24,'tak']]},
+ 13760:{d:[[.35,.59,.18,'trekant']]},
+ 13889:{d:[[.35,.59,.17,'rund']]},
+ 16970:{d:[[.04,.92,.16,'lang']]},
+ 4603:{d:[[.64,.77,.10,'trekant'],[.79,.88,.08,'trekant']],a:[[.73,.86,.09,'trekant']]},
+ 19806:{d:[[.23,.56,.14,'bloed'],[.55,.81,.15,'rund']]},
+ 19803:{d:[[.26,.44,.17,'trekant'],[.56,.75,.10,'bloed']]},
+ 19975:{d:[[.25,.48,.18,'tak'],[.52,.86,.12,'rund']]},
+ 13759:{d:[[.26,.51,.16,'tak'],[.52,.83,.12,'rund']]},
+ 16968:{d:[[.29,.49,.17,'trekant'],[.56,.81,.10,'rund']]}
+};
+// Position af gællelåget på arter der hidtil kun havde mundanimation.
+const operculum={6289:.35,6291:.25,6299:.27,6522:.34,16968:.36,19803:.31,19805:.32,19806:.35,19975:.32};
+function roundedProfile(points,u){
+ const i=points.findIndex(([x])=>u<=x);
+ if(i<=0)return points[i===0?0:points.length-1][1];
+ const [x0,y0]=points[i-1],[x1,y1]=points[i],span=x1-x0,t=(u-x0)/span;
+ const slope=([a,b],[c,d])=>(d-b)/(c-a);
+ const middle=(a,b)=>a*b>0?2*a*b/(a+b):0;
+ const m=slope(points[i-1],points[i]);
+ const a=i>1?middle(slope(points[i-2],points[i-1]),m):m;
+ const b=i<points.length-1?middle(m,slope(points[i],points[i+1])):m;
+ return y0+(y1-y0)*t*t*(3-2*t)+span*t*(1-t)*(a*(1-t)-b*t);
+}
+// Faa valgte farvetrin oven paa de omfarvelige kropsmasker.
+const FISH_SHADOW=[25,29,48],FISH_LIGHT=[225,240,246],FISH_BOUNCE=[132,202,220];
+function fishVolume(u,v){
+ const shoulder=v-.09*Math.sin(u*Math.PI);
+ const belly=v>.70?.76:v>.39?.91:v>.17?.61:v>-.06?.23:0;
+ const shade=v<-.78?.26:v<-.57?.13:v>.86?.24:v>.70?.12:u>.88?.11:0;
+ const light=u>.13&&u<.91&&shoulder>-.61&&shoulder<-.19?(shoulder<-.41?.20:.10):0;
+ const bounce=v>.83&&v<.98&&u>.20&&u<.87?.15:0;
+ return [belly,shade,light,bounce];
+}
+function finLight(reach,fan,edge){
+ if(reach<.19)return .60;
+ if(edge&&reach>.54)return 1;
+ return reach>.29&&Math.abs(fan-Math.round(fan))<.22?.99:reach>.59?.82:.71;
+}
+function sprite(id,sk,st,f,reference=false){
+ const s=SP[id],k=SK[sk]||(LKN[sk[1]-1]?look(id,sk):SK.nat),sf=f%4,key=[id,sk,st,k.a?f%8:sf,reference].join();let o=cache.get(key);if(o)return o;
+ const base=KR[s.lk],fine=!reference,pilot=pilotAnatomy[s.lk],anatomy=pilot||anatomyDetails[s.lk],S=fine?{...base,g:base.g||(operculum[s.lk]?[operculum[s.lk]]:undefined),...anatomy}:base,len=Math.max(14,Math.round(2.5*FL(s)*[.66,.83,1,1.2][st])),hh=Math.max(2,S.h*len/2*(s.fat||1)),D_=S.d||[],A_=S.a||[],mx=l=>Math.ceil(Math.max(0,...l.map(q=>q[2]))*len);
+ const T=Math.max(2,Math.round(S.tl*len*(S.sq?1:[1,.8,.55,.8][sf]))),pad=S.lo?Math.round(len*.45)+4:S.wh?Math.round(len*.14)+3:S.lok?6:3;
+ const w=pad+len+Math.ceil(S.tl*len)+3+(D_[0]&&D_[0][3]==='slaeb'?Math.ceil(len*.1):0),cy=Math.ceil(hh*(S.wv?1.2:1)+mx(base.d||[])+3+(S.wv||0)+(S.lo?5:0)),h=cy+Math.ceil(hh*(S.wv?1.2:1)+Math.max(mx(base.a||[]),S.wh?len*.08:0,S.p?1:0)+3+(S.wv||0)+(S.lo?4:0));
+ const g=new Uint8Array(w*h),V=new Float32Array(w*h),U=new Float32Array(w*h),M=new Float32Array(w*h),put=(x,y,c,v=0,u=0)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<w&&y<h){const i=y*w+x;g[i]=c;V[i]=v;U[i]=u}},fin=(x,y,m)=>{put(x,y,2,m<.95?1:0);x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<w&&y<h)M[y*w+x]=m};
+ const wave=u=>S.wv?Math.sin(u*6.5+sf*Math.PI/2)*S.wv*ss(.05,.7,u):(sf-1.5)*.35*Math.max(0,u-.6)*2;
+ const profile=fine?roundedProfile:lp;
+ const top=u=>Math.max(.6,profile(S.t,u)*hh),bot=u=>Math.max(.6,profile(S.b||S.t,u)*hh);
+ if(fine&&!S.sq&&!S.lo&&!S.wv&&!D_.some(fin=>fin[3]==='sejl'||fin[3]==='slaeb')){
+  for(const [fins,edge,side] of [[D_,top,-1],[A_,bot,1]])for(const [from,to,height,type] of fins){
+   const start=from*(len-1),span=(to-from)*(len-1),depth=height*len*(len<34?.85:1);
+   const skew=type==='trekant'?.42:.24,peak=type==='trekant'?.56:.78;
+   for(let x=Math.floor(start);x<=Math.ceil(start+span+depth*skew);x++){
+    const u=x/(len-1),base=edge(u);
+    for(let j=0;j<=depth;j++){
+     const t=(x-start-j*skew)/span;
+     if(t<=0||t>=1)continue;
+     const arc=Math.sin(Math.PI*t**peak);
+     const teeth=!pilot&&(type==='tak'||type==='pig')&&len>=39?.86+.14*Math.cos(t*span*2.15):1;
+     const crest=depth*(type==='lang'?Math.min(1,t*18)*Math.sqrt(1-t):arc**.74)*teeth;
+     if(j>crest)continue;
+     const fan=(x-start-span*.19)/(j+depth*.45)*1.13;
+     fin(pad+x,cy+wave(u)+side*(base+j-.75),finLight(j/depth,fan,crest-j<1.2));
+    }
+   }
+  }
+ }else for(const[F,e,sg]of[[D_,top,-1],[A_,bot,1]])for(const[u0,u1,fh,ty]of F){const n=Math.max(2,Math.round((u1-u0)*len)),H=fh*len;for(let i=0;i<=n;i++){const t=i/n,x=u0*len+i,u=x/(len-1);let q=1,sl=.35,ry=i%2;
+   if(ty==='bloed')q=Math.min(1,t*3.5+.2)*(1-.65*t);else if(ty==='rund')q=Math.sqrt(Math.max(0,1-(2*t-1)**2))*.9+.1;else if(ty==='tak'){q=(i%3===0?1:.55)*(Math.min(1,t*4+.45))*(1-.55*t);sl=.5;ry=i%3?1:0}
+   else if(ty==='pig'){q=(i%3===0?1:.3)*Math.min(1,t*5+.5)*(1-.6*t);sl=.75;ry=i%3?1:0}else if(ty==='straale'){q=Math.sin(Math.PI*Math.min(1,t*.75+.2))}else if(ty==='trekant'){q=1-t*.85;sl=.55;ry=0}
+   else if(ty==='segl'){q=(1-t)**.6;sl=.7;ry=0}else if(ty==='sejl'){q=t<.18?.35+t*3.6:1-(t-.18)*.85;sl=.12;ry=i%3?0:1}else if(ty==='slaeb'){q=t**1.3;sl=.42;ry=i%3?0:1}else if(ty==='gnist'){q=(i+sf*2)%7<2?1.5:(i+sf*2)%7<4?.5:-1}else if(ty==='pil'){q=t<.75?t*1.3:(1-t)*3.6;sl=0;ry=0}
+   for(let j=0;j<=H*q;j++)for(const e2 of ty==='slaeb'||ty==='segl'||ty==='trekant'?[.6,0]:[0])fin(pad+x+j*sl+e2,cy+wave(u)+sg*(e(Math.min(1,u))+j-.5),fine&&ty!=='gnist'?finLight(j/Math.max(1,H*q),(i-n*.2)/(j+H*.55+1)*1.5,H*q-j<1):ty==='sejl'&&(i%7===3)&&j%5===3?.55:ry?.84:1.0)}}
+ if(S.fl)for(let u=.72;u<.96;u+=Math.max(.05,2.6/len))for(const sg of[-1,1])fin(pad+u*len,cy+sg*((sg<0?top(u):bot(u))+1),.95);
+ if(S.ad&&fine){
+  for(let x=Math.round(len*.78);x<=Math.round(len*.85);x++){
+   const u=x/(len-1),height=Math.max(1,Math.round(len*.045*Math.sin(Math.PI*(u-.77)/.11)));
+   for(let j=0;j<=height;j++)fin(pad+x,cy+wave(u)-top(u)-j,j===height?.96:.77);
+  }
+ }else if(S.ad)for(let i=0;i<3;i++)fin(pad+len*.8+i,cy+wave(.8)-top(.8)-(i?1:0),1);
+ if(S.lok){for(let i=0;i<5;i++)fin(pad+len*.18-i*1.1,cy-top(.18)-1-Math.sin(i*.7)*3,.7)}
+ if(S.sq){for(let a=0;a<6;a++){const L=a===1||a===4?T:T*.62;for(let i=0;i<L;i++){const y=cy+(a-2.5)*hh*.3*(1+i/T*.5)+Math.sin(i*.45+sf*Math.PI/2+a)*1.2*(i/T+.3);fin(pad+len+i,y,a%2?1:.78);if(L===T&&i>T-4)fin(pad+len+i,y+1,1)}}}
+ else if(fine&&!S.wv&&!S.lo)for(let i=0;i<T;i++){
+  const t=i/Math.max(1,T-1),R=S.ts*hh,kind=S.tt;
+  const fork=kind==='gaffel'||kind==='segl';
+  let width=R*(fork?.24+.78*t**.94:.28+.69*t**.73-.11*ss(.83,1,t));
+  let cut=fork?.89*ss(.23,1,t):.19*ss(.68,1,t);
+  if(!pilot&&kind==='segl'){width=R*(.15+.93*t**.72);cut=.96*ss(.12,1,t)}
+  if(!pilot&&kind==='rund'){width=R*(.31+.64*Math.sin(t*2.25));cut=0}
+  if(!pilot&&kind==='vifte'){width=R*(.38+.62*t);cut=.14*ss(.62,1,t)}
+  const notch=width*cut;
+  for(let y=-Math.round(width);y<=Math.round(width);y++){
+   if(Math.abs(y)<Math.round(notch))continue;
+   const rim=width-Math.abs(y)<.8&&y<0;
+   // Den smalle fase er en forkortet projektion. De to mellemfaser bøjer hver sin vej.
+   const bend=(sf===1?1:sf===3?-1:0)*Math.min(1.8,len*.034)*t*t;
+   fin(pad+len-1+i,cy+wave(1)+y+bend,finLight(t,y/(3+width*.51)*2.1,rim));
+  }
+ }
+ else for(let i=0;i<T;i++){const t=i/Math.max(1,T-1),R=S.ts*hh;let sp,cut=0;if(S.tt==='gaffel'){sp=R*(.3+.8*t);cut=(t-.4)*1.15}else if(S.tt==='segl'){sp=R*(.12+.95*t**.8);cut=(t-.12)*1.08}else if(S.tt==='rund')sp=R*Math.min(1,.5+t*.9)*Math.sqrt(Math.max(.05,1-(Math.max(0,t-.45)/.62)**2));else{sp=R*(.38+.62*t);cut=(t-.8)*.7}
+  for(let y=-Math.round(sp);y<=Math.round(sp);y++)if(Math.abs(y)>=cut*sp)fin(pad+len-1+i,cy+wave(1)+y,(Math.round(y)+60)%2?.91:1)}
+ for(let x=0;x<len;x++){const u=x/(len-1),y0=wave(u),a=top(u),b=bot(u);for(let y=-Math.round(a);y<=Math.round(b);y++)put(pad+x,cy+y0+y,1,y<0?y/a:y/b,u)}
+ if(S.lo){const n=len*.4;for(let q=0;q<4;q++)for(let i=0;i<4;i++)fin(pad+len*(.2+q*.09)-(i>1?1:0)+(q+sf)%2*(i>2),cy+hh+i-.5,.8);
+  for(const[dy,z]of[[-1,1],[1,1.15]]){const X0=pad-n*.55,Y0=cy+dy*hh*.95;for(let i=0;i<n*.5;i++)for(let j=0;j<2;j++)fin(pad+len*.12-i,cy+dy*(hh*.45+i/n*hh)+j,.85);const a=n*.42*z,b=n*.2*z;for(let x=-a;x<=a;x++)for(let y=-b;y<=b;y++)if((x/a)**2+(y/b)**2<1&&!(x<-a*.15&&Math.abs(y-.2)<.6+(-x/a)*.9))fin(X0+x,Y0+y,y<0?1.05:.85)}
+  for(const dy of[-1,1])for(let i=0;i<len*.75;i++){const X=pad+len*.06+i*.72;if(dy<0)fin(X,cy-hh-1-Math.sin(i/(len*.75)*2.4)*4,.9)}}
+ if(S.wh&&fine){
+  const reach=Math.max(4,len*.17);
+  const barbels=[[.049,-.34,.80],[.047,.62,.56],[.092,.86,.49]];
+  for(const [u,drop,length] of barbels.slice(0,S.wh)){
+   const root=pad+len*u,base=cy+(drop<0?hh*.18:bot(u)*.72),end=reach*length;
+   for(let i=0;i<=Math.ceil(end*2);i++){
+    const t=i/Math.ceil(end*2),y=base+end*(t*drop+t*t*.15);
+    const x=root-end*t;
+    if(pilot||g[Math.round(y)*w+Math.round(x)]!==1)fin(x,y,t<.25?.68:.88);
+   }
+  }
+ }else if(S.wh){const L=Math.max(4,len*.17);for(let q=0;q<S.wh;q++)for(let i=0;i<L*(q?0.75:1);i++)fin(pad+(q===2?len*.05:1)-i*(q===0?.75:q===1?.35:.1)+(q===2?i*.3:0),cy+(q===0?-1+Math.sin(i*.5+sf)*.8:bot(.04)*(q===1?.7:1)+i*(q===1?.7:.9)),.75)}
+ if(S.hs)for(let i=0;i<3;i++)fin(pad+len*.07+i*.3,cy+bot(.07)+i,.9);
+ const pt=k.p||S.pt||s.pt,hs=(a,b)=>{const q=Math.sin(a*127.1+b*311.7+s.id)*43758.5;return q-Math.floor(q)},hu=S.g?S.g[0]+.02:.2;
+ const pat=(x,y,v,u)=>{const m=len*.16,X=x-pad,Y=y-cy+90;switch(pt){
+  case'bars':return u>.18&&((x+Math.round(Math.abs(v)*1.6))%Math.max(4,Math.round(m)))<Math.max(1,m*.42)&&v<.6;
+  case'spots':return u>.15&&v<.45&&hs(x>>1,y>>1)>.72;
+  case'prikker':return u>.12&&v<.25&&hs(x,y)>.86;
+  case'koi':return v<.5&&Math.sin(x*.55+s.id)+Math.sin(y*.9+x*.25)>.45;
+  case'plet':return u>.1&&v<.45&&Math.sin(X*.5+s.id)+Math.sin(Y*.8+X*.3)>.5;
+  case'sten':return u>.12&&v<.4&&(Math.sin(X*.9)+Math.sin(Y*1.2+X*.4)>.55||hs(x,y)>.9);
+  case'olie':return Math.sin(X*.45+Y*.9)+Math.sin(X*.2-Y*.5)>.75;
+  case'marmor':return Math.sin(X*.8+Math.sin(Y*1.1)*1.5)*Math.sin(Y*.9+X*.2)>.35;
+  case'line':return Math.abs(v+.05)<.16&&u>hu;
+  case'striber':return u>hu&&v<.45&&Y%3===0;
+  case'makrel':return u>hu-.05&&v<-.12&&((X+Math.round(Math.sin(Y*1.1)*1.2)+90)%4)<2;
+  case'skunk':return(v<-.35&&v>-.8&&u>.08)||(u>.2&&v>=-.35&&v<.3&&hs(x>>1,y)>.84);
+  case'flamme':return u>.25&&v<-.15+.55*Math.abs(Math.sin(X*.42))-.25;
+  case'skael':case'engel':{const R=Math.floor(Y/2),q=(X+(R%2)*2+80)%4;return u>hu&&v<.5&&(Y%2?q===0:q===1||q===3)}
+  case'plader':return u>hu-.02&&(X%5===0||Math.abs(v)<.09);
+  case'led':return u>.42?X%4===0:(u>.38||Math.abs(v+.05)<.07&&u>.12);
+  case'scale':{
+   if(!fine||!pilot)return u>.2&&v<.55&&(x+y*2)%4===0;
+   const row=y-cy,arc=Math.round(3*Math.abs(v)**2);
+   return u>.25&&v<.53&&v>-.72&&(X+arc+((row+64)%2)*2)%5===0;
+  }
+  case'vein':return u>.12&&Math.abs(Math.sin(x*.7+Math.sin(y*1.3)*1.6))<.27;
+  case'klovn':case'clown':{const a=.25+.05*(1-v*v),b=.54+.06*Math.abs(v)*Math.sign(-v)*.6,q=[u-a,u-b,u-.9].map((d,i)=>Math.abs(d)-(i===1?.055+.03*Math.abs(v):.045));return Math.min(...q)<0}
+  case'star':return hs(x,y)>.86}return false};
+ const cyc=k.a==='cyc'?(1-Math.cos((f%8)/8*6.283))/2:0,C=(k.c||s.c).map((c,i)=>k.c2?mix(hx(c),hx(k.c2[i]),cyc):hx(c)),pa=NAT_A[pt]||.88;
+ const c=cv(w,h),x2=c.getContext('2d'),im=x2.createImageData(w,h),D=im.data;
+ const set=(X,y,q,al=255)=>{const i=(y*w+(w-1-X))*4;D[i]=q[0];D[i+1]=q[1];D[i+2]=q[2];D[i+3]=al},DT=[];
+ // detaljer: farves oven paa kroppen. tag 'f' foelger finnefarven, resten er faste farver
+ const dt=(X,y,q,a=1,tag='')=>{X=Math.round(X);y=Math.round(y);if(X<0||y<0||X>=w||y>=h)return;const i=(y*w+(w-1-X))*4;D[i+3]?set(X,y,mix([D[i],D[i+1],D[i+2]],q,a),D[i+3]):set(X,y,q,Math.round(255*a));DT.push([X,y,q,a,tag])},inB=(X,y)=>{X=Math.round(X);y=Math.round(y);return X>=0&&y>=0&&X<w&&y<h&&g[y*w+X]===1};
+ const al=k.a==='ghost'?150:255,out=mix(C[0],B0,.72),HQ=S0().hq;
+ for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=y*w+X,q=g[i];if(!q){if((X&&g[i-1])||(X<w-1&&g[i+1])||(y&&g[i-w])||(y<h-1&&g[i+w]))set(X,y,HQ?mix(C[0],B0,.62):out,HQ?Math.min(al,215):al);continue}
+  let col;const v=V[i],u=U[i],dz=(X+y)%2,m=M[i];
+  if(HQ){if(q===2){set(X,y,C[2].map(q=>Math.min(255,q*m)),Math.min(al,235));continue}
+   col=fine?mix(C[0],C[1],fishVolume(u,v)[0]):mix(mix(C[0],B0,.3),C[0],ss(-1,-.55,v));
+   if(!fine){col=mix(col,C[1],ss(-.05,.6,v));col=mix(col,mix(C[1],C[0],.6),ss(.62,1,v)*.8)}
+   if(pat(X,y,v,u))col=mix(col,pt==='star'&&hs(X,y+f%8)<.5?mix(C[0],W0,.4):mix(C[3],W0,.18*ss(.2,-.6,v)),pa);
+   if(fine){
+    const [,shadow,light,bounce]=fishVolume(u,v);
+    col=mix(mix(mix(col,FISH_SHADOW,shadow),FISH_LIGHT,light),FISH_BOUNCE,bounce);
+   }else{
+    col=mix(col,W0,.42*Math.exp(-(((v+.5)/.17)**2))*Math.sin(Math.min(1,u*1.15)*3.1)**.8);col=mix(col,B0,.2*ss(.7,1,u)+.1*ss(.12,0,u));col=mix(col,[120,210,230],.22*ss(.7,1,v));
+   }
+   if(k.a==='shine'){const d=Math.abs((X+y*.6)%26-(f%8)*3.4);if(d<3)col=mix(col,[255,255,240],1-d/3)}set(X,y,col,al);continue}
+  if(q===2)col=m<.95?mix(C[2],B0,.2):C[2];
+  else{col=v<-.72?mix(C[0],B0,.16):v<-.35?mix(C[0],W0,v<-.5||dz?.26:.12):v<.15?C[0]:v<.35?(dz?C[0]:C[1]):v<.8?C[1]:mix(C[1],C[0],.55);
+   if(pat(X,y,v,u))col=pt==='star'&&hs(X,y+f%8)<.5?mix(C[0],W0,.4):pa<.7?mix(col,C[3],.6):v<-.35?mix(C[3],W0,.15):C[3];
+   if(k.a==='shine'&&Math.abs((X+y*.6)%26-(f%8)*3.4)<1.6)col=[255,255,240]}
+  set(X,y,col,al)}
+ const dark=mix(C[0],B0,.78),nat=!k.c;
+ // kind og gaelle
+ const gx=v=>fine?S.g[0]-.032+.084*(1-v*v)+v*.034:S.g[0]-.03+.085*(1-v*v);
+ for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=y*w+X;if(g[i]!==1)continue;const v=V[i],u=U[i];
+  if(S.g){const d=(u-gx(v))*len;if(S.ck&&nat&&d<0&&v>-.35)dt(X,y,hx(S.ck),.62*ss(-.35,.05,v),'n');if(Math.abs(v)<.72){if(Math.abs(d)<=.5)dt(X,y,dark,.42);else if(S.g[1]&&nat&&d>.5&&d<=.5+len*.055*(1-Math.abs(v)))dt(X,y,hx(S.g[1]),.85,'n')}}
+  else if(S.ck&&nat&&u<.3&&v>.3)dt(X,y,hx(S.ck),.6*ss(.3,.22,u),'n');
+  if(fine&&S.g){
+   const d=(u-gx(v))*len;
+   if(d<-.55&&d>=-1.6&&v>-.49&&v<.49)dt(X,y,FISH_LIGHT,v<.18?.28:.15);
+   if(d<-1.6&&d>-len*.17&&v>-.01&&v<.36)dt(X,y,FISH_LIGHT,.09);
+   if(s.lk===13758&&len>=42&&u>.40&&u<.79&&v>-.36&&v<.31&&
+      (X+2*((y+64)%3)+Math.round(4*v*v))%6===0)dt(X,y,FISH_SHADOW,.11);
+   if(s.lk===6362&&len>=36&&u>.37&&u<.87&&
+      Math.abs(y-cy-(u<.53?-1:0))<.5)dt(X,y,FISH_LIGHT,.13);
+  }
+  if((pt==='klovn'||pt==='clown')&&!pat(X,y,v,u)&&((X&&g[i-1]===1&&pat(X-1,y,V[i-1],U[i-1]))||(g[i+1]===1&&pat(X+1,y,V[i+1],U[i+1]))))dt(X,y,[16,14,24],.85)}
+ const fineMouth=1;
+ // mund
+ if(S.m){const[ty,ml,mv]=S.m,n=Math.max(2,Math.round(ml*len)),my=cy+mv*hh,W1=[250,250,236],hul=mix([92,20,44],B0,.25),dm=(x,y,q,a)=>{if(inB(x,y))dt(x,y,q,a)};
+  if(ty==='lille')for(let i=0;i<n;i++){
+   if(!fine){dm(pad+i,my+i*.25,dark,.85);continue}
+   const x=pad+i,y=Math.round(my+i*i/n*.22),breathe=fineMouth===2&&i<Math.ceil(n*.54);
+   dm(x,y,dark,i===n-1?.60:.88);
+   if(breathe)dm(x,y+1,hul,.82);
+   if(len>=36&&i>0&&i<n-1)dm(x,y+(breathe?2:1),FISH_LIGHT,.28);
+  }
+  else if(ty==='op')for(let i=0;i<n;i++)dm(pad+i,my+i*.55,dark,.9);
+  else if(ty==='krog'){for(let i=0;i<n;i++)dm(pad+i,my+i*.2,dark,.85);dt(pad-1,my+1,C[0],1);dm(pad,my+2,W1,.9)}
+  else if(ty==='gab'||ty==='muraene'){for(let i=0;i<n;i++){const u=i/len,G=Math.min(top(u),bot(u))*(ty==='gab'?.78:.8),o=Math.round(G*(1-i/n)**.65);for(let y=-o;y<=o;y++)dm(pad+i,my+y,hul,1);if(o>=1&&i%2===0){dm(pad+i,my-o,W1,1);dm(pad+i,my+o,W1,1);if(o>3&&i<3){dm(pad+i,my-o+1,W1,1);dm(pad+i,my+o-1,W1,1)}}}}
+  else if(ty==='underbid'){for(let i=0;i<n;i++){const y=my-Math.sin(i/n*2.6)*hh*.1+i*.12;dm(pad+i,y,dark,1);if(i%2===0&&i<n-1){dm(pad+i,y+(hh>7?0:0),W1,1);if(hh>6)dm(pad+i,y-1,W1,1)}}}
+  else if(ty==='froe'){for(let i=0;i<n;i++){const y=my+i*i/n*.35;dm(pad+i,y,dark,1);if(i%3===1)dm(pad+i,y+1,W1,.9)}}
+  else if(ty==='gedde')for(let i=0;i<n;i++){dm(pad+i,my,i%2?W1:dark,1);if(i%2&&i>1)dm(pad+i,my-1,W1,.75)}}
+ if(fine&&len>=35&&!S.sq&&!S.lo&&!S.wv){
+  const X=pad+Math.round(len*.066),y=Math.round(cy-hh*.17);
+  if(inB(X,y))dt(X,y,dark,.53);
+ }
+ // oeje
+ {const[eu,ev,er,ec]=S.e,Z=Math.max(2,Math.round(2*er*len)),ex=pad+Math.round(eu*len)-(Z>>1),ey=Math.round(cy+wave(eu)+ev*(ev<0?top(eu):bot(eu)))-(Z>>1),ir=k.g&&k.r>2?hx(k.g):hx(ec),pz=Z<4?1:Math.max(2,Math.round(Z*.5)),q=(Z-1)/2,P0=Z<4?(Z===3?1:0):Math.floor((Z-pz)/2);
+  if(Z>3&&!fine)for(let y=-1;y<=Z;y++)for(let x=-1;x<=Z;x++){const d=Math.hypot(x-q,y-q);if(d>Z/2&&d<=Z/2+.95&&inB(ex+x,ey+y))dt(ex+x,ey+y,dark,.6)}
+  if(fine){
+   for(let y=0;y<Z;y++)for(let x=0;x<Z;x++){
+    const d=Math.hypot(x-q,y-q);
+    if((Z<4||d<=Z/2+.1)&&(S.lo||S.sq||inB(ex+x,ey+y)))
+     dt(ex+x,ey+y,d>q*.8?mix(ir,B0,.42):ir,1);
+   }
+  }else for(let y=0;y<Z;y++)for(let x=0;x<Z;x++){const d=Math.hypot(x-q,y-q);if(Z<4||d<=Z/2+.1)dt(ex+x,ey+y,Z>5&&d>Z/2-.9?mix(ir,B0,.35):ir,Z===3&&d>1.2?.45:1)}
+  for(let y=0;y<pz;y++)for(let x=0;x<pz;x++)if(pz<4||Math.hypot(x-(pz-1)/2,y-(pz-1)/2)<=pz/2)dt(ex+P0+x,ey+P0+y,[14,16,28],1);
+  if(fine&&Z>=3){
+   const X=ex+P0,y=ey+Math.max(0,P0-1);
+   if(inB(X,y))dt(X,y,FISH_LIGHT,1);
+  }else if(Z>3)dt(ex+P0,ey+P0,W0,1)}
+ // brystfinne
+ if(S.p){
+  const [pu,pv,pl]=S.p,L=Math.max(3,pl*len),B=Math.max(1.5,L*.34);
+  const x0=pad+pu*len,y0=cy+pv*hh,tilt=(sf>1?.22:.45);
+  for(let i=0;i<L;i++){
+   const t=i/L,bb=fine?B*Math.sin(Math.PI*(t*.87+.10))**.81:B*Math.min(1,t*3+.35)*(1-t*.75);
+   for(let j=0;j<=bb;j++){
+    const X=x0+i,Y=y0+i*tilt+j;
+    if(fine&&!inB(X,Y))continue;
+    const m=fine?finLight(t,j/(i+2)*7.4,j===0):((i+j)%2?.86:1.04);
+    dt(X,Y,C[2].map(q=>Math.min(255,q*m)),.95,'f');
+   }
+  }
+ }
+ x2.putImageData(im,0,0);cache.set(key,c);return c}
+
+/* Dekorationer: rektangler, derefter fælles lys, skygge og omrids */
+const DEC={
+tang:{n:'Søgræs',p:4,l:1,live:'#3fae5a'},rod:{n:'Rødt tang',p:6,l:1,live:'#d0486a'},
+sten:{n:'Stenbue',p:10,l:1,w:46,h:30,d:r=>{
+  r(4,14,9,16,'#63707b');r(2,22,12,8,'#72828c');r(3,10,13,13,'#81919a');
+  r(7,6,12,8,'#92a2a4');r(13,2,11,8,'#a4b2ae');r(23,1,11,8,'#8d9fa3');
+  r(33,4,8,10,'#88999f');r(35,12,8,13,'#6c7d8c');r(33,24,11,6,'#627480');
+  r(6,12,4,2,'#627e67');r(11,7,5,1,'#789477');r(27,3,6,2,'#759480');
+  r(4,24,5,1,'#546771');r(35,19,4,1,'#4e6375')
+ }},
+koral:{n:'Koral',p:14,l:1,w:28,h:26,d:r=>{
+  const shade='#b65560',warm='#e37871',tip='#ffad90';
+  r(12,17,5,9,shade);r(11,10,4,12,warm);r(10,4,4,9,warm);r(9,2,3,5,tip);
+  r(7,16,6,4,warm);r(4,13,5,5,warm);r(3,10,3,5,warm);r(2,9,3,2,tip);
+  r(15,13,6,5,warm);r(19,8,4,8,warm);r(21,5,4,6,warm);r(23,2,3,5,tip);
+  r(13,20,2,4,'#db716a');r(7,15,2,1,tip);r(20,10,2,2,tip)
+ }},
+kiste:{n:'Skattekiste',p:25,l:2,w:28,h:20,bub:1,d:r=>{r(2,8,24,12,'#9a5a2c');r(2,2,24,6,'#7c4320');r(4,7,20,3,'#e6bb65');r(6,2,2,18,'#c49b58');r(8,14,12,1,'#624039');r(20,2,2,18,'#c9a23a');r(12,10,4,4,'#ffe88a')}},
+anker:{n:'Anker',p:18,l:2,w:22,h:28,d:r=>{r(9,1,4,4,'#8ea0ac');r(10,5,3,20,'#6d808c');r(5,7,13,3,'#6d808c');r(2,17,3,6,'#6d808c');r(17,17,3,6,'#6d808c');r(4,22,14,4,'#6d808c')}},
+murloc:{n:'Murlocstatue',p:45,l:3,w:26,h:36,d:r=>{r(3,30,20,6,'#8a8f9a');r(7,12,13,16,'#5a9a86');r(5,5,17,10,'#68ac96');r(10,0,3,6,'#4a8474');r(15,1,3,5,'#4a8474');r(4,5,5,5,'#ffe66a');r(18,5,5,5,'#ffe66a');r(6,7,2,2,'#20242c');r(20,7,2,2,'#20242c');r(7,12,13,2,'#2c4c44');r(2,15,5,3,'#5a9a86');r(20,15,5,3,'#5a9a86');r(8,27,4,4,'#4a8474');r(15,27,4,4,'#4a8474')}},
+lygte:{n:'Dybhavslygte',p:30,l:3,w:14,h:34,glow:1,d:r=>{r(6,12,3,22,'#5a4632');r(2,2,10,11,'#4a3a2a');r(4,4,6,7,'#ffe07a');r(5,0,4,2,'#4a3a2a');r(3,31,9,3,'#6a5238')}},
+kranie:{n:'Dragekranie',p:55,l:4,w:40,h:24,d:r=>{r(8,6,26,12,'#e8dfc4');r(28,10,11,8,'#dcd2b4');r(14,9,6,5,'#3a3040');r(33,12,3,2,'#3a3040');r(1,2,10,4,'#c9bd9a');r(5,5,8,4,'#c9bd9a');r(12,18,24,4,'#d4c9a8');for(let i=0;i<5;i++)r(16+i*4,17,2,3,'#ffffff')}},
+vrag:{n:'Skibsvrag',p:90,l:5,w:76,h:48,d:r=>{r(6,28,62,5,'#9b6949');r(9,33,56,4,'#76503b');r(13,37,48,3,'#624332');r(17,40,40,2,'#513a30');r(10,31,53,1,'#be8a58');r(13,36,47,1,'#4f3b34');r(2,22,14,10,'#8a5632');r(56,24,16,12,'#8a5632');r(12,40,50,6,'#643a20');r(30,2,4,28,'#93613a');r(18,8,28,3,'#93613a');r(20,11,11,11,'#d8d0b8');r(35,11,8,7,'#cbc2a8');for(let i=0;i<4;i++)r(16+i*12,32,5,5,'#20242c');r(40,38,8,4,'#4f9a5a')}},
+slot:{n:'Undersøisk slot',p:120,l:6,w:58,h:56,d:r=>{r(10,26,38,30,'#b8a6d8');r(2,16,14,40,'#a896cc');r(42,16,14,40,'#a896cc');r(22,8,14,22,'#c4b4e2');r(1,12,16,5,'#8674b4');r(41,12,16,5,'#8674b4');r(21,4,16,5,'#8674b4');r(5,4,6,8,'#e0607a');r(46,4,6,8,'#e0607a');r(27,0,4,4,'#e0607a');r(24,40,10,16,'#3a3060');r(6,24,5,7,'#3a3060');r(47,24,5,7,'#3a3060');r(27,16,4,7,'#ffe07a')}},
+jul:{n:'Juletræ',p:24,l:1,w:28,h:38,twk:1,d:r=>{r(12,32,4,6,'#7a4a2a');r(2,25,24,7,'#2f8a4a');r(5,18,18,8,'#36985a');r(8,11,12,8,'#2f8a4a');r(11,5,6,7,'#36985a');r(12,1,4,4,'#ffe25a')}}};
+Object.assign(DEC,{
+s_a:{sv:'a',n:'Vejskilt',w:24,h:32,d:r=>{r(10,8,4,24,'#8a5a30');r(2,5,18,7,'#b98248');r(5,15,17,7,'#a8733c');r(4,8,10,1,'#5a3a1c');r(9,18,10,1,'#5a3a1c');r(6,28,12,4,'#5f9a4a')}},
+s_b:{sv:'b',n:'Kaktus',w:26,h:34,d:r=>{r(9,3,8,28,'#4f9a4a');r(2,12,4,10,'#4f9a4a');r(2,19,8,4,'#4f9a4a');r(20,8,4,10,'#4f9a4a');r(16,15,8,4,'#4f9a4a');r(11,0,4,3,'#f08ab0');r(4,30,18,4,'#c98a4a')}},
+s_c:{sv:'c',n:'Dværgekrus',w:26,h:26,d:r=>{r(3,6,16,20,'#9a6234');r(18,10,6,3,'#8a929c');r(21,10,3,11,'#8a929c');r(18,18,6,3,'#8a929c');r(3,10,16,2,'#8a929c');r(3,21,16,2,'#8a929c');r(2,2,18,5,'#fff6dc');r(4,6,3,4,'#fff6dc')}},
+s_d:{sv:'d',n:'Raptorrede',w:34,h:22,d:r=>{r(2,14,30,8,'#8a6a3a');r(6,5,7,11,'#e8dcc0');r(14,3,7,13,'#d8e4c8');r(22,6,6,10,'#e8dcc0');r(8,8,2,2,'#a86a4a');r(16,7,2,3,'#6a9a5a');r(24,10,2,2,'#a86a4a');r(0,17,34,3,'#a88448')}},
+s_e:{sv:'e',n:'Kodoribben',w:48,h:28,d:r=>{r(2,3,44,4,'#e4d8bc');for(let i=0;i<5;i++){r(5+i*9,6,3,16+(i%2)*4,'#d8caa8');r(7+i*9,20+(i%2)*4,4,3,'#c8b890')}r(42,1,6,8,'#e4d8bc')}},
+s_f:{sv:'f',n:'Jungelpalme',w:38,h:46,d:r=>{r(18,14,4,32,'#9a6a3a');r(17,22,6,2,'#7a4e28');r(17,30,6,2,'#7a4e28');r(17,38,6,2,'#7a4e28');r(8,8,24,5,'#3f9a4a');r(2,11,9,4,'#4fae5a');r(28,11,9,4,'#4fae5a');r(1,14,4,6,'#3f9a4a');r(33,14,4,6,'#3f9a4a');r(12,3,6,6,'#4fae5a');r(22,3,6,6,'#4fae5a');r(16,13,3,4,'#7a4a24');r(21,13,3,4,'#7a4a24')}},
+s_g:{sv:'g',n:'Ogretotem',w:22,h:40,d:r=>{r(4,2,14,38,'#8a5a3a');r(2,4,18,9,'#b0603a');r(5,7,3,3,'#ffe26a');r(14,7,3,3,'#ffe26a');r(2,17,18,9,'#6a8a4a');r(5,20,3,3,'#fff');r(14,20,3,3,'#fff');r(8,24,6,2,'#2c1c18');r(2,30,18,6,'#b0603a');r(0,2,3,6,'#e8dcc0');r(19,2,3,6,'#e8dcc0')}},
+s_h:{sv:'h',n:'Istapper',w:34,h:36,d:r=>{r(13,2,8,34,'#a8e4fa');r(5,14,7,22,'#7cc4ec');r(22,10,7,26,'#8cd2f4');r(15,0,4,4,'#e4faff');r(7,11,3,4,'#d8f6ff');r(24,7,3,4,'#d8f6ff');r(1,26,5,10,'#a8e4fa');r(29,24,4,12,'#a8e4fa')}},
+s_i:{sv:'i',n:'Månelygte',w:18,h:36,glow:1,d:r=>{r(7,14,4,22,'#5a4a7a');r(3,3,12,11,'#6a5a90');r(5,5,8,7,'#c4e8ff');r(7,0,4,3,'#6a5a90');r(4,33,10,3,'#5a4a7a')}},
+s_j:{sv:'j',n:'Sumpsvampe',w:32,h:30,d:r=>{r(11,12,6,18,'#e4dcc4');r(4,5,20,8,'#9a4ab0');r(8,2,12,4,'#b05ec8');r(8,7,3,3,'#f0d8ff');r(17,6,3,3,'#f0d8ff');r(24,20,4,10,'#e4dcc4');r(20,15,12,6,'#5aa06a');r(3,22,3,8,'#e4dcc4');r(0,18,9,5,'#b05ec8')}}});
+const SV=Object.keys(DEC).filter(k=>DEC[k].sv);
+function plantPixels(r,base,height,seed,bend=0){
+ const shadow=mix(base,B0,.54),middle=mix(base,B0,.15),light=mix(base,[225,244,182],.32);
+ for(let blade=0;blade<5;blade++){
+  const h=blade===2?height:height-4-(blade*7+seed)%11;
+  for(let y=0;y<h;y++){
+   const t=y/Math.max(1,h-1),curve=(blade-2)*1.25*t*t+Math.sin(t*2.7+blade+seed)*t;
+   const x=cl(Math.round(3+blade*4+curve+bend*t*t),0,23),width=t>.86?1:t>.65?2:3;
+   const color=t>.7?light:t>.23?middle:shadow;
+   r(x,height-1-y,width,1,`rgb(${color})`);
+   if(width>1)r(x+width-1,height-1-y,1,1,`rgb(${shadow})`);
+  }
+ }
+}
+const dc={};function decSprite(k){if(dc[k])return dc[k];const d=DEC[k],W=d.live?26:(d.w||20)+2,H=(d.h||34)+2,c=cv(W,H),x=c.getContext('2d');
+ if(d.live){plantPixels((a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},hx(d.live),H,k==='rod'?3:0);return dc[k]=c}
+ d.d((a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a+1,b+1,w,h)});
+ const im=x.getImageData(0,0,W,H),s=im.data.slice(),A=(X,Y)=>X>=0&&Y>=0&&X<W&&Y<H&&s[(Y*W+X)*4+3]>0,E=(X,Y,i)=>!A(X,Y)||Math.abs(s[(Y*W+X)*4]-s[i])+Math.abs(s[(Y*W+X)*4+1]-s[i+1])>24;
+ for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const i=(Y*W+X)*4;if(!A(X,Y)){if(A(X-1,Y)||A(X+1,Y)||A(X,Y-1)||A(X,Y+1)){im.data.set([24,20,44,255],i)}continue}
+  let c=[s[i],s[i+1],s[i+2]];
+  const depth=Y/H,grain=(Math.floor(X/2)*11+Math.floor(Y/2)*7)%19;
+  c=mix(c,[42,52,76],depth>.72?.23:depth>.43?.12:.04);
+  if(E(X,Y+1,i)||E(X+1,Y,i))c=mix(c,[32,38,61],.24);
+  if(E(X,Y-1,i)||E(X-1,Y,i))c=mix(c,[250,236,206],depth<.62?.25:.12);
+  else if(grain===0)c=mix(c,[33,47,62],.10);
+  else if(grain===9)c=mix(c,[221,229,205],.08);
+  im.data.set(c,i)}
+ x.putImageData(im,0,0);return dc[k]=c}
+
+const TH={'sø':{n:'Skovsø',p:0,l:1,c:['#c8f0b4','#5cb49a','#2a7a7c','#1b4c5c'],s:['#d8c490','#957a4c'],k:'#28645a'},
+lag:{n:'Lagune',p:0,l:1,c:['#5fe0d0','#2aa7b8','#14708f','#0d4a6e'],s:['#f0d490','#c99a58'],k:'#1d6f86'},
+vin:{n:'Isvand',p:40,l:2,c:['#d4f4ff','#8cc8ea','#5a92c8','#36629c'],s:['#eef6fb','#a8c2d6'],k:'#5d8fbe'},
+sump:{n:'Mangrove',p:60,l:3,c:['#c4d870','#6f9a4a','#3d6a48','#234640'],s:['#a08858','#6a5438'],k:'#35563c'},
+lava:{n:'Vulkandyb',p:100,l:5,c:['#d8603a','#8a3450','#4c2450','#281a3c'],s:['#5a4450','#33242f'],k:'#3a1e38'}};
+/* ---------- temaer: ét pr. farvand. o tegner silhuetter bag sandet, dec er passende pynt ---------- */
+const TM={
+f:{z:'Stranglethorn Vale',n:'Junglens ruiner',dec:['s_f','sten','vrag','kranie'],sh:'#4fae5a',c:['#b8f0a0','#3aa88a','#1a6a62','#123f48'],s:['#e4cc88','#a07c48'],k:'#1c5a4c',o:r=>{for(let i=0;i<6;i++)r(196+i*9,152-(i+1)*13,104-i*18,13,i%2?'#5a8a68':'#4f7c60');r(236,54,24,22,'#5a8a68');r(243,62,10,14,'#1c4a44');r(240,76,16,76,'#74a478');for(let i=0;i<9;i++)r(240,80+i*8,16,2,'#4f7c60');for(const[x,h]of[[22,120],[78,96]]){r(x,152-h,7,h,'#2c5a40');for(let j=0;j<6;j++){r(x-6-j*5,152-h+j*j*.7-4,8,4,'#2f7a4c');r(x+5+j*5,152-h+j*j*.7-4,8,4,'#2f7a4c')}}for(let i=0;i<9;i++)r(120+i*23,0,2,14+i*17%31,'#2f7a4c')}},
+i:{z:'Darkshore',n:'Måneskinskysten',dec:['s_i','lygte','vrag','anker'],sh:'#8a7ad8',c:['#a8a4e8','#5a5cb0','#34387c','#1e2150'],s:['#a8a0c4','#605884'],k:'#2a2c62',o:r=>{for(const x of[196,268]){r(x,62,10,90,'#7f86c8');r(x-4,56,18,6,'#949cdc');r(x-4,146,18,6,'#949cdc')}for(let i=0;i<8;i++)r(196+i*10,56-Math.sin((i+.5)/8*3.14)*26,12,8,'#949cdc');r(232,12,18,18,'#dfe4ff');r(229,15,24,12,'#dfe4ff');for(const[x,h]of[[36,104],[92,70]]){r(x,152-h,8,h,'#30306a');for(let j=0;j<5;j++){r(x+4+j*7,152-h-j*3+8,9,4,'#30306a');r(x-4-j*6,152-h+j*2+18,9,4,'#30306a');r(x-26,152-h-6,64,8,'#4a3a8a')}}}},
+b:{z:'The Barrens',n:'Oasen',dec:['s_b','kranie','sten','s_f'],sh:'#d89a4a',c:['#ffe8a8','#e8b468','#b8864c','#7a5a3c'],s:['#eec078','#b07a40'],k:'#94683c',o:r=>{for(const[x,w,h]of[[10,70,52],[104,48,36],[236,74,62]]){r(x,152-h,w,h,'#c47c48');r(x+5,146-h,w-14,7,'#d8925a');for(let i=0;i<4;i++)r(x,160-h+i*13,w,3,'#a8643a')}r(184,62,6,90,'#8a5c34');for(let j=0;j<5;j++){r(178-j*6,56+j*j*.9,9,4,'#8aa04a');r(188+j*6,56+j*j*.9,9,4,'#8aa04a')}}},
+k:{z:'Dun Morogh',n:'Under isen',dec:['jul','s_c','s_h','kiste'],sh:'#7cc4ec',c:['#f0fbff','#b4dcf4','#76a8d8','#466c9c'],s:['#f6fbff','#b8cee0'],k:'#6a94c0',o:r=>{for(let i=0;i<20;i++){const h=10+i*37%34;for(let j=0;j<h;j++)r(i*16+3+j*.12,j,Math.max(1,9*(1-j/h)),1,'#ffffff')}for(const[x,h]of[[60,72],[150,96],[262,82]])for(let j=0;j<h;j++){const w=j*1.1;r(x-w/2,152-h+j,w,1,j<h*.34?'#ffffff':'#86acd0')}}},
+l:{z:'Redridge Mountains',n:'Broen ved Lakeshire',dec:['murloc','lygte','anker','kiste'],sh:'#c8604a',c:['#ffd8b0','#d88a68','#94584e','#583a40'],s:['#d8a070','#94603e'],k:'#74443e',o:r=>{r(0,52,320,12,'#a8857a');r(0,48,320,4,'#c4a294');for(let i=0;i<5;i++){r(18+i*72,64,16,88,'#94726a');r(14+i*72,64,24,5,'#a8857a');for(let j=1;j<5;j++)r(18+i*72,64+j*17,16,2,'#74544e')}for(let i=0;i<21;i++)r(4+i*16,41,6,7,'#c4a294')}},
+a:{z:'Elwynn Forest',n:'Voldgraven',dec:['s_a','lygte','tang','anker'],sh:'#5a8ad0',c:['#c8f0ff','#6ab4dc','#3a7ab0','#265484'],s:['#d8cc98','#988858'],k:'#336894',o:r=>{for(const x of[26,236]){r(x,44,54,108,'#8fa8c0');for(let i=0;i<4;i++)r(x+i*15,36,9,9,'#8fa8c0');r(x+20,64,14,22,'#4a6c90');for(let j=0;j<6;j++)r(x+(j%2)*12,94+j*9,20,2,'#7088a4')}r(80,76,156,76,'#7f9ab4');r(118,104,80,48,'#33608a');r(126,96,64,8,'#33608a')}},
+c:{z:'Loch Modan',n:'Dæmningen',dec:['s_c','anker','kiste','sten'],sh:'#c0a060',c:['#c4e8e4','#6aa8ac','#3c7480','#27505e'],s:['#c0b494','#80745a'],k:'#355f68',o:r=>{r(0,34,320,118,'#7c8c8c');r(0,28,320,8,'#98a8a6');for(let i=0;i<5;i++){r(20+i*64,58,34,94,'#5c7072');r(24+i*64,52,26,6,'#5c7072');r(28+i*64,72,18,18,'#c4b070');r(32+i*64,76,10,10,'#8a7844')}}},
+d:{z:'Wetlands',n:'Sivsumpen',dec:['s_d','tang','vrag','rod'],sh:'#8a9a4a',c:['#dce8a8','#8cae74','#54805e','#335648'],s:['#a89a68','#6c6240'],k:'#446a4e',o:r=>{for(let i=0;i<34;i++){const h=46+i*47%74,x=i*9.6;r(x,152-h,2,h,'#3f6a44');if(i%3===0)r(x-1,148-h,4,15,'#84603a')}}},
+e:{z:'Desolace',n:'Kodogravpladsen',dec:['s_e','kranie','anker','sten'],sh:'#c8b8a0',c:['#e0d8d0','#a89c9c','#746a74','#4c4450'],s:['#c4b8a8','#847a72'],k:'#625864',o:r=>{for(let i=0;i<7;i++){const h=60+Math.sin((i+.5)/7*3.14)*44;for(let j=0;j<h;j++)r(60+i*30+Math.sin(j/h*2.6)*12,152-j,5,1,'#d8ccb8')}r(60,44,200,7,'#c8bca8')}},
+g:{z:'Feralas',n:'Regnskoven',dec:['s_g','sten','tang','koral'],sh:'#3f9a78',c:['#b4f0c8','#4aa88c','#256e60','#164a48'],s:['#b0a068','#6c603c'],k:'#1e5850',o:r=>{for(const[x,w]of[[24,30],[118,22],[236,38]]){r(x,0,w,152,'#2c5448');for(let i=0;i<4;i++)r(x-i*3,132+i*6,w+i*6,7,'#2c5448');for(let j=0;j<8;j++)r(x+3+j*7%(w-6),j*19,2,14,'#3f7460');r(x-8,60,10,4,'#d8884a');r(x-6,57,6,3,'#e8a060')}}},
+h:{z:'Winterspring',n:'Krystalgrotten',dec:['s_h','jul','sten','lygte'],sh:'#b89af0',c:['#e8e0ff','#a4a8ec','#6a70bc','#424684'],s:['#e8ecfc','#a4a8cc'],k:'#585cA4',o:r=>{for(const[x,h,w]of[[30,86,18],[58,54,14],[150,66,16],[238,104,22],[272,70,16]])for(let j=0;j<h;j++){const e=Math.min(w,j*.8+2);r(x-e/2+(152-j)*.05,152-h+j,e,1,'#a8c0ff');r(x-e/2+(152-j)*.05,152-h+j,e*.35,1,'#e4ecff')}}},
+j:{z:'Swamp of Sorrows',n:'Det sunkne tempel',dec:['s_j','murloc','rod','kranie'],sh:'#a868c0',c:['#c0cc90','#748c64','#485e4e','#2c3e3c'],s:['#8c8058','#544c34'],k:'#3a5044',o:r=>{for(let i=0;i<5;i++)r(90+i*14,152-(i+1)*17,140-i*28,17,i%2?'#7c8460':'#6c7454');r(148,48,24,20,'#7c8460');r(154,54,4,5,'#e0e87a');r(163,54,4,5,'#e0e87a');for(const[x,h]of[[36,58],[272,76]]){r(x,152-h,7,h,'#a8a084');r(x-12,146-h,31,9,'#8a4c94');r(x-7,141-h,21,6,'#a060aa')}}},
+m:{z:'Teldrassil',n:'De store rødder',dec:['tang','rod','lygte','sten'],sh:'#5ac0a0',c:['#d8f0d8','#7cc0a8','#4a7a88','#34486c'],s:['#b8b088','#706858'],k:'#355a68',o:r=>{const B='#5c4a68',D='#4a3a58',L='#7a6488';for(let y=0;y<152;y++){const w=58+((y-60)/92)**2*(y>60?46:18);r(176-w/2,y,w,1,B);r(176-w/2,y,5,1,L);r(176+w/2-9,y,9,1,D)}for(let i=0;i<5;i++)r(158+i*9,8+i*23%50,2,60+i*17%40,D);for(const[x0,d,l]of[[150,-1,112],[202,1,104],[160,-1,64],[196,1,58]])for(let i=0;i<l;i++){const y=96+Math.sin(i/l*3.1)*-20+i*52/l;r(x0+d*i,y,1.6,10-i/l*6,i%9<2?D:B)}for(const[x,h]of[[22,60],[50,34],[292,48]]){for(let j=0;j<h;j+=7){r(x+Math.sin(j*.3)*2,j,2,5,'#4f9a78');r(x-3+j%2*4,j+3,4,3,'#6ab890')}}for(const[x,y]of[[88,40],[112,66],[254,30],[276,70],[70,84]]){r(x,y,3,3,'#e8fff0');r(x-1,y+1,5,1,'#a8f0d0')}}},
+n:{z:'Westfall',n:'Fyrtårnet',dec:['lygte','anker','vrag','kiste'],sh:'#e0604a',c:['#ffeec8','#f0b878','#7a98a8','#3c5c7c'],s:['#e8c888','#a87c4c'],k:'#4c6a80',o:r=>{for(let y=0;y<78;y++){const w=70+y*.75+Math.sin(y*.5)*4;r(320-w,74+y,w,1,y%17<3?'#a85c3c':'#c4744c')}for(let y=0;y<54;y++){const w=44+y*.7+Math.sin(y*.6)*3;r(0,98+y,w,1,y%15<3?'#a85c3c':'#c4744c')}for(let y=0;y<54;y++){const w=15+y*.17;r(272-w/2,22+y,w,1,Math.floor(y/11)%2?'#d8503c':'#f8f0e0');r(272+w/2-4,22+y,4,1,Math.floor(y/11)%2?'#a83828':'#c8bca8')}r(261,18,22,4,'#5a4a50');r(265,7,14,11,'#ffe890');r(271,7,2,11,'#5a4a50');r(263,4,18,3,'#8a3830');r(268,1,8,3,'#8a3830');for(let i=0;i<150;i++){const t=i/150;r(262-i*1.7,12-t*4+i*.14,2,2+t*20,'#fff4c0')}}},
+o:{z:'Tanaris',n:'Piratbugten',dec:['kiste','vrag','kranie','anker'],sh:'#d0a030',c:['#fff4c0','#58d0c8','#2090a8','#185878'],s:['#f8dc98','#c89c58'],k:'#2a7a90',o:r=>{const H='#7a4c30',D='#5c3624';for(let y=0;y<34;y++){const a=70+y*.9,b=236-y*.5;r(a,112+y,b-a,1,y%8<1?D:H)}r(212,94,34,20,H);r(206,90,44,5,D);for(let i=0;i<4;i++)r(96+i*28,122,9,8,'#2c1c18');for(const[x,t,w]of[[110,18,46],[166,6,58],[220,34,34]]){r(x,t,4,112-t,D);for(const q of[0,1]){const y=t+10+q*32,W=w-(q?0:12);r(x+2-W/2,y,W,3,D);for(let i=0;i<24;i++){const k=W-4-Math.sin(i/24*3.1)*5;r(x+2-k/2,y+3+i,k,1,(i*7+q*3)%13===0?'#b8a888':'#e8dcc0')}}}r(170,0,20,11,'#2c2430');r(176,3,7,5,'#f0e8d8');r(178,4,1,2,'#2c2430');r(181,4,1,2,'#2c2430');for(let i=0;i<56;i++)r(24+i*.9,118-i*.42,2,3,D);for(const x of[18,292]){r(x,90,5,62,'#9a6c3c');for(let j=0;j<5;j++){r(x-5-j*5,86+j*j*.9,9,4,'#4a9a58');r(x+4+j*5,86+j*j*.9,9,4,'#4a9a58')}}}},
+p:{z:'Duskwood',n:'Den hjemsøgte sø',dec:['lygte','kranie','slot','sten'],sh:'#8a90a8',c:['#a8b0a0','#5c6c74','#38445c','#20283c'],s:['#8c8878','#4c4a48'],k:'#2c3848',o:r=>{for(let y=-19;y<=19;y++){const w=Math.sqrt(361-y*y);r(226-w,36+y,w*2,1,'#e8ecd8')}r(214,30,7,5,'#c0c8b8');r(230,42,9,6,'#c0c8b8');r(234,24,4,4,'#c0c8b8');const T='#1c2230',tree=(x,h,s)=>{for(let y=0;y<h;y++)r(x+Math.sin(y*.05)*6*s,152-y,10-y/h*6+(y<8?8-y:0),1,T);for(const[a,l,d]of[[.45,34,-1],[.58,40,1],[.72,28,-1],[.86,30,1]])for(let i=0;i<l;i++)r(x+4+Math.sin(h*a*.05)*6*s+d*i,152-h*a-i*.55-Math.sin(i*.25)*2,2,Math.max(2,5-i/9),T)};tree(44,132,1);tree(276,112,-1);for(const[x,w,h]of[[104,20,30],[136,16,22],[184,22,34],[218,15,20]]){r(x,152-h,w,h,'#78848c');r(x+2,149-h,w-4,3,'#78848c');r(x+w-4,152-h,4,h,'#58646c');r(x+4,158-h,w-9,2,'#48545c');r(x+4,162-h,w-9,2,'#48545c')}for(let i=0;i<9;i++)r(92+i*18,128+i%2*2,3,24,'#3c4450');r(88,134,160,2,'#3c4450')}}};
+for(const k in TM)TH['t_'+k]={...TM[k],n:TM[k].n,tm:k,p:0,l:1};
+const bgc={};function bg(k,y0=0){const key=k+(y0||'');if(bgc[key])return bgc[key];const t=TH[k],c=cv(320,180),x=c.getContext('2d'),C=t.c.map(hx),im=x.createImageData(320,180),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];let mk=null;if(t.o){const m=cv(320,180),y=m.getContext('2d');t.o((a,b,w,h,q)=>{y.fillStyle=q;y.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),Math.round(h))});mk=y.getImageData(0,0,320,180).data}
+ const pr=(X,s,a)=>Math.sin(X*.021*s+s)*a+Math.sin(X*.057*s+s*2)*a*.5;
+ for(let Y=0;Y<180;Y++)for(let X=0;X<320;X++){let v=Math.max(0,Y-y0)/(150-y0)*12,i=Math.floor(v),fr=v-i;if(fr>BY[(Y%4)*4+X%4]/16)i++;const q=Math.min(2.999,S.hq?v/4:i/4);let c=mix(C[q|0],C[(q|0)+1],q%1);
+  const f=hx(t.k);if(Y>112+pr(X,1,16))c=mix(c,f,.35);if(mk&&mk[(Y*320+X)*4+3]){const i=(Y*320+X)*4;c=mix(c,[mk[i],mk[i+1],mk[i+2]],.46)}if(Y>(mk?142:132)+pr(X,1.9,mk?8:14))c=mix(c,f,.7);
+  const sy=150+Math.sin(X*.03)*2.5+Math.sin(X*.011+1)*2;if(Y>=sy){const d=(Y-sy)/28;c=mix(hx(t.s[0]),hx(t.s[1]),cl(d+(S.hq?Math.sin(X*.05+Y*.4)*.08:(BY[(Y%4)*4+X%4]/16-.5)*.5),0,1));if(Y<sy+1)c=mix(c,W0,.35);const n=Math.sin(Math.floor(X/2)*31.71+Y*47.33)*9999,g=n-Math.floor(n);
+   if(g>.955)c=mix(c,[32,39,55],.22);else if(g<.042&&Y>sy+2)c=mix(c,[248,230,191],.16)}
+  if(S.hq){const g=Math.exp(-(((X-170)/130)**2)-(((Y-y0)/80)**2));c=mix(c,W0,.3*g);c=mix(c,B0,.3*Math.min(1,((X-160)/210)**2+((Y-y0/2-80)/190)**2))}
+  im.data.set([...c,255],(Y*320+X)*4)}x.putImageData(im,0,0);return bgc[key]=c}
+
+/* ---------- tilstand ---------- */
+const GW=40,GH=22,KEY='tfl-akvarie-1';
+/* Akvariets stoerrelser: w er bredden i pixels, n pladser, d pynt, p pris, l niveau. Et lille akvarie viser den midterste, nederste del af scenen, saa alt bliver staaende, naar det vokser. */
+const SZ=[{n:'Lille',w:192,c:4,d:6,p:0,l:1},{n:'Mellem',w:224,c:6,d:8,p:60,l:2},{n:'Stort',w:256,c:8,d:10,p:350,l:4},{n:'Meget stort',w:288,c:11,d:13,p:1000,l:8},{n:'Kæmpe',w:320,c:14,d:16,p:2500,l:12}];
+const VW_=SZ.map(z=>{const x=(320-z.w)/2,h=z.w*9/16,y=180-h;return{x,y,w:z.w,h,r:x+z.w,c0:x/8,c1:(x+z.w)/8,r0:Math.floor(y/8.2)}});
+/* Hvert akvarie har sit eget indhold. S.dec, S.alg osv. peger altid paa det akvarie, der hedder S.vw. */
+const OWN=['sz','dec','floor','alg','th','sn','ac','mc','mb','cc','sc','si'];
+const tank0=(th)=>({sz:0,dec:[],floor:[],alg:Array(GW*GH).fill(0),th,sn:[],ac:0});
+const own=o=>{for(const k of OWN)Object.defineProperty(o,k,{get(){return this.A[this.vw][k]},set(v){this.A[this.vw][k]=v}});return o};
+const at=(t,fn)=>{const o=S.vw;S.vw=t||o;try{return fn()}finally{S.vw=o}},each=fn=>{for(const t of['F','S'])at(t,()=>fn(t))};
+const V=()=>VW_[S.sz],vx=(a,b)=>{const v=V();return v.x+a+R()*(v.w-a-b)},my=y=>{const v=V();return y>=140?y:v.y+y*(140-v.y)/140},inX=(x,m)=>cl(x,V().x+m,V().r-m);
+const cells=()=>{const v=V();return(v.c1-v.c0)*(GH-v.r0)};
+let S,rt=new Map(),pel=[],par=[],mode='look',sel=0,dsel=-1,tab='log',popF=null,lastD=0,uid=1;
+const mk=(id,sk,w,sp=false,lv=1,z='')=>({u:uid++,id,sk,w:+w.toFixed(2),sp,lv,z,xp:0,fd:80,pa:R(),name:'',tank:''});
+function fresh(demo){uid=1;S=own({v:3,vw:'S',A:{F:tank0('sø'),S:tank0('lag')},seen:{},rel:{},tm:{},sg:80,up:{},hq:false,t:Date.now(),pearls:demo?60:0,food:0,xp:0,lv:demo?3:1,sit:'fish',loc:'f',sv:{},dryF:0,bites:0,hits:0,casts:0,live:0,dry:0,fish:[],own:{},ths:['lag','sø'],alb:{},sks:{nat:1},night:null,speed:60,snd:true,zone:'f',frz:false,cph:150,rate:{live:12,w:[55,28,12,4.2,.8],pity:40}});
+ if(demo){S.A.F.dec=[{k:'tang',x:84,y:163,f:0},{k:'sten',x:196,y:160,f:0},{k:'rod',x:236,y:168,f:0},{k:'tang',x:150,y:158,f:0}];S.A.S.dec=[{k:'vrag',x:206,y:160,f:0},{k:'koral',x:92,y:166,f:0},{k:'kiste',x:142,y:172,f:0}];each(()=>{for(let i=0;i<60;i++)grow()})}
+ pull(LOG,true)}
+const RP=[5,10,25,60,150];
+function note(f){const r=SK[f.sk].r,a=S.alb[f.id]??=[0,0,0,0,0];const nw=!a[r]++;S.sks[f.sk]=1;if(nw)gain(RP[r]);return nw}
+const need=l=>40*l,slots=()=>SZ[S.sz].c,inT=()=>S.fish.filter(f=>f.tank===S.vw),fits=(f,t)=>SP[f.id].wt==='B'||SP[f.id].wt===t,homes=f=>['F','S'].filter(t=>fits(f,t)),room=t=>at(t,()=>slots()-inT().length),freeT=f=>homes(f).filter(t=>room(t)>0).sort((a,b)=>(b===S.vw)-(a===S.vw))[0],nT=()=>S.fish.filter(f=>f.tank).length;
+function gain(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;{const z=SZ.find(z=>z.l===S.lv);say(`Du er nu niveau ${S.lv}.${z?` Du kan udvide til størrelsen ${z.n} i butikken.`:''}`)};beep([523,659,784])}}
+function grow(){const v=V(),a=S.alg;for(let t=0;t<30;t++){const x=v.c0+(R()*(v.c1-v.c0)|0),y=v.r0+(R()*(GH-v.r0)|0),i=y*GW+x,n=(x>v.c0&&a[i-1]||0)+(x<v.c1-1&&a[i+1]||0)+(y>v.r0&&a[i-GW]||0)+(a[i+GW]||0),e=Math.min(x-v.c0,v.c1-1-x,(GH-1-y)*1.2);if(a[i]<3&&(n>a[i]*2.2||R()<.012+(e<3?.05:0))){a[i]++;return}}const j=a.findIndex((q,i)=>q<3&&i%GW>=v.c0&&i%GW<v.c1&&i>=v.r0*GW);if(j>=0)a[j]++}
+const water=()=>Math.round(100*(1-Math.min(1,S.alg.reduce((a,b)=>a+b,0)/(cells()*3)*1.7)));
+const isN=()=>S.night??(new Date().getHours()>=20||new Date().getHours()<6);
+/* ---------- opførsel: [beskrivelse, ønske] ---------- */
+const BT={hule:['Gemmer sig om dagen og jager om natten.','et vrag, slot, kranie, ribben eller en stenbue'],bund:['Roder i sandet efter mad.'],klo:['Vandrer på bunden.'],stime:['Svømmer i stime med andre småfisk.','mindst tre småfisk i akvariet'],lur:['Står stille og skyder så afsted.'],jag:['Krydser rastløst frem og tilbage.'],revir:['Vogter et stykke pynt som sit eget.','et stykke pynt at vogte'],sten:['Holder sig tæt ved klipper og huler.','et vrag, slot, kranie, ribben eller en stenbue'],top:['Holder sig nær overfladen og snapper efter luft.'],nys:['Er nysgerrig og følger din markør.'],plante:['Svæver mellem planterne.','tang, koral eller palme'],puls:['Bevæger sig i stød.'],ro:['Glider roligt gennem vandet.'],nat:['Hviler om dagen og vågner om natten.'],fri:['Svømmer frit omkring.']};
+const HID=['vrag','slot','sten','kranie','s_e'],PLT=['tang','rod','koral','s_f'];
+const bh=id=>{const f=SP[id];if(f.sh==='eel')return'hule';if(f.sh==='cat')return'bund';if(f.max<=3.5&&f.sh!=='round')return'stime';return{lobster:'klo',pike:'lur',jaw:'lur',tuna:'jag',mahi:'jag',sail:'jag',bass:'revir',spiny:'sten',salmon:'top',round:'nys',frill:'plante',squid:'puls',angel:'ro',monster:'nat'}[f.sh]||(f.dn==='N'?'nat':'fri')};
+const spots=b=>S.dec.filter(d=>b==='revir'||(b==='plante'?PLT:HID).includes(d.k));
+/* null: arten har intet ønske */
+const wish=f=>at(f.tank,()=>{const b=bh(f.id);return!BT[b][1]?null:b==='stime'?inT().filter(g=>bh(g.id)==='stime').length>2:spots(b).length>0});
+const mood=(f,w0)=>at(f.tank,()=>{const w=w0??water();const s=SP[f.id],d=s.dn&&(s.dn==='N')===isN()?10:0;return cl(Math.round(f.fd*.5+w*.3+(wish(f)===null?Math.min(6,S.dec.length)/6*20:Math.min(6,S.dec.length)/6*10+(wish(f)?10:0))+d),0,100)});
+const RPL=[1,1.5,2.2,3.5,6];
+/* ---------- artsfremgang: 1 point pr. fangst i loggen, mere for hver fisk, du sætter fri ---------- */
+const RPT=[5,10,20,50,125],RPE=[1,3,8,25,80],LKN=['Aftegning','Juvel','Mester'],opn=new Set();let cfm=false;
+const goals=id=>SP[id].tr||SP[id].fat?[10,25,60]:[100,250,600];
+const caught=id=>Object.keys(S.seen).reduce((a,k)=>k.startsWith(id+'|')?a+S.seen[k][0]:a,0),pts=id=>caught(id)+(S.rel[id]||0),rank=id=>goals(id).filter(g=>pts(id)>=g).length;
+const ranks=()=>Object.fromEntries(Object.keys(S.alb).map(i=>[i,rank(i)]));
+const upText=b=>Object.keys(S.alb).filter(i=>rank(i)>(b[i]||0)).map(i=>`${SP[i].n} har låst op for udseendet ${LKN[rank(i)-1]}`).join('. ');
+const keep=f=>f.tank||f.name||f.w||f.sp||f.look||SK[f.sk].r>2;
+function dups(){const g={};for(const f of S.fish)(g[f.id+f.sk]??=[]).push(f);return Object.values(g).flatMap(a=>{const free=a.filter(f=>!keep(f)).sort((x,y)=>y.lv-x.lv);return a.some(keep)?free:free.slice(1)})}
+function setFree(L){const b=ranks(),u=new Set(L.map(f=>f.u));let p=0,q=0;for(const f of L){const k=SK[f.sk].r;S.rel[f.id]=(S.rel[f.id]||0)+RPT[k];p+=RPE[k];q+=RPT[k]}S.pearls+=p;S.fish=S.fish.filter(f=>!u.has(f.u));u.forEach(i=>rt.delete(i));if(u.has(sel))sel=0;const t=upText(b);if(t)beep([523,659,784,1047]);say(`${L.length===1?nm(L[0])+' blev':L.length+' fisk blev'} sat fri. ${q} artspoint og ${p} ${p===1?'perle':'perler'}.${t?` ${t}.`:''}`);save();ui();info()}
+/* Artens egne udseender bygger på dens naturlige farver */
+const lkc={};function look(id,k){const key=id+k;if(lkc[key])return lkc[key];const s=SP[id],h=a=>'#'+a.map(v=>cl(Math.round(v),0,255).toString(16).padStart(2,'0')).join(''),c=s.c.map(hx),sat=(a,f)=>{const m=(a[0]+a[1]+a[2])/3;return a.map(v=>m+(v-m)*f)};
+ const alt=['bars','koi','clown','spots'].filter(p=>p!==s.pt)[id%3];
+ return lkc[key]=k==='m1'?{r:0,n:LKN[0],p:alt,c:[s.c[0],s.c[1],s.c[2],c[0][0]+c[0][1]+c[0][2]<330?h(mix(c[1],W0,.15)):h(mix(c[0],B0,.55))]}:
+  k==='m2'?{r:3,n:LKN[1],p:'vein',c:[h(mix(sat(c[0],1.9),B0,.25)),h(mix(sat(c[0],1.7),W0,.35)),h(mix(sat(c[2],1.6),W0,.3)),h(mix(sat(c[0],1.5),W0,.7))],g:h(mix(sat(c[0],1.6),W0,.55))}:
+  {r:4,n:LKN[2],p:s.pt==='plain'?'scale':s.pt,c:[h(mix(c[0],B0,.3)),s.c[1],'#f0bc34','#ffe27a'],g:'#ffe27a',a:'shine'}}
+const TN=3,TD=2,tz=k=>S.fish.filter(f=>f.z===TM[k].z),tzv=k=>tz(k).filter(f=>fits(f,S.vw)),tf=k=>tz(k).filter(f=>f.tank===S.vw).length,td=k=>TM[k].dec.filter(d=>S.dec.some(e=>e.k===d));
+const active=()=>{const k=TH[S.th]?.tm;return k&&tf(k)>=TN&&td(k).length>=TD?k:null};
+function goalsCheck(){let hit='';each(t=>{for(const k in TM){if(tf(k)<TN)continue;const T=TM[k];if(!S.tm[k]){S.tm[k]=1;S.ths.push('t_'+k);hit=`Mål nået: ${TN} fisk fra ${T.z}. Baggrunden ${T.n} er din.`}if(S.tm[k]<2&&td(k).length>=TD){S.tm[k]=2;S.sn.push({k,x:R()<.5?V().x+14:V().r-14,y:150});gain(15);hit=`Mål nået: ${T.n} er indrettet. En snegl er flyttet ind i ${WT[t]}.`}}});if(hit){beep([523,659,784,1047]);say(hit);save();ui()}}
+/* ---------- udstyr: seks slags i fem trin. Prisen er perler, og trin 2-5 kræver rigtige fangster i loggen ---------- */
+const UC=[0,1000,2500,5000,10000],UP={
+filter:{n:'Filter',p:[80,240,650,1700,4200],v:[0,10,20,30,40,50],t:v=>`Alger vokser ${v} % langsommere`},
+magnet:{n:'Magnetskraber',p:[90,280,750,1900,4600],v:[0,12,8,6,4,2],t:v=>`Skraber en femtedel af ruden hver ${v}. time`},
+snegl:{n:'Sneglesalat',p:[50,150,400,1100,2800],v:[0,25,50,75,100,125],t:v=>`Snegle spiser ${v} % hurtigere`},
+krebs:{n:'Eremitkrebs',p:[100,300,800,2000,5000],v:[0,2,5,10,20,40],t:v=>`Samler ${v} perler i timen`},
+fod:{n:'Foderautomat',p:[60,180,500,1300,3200],v:[0,40,50,60,70,80],t:v=>`Holder fiskene mindst ${v} % mætte med dit foder`},
+ur:{n:'Vandur',p:[70,200,550,1500,3800],v:[12,16,20,24,36,48],t:v=>`Akvariet kører op til ${v} timer uden dig`}};
+const ul=k=>S.up[k]||0,uv=k=>UP[k].v[ul(k)],usum=()=>Object.keys(UP).reduce((a,k)=>a+ul(k),0);
+function buyUp(k){const l=ul(k),u=UP[k];if(l>4||S.casts<UC[l]||S.pearls<u.p[l])return false;S.pearls-=u.p[l];S.up[k]=l+1;beep([523,659,880]);say(usum()===30?'Alt udstyr er bygget. Akvariet passer nu sig selv.':`${u.n} er nu på trin ${l+1}. ${u.t(uv(k))}.`);save();return true}
+let vis=0,crab={x:160,d:1},mag={b:4,t:9};
+function auto(h){
+ if(ul('magnet')&&(S.mc=(S.mc||0)+h)>=uv('magnet')){S.mc=0;if(water()<97){S.mb=((S.mb??4)+1)%5;if(S.vw===vis)mag={b:S.mb,t:0};const v=V(),n=v.c1-v.c0;for(let x=0;x<n;x++)if((x*5/n|0)===S.mb)for(let y=0;y<GH;y++)S.alg[y*GW+v.c0+x]=0}}
+ if(ul('fod')){const L=inT();for(let i=0;i<20&&S.food>0&&L.length;i++){const lo=L.reduce((a,b)=>b.fd<a.fd?b:a);if(lo.fd>=uv('fod'))break;S.food--;for(let j=0;j<5;j++){const f=L.reduce((a,b)=>b.fd<a.fd?b:a);f.fd=Math.min(100,f.fd+14)}if(S.vw===vis&&par.length<60)for(let j=0;j<5;j++)par.push({x:V().r-36+R()*8,y:V().y+14,vx:(R()-.5)*22,vy:9+R()*8,c:'#e09a4a',l:3})}}
+ if(ul('krebs')){S.cc=Math.min(3,(S.cc||0)+uv('krebs')*h);while(S.cc>=1&&S.floor.length){S.cc--;const p=S.floor.reduce((a,b)=>Math.abs(b.x-crab.x)<Math.abs(a.x-crab.x)?b:a);S.floor.splice(S.floor.indexOf(p),1);S.pearls++;if(S.vw===vis&&par.length<60)par.push({x:p.x,y:p.y,vx:0,vy:-14,c:'#fff0f6',l:.7})}}}
+/* udstyret kan ses i akvariet, så snart trin 1 er bygget */
+const UD={fod:(q,l)=>{q(0,1,22,9,'#273540');q(1,0,20,11,'#273540');q(1,1,20,9,'#586e7b');q(2,1,18,1,'#9caeaa');q(3,2,16,5,'#8e6241');q(4,3,14,3,'#bc894e');q(3,2,16,1,'#e8b070');q(8,10,6,3,'#3a4450');for(let i=0;i<5;i++)q(3+i*3,8,2,1,i<l?'#8aff6a':'#3a4450')},
+filter:(q,l)=>{q(0,1,12,32,'#273540');q(1,0,10,34,'#273540');q(1,1,10,32,'#586e7b');q(2,1,8,1,'#9caeaa');for(let i=0;i<6;i++){q(2,4+i*4,8,2,'#293943');q(2,6+i*4,8,1,'#6b8790')}for(let i=0;i<5;i++)q(1+i*2,30,1,2,i<l?'#6ad4ff':'#2c3640')},
+magnet:(q,l)=>{q(0,1,20,10,'#273540');q(1,0,18,12,'#273540');q(1,1,18,8,'#ae513f');q(1,1,5,8,'#8ea6a7');q(14,1,5,8,'#8ea6a7');q(2,1,16,1,'#e1c0aa');q(1,9,18,2,'#586e7b');for(let i=0;i<5;i++)q(5+i*2,5,1,2,i<l?'#ffe26a':'#7a2a22')},
+krebs:(q,l,f)=>{q(2,1,11,9,'#5a3a2a');q(1,3,13,6,'#5a3a2a');q(3,2,9,7,'#d8a868');q(5,3,5,4,'#f0cc90');q(7,4,2,2,'#a87440');q(11,7,6,4,'#e8603a');q(16,6,3,3,'#e8603a');q(13,4,1,3,'#e8603a');q(15,4,1,3,'#e8603a');q(13,3,1,1,'#20202c');q(15,3,1,1,'#20202c');for(let i=0;i<4;i++)q(5+i*3+(f&&i%2?1:0),10,1,2,'#b8442a')},
+snegl:q=>{q(2,4,14,5,'#294c39');q(4,2,10,9,'#3d8050');q(3,4,12,5,'#599658');q(5,3,8,1,'#a4c985');q(5,5,9,2,'#80b56b');q(5,8,7,1,'#397256')},
+ur:q=>{q(2,0,12,14,'#5a3a2a');q(3,1,10,12,'#e8d8b0');q(7,3,1,5,'#3a2a20');q(7,7,4,1,'#3a2a20');q(4,10,8,2,'#4aa8d8')}};
+const pen=(x,ox=0,oy=0)=>(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(ox+a,oy+b,w,h)};
+function drawUp(dt){const v=V(),fy=Math.round(v.y+v.h/3);if(ul('filter')){UD.filter(pen(X,v.x+3,fy),ul('filter'));if(!calm&&R()<dt*(1+ul('filter')))par.push({x:v.x+12+R()*4,y:fy,vx:3,vy:-15,c:'#d8fbff',l:4,b:1})}if(ul('fod'))UD.fod(pen(X,v.r-44,v.y+1),ul('fod'));
+ if(ul('krebs')){const p=S.floor.length?S.floor.reduce((a,b)=>Math.abs(b.x-crab.x)<Math.abs(a.x-crab.x)?b:a):null,dx=p?p.x-crab.x:0,go=Math.abs(dx)>3;if(go){crab.d=dx>0?1:-1;crab.x=crab.x+crab.d*dt*(calm?20:9)}crab.x=inX(crab.x,12);X.save();X.translate(Math.round(crab.x),164);if(crab.d<0)X.scale(-1,1);UD.krebs(pen(X,-10,0),0,go&&clk*5%2<1);X.restore()}}
+/* ---------- snegle: fjerner alger tættest på sig, indtil vandet når dit mål ---------- */
+const SLUG=30;function near(n){let b=-1,d=1e9;for(let i=0;i<S.alg.length;i++)if(S.alg[i]){const e=(i%GW*8+4-n.x)**2+((i/GW|0)*8.2+4-n.y)**2;if(e<d){d=e;b=i}}return b}
+function snails(h){if(!S.sn.length)return;S.sc=(S.sc||0)+SLUG*h*S.sn.length*(1+uv('snegl')/100);while(S.sc>=1){S.sc--;if(water()>=S.sg){S.sc=0;return}const n=S.sn[S.si=((S.si||0)+1)%S.sn.length],i=near(n);if(i<0)return;S.alg[i]--;n.tx=i%GW*8+4;n.ty=(i/GW|0)*8.2+4}}
+/* set nedefra gennem glasset: foden mod os, skallen bagved. dir: 0 op, 1 højre, 2 ned, 3 venstre */
+const snc={};function snail(k,f,dir){const key=[k,f,dir].join();if(snc[key])return snc[key];const N=23,c=cv(N,N),x=c.getContext('2d'),a=hx(TM[k].sh),o=mix(a,B0,.7),F=[240,216,170],fo=mix(F,[120,70,50],.55),
+ el=(X,Y,cx,cy,rx,ry)=>((X-cx)/rx)**2+((Y-cy)/ry)**2,put=(X,Y,v)=>{const[p,q]=[[X,Y],[N-1-Y,X],[N-1-X,N-1-Y],[Y,N-1-X]][dir];x.fillStyle=`rgb(${v})`;x.fillRect(p,q,1,1)};
+ for(let Y=0;Y<N;Y++)for(let X=0;X<N;X++){const sh=el(X,Y,13.2,14,8.4,7.9),ft=Y<8?el(X,Y,9,7.5,4.6,4.6):el(X,Y,9,8,4.6+(Y<11?0:.5),12.5);
+  if(ft<=.62)put(X,Y,Math.abs(X-9)<2&&Y>7&&Y<17?mix(F,W0,(Y+f*3)%6<3?.5:.25):F);else if(ft<=1)put(X,Y,fo);
+  else if(sh<=.76){const t=Math.atan2(Y-14,X-15)+Math.hypot(X-15,Y-14)*1.25;put(X,Y,Math.sin(t)>.45?mix(a,B0,.38):Y<11?mix(a,W0,.3):a)}else if(sh<=1)put(X,Y,o)}
+ for(const e of[-1,1]){const w=f?1:0;for(const[q,Y]of[[3,3],[4,2],[4+w,1]]){put(9+e*q,Y,F);put(9+e*(q+1),Y,fo)}put(9+e*(4+w),0,[28,28,40]);put(9+e*(5+w),0,[28,28,40])}
+ for(const q of[8,9,10])put(q,6,[176,88,80]);if(f)put(9,7,[130,50,56]);
+ return snc[key]=c}
+function drawMag(dt){if(!ul('magnet'))return;mag.t+=dt;const u=Math.min(1,mag.t/2.6),v=V(),bw=v.w/5,x=Math.round(v.x+mag.b*bw+bw/2-10);if(u<1&&!calm){X.fillStyle='rgba(255,255,255,.10)';X.fillRect(v.x+mag.b*bw,v.y,bw,u*(166-v.y));if(R()<dt*30)par.push({x:v.x+(mag.b+R())*bw,y:v.y+u*(160-v.y),vx:(R()-.5)*20,vy:-10,c:'#eaffff',l:.6})}UD.magnet(pen(X,x,Math.round(calm?166:v.y+u*(166-v.y))),ul('magnet'))}
+function drawSnails(dt){for(const n of S.sn){const dx=(n.tx??n.x)-n.x,dy=(n.ty??n.y)-n.y,L=Math.hypot(dx,dy),go=L>1&&!calm;if(L>1){const v=Math.min(L,dt*(calm?60:4.5));n.x+=dx/L*v;n.y+=dy/L*v;if(L>3)n.d=Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0}n.x=inX(n.x,12);n.y=cl(n.y,V().y+12,168);X.drawImage(snail(n.k,go&&clk*3%2<1?1:0,(n.d+4)%4||0),Math.round(n.x)-11,Math.round(n.y)-11)}}
+const skin=f=>f.look?look(f.id,f.look):SK[f.sk],skk=f=>f.look||f.sk;
+const step=h=>each(()=>stepT(h));function stepT(h){const w=water(),tb=active()?1.25:1;for(const f of inT()){const m=mood(f,w)/100;f.fd=Math.max(Math.min(f.fd,35),f.fd-12.5*h);f.pa=Math.min(3,f.pa+RPL[SK[f.sk].r]*m*h*.9*tb);if(f.lv<10){f.xp+=12*m*h;while(f.lv<10&&f.xp>=10*f.lv){f.xp-=10*f.lv;f.lv++;if(f.lv===3||f.lv===6)say(`${nm(f)} er vokset!`)}}
+  if(f.pa>=1&&S.floor.length<15){f.pa--;const q=rt.get(f.u);S.floor.push({x:q?inX(q.x,8):vx(20,20),y:q?q.y:120,g:156+R()*18})}}
+ S.ac+=55*cells()/(GW*GH)*h*Math.min(2,.3+inT().length/6)*(1-uv('filter')/100);if(w<50)S.ac=0;while(S.ac>=1){S.ac--;grow()}snails(h);auto(h)}
+const run=h=>{for(;h>0;h-=.25)step(Math.min(.25,h))};
+const save=()=>{S.t=Date.now();S.uid=uid;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const nm=f=>f.name||SP[f.id].n,kg=w=>!w?'vægt ikke gemt':w.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2})+' lb';
+let ac;function beep(ns,force){if(!S.snd||(line&&line.on===false&&S.sit==='fish'&&!force))return;try{ac??=new AudioContext();ns.forEach((n,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='square';o.frequency.value=n;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}catch{}}
+const say=t=>{$('hint').textContent=t;$('msg').textContent=t};
+let line=null,fly=null,wt=null,task=null,shut=false;
+
+/* ---------- fangst ---------- */
+const hash=(...a)=>{let h=2166136261;for(const c of a.join('|')){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);return((h^h>>>16)>>>0)/4294967296};
+function rarity(o,big,x){const w=o.rate.w.slice();if(big)w[0]=w[1]=0;if(o.dry>=o.rate.pity)w[0]=w[1]=w[2]=0;const t=w.reduce((a,b)=>a+b,0);if(!t)return big?2:0;x*=t;for(let i=0;i<5;i++){if(x<w[i])return i;x-=w[i]}return w.findLastIndex(v=>v>0)}
+/* Hver fangst i loggen får ét kast med terningen, afgjort af art, farvand og nummer. Samme log giver altid samme fisk. */
+function pull(rows,first){const nw=[];let n=0;for(const[id,z,c,b,sp]of rows){if(!SP[id])continue;const k=id+'|'+z,o=S.seen[k]||[0,0],best=b>o[1]+.001;
+  for(let i=o[0]+1;i<=c;i++){n++;const rec=best&&i===c,big=rec&&(sp>=b||SP[id].tr);
+   if(!rec&&hash(k,i,'l')*100>=S.rate.live)continue;const r=rarity(S,big,hash(k,i,'r'));S.dry=r>2?0:S.dry+1;const ks=byR(r),f=mk(id,ks[hash(k,i,'s')*ks.length|0],rec?b:0,rec&&sp>=b,rec?6:3,z);f.rec=rec;f.tank='';note(f);S.fish.push(f);nw.push(f)}
+  if(c>o[0]||best)S.seen[k]=[Math.max(c,o[0]),Math.max(b,o[1])]}
+ S.casts+=n;S.food=Math.min(200,S.food+n);nw.sort((a,b)=>SK[b.sk].r-SK[a.sk].r||b.w-a.w);
+ if(first){const seen={};for(const f of nw){const t=!seen[f.id]&&homes(f).sort((a,b)=>room(b)-room(a))[0];if(t&&room(t)>0){seen[f.id]=1;f.tank=t}}S.xp=0}
+ return{n,nw}}
+/* Læser TheFishingLog.lua fra SavedVariables */
+function readLog(t){let i=t.indexOf('TheFishingLogChar = {');if(i<0)throw 0;i=t.indexOf('{',i);
+ const ws=()=>{while(/[\s,;]/.test(t[i])||t.startsWith('--',i)){if(t[i]==='-'){const e=t.indexOf('\n',i);i=e<0?t.length:e}else i++}};
+ const val=()=>{ws();if(t[i]==='{'){i++;const o={};let n=1;for(;;){ws();if(i>=t.length)throw 0;if(t[i]==='}'){i++;return o}if(t[i]==='['){i++;const k=val();ws();i++;ws();i++;o[k]=val()}else{const m=/^[A-Za-z_]\w*\s*=/.exec(t.slice(i,i+80));if(m){i+=m[0].length;o[m[0].replace(/\s*=$/,'')]=val()}else o[n++]=val()}}}
+  if(t[i]==='"'){let r='';for(i++;t[i]!=='"';i++){if(i>=t.length)throw 0;if(t[i]==='\\')i++;r+=t[i]}i++;return r}
+  const m=/^[^\s,;\]}]+/.exec(t.slice(i,i+60));if(!m)throw 0;i+=m[0].length;return m[0]==='true'?true:m[0]==='false'?false:m[0]==='nil'?null:+m[0]};
+ const c=val(),out=[];for(const id in c.caughtIn||{})for(const z in c.caughtIn[id]){const e=c.caughtIn[id][z];if(e&&e.c>0)out.push([+id,z,e.c,+e.b||0,+e.s||0])}return out}
+let news=null;
+function show(f,n=1){popF=f;const k=SK[f.sk],p=$('pop');p.hidden=false;const to=freeT(f),full=!to;
+ p.innerHTML=`<canvas id="pc" width="120" height="72" style="width:min(420px,70vw)"></canvas><div class="px nm" style="color:${RC[k.r]}">${RN[k.r]}: ${esc(SP[f.id].n)}</div><p>Skin: ${k.n} · ${f.w?kg(f.w):esc(f.z)}${f.sp?' · Specimen':''}${n>1?` · bedste af ${n} nye`:''}</p><div class="bar" style="justify-content:center;margin-top:6px"><button class="go" id="pin" ${full?'disabled':''}>${full?`${homes(f).map(t=>WN[t]).join(' og ')} er fuldt`:`Sæt i ${WB[to]}`}</button><button id="pno">Gem i dammen</button></div>`;
+ $('pin').onclick=()=>{setV(to);f.tank=to;p.hidden=true;popF=null;for(let i=0;i<8;i++)par.push({x:160,y:V().y+12,vx:(R()-.5)*30,vy:-R()*8,c:'#fff',l:1});say(`${nm(f)} er flyttet ind i ${WT[to]}.`);ui()};$('pno').onclick=()=>{p.hidden=true;popF=null;ui()};(full?$('pno'):$('pin')).focus({preventScroll:true});
+ beep([[330,392],[392,494,587],[440,554,659,880],[392,523,659,784,1047],[523,659,784,1047,1319,1568]][k.r])}
+
+/* ---------- tegning af akvariet ---------- */
+const T=$('tank'),X=T.getContext('2d');let clk=0,fr=0;
+const stage=f=>f.sp?3:f.lv<3?0:f.lv<6?1:2;
+function body(f){let q=rt.get(f.u);if(!q)rt.set(f.u,q={x:vx(20,20),y:my(30+R()*90),vx:0,vy:0,d:R()<.5?1:-1,tx:160,ty:80,w:0,ph:R()*8});return q}
+/* Fiskens rigtige mål på skærmen, regnet én gang pr. art og alder: halv bredde, op og ned fra midten */
+const dims={};function dim(f){const k=f.id+'/'+stage(f);if(dims[k])return dims[k];const c=sprite(f.id,f.sk,stage(f),0),w=c.width,h=c.height,D=c.getContext('2d').getImageData(0,0,w,h).data;let a=w,b=0,t=h,u=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(D[(y*w+x)*4+3]>40){a=Math.min(a,x);b=Math.max(b,x);t=Math.min(t,y);u=Math.max(u,y)}const cx=w>>1,cy=h>>1;return dims[k]={w:Math.max(cx-a,b-cx+1),u:cy-t,n:u-cy+1}}
+/* Øverste grænse, så hele fisken er under overfladen, og afstanden til siderne */
+const topY=f=>V().y+Math.max(14,dim(f).u+6),side=f=>bh(f.id)==='hule'?cl(dim(f).w*.6,8,22):Math.min(dim(f).w,V().w*.3);
+/* Hvert stykke foder hører til én fisk. Den nærmeste og mest sultne får det. */
+function share(all){const has=new Set();for(const p of pel){const f=all.find(f=>f.u===p.to);if(f&&f.fd<96&&!has.has(f.u))has.add(f.u);else p.to=0}
+ for(const p of pel)if(!p.to){let b=null,d=1e9;for(const f of all){if(has.has(f.u)||f.fd>=96||SP[f.id].sh==='lobster'&&p.y<=135)continue;const q=body(f),e=Math.hypot(p.x-q.x,p.y-q.y)+f.fd*.5;if(e<d){d=e;b=f}}if(b){p.to=b.u;has.add(b.u)}}return has}
+/* Fisk, der dækker hinanden, glider fra hinanden, mest op og ned. Den, der spiser, holder kursen. */
+function apart(all,eat,dt){const L=all.filter(f=>!body(f).hid&&SP[f.id].sh!=='lobster');for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=body(L[i]),b=body(L[j]),A=dim(L[i]),B=dim(L[j]),dx=a.x-b.x,dy=a.y+(A.n-A.u)/2-b.y-(B.n-B.u)/2,ox=(A.w+B.w)*.9-Math.abs(dx),oy=(A.u+A.n+B.u+B.n)*.42-Math.abs(dy);if(ox<=0||oy<=0)continue;
+ const sy=(dy>=0?1:-1)*Math.min(16,4+oy)*dt,sx=(dx>=0?1:-1)*Math.min(10,2+ox*.3)*dt,wa=eat.has(L[i].u)?.25:1,wb=eat.has(L[j].u)?.25:1;a.x+=sx*wa;a.y+=sy*wa;b.x-=sx*wb;b.y-=sy*wb}
+ for(const f of L){const q=body(f),m=side(f);q.x=inX(q.x,m);q.y=cl(q.y,topY(f),162)}}
+let ptr=null;T.addEventListener('pointermove',e=>{const b=T.getBoundingClientRect();ptr={x:V().x+(e.clientX-b.left)/b.width*V().w,y:V().y+(e.clientY-b.top)/b.height*V().h,t:clk}});T.addEventListener('pointerleave',()=>ptr=null);
+/* Vælger mål for fisken og returnerer dens fart i forhold til normalt */
+function steer(f,q,dt){const s=SP[f.id],b=bh(f.id),n=isN(),wk=q.w<0,H=['hule','sten','plante','revir'].includes(b)?spots(b):0,h=H&&H.length?H[f.u%H.length]:null,D=h&&DEC[h.k],hw=D?(D.w||20)/2:0,hh=D?(D.h||28):0,wander=(a=22,z=140,t=4)=>{if(wk){q.w=t+R()*4;let best=-1;for(let i=0;i<5;i++){const x=vx(16,16),y=my(a+R()*(z-a));let e=1e9;for(const g of inT())if(g!==f){const o=body(g);e=Math.min(e,Math.abs(o.tx-x)+Math.abs(o.ty-y)*2)}if(e>best){best=e;q.tx=x;q.ty=y}}}};
+ const sleep=(b==='nat'||b==='hule'||s.dn==='N')&&!n||s.dn==='D'&&n;
+ switch(b){
+ case'hule':if(sleep&&h){const side=f.u&1?1:-1;q.tx=h.x+side*Math.max(6,hw-6);q.ty=h.y-7;q.hid=Math.abs(q.x-q.tx)<9&&Math.abs(q.y-q.ty)<9;if(q.hid)q.face=side;return q.hid?.5:1.2}if(sleep){wander(152,158,8);return.35}wander(100,154);return 1.3;
+ case'bund':if(wk){q.w=4+R()*5;q.tx=inX(q.x+(R()-.5)*150,16);q.ty=148+R()*9}if(q.y>140&&!calm&&R()<dt*2.2)par.push({x:q.x+q.d*12,y:q.y+6,vx:(R()-.5)*12,vy:-5-R()*6,c:'#e8d8a8',l:.7});return.7;
+ case'klo':wander();return 1;
+ case'stime':{const L=inT().filter(g=>bh(g.id)==='stime'),i=L.indexOf(f);if(i<1){wander(30,125,3);return 1.15}const l=body(L[0]),row=(i+1)>>1,m=dim(L[0]);q.tx=inX(l.x-l.d*row*Math.max(17,m.w*1.2),side(f));q.ty=cl(l.y+(i%2?-1:1)*row*Math.max(8,(m.u+m.n)*.55),topY(f),150);const d=Math.hypot(q.tx-q.x,q.ty-q.y);if(d<7)q.face=l.d;return cl(d/14,.5,2.4)}
+ case'lur':if(wk){q.dash=!q.dash;if(q.dash){q.w=1.3+R()*.6;q.tx=q.x>160?V().x+24+R()*V().w*.28:V().r-24-R()*V().w*.28;q.ty=my(30+R()*100)}else{q.w=4+R()*5;q.tx=q.x;q.ty=q.y}}return q.dash?3:.6;
+ case'jag':if(wk||Math.abs(q.x-q.tx)<14){q.w=20;q.tx=q.x>160?V().x+20:V().r-20;q.ty=my(26+R()*60)}return 1.6;
+ case'revir':if(!h){wander();return.8}if(wk){q.w=2+R()*3;q.tx=inX(h.x+(R()-.5)*(hw*2+50),16);q.ty=cl(h.y-hh*(.5+R()*.9),V().y+24,146)}return.8;
+ case'sten':if(!h){wander(110,150,6);return.5}if(wk){q.w=5+R()*7;const k=R()*3|0;q.tx=inX(h.x+[-hw-9,0,hw+9][k],16);q.ty=k===1?h.y-hh-5:h.y-10-R()*8}return.7;
+ case'top':if(wk){q.w=3+R()*3;q.gulp=R()<.35;q.tx=vx(16,16);q.ty=q.gulp?topY(f):Math.max(topY(f),V().y+22+R()*26)}if(q.gulp&&q.y<topY(f)+4){q.gulp=false;q.ty=topY(f)+16;for(let i=0;i<5;i++)par.push({x:q.x+q.d*10,y:V().y+8,vx:(R()-.5)*22,vy:-R()*5,c:'#ffffff',l:.6})}return 1;
+ case'nys':if(ptr&&clk-ptr.t<4){q.tx=inX(ptr.x-Math.sign(ptr.x-q.x)*16,12);q.ty=cl(ptr.y+(f.u%3-1)*10,V().y+18,150);return 1.5}wander();return 1;
+ case'plante':if(!h){wander();return.8}if(wk){q.w=3+R()*4;q.tx=inX(h.x+(R()-.5)*44,16);q.ty=h.y-14-R()*26}return.6;
+ case'puls':wander(30,130);return calm?.8:.25+3.2*Math.max(0,Math.sin(clk*2.2+f.u))**4;
+ case'ro':wander(40,110,7);return.5;
+ case'nat':if(sleep){wander(128,148,9);return.3}wander();return 1.3}
+ wander();return sleep?.4:1}
+function move(f,dt){const q=body(f),m=dim(f),lob=SP[f.id].sh==='lobster',sp=(lob?7:16)*(.45+.55*Math.min(1,f.fd/40))*(calm?.4:1);q.w-=dt;q.hid=false;q.face=0;let fast=SP[f.id].fat?.6:1;
+ const p=pel.find(p=>p.to===f.u);
+ if(p){q.tx=p.x;q.ty=p.y;fast=2.6;if(Math.abs(p.x-q.x)<Math.max(9,m.w)&&Math.abs(p.y-q.y)<Math.max(9,m.u*.6)){pel.splice(pel.indexOf(p),1);f.fd=Math.min(100,f.fd+14);gain(1);did('feed',f.u);beep([700]);for(let i=0;i<3;i++)par.push({x:p.x,y:p.y,vx:(R()-.5)*14,vy:-R()*10,c:'#ffd9a0',l:.5})}}
+ else fast*=steer(f,q,dt);
+ if(lob)q.ty=158;q.tx=inX(q.tx,side(f));q.ty=Math.max(q.ty,topY(f));const dx=q.tx-q.x,dy=q.ty-q.y,L=Math.hypot(dx,dy)||1,go=L>5?1:0;
+ q.vx+=(dx/L*sp*fast*go-q.vx)*dt*1.6;q.vy+=(dy/L*sp*fast*go*(lob?3:.6)-q.vy)*dt*1.6;q.x=inX(q.x+q.vx*dt,side(f));q.y=cl(q.y+q.vy*dt,topY(f),162);if(q.face)q.d=q.face;else if(Math.abs(q.vx)>1.5)q.d=q.vx>0?1:-1;q.ph+=dt*(3+Math.abs(q.vx)*.25);
+ const k=skin(f);if(k.g&&!calm&&R()<dt*(k.r>3?5:3))par.push({x:q.x+(R()-.5)*18,y:q.y+(R()-.5)*10,vx:-q.vx*.2,vy:f.sk==='mag'?-8:-3,c:k.g,l:1.1})}
+function plant(d){
+ const h=33,seed=d.k==='rod'?3:0,bend=calm?0:Math.sin(clk*1.1+d.x)*4;
+ plantPixels(pen(X,d.x-13,d.y-h+1),hx(DEC[d.k].live),h,seed,bend);
+}
+function drawDec(d,i){const D=DEC[d.k];if(D.live)plant(d);else{const c=decSprite(d.k);X.save();X.translate(d.x,d.y-c.height+1);if(d.f)X.scale(-1,1);X.drawImage(c,-(c.width>>1),0);if(D.twk)for(let j=0;j<7;j++){X.fillStyle=['#ff5a5a','#ffe25a','#6ac8ff'][(j+(calm?0:clk*2|0))%3];X.fillRect([-7,4,-3,7,-9,1,9][j],[28,29,21,23,30,14,31][j],2,2)}X.restore()}
+ if(D.bub&&!calm&&R()<.03)par.push({x:d.x+(R()-.5)*10,y:d.y-16,vx:0,vy:-20-R()*10,c:'#d8fbff',l:5,b:1});
+ if(mode==='dec'&&i===dsel){const c=decSprite(d.k);X.strokeStyle='#fff';X.strokeRect(d.x-(c.width>>1)-1.5,d.y-c.height-.5,c.width+3,c.height+3)}}
+const orb=(x,y,r,c,a)=>{const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(.4,`rgba(${c},${a*.38})`);g.addColorStop(1,`rgba(${c},0)`);X.fillStyle=g;X.fillRect(x-r,y-r,r*2,r*2)};
+function lightHQ(){X.save();X.globalCompositeOperation='screen';for(let i=0;i<7;i++){const x=10+i*50+Math.sin(clk*.2+i*1.7)*10*(calm?0:1),w=12+i*7%16,a=.13+.06*Math.sin(clk*.5+i*2)*(calm?0:1),g=X.createLinearGradient(x,V().y,x-40,160);g.addColorStop(0,`rgba(255,252,220,${a})`);g.addColorStop(1,'rgba(180,240,255,0)');X.fillStyle=g;for(const e of[0,3]){X.beginPath();X.moveTo(x+e,V().y);X.lineTo(x+w-e,V().y);X.lineTo(x-34-e,160);X.lineTo(x-34-w*2+e,160);X.fill()}}
+ for(let y=153;y<179;y+=3)for(let x=0;x<320;x+=4){const v=Math.sin(x*.09+clk*(calm?0:.9)+y*.5)+Math.sin(x*.047-clk*(calm?0:.7)+y*.23);if(v>.9){X.fillStyle=`rgba(255,250,210,${(v-.9)*.24})`;X.fillRect(x,y,4,2)}}X.restore();
+ for(const f of inT()){const q=body(f),d=(168-q.y)/168,w=16*(1.2-d*.5);for(const e of[1,.65]){X.fillStyle=`rgba(10,20,50,${.13*(1-d*.75)})`;X.beginPath();X.ellipse(q.x-d*14,167,w*e,2.6*e,0,0,7);X.fill()}}}
+let algC=null,algK='';
+function algae(){const key=(S.hq?'h':'p')+S.sz+S.alg.join('');if(key===algK)return algC;algK=key;algC??=cv(320,181);const x=algC.getContext('2d'),im=x.createImageData(320,181),D=im.data,at=(a,b)=>S.alg[cl(b,V().r0,GH-1)*GW+cl(a,V().c0,V().c1-1)];
+ for(let py=0;py<181;py++)for(let px=0;px<320;px++){const h0=Math.sin(px*12.9+py*78.2)*43758,h=h0-Math.floor(h0),o=(py*320+px)*4;
+  if(S.hq){const gx=px/8-.5,gy=py/8.2-.5,i=Math.floor(gx),j=Math.floor(gy),fx=gx-i,fy=gy-j,d=((at(i,j)*(1-fx)+at(i+1,j)*fx)*(1-fy)+(at(i,j+1)*(1-fx)+at(i+1,j+1)*fx)*fy)/3;if(d<.04)continue;const n=.55+.45*Math.sin(px*.7+Math.sin(py*.9)*2)*Math.sin(py*.55+px*.2),c=mix([34,84,38],[172,204,84],cl(h*.45+n*.4-d*.15,0,1));D.set([...c,cl(255*(d*1.05*(.45+n*.45)+h*.12*d),0,225)],o)}
+  else{const a=at(px>>3,Math.min(GH-1,py/8.2|0));if(a&&((px+py)%2===0?h<a*.33:a>1&&h<a*.2))D.set(h<.15?[168,204,90,255]:[79,138,58,255],o)}}
+ x.putImageData(im,0,0);return algC}
+function draw(dt){clk+=dt;fr=clk*(calm?1:6)|0;const v=V();if(vis!==S.vw||T.width!==v.w){vis=S.vw;T.width=v.w;T.height=v.h}X.setTransform(1,0,0,1,-v.x,-v.y);X.drawImage(bg(S.th,v.y),0,0);
+ if(S.hq)lightHQ();else{X.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<5;i++){const x=20+i*66+Math.sin(clk*.2+i)*8*(calm?0:1);X.beginPath();X.moveTo(x,V().y);X.lineTo(x+20,V().y);X.lineTo(x-24,150);X.lineTo(x-60,150);X.fill()}}
+ for(let x=0;x<320;x+=2){const y=v.y+3+Math.round(Math.sin(x*.07+clk*(calm?0:1.4))*1.4);X.fillStyle='rgba(255,255,255,.55)';X.fillRect(x,y,2,1);X.fillStyle='rgba(255,255,255,.14)';X.fillRect(x,v.y,2,y-v.y)}
+ const ds=S.dec.map((d,i)=>[d,i]).sort((a,b)=>a[0].y-b[0].y);const all=inT();const eat=share(all);all.forEach(f=>move(f,dt));apart(all,eat,dt);all.filter(f=>rt.get(f.u).hid).forEach(dF);ds.filter(d=>d[0].y<168).forEach(d=>drawDec(...d));all.filter(f=>!rt.get(f.u).hid).forEach(dF);
+ function dF(f){const q=rt.get(f.u),c=sprite(f.id,skk(f),stage(f),skin(f).a?(calm?0:clk*6|0):calm?0:q.ph|0);X.save();X.translate(Math.round(q.x),Math.round(q.y+Math.sin(clk*1.3+f.u)*(calm?0:1.2)));if(q.d<0)X.scale(-1,1);X.drawImage(c,-(c.width>>1),-(c.height>>1));X.restore();
+  if(f.u===sel){X.fillStyle='#fff';const y=Math.round(q.y-c.height/2-5);X.fillRect(q.x-2|0,y,5,1);X.fillRect((q.x|0)-1,y+1,3,1);X.fillRect(q.x|0,y+2,1,1)}
+  else if(f.fd<45&&S.sit!=='fish'){X.fillStyle='#fff';X.fillRect((q.x|0)-3,Math.round(q.y-c.height/2)-9,7,8);X.fillStyle='#e03a2a';X.fillRect(q.x|0,Math.round(q.y-c.height/2)-8,1,4);X.fillRect(q.x|0,Math.round(q.y-c.height/2)-3,1,1)}}
+ ds.filter(d=>d[0].y>=168).forEach(d=>drawDec(...d));
+ for(const p of S.floor){p.y=Math.min(p.g,p.y+dt*22);const x=p.x|0,y=p.y|0;X.fillStyle='#5a4a70';X.fillRect(x-2,y-1,5,3);X.fillRect(x-1,y-2,3,5);X.fillStyle='#fff0f6';X.fillRect(x-1,y-1,3,3);X.fillStyle='#e8b8d8';X.fillRect(x,y+1,2,1);if((clk*2+x|0)%5===0){X.fillStyle='#fff';X.fillRect(x+1,y-4,1,3);X.fillRect(x,y-3,3,1)}}
+ drawUp(dt);
+ for(const p of pel){p.y=Math.min(168,p.y+dt*11);p.l-=dt;X.fillStyle='#7a3a1a';X.fillRect((p.x|0)-1,p.y|0,3,2);X.fillStyle='#e09a4a';X.fillRect((p.x|0)-1,p.y|0,2,1)}pel=pel.filter(p=>p.l>0);
+ for(const p of par){p.l-=dt;p.x+=p.vx*dt+(p.b?Math.sin(clk*5+p.y*.2)*.2:0);p.y+=p.vy*dt;X.fillStyle=p.c;if(p.b){X.fillRect(p.x|0,p.y|0,2,1);X.fillRect((p.x|0)-1,(p.y|0)+1,1,2);X.fillRect((p.x|0)+2,(p.y|0)+1,1,2);X.fillRect(p.x|0,(p.y|0)+3,2,1)}else X.fillRect(p.x|0,p.y|0,1,1)}par=par.filter(p=>p.l>0&&p.y>v.y+4);
+ if(!calm&&R()<dt*.8&&inT().length){const q=rt.get(pick(inT()).u);par.push({x:q.x+q.d*8,y:q.y-3,vx:0,vy:-16,c:'#d8fbff',l:6,b:1})}
+ if(isN()){if(S.hq){const g=X.createLinearGradient(0,0,0,180);g.addColorStop(0,'rgba(20,30,96,.3)');g.addColorStop(1,'rgba(4,6,40,.56)');X.fillStyle=g}else X.fillStyle='rgba(8,12,60,.36)';X.fillRect(0,0,320,180);X.globalCompositeOperation='lighter';for(const d of S.dec)if(DEC[d.k].glow){if(S.hq){orb(d.x,d.y-27,44,'255,205,110',.5);continue}for(const[r,a]of[[34,.10],[22,.14],[11,.2]]){X.fillStyle=`rgba(255,200,90,${a})`;X.beginPath();X.arc(d.x,d.y-27,r,0,7);X.fill()}}
+  for(const f of inT())if(skin(f).g){const q=body(f);if(S.hq){orb(q.x,q.y,34,hx(skin(f).g).join(),.34);continue}X.globalAlpha=.06;X.fillStyle=skin(f).g;for(const r of[26,21,16,11]){X.beginPath();X.arc(q.x,q.y,r,0,7);X.fill()}X.globalAlpha=1}X.globalCompositeOperation='source-over'}
+ X.drawImage(algae(),0,0);
+ drawMag(dt);drawSnails(dt);
+ if(popF&&$('pc')){const c=$('pc').getContext('2d'),s=sprite(popF.id,popF.sk,popF.sp?3:2,calm?0:clk*6|0),r=SK[popF.sk].r;c.clearRect(0,0,120,72);c.fillStyle=RC[r];for(let i=0;i<4+r*4;i++){const a=i/(4+r*4)*6.283+clk*.4*(calm?0:1),l=24+(i%3)*5;c.globalAlpha=.8;c.fillRect(60+Math.cos(a)*l*1.6|0,36+Math.sin(a)*l|0,2,2)}c.globalAlpha=1;const z=s.width>118||s.height>70?.75:s.width<58&&s.height<34?2:1;c.imageSmoothingEnabled=false;c.drawImage(s,60-s.width*z/2|0,36-s.height*z/2|0,s.width*z,s.height*z)}}
+
+/* ---------- pointer ---------- */
+const pos=e=>{const r=T.getBoundingClientRect();return[V().x+(e.clientX-r.left)/r.width*V().w,V().y+(e.clientY-r.top)/r.height*V().h]};let drag=null,wiped=0;
+function wipe(x,y){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)if(Math.hypot(i*8+4-x,j*8.2+4-y)<20&&S.alg[j*GW+i]){S.alg[j*GW+i]=0;wiped++}while(wiped>=12){wiped-=12;gain(1)}par.push({x,y,vx:(R()-.5)*30,vy:-14,c:'#eaffff',l:.7})}
+const take=p=>{did('pearl');S.floor.splice(S.floor.indexOf(p),1);S.pearls++;par.push({x:p.x,y:p.y,vx:0,vy:-24,c:'#fff',l:.8})};
+T.onpointerdown=e=>{const[x,y]=pos(e);T.setPointerCapture(e.pointerId);const pk=S.sit==='fish'&&!S.floor.some(p=>Math.hypot(p.x-x,p.y-y)<12);
+ if(mode==='feed'||pk){if(S.food<1)return say('Foderet er sluppet op. Du får mere, når du fanger fisk i spillet.');S.food--;for(let i=0;i<5;i++)pel.push({x:inX(x+(R()-.5)*26,14),y:V().y+7+R()*4,l:25});beep([500,400]);stats()}
+ else if(mode==='clean'){drag=1;wipe(x,y)}
+ else if(mode==='dec'){dsel=-1;let by=-1;S.dec.forEach((d,i)=>{const c=decSprite(d.k);if(Math.abs(x-d.x)<c.width/2+2&&y<d.y+3&&y>d.y-c.height-3&&d.y>by){dsel=i;by=d.y}});if(dsel>=0){const d=S.dec[dsel];drag=[x-d.x,y-d.y]}tools()}
+ else{const p=S.floor.find(p=>Math.hypot(p.x-x,p.y-y)<8);if(p){take(p);beep([880,1175]);return stats()}if(S.sit==='fish')return;let b=null,bd=20;for(const f of inT()){const q=rt.get(f.u),d=q?Math.hypot(q.x-x,q.y-y):99;if(d<bd){bd=d;b=f}}sel=b?b.u:0;info();if(b)did('find',b.u);else{const n=S.sn.find(n=>Math.hypot(n.x-x,n.y-y)<12);if(n)say(`Snegl fra ${TM[n.k].z}. ${water()>=S.sg?'Vandet er rent nok, så den holder fri.':`Den spiser alger, til vandet når ${S.sg} %.`}`)}}};
+T.onpointermove=e=>{if(!drag)return;const[x,y]=pos(e);if(mode==='clean')wipe(x,y);else if(mode==='dec'&&S.dec[dsel]){const d=S.dec[dsel];d.x=inX(x-drag[0],6)|0;d.y=cl(y-drag[1],152,177)|0}};
+T.onpointerup=T.onpointercancel=()=>{if(drag){if(mode==='clean')did('clean');drag=null;save();stats()}};
+T.onkeydown=e=>{if(mode==='clean'&&e.key==='Enter'){S.alg.fill(0);gain(5);stats()}const d=mode==='dec'&&S.dec[dsel],v={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d&&v){e.preventDefault();d.x=inX(d.x+v[0],6);d.y=cl(d.y+v[1],152,177)}};
+
+/* ---------- brugerflade ---------- */
+const MD=[['look','Kig','Klik på en fisk for at se den, eller på en perle for at samle den op.'],['feed','Fodr','Klik i vandet for at drysse foder.'],['clean','Rengør','Træk hen over ruden for at fjerne algerne.'],['dec','Indret','Træk i pynten for at flytte den. Køb mere i butikken.']];
+function tools(){if(S.sit==='fish'){$('tools').innerHTML='<button id="qf">Fodr</button><button id="all">Perler</button>';$('qf').onclick=()=>{if(S.food<1)return say('Foderet er sluppet op. Du får mere, når du fanger fisk i spillet.');S.food--;for(let i=0;i<5;i++)pel.push({x:vx(40,40),y:V().y+7+R()*4,l:25});stats()};$('all').onclick=gather;return}
+ $('tools').innerHTML=MD.map(m=>`<button data-m="${m[0]}" aria-pressed="${mode===m[0]}">${m[1]}</button>`).join('')+(mode==='dec'&&S.dec[dsel]?`<button id="flip">Vend</button><button id="rem">Læg på lager</button>`:'')+`<span class="sp"></span><button id="all">Saml perler</button>`;
+ $('tools').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;if(mode!=='dec')dsel=-1;T.classList.toggle('pan',mode==='look'||mode==='feed');say(MD.find(m=>m[0]===mode)[2]);tools();$('tools').querySelector(`[data-m=${mode}]`).focus()});
+ $('all').onclick=gather;
+ if($('flip')){$('flip').onclick=()=>S.dec[dsel].f^=1;$('rem').onclick=()=>{const k=S.dec.splice(dsel,1)[0].k;S.own[k]=(S.own[k]||0)+1;dsel=-1;ui()}}}
+function gather(){const n=S.floor.length;if(!n)return say('Ingen perler på bunden lige nu. Glade fisk laver flere.');[...S.floor].forEach(take);beep([880,1175,1319]);say(n===1?'1 perle samlet.':`${n} perler samlet.`);ui()}
+function waters(){const w=$('waters');w.innerHTML=['F','S'].map(t=>`<button data-w="${t}" aria-pressed="${S.vw===t}">${WN[t]} ${at(t,()=>`${inT().length}/${slots()}`)}</button>`).join('');w.querySelectorAll('button').forEach(b=>b.onclick=()=>{setV(b.dataset.w);say(`${WN[S.vw]}: ${inT().length} af ${slots()} pladser er i brug, og vandet er ${water()} % rent.`);$('waters').querySelector(`[data-w=${S.vw}]`).focus()});document.querySelector('.tank').style.setProperty('--tw',V().w/3.2+'%')}
+function setV(t){if(t===S.vw)return;S.vw=t;sel=0;dsel=-1;drag=null;pel=[];par=[];info();if(S.sit==='wait'&&!shut){newTask();act()}save();ui()}
+function stats(){waters();$('stats').innerHTML=[['Niveau',S.lv],['XP',`${Math.floor(S.xp)}/${need(S.lv)}`],['Perler',S.pearls],['Foder',S.food],['Vand',water()+' %'],['Fisk',`${nT()}/${['F','S'].reduce((a,t)=>a+at(t,slots),0)}`]].map(a=>`<span>${a[0]} <b>${a[1]}</b></span>`).join('')}
+function info(){const f=S.fish.find(f=>f.u===sel),e=$('info');e.hidden=!f;if(!f)return;const s=SP[f.id],k=SK[f.sk];
+ e.innerHTML=`<h3><span class="r${k.r}">${RN[k.r]}</span> ${esc(nm(f))}</h3><div class="two"><div>${s.n}<br>Skin: ${k.n}<br>${f.w?`${kg(f.w)}, din rekord`:'Vægt ikke gemt'}${f.sp?' · Specimen':''}<br>Fanget i ${esc(f.z)}<br>Lever i ${s.wt==='B'?'både ferskvand og saltvand':WB[s.wt]}<br>${BT[bh(f.id)][0]}${s.dn?` Gladest om ${s.dn==='N'?'natten':'dagen'}.`:''}${wish(f)===null?'':`<br><b>Ønske:</b> ${BT[bh(f.id)][1]} (${wish(f)?'opfyldt':'mangler'})`}</div><div id="live"></div></div><div class="looks" role="group" aria-label="Udseende">${['','m1','m2','m3'].map((q,i)=>{const ok=!i||rank(f.id)>=i;return`<button data-l="${q}" ${ok?'':'disabled'} aria-pressed="${(f.look||'')===q}"><canvas></canvas><span>${i?LKN[i-1]:k.n}</span>${ok?'':`<small>${goals(f.id)[i-1]} point</small>`}</button>`}).join('')}</div><div class="bar"><input type="text" id="nmi" maxlength="18" placeholder="Giv den et navn" aria-label="Navn" value="${esc(f.name)}">${mvB(f,'data-mv')}<button id="rel">Sæt fri (+${RPT[k.r]} artspoint)</button></div>`;live();
+ $('nmi').onchange=ev=>{f.name=ev.target.value.trim();save();ui()};e.querySelectorAll('[data-mv]').forEach(x=>x.onclick=()=>swap(f,x.dataset.to));e.querySelectorAll('[data-l]').forEach(x=>{const q=x.dataset.l;blit(x.querySelector('canvas'),sprite(f.id,q||f.sk,1,0));x.onclick=()=>{if(q)f.look=q;else delete f.look;save();ui();info();e.querySelector(`[data-l="${q}"]`).focus()}});
+ let sure=!(f.name||f.w||f.sp||k.r>1);$('rel').onclick=()=>{if(!sure){sure=true;$('rel').textContent='Klik igen: den kommer ikke tilbage';return}setFree([f])}}
+function live(){const f=S.fish.find(f=>f.u===sel);if(!f||!$('live'))return;const b=(t,v)=>`${t}<div class="m"><i style="width:${v}%"></i></div>`;$('live').innerHTML=b('Mæthed',f.fd)+b('Humør',mood(f))+b(`Niveau ${f.lv}${f.lv<3?', yngel':f.lv<6?', ung':', voksen'}`,f.lv>9?100:f.xp/(10*f.lv)*100)}
+/* knapper til de steder, fisken kan bo */
+const mvB=(f,a)=>[...homes(f).filter(t=>t!==f.tank),...(f.tank?['']:[])].map(t=>`<button ${a}="${f.u}" data-to="${t}">${t?'Til '+WB[t]:'Til dam'}</button>`).join('');
+function swap(f,t){if(t&&room(t)<1)return say(`${WN[t]} er fuldt. Flyt en fisk til dammen, eller udvid akvariet i butikken.`);f.tank=t;rt.delete(f.u);save();ui();info()}
+/* udvidelse */
+function grown(t){return at(t,()=>{const z=SZ[S.sz+1];if(!z||S.lv<z.l||S.pearls<z.p)return false;S.pearls-=z.p;S.sz++;beep([392,523,659,784,1047]);say(`${WN[t]} er nu størrelsen ${z.n} med plads til ${z.c} fisk.`);save();return true})}
+const TB=[['log','Log'],['fisk','Fisk'],['tema','Tema'],['butik','Butik'],['album','Album'],['bal','Balance']];
+function ui(){stats();tools();const TT=S.sit==='fly'?TB.filter(t=>!['log','bal'].includes(t[0])):TB;if(!TT.some(t=>t[0]===tab))tab='butik';$('tabs').innerHTML=TT.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${tab===t[0]}">${t[1]}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;ui();$('tabs').querySelector(`[data-t=${tab}]`).focus()});VW[tab]($('body'));$('snd').setAttribute('aria-pressed',S.snd);$('speed').value=S.speed;$('clr').value=S.hq?'1':''}
+const blit=(c,s,dark)=>{c.width=s.width;c.height=s.height;c.style.width=Math.min(92,s.width*1.6)+'px';const x=c.getContext('2d');x.drawImage(s,0,0);if(dark){x.globalCompositeOperation='source-in';x.fillStyle='#4f8088';x.fillRect(0,0,99,99)}};
+const VW={
+log(b){const by={};for(const k in S.seen){const[id,z]=k.split('|'),e=S.seen[k],q=by[id]??={id:+id,c:0,b:0,z:[]};q.c+=e[0];q.b=Math.max(q.b,e[1]);q.z.push(z)}const L=Object.values(by).sort((a,c)=>c.c-a.c),tot=L.reduce((a,q)=>a+q.c,0);
+ b.innerHTML=`<p><b>${tot.toLocaleString('da-DK')} rigtige fangster</b> af ${L.length} arter har givet ${Object.values(S.alb).flat().reduce((a,b)=>a+b,0)} levende fisk.</p><div class="bar" style="margin:0 0 6px"><button class="go" id="up">Hent nye fangster</button><input type="file" id="file" accept=".lua" hidden></div><p class="mut">Vælg TheFishingLog.lua i din figurs SavedVariables-mappe. Spillet opdaterer filen ved /reload og logout. Filen bliver læst her på siden og sendes ingen steder hen.</p>${news?`<p><b>${news}</b></p>`:''}`+L.map(q=>`<div class="row"><canvas data-f="${q.id}"></canvas><div><b>${SP[q.id].n}</b><br><small>${q.z.map(esc).join(', ')} · ${SP[q.id].wt==='B'?'begge slags vand':WB[SP[q.id].wt]}</small></div><div style="text-align:right">${q.c}<br><small>${kg(q.b)}</small></div></div>`).join('');
+ b.querySelectorAll('canvas').forEach(c=>{blit(c,sprite(+c.dataset.f,'nat',1,0));c.style.maxWidth='64px'});$('up').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const rows=readLog(await f.text());if(!rows.length)throw 0;const b4=ranks(),g=pull(rows),ut=upText(b4);news=g.n?`${g.n} nye fangster gav ${g.nw.length} levende fisk og ${g.n} foder.${ut?` ${ut}.`:''}`:'Ingen nye fangster siden sidst.';say(news);save();ui();if(g.nw.length)show(g.nw[0],g.nw.length)}catch{news='Filen har ingen fangster. Der ligger to filer med samme navn. Vælg den i din figurs egen mappe, ikke den i kontoens.';say(news);ui()}}},
+fisk(b){const D=dups(),by={};for(const f of S.fish)(by[f.id]??=[]).push(f);const G=Object.entries(by).sort((a,c)=>pts(c[0])-pts(a[0]));
+ const bar=id=>{const g=goals(id),p=pts(id),k=rank(id);return k>2?'<small>Alle tre udseender er låst op</small>':`<small>${p} af ${g[k]} point til ${LKN[k]}</small><div class="m"><i style="width:${Math.min(100,p/g[k]*100)}%"></i></div>`};
+ const row=f=>`<div class="row"><canvas data-u="${f.u}"></canvas><div><b class="r${SK[f.sk].r}">${f.name?esc(f.name):skin(f).n}</b><br><small>${f.tank?`<b>${WN[f.tank]}</b> · `:''}${f.w?kg(f.w)+' · ':''}${esc(f.z)}</small></div><div style="display:grid;gap:4px">${mvB(f,'data-s')}</div></div>`;
+ b.innerHTML=`<p class="mut">${['F','S'].map(t=>`${at(t,()=>inT().length)} i ${WB[t]}`).join(', ')}, ${S.fish.length-nT()} i dammen. Hver fangst giver arten 1 point, og fisk, du sætter fri, giver flere.</p>`+(D.length?cfm?`<div class="note"><b>Sæt ${D.length} ${D.length===1?'dublet':'dubletter'} fri?</b><br><small>${Object.entries(D.reduce((a,f)=>(a[f.id]=(a[f.id]||0)+1,a),{})).map(([i,n])=>`${n} ${SP[i].n}`).join(', ')}. De kommer ikke tilbage. Rekorder, specimens, Epic, Legendary, fisk med navn og alt i akvarierne bliver.</small><div class="bar"><button class="go" id="fy">Sæt fri (+${D.reduce((a,f)=>a+RPT[SK[f.sk].r],0)} point)</button><button id="fn">Behold dem</button></div></div>`:`<div class="bar" style="margin:0 0 10px"><button class="go" id="fd">Sæt dubletter fri (${D.length})</button></div>`:'')+
+ G.map(([id,L])=>`<details class="sp" data-id="${id}" ${opn.has(id)?'open':''}><summary><div class="row"><canvas data-f="${id}"></canvas><div><b>${SP[id].n}</b> <small>${SP[id].wt==='B'?'Begge slags vand':WN[SP[id].wt]}</small><br>${bar(id)}</div><div>${L.length} fisk</div></div></summary><div class="sub">${L.sort((a,c)=>!!c.tank-!!a.tank||SK[c.sk].r-SK[a.sk].r).map(row).join('')}</div></details>`).join('');
+ b.querySelectorAll('[data-f]').forEach(c=>{blit(c,sprite(+c.dataset.f,'nat',1,0));c.style.maxWidth='64px'});
+ b.querySelectorAll('[data-u]').forEach(c=>{const f=S.fish.find(f=>f.u==c.dataset.u);blit(c,sprite(f.id,skk(f),Math.min(2,stage(f)),0));c.style.maxWidth='64px';c.style.cursor='pointer';c.onclick=()=>{sel=f.u;info()}});b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>swap(S.fish.find(f=>f.u==x.dataset.s),x.dataset.to));
+ b.querySelectorAll('details').forEach(d=>d.ontoggle=()=>d.open?opn.add(d.dataset.id):opn.delete(d.dataset.id));
+ if($('fd'))$('fd').onclick=()=>{cfm=true;ui();$('fn').focus()};if($('fn')){$('fn').onclick=()=>{cfm=false;ui()};$('fy').onclick=()=>{cfm=false;setFree(D)}}},
+tema(b){const all=Object.keys(TM),mine=all.filter(k=>tz(k).length||S.tm[k]).sort((a,c)=>(S.tm[c]||0)-(S.tm[a]||0)||tz(c).length-tz(a).length),rest=all.filter(k=>!mine.includes(k)),on=active(),ln=(ok,t)=>`<div>${ok?'✓':'○'} ${t}</div>`;
+ b.innerHTML=`<p>${on?`<b>${TM[on].n} er fuldendt.</b> Fiskene giver 25&nbsp;% flere perler.`:'Saml fisk fra samme farvand, og stil pynt op, der passer. Er målene opfyldt og baggrunden valgt, giver fiskene 25&nbsp;% flere perler.'}</p><div class="note"><b>${WN[S.vw]}: ${S.sn.length?`${S.sn.length} ${S.sn.length===1?'snegl':'snegle'} på glasset`:'ingen snegle endnu'}</b><br><small>Hvert indrettet tema giver én snegl i det akvarie, du indretter. De spiser alger langsomt og stopper ved dit mål.</small><br><label>Hold vandet på <select id="sg">${[60,70,80,90].map(v=>`<option ${v===S.sg?'selected':''}>${v}</option>`).join('')}</select> %</label></div>`+
+ mine.map(k=>{const T=TM[k],n=tf(k),a=td(k),m=S.tm[k]||0,has=tzv(k).length,own=S.ths.includes('t_'+k);return`<div class="tm"><canvas data-t="${k}" width="320" height="180"></canvas><div><b>${T.n}</b><br><small>${T.z}</small></div><small>${ln(m>0,`${TN} fisk herfra i ${WT[S.vw]} (${n} nu): <b>baggrund</b>`)}${ln(m>1,`${TD} slags passende pynt (${a.length} nu): <b>snegl</b>`)}<div>Passer: ${T.dec.map(d=>a.includes(d)?`<b>${DEC[d].n}</b>`:DEC[d].n+(DEC[d].sv?' (flyvetur)':'')).join(', ')}</div></small><div class="bar"><button data-fill="${k}" ${has<TN?'disabled':''}>${has<TN?`Du har ${has} herfra til ${WB[S.vw]}`:'Fyld med fisk herfra'}</button>${own?`<button class="${S.th==='t_'+k?'':'go'}" data-bg="t_${k}" ${S.th==='t_'+k?'disabled':''}>${S.th==='t_'+k?'I brug':'Brug baggrund'}</button>`:''}</div></div>`}).join('')+(rest.length?`<p class="mut">Fang fisk her for at åbne flere temaer: ${rest.map(k=>TM[k].z).join(', ')}.</p>`:'');
+ b.querySelectorAll('[data-t]').forEach(c=>{const x=c.getContext('2d');x.drawImage(bg('t_'+c.dataset.t),0,0);if(!S.ths.includes('t_'+c.dataset.t)){x.fillStyle='rgba(8,24,32,.55)';x.fillRect(0,0,320,180)}});
+ $('sg').onchange=e=>{S.sg=+e.target.value;save()};b.querySelectorAll('[data-bg]').forEach(x=>x.onclick=()=>{S.th=x.dataset.bg;save();ui()});
+ b.querySelectorAll('[data-fill]').forEach(x=>x.onclick=()=>{const k=x.dataset.fill,seen={},L=tzv(k).sort((a,c)=>SK[c.sk].r-SK[a.sk].r||c.w-a.w),one=L.filter(f=>!seen[f.id]&&(seen[f.id]=1)),pickd=[...one,...L.filter(f=>!one.includes(f))].slice(0,slots());S.fish.forEach(f=>{if(pickd.includes(f))f.tank=S.vw;else if(f.tank===S.vw)f.tank=''});sel=0;info();say(`${pickd.length} fisk fra ${TM[k].z} er i ${WT[S.vw]}. Resten er i dammen.`);goalsCheck();save();ui()})},
+butik(b){const it=(k,d,t,o,pv)=>`<div class="row"><canvas data-${pv}="${k}"></canvas><div><b>${d.n}</b><br><small>${o||(S.lv<d.l?`Kræver niveau ${d.l}`:`${d.p} perler`)}</small></div><button data-${t}="${k}" ${!o&&(S.lv<d.l||S.pearls<d.p)?'disabled':''}>${o?(t==='h'?'Vælg':'Stil op'):'Køb'}</button></div>`;
+ const us=Object.entries(UP).map(([k,u])=>{const l=ul(k),mx=l>4,lock=!mx&&S.casts<UC[l],nb=v=>u.t(v).replace(' %','&nbsp;%');return`<div class="row" style="grid-template-columns:44px minmax(0,1fr);align-items:start"><canvas data-u="${k}" width="22" height="34"></canvas><div><b>${u.n}</b> <span class="pips" style="display:inline-flex;margin:0 0 0 6px" role="img" aria-label="Trin ${l} af 5">${[0,1,2,3,4].map(i=>`<i style="${i<l?'background:var(--hot)':''}"></i>`).join('')}</span><br><small>${l||k==='ur'?`Nu: ${nb(u.v[l])}.<br>`:''}${mx?'':`Næste: ${nb(u.v[l+1])}.`}${k==='snegl'&&!S.sn.length?'<br>Virker, når du har en snegl fra et tema.':''}</small>${mx?'':lock?`<br><small>Åbner ved ${UC[l].toLocaleString('da-DK')} fangster. Du har ${S.casts.toLocaleString('da-DK')}.</small>`:`<div class="bar" style="margin-top:6px"><button data-up="${k}" ${S.pearls<u.p[l]?'disabled':''}>Byg (${u.p[l].toLocaleString('da-DK')} perler)</button></div>`}</div></div>`}).join('');
+ const ak=['F','S'].map(t=>at(t,()=>{const z=SZ[S.sz],q=SZ[S.sz+1];return`<div class="row" style="grid-template-columns:72px minmax(0,1fr)"><canvas data-a="${t}"></canvas><div><b>${WN[t]}</b> <span class="pips" style="display:inline-flex;margin:0 0 0 6px" role="img" aria-label="Størrelse ${S.sz+1} af 5">${SZ.map((_,i)=>`<i style="${i<=S.sz?'background:var(--hot)':''}"></i>`).join('')}</span><br><small>${z.n}: plads til ${z.c} fisk og ${z.d} stykker pynt.${q?`<br>Næste er ${q.n}: ${q.c} fisk og ${q.d} stykker pynt.`:''}</small>${!q?'':S.lv<q.l?`<br><small>Åbner ved niveau ${q.l}. Du er niveau ${S.lv}.</small>`:`<div class="bar" style="margin-top:6px"><button data-gr="${t}" ${S.pearls<q.p?'disabled':''}>Udvid (${q.p.toLocaleString('da-DK')} perler)</button></div>`}</div></div>`})).join('');
+ b.innerHTML=`<h3>Akvarier</h3>${ak}<h3 style="margin-top:18px">Udstyr, ${usum()} af 30 trin</h3><p class="mut">Udstyret virker i begge akvarier. Hvert trin gør dem lidt mere selvkørende. Du får kun XP for det, du selv fodrer og skrubber.</p><div class="m"><i style="width:${usum()/30*100}%"></i></div>${us}<h3 style="margin-top:18px">Pynt til ${WB[S.vw]}</h3>`+Object.entries(DEC).filter(([k,d])=>!d.sv||S.own[k]).map(([k,d])=>it(k,d,'d',S.own[k]?`${S.own[k]} på lager`:'','pd')).join('')+`<h3 style="margin-top:18px">Baggrund til ${WB[S.vw]}</h3>`+Object.entries(TH).filter(([k,d])=>!d.tm||S.ths.includes(k)).map(([k,d])=>it(k,d,'h',S.th===k?'I brug':S.ths.includes(k)?'Ejet':'','pt')).join('');
+ b.querySelectorAll('[data-a]').forEach(c=>at(c.dataset.a,()=>{const v=V();c.width=v.w;c.height=v.h;c.style.width=v.w/320*72+'px';c.getContext('2d').drawImage(bg(S.th,v.y),-v.x,-v.y)}));b.querySelectorAll('[data-gr]').forEach(x=>x.onclick=()=>{const t=x.dataset.gr;setV(t);if(grown(t)){for(let i=0;i<24;i++)par.push({x:vx(4,4),y:V().y+8+R()*30,vx:0,vy:-12,c:'#ffffff',l:1.2,b:i%2});ui();($('body').querySelector(`[data-gr=${t}]`)||$('waters').querySelector(`[data-w=${t}]`)).focus()}});b.querySelectorAll('[data-pd]').forEach(c=>{const s=decSprite(c.dataset.pd);c.width=s.width;c.height=s.height;c.style.maxHeight='56px';c.getContext('2d').drawImage(s,0,0)});b.querySelectorAll('[data-pt]').forEach(c=>{c.width=64;c.height=36;c.getContext('2d').drawImage(bg(c.dataset.pt),0,0,320,180,0,0,64,36)});
+ b.querySelectorAll('[data-u]').forEach(c=>{const k=c.dataset.u;UD[k](pen(c.getContext('2d'),k==='filter'?5:k==='fod'?0:2,k==='filter'?0:10),5);c.style.maxHeight='56px'});b.querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>{const k=x.dataset.up;if(buyUp(k)){ui();b.querySelector(`[data-up=${k}]`)?.focus()}});
+ b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const k=x.dataset.d;if(S.dec.length>=SZ[S.sz].d)return say(`Der er kun plads til ${SZ[S.sz].d} stykker pynt her. Et større akvarie har plads til mere.`);if(S.own[k])S.own[k]--;else S.pearls-=DEC[k].p;S.dec.push({k,x:vx(30,30)|0,y:158+R()*16|0,f:0});dsel=S.dec.length-1;mode='dec';beep([660,880]);say(`${DEC[k].n} er stillet op. Træk den på plads.`);save();ui()});
+ b.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{const k=x.dataset.h;if(!S.ths.includes(k)){S.pearls-=TH[k].p;S.ths.push(k)}S.th=k;save();ui()})},
+album(b){const ks=Object.keys(SK);b.innerHTML=`<p>${Object.keys(S.alb).length} arter og ${Object.keys(S.sks).length} af ${ks.length} skins fundet.</p><h3>Souvenirs, ${Object.keys(S.sv).length} af ${SV.length}</h3><p class="mut">Findes på flyveture.</p><div class="grid" style="margin-bottom:18px">${SV.map(k=>`<div class="cell"><canvas data-sv="${k}"></canvas>${S.sv[k]?DEC[k].n:ZN[DEC[k].sv]}</div>`).join('')}</div><h3>Skins</h3><div class="grid" style="margin-bottom:18px">${ks.map(k=>`<div class="cell"><canvas data-k="${k}"></canvas><span class="r${SK[k].r}">${SK[k].n}</span></div>`).join('')}</div><h3>Arter</h3><div class="grid">${[...FISH,...Object.keys(S.alb).map(i=>SP[i]).filter(f=>!FISH.includes(f))].map(f=>{const a=S.alb[f.id];return`<div class="cell"><canvas data-f="${f.id}"></canvas>${a?f.n:'Ukendt'}<div class="pips" role="img" aria-label="${a?RN.filter((_,i)=>a[i]).join(', '):'Ingen fundet'}">${RC.map((c,i)=>`<i style="${a&&a[i]?'background:'+c:''}"></i>`).join('')}</div></div>`}).join('')}</div>`;
+ b.querySelectorAll('[data-sv]').forEach(c=>blit(c,decSprite(c.dataset.sv),!S.sv[c.dataset.sv]));b.querySelectorAll('[data-k]').forEach(c=>blit(c,sprite(13756,c.dataset.k,1,0)));b.querySelectorAll('[data-f]').forEach(c=>blit(c,sprite(+c.dataset.f,'nat',1,0),!S.alb[c.dataset.f]))},
+bal(b){const r=S.rate,sl=(i,t,v,mx,st)=>`<label>${t}: <b id="${i}o">${v}</b><input type="range" id="${i}" min="0" max="${mx}" step="${st}" value="${v}"></label>`;b.innerHTML=`<p class="mut">Skru på chancerne og se, hvor længe en spiller skal fiske. Tallene gælder for de fangster, du henter fremover.</p><div class="fields">${sl('q_l','Levende fangst, %',r.live,50,1)}${RN.map((n,i)=>sl('q'+i,`${n}, vægt`,r.w[i],i<2?100:i<3?50:20,.1)).join('')}${sl('q_p','Epic garanteret efter så mange levende',r.pity,200,5)}${sl('q_c','Fangster i timen (antagelse)',S.cph,300,10)}</div><div id="sim"></div><div class="bar"><button id="def">Standardtal</button></div>`;
+ const sim=()=>{const o={rate:r,dry:0},n=[0,0,0,0,0],N=60000;for(let i=0;i<N;i++)if(R()*100<r.live){const x=rarity(o,false,R());o.dry=x>2?0:o.dry+1;n[x]++}$('sim').innerHTML=`<table><thead><tr><th>Beregnet på ${(N).toLocaleString('da-DK')} fangster</th><th>Pr. time</th><th>Tid pr. fisk</th></tr></thead><tbody>${n.map((v,i)=>{const h=v/N*S.cph;return`<tr><td class="r${i}">${RN[i]}</td><td>${h.toLocaleString('da-DK',{maximumFractionDigits:2})}</td><td>${h?h>=1?Math.round(60/h)+' min':(1/h).toLocaleString('da-DK',{maximumFractionDigits:1})+' t':'aldrig'}</td></tr>`}).join('')}</tbody></table>`};
+ const on=(i,f)=>{$(i).oninput=e=>{f(+e.target.value);$(i+'o').textContent=e.target.value};$(i).onchange=()=>{sim();save()}};on('q_l',v=>r.live=v);RN.forEach((_,i)=>on('q'+i,v=>r.w[i]=v));on('q_p',v=>r.pity=v);on('q_c',v=>S.cph=v);$('def').onclick=()=>{S.rate={live:12,w:[55,28,12,4.2,.8],pity:40};S.cph=150;ui()};sim()}};
+$('speed').onchange=e=>{S.speed=+e.target.value;save()};$('clr').onchange=e=>{S.hq=!!e.target.value;cache.clear();for(const o of[bgc,dc])for(const k in o)delete o[k];say(S.hq?'24-bit: bløde overgange, lys og skygge på de samme pixelformer.':'16-bit: få farver og rasterede overgange.');save();ui();info()};$('night').onclick=()=>{S.night=!isN();save();say(isN()?'Nu er det nat. Natfiskene er gladest.':'Nu er det dag.')};$('snd').onclick=()=>{S.snd=!S.snd;ui()};
+let arm=0;$('reset').onclick=()=>{if(Date.now()-arm>4000){arm=Date.now();$('reset').textContent='Klik igen: slet alt';setTimeout(()=>$('reset').textContent='Start fra nul',4000);return}arm=0;$('reset').textContent='Start fra nul';{const q=S.sit;fresh(false);S.sit=q}rt.clear();pel=[];par=[];log=[];sel=0;dsel=-1;popF=null;$('pop').hidden=true;save();setSit(S.sit);info();say('Nyt akvarie. Fiskene er hentet fra din log igen.')};
+
+/* ---------- situationer ---------- */
+const SIT=[['fish','Fisker'],['fly','Flyver'],['wait','Venter'],['home','Har god tid']];
+function setSit(k){S.sit=k;line=fly=wt=null;task=null;shut=false;mode='look';dsel=-1;sel=0;popF=null;$('pop').hidden=true;document.body.dataset.sit=k;
+ const t=document.querySelector('.tank');t.style.transform='';t._d=[0,0];t.classList.remove('shut');k==='home'?$('hud').after(t):$('stage').append(t);T.classList.add('pan');
+ $('sits').innerHTML=SIT.map(a=>`<button data-k="${a[0]}" aria-pressed="${a[0]===k}">${a[1]}</button>`).join('');$('sits').querySelectorAll('button').forEach(b=>b.onclick=()=>{setSit(b.dataset.k);$('sits').querySelector(`[data-k=${b.dataset.k}]`).focus()});
+ if(k==='wait')newWait();ui();info();act();say({home:MD[0][2],fish:'Figuren fisker selv, ligesom når du spiller. Du passer bare akvariet ved siden af.',fly:'Vælg et rejsemål. Du kan passe og indrette akvariet hele vejen.',wait:'Små opgaver uden tidspres. Træk i trærammen for at flytte akvariet.'}[k]);save()}
+function act(){const a=$('act');if(S.sit==='fish'){a.innerHTML=`<span class="task">Genspiller fisk fra din log</span><button id="rp" aria-pressed="${!paused}">${paused?'Start genspilning':'Stop genspilning'}</button><button class="go" id="up2">Hent nye fangster</button>`;$('rp').onclick=()=>{paused=!paused;line=null;act()};$('up2').onclick=()=>{setSit('home');tab='log';ui();$('up').focus()}}
+ else if(S.sit==='fly'){a.innerHTML=fly?`<div class="task">${ZN[fly.a]} til ${ZN[fly.b]}<div class="m"><i id="fp" style="width:0"></i></div></div><button id="lnd">Land nu</button>`:`<span class="task">Du er i ${ZN[S.loc]}</span><label>Flyv til <select id="dst">${Object.entries(ZN).filter(z=>z[0]!==S.loc).map(([k,v])=>`<option value="${k}">${v}${S.sv['s_'+k]?' (souvenir fundet)':''}</option>`).join('')}</select></label><button class="go" id="off">Flyv afsted</button>`;
+  if(fly)$('lnd').onclick=land;else $('off').onclick=()=>{fly={a:S.loc,b:$('dst').value,t:0,d:45};act();beep([330,440,554]);say('Turen varer 45 sekunder her. I spillet varer den så længe, som flyveturen gør.')}}
+ else if(S.sit==='wait'){a.innerHTML=shut?`<span class="task">${shut==='q'?'Køen er klar':'Du er i kamp'}. Akvariet er gemt og lukket.</span><button class="go" id="bk">Vent igen</button>`:`<span class="task" id="tk"></span><button id="nt">Anden opgave</button><button id="rq">Køen er klar</button><button id="rk">Kamp</button>`;
+  if(shut)$('bk').onclick=()=>{shut=false;document.querySelector('.tank').classList.remove('shut');newWait();act();say('Akvariet er, som du forlod det.')};else{$('nt').onclick=()=>{newTask();act()};$('rq').onclick=()=>stop('q');$('rk').onclick=()=>stop('k');tk()}}}
+let paused=false,rest=1,sky='f';const ZK={...Object.fromEntries(Object.entries(ZN).map(([k,v])=>[v,k])),'Dun Morogh':'h','Redridge Mountains':'a'};
+/* genspilning: viser, hvordan en fangst lander i akvariet. Den giver hverken fisk, foder eller XP. */
+function hop(){const f=pick(S.fish.filter(f=>f.tank||freeT(f)));if(!f)return;const k=SK[f.sk],to=f.tank||freeT(f);setV(to);f.tank=to;sky=ZK[f.z]||'a';rt.set(f.u,{x:V().x+30,y:V().y+14,vx:26,vy:26,d:1,tx:160,ty:90,w:3,ph:0});sel=f.u;setTimeout(()=>{if(S.sit==='fish'&&sel===f.u)sel=0},5000);for(let i=0;i<14;i++)par.push({x:V().x+30,y:V().y+10,vx:(R()-.5)*50,vy:R()*16,c:RC[k.r],l:1.2});beep([[330,392],[392,494,587],[440,554,659,880],[392,523,659,784,1047],[523,659,784,1047,1319,1568]][k.r]);say(`Fra din log: ${SP[f.id].n}, ${RN[k.r]}, fanget i ${f.z}${f.w?`, ${kg(f.w)}`:''}.`);stats()}
+/* flyvning */
+function land(){const k='s_'+fly.b;S.loc=fly.b;fly=null;act();
+ if(!S.sv[k]&&(R()<.5||S.dryF>=2)){S.dryF=0;S.sv[k]=1;S.own[k]=(S.own[k]||0)+1;gain(20);const p=$('pop'),c=decSprite(k),full=S.dec.length>=SZ[S.sz].d;p.hidden=false;p.innerHTML=`<canvas id="svc"></canvas><div class="px nm">Souvenir: ${DEC[k].n}</div><p>Fundet i ${ZN[S.loc]}. Du har ${Object.keys(S.sv).length} af ${SV.length}.</p><div class="bar" style="justify-content:center;margin-top:6px"><button class="go" id="su" ${full?'disabled':''}>Stil op nu</button><button id="sl">Læg på lager</button></div>`;const v=$('svc');v.width=c.width;v.height=c.height;v.style.width=c.width*3.4+'px';v.getContext('2d').drawImage(c,0,0);
+  $('sl').onclick=()=>{p.hidden=true;ui()};$('su').onclick=()=>{p.hidden=true;S.own[k]--;S.dec.push({k,x:160,y:172,f:0});dsel=S.dec.length-1;mode='dec';say(`${DEC[k].n} er stillet op. Træk den på plads.`);save();ui()};(full?$('sl'):$('su')).focus({preventScroll:true});beep([523,659,784,1047]);say(`Du er landet i ${ZN[S.loc]} og fandt en souvenir.`)}
+ else{const had=S.sv[k];if(!had)S.dryF++;S.pearls+=3;beep([523,659]);say(`Du er landet i ${ZN[S.loc]}. ${had?'Souveniren herfra har du allerede':'Ingen souvenir denne gang'}, men du fandt 3 perler.`)}
+ save();ui()}
+/* ventetid */
+function newWait(){wt={t:0,end:60+R()*60};if(!task)newTask()}
+function stop(w){shut=w;drag=null;document.querySelector('.tank').classList.add('shut');$('pop').hidden=true;sel=0;info();save();act();beep(w==='q'?[784,1047,784,1047]:[220,165]);say('Intet går tabt. Opgaven venter, til du kommer tilbage.')}
+const zone3=i=>{const a=[],v=V(),n=v.c1-v.c0;for(let y=v.r0;y<GH;y++)for(let x=0;x<n;x++)if((x*3/n|0)===i)a.push(y*GW+v.c0+x);return a},left=i=>zone3(i).filter(j=>S.alg[j]).length;
+function newTask(){const old=task&&task.k,T3=inT(),ks=['clean'];if(T3.length)ks.push('feed','find');if(S.floor.length>2)ks.push('pearl');const k=pick(ks.filter(q=>q!==old));task={k,n:0,of:1};
+ if(k==='feed'){const f=T3.reduce((a,b)=>b.fd<a.fd?b:a);f.fd=Math.min(f.fd,55);Object.assign(task,{u:f.u,of:2,t:`Giv ${nm(f)} 2 foderpiller`})}
+ if(k==='find'){const f=pick(T3);Object.assign(task,{u:f.u,t:`Find ${nm(f)}, og klik på den`})}
+ if(k==='pearl')Object.assign(task,{of:3,t:'Saml 3 perler op'});
+ if(k==='clean'){const z=R()*3|0,c=zone3(z);while(left(z)<45)S.alg[pick(c)]=1+(R()*3|0);Object.assign(task,{z,t:`Skrub ${['venstre side','midten','højre side'][z]} ren`,s0:left(z),of:100})}}
+function did(k,u){if(S.sit!=='wait'||shut||!task||task.k!==k||(task.u&&task.u!==u))return;if(k==='clean'){task.n=Math.round((1-left(task.z)/task.s0)*100);if(task.n>=93)task.n=100}else task.n++;
+ if(task.n>=task.of){S.pearls+=2;gain(3);inT().forEach(f=>f.fd=Math.min(100,f.fd+3));beep([659,784,988]);task=null;newTask();say('Godt klaret. Du fik 2 perler, og alle fisk blev lidt gladere.');stats();save()}tk()}
+const tk=()=>{if($('tk')&&task)$('tk').textContent=task.t+(task.of>1?` (${Math.max(0,task.n)}${task.k==='clean'?' %':' af '+task.of})`:'')};
+{const t=document.querySelector('.tank');let g=null;t._d=[0,0];t.addEventListener('pointerdown',e=>{if(S.sit!=='wait'||e.target.closest('button,canvas,#pop')||innerWidth<=760)return;g=[e.clientX-t._d[0],e.clientY-t._d[1]];t.setPointerCapture(e.pointerId)});
+ t.addEventListener('pointermove',e=>{if(!g)return;const st=$('stage').getBoundingClientRect(),b=t.getBoundingClientRect(),x0=b.left-t._d[0],y0=b.top-t._d[1];t._d=[cl(e.clientX-g[0],st.left-x0,st.right-b.width-x0),cl(e.clientY-g[1],st.top-y0,Math.max(st.top-y0,st.bottom-b.height-y0))];t.style.transform=`translate(${t._d[0]}px,${t._d[1]}px)`});for(const n of['pointerup','pointercancel'])t.addEventListener(n,()=>g=null)}
+/* spilverdenen bag akvariet */
+const ZC={a:['#8fd0f0','#5fa85a','#4a8a3a'],b:['#f4c88a','#c98a4a','#b87a3a'],c:['#a8d8f0','#6a8a9a','#4f8a5a'],d:['#9ab8b0','#4a6a5a','#3f6a44'],e:['#c8b8b0','#8a7a78','#7a6a64'],f:['#7fd8d8','#2f8a5a','#2a7a3e'],g:['#8ac8a8','#2f6a4a','#2a5a34'],h:['#cfe4f8','#b8cce4','#eef4fa'],i:['#6a6a9a','#3a4a6a','#34405a'],j:['#a8b888','#5a6a44','#4a5a34']};
+const Wc=$('world').getContext('2d');
+function world(dt){const x=Wc,n=isN(),q=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a|0,b|0,w,h)},m=calm?0:clk,dk=c=>`rgb(${mix(c,[14,18,60],n?.55:0)})`,band=(y,k,fn)=>{if(S.hq){const g=x.createLinearGradient(0,y,0,y+k*10);for(let i=0;i<k;i++)g.addColorStop(i/(k-1),dk(fn(i)));x.fillStyle=g;x.fillRect(0,y,320,k*10)}else for(let i=0;i<k;i++)q(0,y+i*10,320,10,dk(fn(i)))},halo=(a,b,w,c,o)=>{if(!S.hq)return;const g=x.createRadialGradient(a,b,0,a,b,w);g.addColorStop(0,`rgba(${c},${o})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(a-w,b-w,w*2,w*2)};
+ if(S.sit==='fish'){const Z=ZC[sky].map(hx);band(0,9,i=>mix(Z[0],W0,i*.06));halo(126,34,70,n?'200,215,255':'255,235,150',.55);q(120,28,12,12,n?'#eef2ff':'#ffe27a');q(117,31,18,6,n?'#eef2ff':'#ffe27a');
+  for(let i=0;i<320;i+=2)q(i,74-Math.sin(i*.022)*13-Math.sin(i*.061)*5,2,40,dk(mix(Z[1],Z[0],.35)));for(let i=0;i<320;i+=2)q(i,86-Math.sin(i*.035+2)*7,2,20,dk(Z[1]));
+  band(92,9,i=>mix([70,170,196],[18,84,124],i/8));halo(126,98,60,n?'190,210,255':'255,240,180',.35);for(let i=0;i<70;i++)q((i*53+m*(3+i%4))%330-6,95+i*31%82,5+i%6,1,dk([150,220,232]));
+  q(0,128,84,7,'#8a5a32');for(let i=0;i<84;i+=14)q(i,128,1,7,'#5a3819');q(0,135,84,2,'#5a3819');for(const i of[10,44,76])q(i,137,5,43,'#6a4424');
+  q(46,104,9,14,'#3a5a9a');q(44,106,3,9,'#304c86');q(47,118,4,10,'#2c2438');q(52,118,4,10,'#2c2438');q(47,94,9,10,'#f0c090');q(53,97,1,2,'#20202c');q(42,92,20,3,'#c8a040');q(47,86,10,6,'#d8b050');q(55,106,8,3,'#3a5a9a');q(14,118,12,10,'#7a5a3a');q(14,118,12,2,'#a07a4a');
+  for(let i=0;i<42;i++)q(62+i,106-i*.95,2,2,'#6a4424');
+  if(!line&&!paused&&(rest-=dt)<0)line={t:0,b:4+R()*5,on:false};if(line){line.t+=dt;if(!line.on&&line.t>line.b){line.on=true;line.b=line.t;beep([180,140,200],true)}if(line.on&&line.t-line.b>1.1){line=null;rest=2.5;hop()}}
+  if(line){const bx=168,by=132+(calm?0:Math.sin(clk*2.6)*1.2)+(line.on?4:0),go=Math.min(1,line.t*2.2),ex=104+(bx-104)*go,ey=66+(by-66)*go*go;x.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<=40;i++){const t=i/40;x.fillRect(104+(ex-104)*t|0,66+(ey-66)*t+Math.sin(t*3.14)*8|0,1,1)}
+   if(go===1){q(bx-9,by+4,20,1,'#cdeef4');q(bx-3,by-4,7,4,'#e8402a');q(bx-3,by,7,3,'#ffffff');q(bx,by-8,1,4,'#2a2a3a');if(line.on)for(let i=0;i<9;i++)q(bx-15+i*4,by-3-Math.abs(Math.sin(clk*9+i*1.7))*12*(calm?.5:1),2,3,'#ffffff')}}}
+ else if(S.sit==='fly'){let f=0;if(fly){fly.t+=dt;f=fly.t/fly.d;if($('fp'))$('fp').style.width=Math.min(100,f*100)+'%';if(f>=1){land();f=0}}const A=ZC[fly?fly.a:S.loc].map(hx),B=ZC[fly?fly.b:S.loc].map(hx),k=cl((f-.35)/.3,0,1),Z=A.map((c,i)=>mix(c,B[i],k)),v=fly&&!calm?clk:0;
+  band(0,18,i=>mix(Z[0],W0,i*.03));halo(250,30,90,n?'200,215,255':'255,245,190',.4);for(let i=0;i<7;i++){const cx=(i*61-v*14)%380;const c0=cx<-60?cx+380:cx;q(c0,18+i*37%80,34,6,n?'#6a74a4':'#ffffff');q(c0+7,13+i*37%80,18,6,n?'#6a74a4':'#ffffff')}
+  for(let i=0;i<320;i+=2){const u=i+v*18;q(i,138-Math.sin(u*.021)*12-Math.sin(u*.053)*6,2,50,dk(mix(Z[1],Z[0],.3)))}for(let i=0;i<320;i+=2){const u=i+v*42;q(i,164-Math.sin(u*.03)*5,2,20,dk(Z[2]));if(Math.floor(u/2)%13===0)q(i,155-Math.sin(u*.03)*5,4,10,dk(mix(Z[2],B0,.3)))}
+  const y=fly?152+Math.sin(m*1.6)*2:158,w=fly?Math.sin(m*6):-.6;q(146,y,26,8,'#b98a4a');q(168,y-5,10,8,'#f4efe0');q(177,y-3,5,3,'#f0b030');q(174,y-4,1,2,'#20202c');q(136,y+1,11,3,'#9a7038');q(133,y+2,4,4,'#7a5428');q(152,y+8,3,4,'#8a6430');q(165,y+8,3,4,'#e8b040');
+  q(156,y-8,7,8,'#3a5a9a');q(157,y-14,6,6,'#f0c090');q(154,y-15,12,2,'#c8a040');q(157,y-18,6,3,'#d8b050');for(let i=0;i<14;i++)q(158-i*1.6,y+1-w*i*.9,5,4,i>9?'#f4efe0':'#d0a05a')}
+ else{for(let y=0;y<180;y+=12){q(0,y,320,12,y%24?'#6a4630':'#70492f');q(0,y+11,320,1,'#4a2e1e')}q(0,140,320,40,'#8a5c38');for(let i=0;i<320;i+=26)q(i,140,1,40,'#6a4226');q(0,138,320,3,'#4a2e1e');
+  q(12,34,40,38,'#4a2e1e');q(15,37,34,32,n?'#1c2450':'#8ed4f0');q(31,37,2,32,'#4a2e1e');q(15,52,34,2,'#4a2e1e');if(n)q(38,42,5,5,'#eef2ff');
+  q(66,72,56,68,'#8a8a94');q(62,66,64,8,'#a4a4ae');q(74,88,40,52,'#2a2028');for(let i=0;i<9;i++){const h=10+Math.abs(Math.sin(m*5+i*2.1))*20;q(77+i*4,140-h,5,h,i%2?'#ff8a2a':'#ffd04a')}q(76,134,36,6,'#5a3018');halo(94,118,120+(calm?0:Math.sin(m*7)*5),'255,150,60',.42);
+  q(20,122,34,5,'#a87444');q(24,127,3,20,'#7a5030');q(47,127,3,20,'#7a5030');q(40,113,7,9,'#c9a24a');q(40,111,7,3,'#fff6dc');q(27,102,11,18,'#3a5a9a');q(28,91,10,11,'#f0c090');q(35,95,1,2,'#20202c');q(24,89,18,3,'#c8a040');q(28,83,10,6,'#d8b050');q(28,127,4,16,'#2c2438');q(34,127,4,16,'#2c2438');
+  if(!shut){wt.t+=dt;const c=Math.floor(m*2)%4;for(let i=0;i<3;i++)q(28+i*5,76,3,3,i<c?'#ffffff':'#9a7a60');if(wt.t>wt.end)stop('q')}else{q(30,64,6,12,'#ffe04a');q(30,78,6,4,'#ffe04a')}}}
+let last=0,sec=0;function loop(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;step(dt*S.speed/3600);draw(dt);if(S.sit!=='home')world(dt);sec+=dt;if(sec>1){sec=0;goalsCheck();stats();live();save()}requestAnimationFrame(loop)}
+/* gamle gem havde ét akvarie: alt flytter med, og det, der ikke er plads til, ligger i dammen og på lageret */
+function move3(o,s){const q={...s};for(const k of OWN)delete q[k];const dec=s.dec||[],own2={...(s.own||{})};Object.assign(o,q,{v:3,own:own2,ths:[...new Set([...(s.ths||[]),'lag','sø'])]});
+ const z=SZ.reduce((a,z,i)=>z.l<=s.lv?i:a,0);for(const t of['F','S'])Object.assign(o.A[t],{...tank0(t==='F'?'sø':'lag'),sz:z});o.A.S.th=s.th||'lag';o.A.S.sn=s.sn||[];
+ const v=VW_[z];for(const d of dec){if(d.x>v.x+8&&d.x<v.r-8&&o.A.S.dec.length<SZ[z].d)o.A.S.dec.push(d);else own2[d.k]=(own2[d.k]||0)+1}
+ S=o;const L=o.fish.filter(f=>f.tank);for(const f of L)f.tank='';for(const f of L){const t=homes(f).sort((a,b)=>room(b)-room(a))[0];if(room(t)>0)f.tank=t}o.pearls+=(s.floor||[]).length;return o}
+function start(d){let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+ fresh(true);say(MD[0][2]);if(s&&s.v>0&&s.v<4){const O=S;S=s.v===3?Object.assign(S,s):move3(O,s);uid=S.uid||Math.max(0,...S.fish.map(f=>f.u))+1;if(s.v===1){const x=S.xp,lv=S.lv;Object.assign(S,{fish:[],alb:{},sks:{nat:1},seen:{},dry:0,casts:0,food:0});pull(LOG,true);S.xp=x;S.lv=lv}else pull(LOG);const h=Math.min(uv('ur'),(Date.now()-S.t)/36e5),n=()=>S.A.F.floor.length+S.A.S.floor.length;if(h>.05){run(h);say(`Velkommen tilbage. Der ligger ${n()} perler på bunden.`)}}
+ const hello=$('hint').textContent;setSit(S.sit);if(hello.startsWith('Velkommen'))say(hello);requestAnimationFrame(loop)}
+window.__t={get S(){return S},SZ,at,each,setV,grown,room,homes,freeT,fits,start,V,ui,swap,cells,grow,get line(){return line},pull,readLog,LOG,SP,sprite,get news(){return news},get task(){return task},get fly(){return fly},get wt(){return wt},rt,setSit,land,UP,UC,buyUp,usum,ul,get crab(){return crab},snail,TM,TH,bg,active,goalsCheck,water,tz,run,bh,wish,dups,setFree,pts,rank,ranks,look,BT,mood,step,tick(n){for(let i=0;i<n;i++)draw(.05)},night(v){S.night=v}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:{...S,uid}}));if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+</script></body></html>

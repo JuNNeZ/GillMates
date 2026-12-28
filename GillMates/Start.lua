@@ -50,7 +50,7 @@ local rest, hidden, flying = nil, nil, nil
 ns.On("fishing", function(on)
     rest = nil
     if on then
-        if ns.db.opts.fishing and W.IsShown() and W.mode == "big" and not W.photo then W.auto = "fishing"; W.SetMode("small") end
+        if ns.db.opts.fishing and W.IsShown() and W.mode == "big" and not W.photo and not W.immersive then W.auto = "fishing"; W.SetMode("small") end
     elseif W.auto == "fishing" then rest = GetTime() + 25 end
 end)
 

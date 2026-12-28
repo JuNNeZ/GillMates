@@ -1,0 +1,716 @@
+Escribe /gillmates visit y un nombre.
+Llamando a la puerta de %s ...
+%s no responde. Ambos debéis estar conectados con GillMates y ser amigos o estar en la misma hermandad o grupo.
+%s está mirando tu acuario.
+No se pudo leer el acuario. Quizá tenéis versiones distintas.
+Bienvenido a casa de %s: %d peces y %d adornos.
+%s o %s
+-
+Secreto encontrado: %s.
+¿Alguien ha visto a mi papá?
+¿Adónde iba yo?
+El múrloc te ha dejado una perla.
+¡Cuac!
+El patito de goma se queda contigo.
+¡Un fantasma! Ha dejado %d perlas.
+Si lees esto, manda más gusanos. Firmado: un pez hambriento.
+Busqué la gran captura durante diez años. Siempre estuvo detrás de mí.
+Haz clic diez veces en un pato y tendrás un amigo para siempre.
+El mapa del tesoro también iba en la botella, pero se mojó.
+Baila junto al acuario. A los peces les encanta.
+Los múrlocs nunca llaman a la puerta.
+Vigila el agua a medianoche, cuando brillan las calabazas.
+El 23 de julio pica algo muy especial.
+Cerrar
+Algo muy antiguo pasa deslizándose.
+Hoy todos los peces nadan hacia atrás.
+¡Bienvenido! Aquí viven los peces que has pescado en el juego.
+Haz clic en el agua para alimentar a los peces.
+Las algas ponen verde el cristal. Mantén pulsado el ratón y arrastra para frotarlas.
+#30
+Los peces felices hacen perlas. Pasa el ratón sobre la perla de la arena para cogerla.
+Haz clic en un pez para ver cómo está.
+Ya estás listo. Sal a pescar y llegarán más. La guía completa está en ?
+Listo
+Siguiente
+Omitir
+Las algas crecen un %d%% más despacio
+Raspa una quinta parte del cristal cada %d horas
+Los caracoles comen un %d%% más rápido
+Recoge %d perlas por hora
+Mantiene a los peces saciados al %d%% como mínimo con tu comida
+El acuario funciona hasta %d horas sin ti
+Agua dulce
+Agua salada
+Ambas aguas
+ Los acuarios ya pueden crecer hasta el tamaño %s.
+Has alcanzado el nivel de acuario %d.%s
+%s: está lleno. Mueve un pez al estanque o amplía el acuario en la tienda.
+%s ha sido liberado. +%d puntos de especie y +%d perlas.
+%d peces han sido liberados. +%d puntos de especie y +%d perlas.
+Objetivo cumplido: tres peces de %s. El fondo %s es tuyo.
+Objetivo cumplido: %s está decorado. Se ha mudado un caracol (%s).
+Todo el equipo está construido. El acuario ya se cuida solo.
+%s está ahora en el paso %d. %s.
+%s tiene ahora el tamaño %s con sitio para %d peces.
+Aquí solo hay sitio para %d adornos. En un acuario más grande caben más.
+Tarea diaria cumplida: %s. +%d perlas.
+Todas las tareas diarias cumplidas. +%d perlas y 20 de comida extra.
+Has encontrado un recuerdo en %s: %s. Está en el almacén de la tienda.
+Has aterrizado y has encontrado 3 perlas para el acuario.
+#60
+Aquí aún no vive ningún pez.
+Se acabó la comida. Cada pez que pescas da más.
+Ahora no hay perlas en la arena. Los peces felices hacen más.
+%d perlas recogidas.
+El agua está bastante limpia, así que el caracol descansa.
+El caracol come algas hasta que el agua esté limpia al %d%%.
+¡%s ha crecido!
+Al acuario
+Al agua dulce
+Al agua salada
+El acuario está lleno.
+Al estanque
+Volver
+Nivel %d de 10
+Ejemplar, adulto
+Cría
+Joven
+Adulto
+Saciedad %d%%
+Ánimo %d%%
+Los peces felices crecen más rápido y hacen más perlas.
+Peso: %s
+Pescado en %s
+Vive en %s
+agua dulce
+agua salada
+agua dulce y salada
+Deseo cumplido: %s.
+Desea %s.
+Poner nombre
+#90
+Cambiar aspecto
+¿Seguro? Liberar
+Liberar
+Si lo liberas, da %d puntos de especie y %d perlas.
+Aquí aún no hay nada. Pesca un pez en el juego y se mudará. El primero de cada especie siempre vive.
+Todos
+Dulce
+Salada
+Liberar %d duplicados
+Se quedan los que tienen nombre, los récords, los raros y los de los acuarios.
+Cada captura da 1 punto a la especie. Los peces que liberas dan más. Los puntos desbloquean nuevos aspectos.
+En el estanque
+Nivel %d
+ánimo %d
+%s está completo. Los peces de aquí hacen un 25%% más de perlas.
+Reúne tres peces de las mismas aguas y el fondo será tuyo. Añade dos adornos a juego y se mudará un caracol que mantendrá limpio el cristal.
+%s\nPeces: %d/%d, tienes %d\nAdornos: %s%s
+\nEl caracol se ha mudado
+Reunir peces
+%d peces de %s están en el acuario. Los demás están en el estanque.
+Tu fondo
+Requiere nivel %d
+%d perlas
+En uso
+Usar
+Comprar
+Aguas
+Otros fondos
+Acuarios
+Siguiente: %s, %d peces y %d adornos.\n%s
+#120
+%s perlas
+Tamaño máximo, 14 peces y 16 adornos
+Ampliar
+Equipo, %d de 30 pasos
+El equipo sirve para los dos acuarios. Cada paso los hace un poco más automáticos, y los últimos piden miles de capturas reales.
+Aún sin comprar
+Siguiente: 
+Requiere %s capturas, tienes %s
+Mejorar
+Muebles
+En uso
+Tuyo
+Adornos, %d de %d en este acuario
+ (%d colocados)
+%d en el almacén
+Colocar
+En el acuario no caben más adornos.
+Aún no encontrado
+Aterriza tras un vuelo en %s
+%d de %d especies, %d de %d diseños y %d peces vivos de %s capturas.
+Diseños
+Recuerdos, %d de %d
+Secretos, %d de %d
+El acuario esconde secretos. Algunos llegan en días concretos, otros debes encontrarlos tú.
+Tus especies
+%s pescados%s · vivos: %s\n%s
+, récord 
+%d de %d puntos para %s
+Los tres aspectos son tuyos
+Faltan %d especies
+#150
+Aún no pescado
+Tareas diarias
+%d de %d, da %d perlas
+Todo hecho por hoy. Mañana habrá nuevas tareas.
+Completa las tres para ganar %d perlas más y 20 de comida.
+Últimas capturas
+Aún no hay capturas nuevas.
+\nVivo: 
+Addons de pesca
+The Fishing Log informa de tus capturas con su peso real.
+El acuario ve tus capturas por sí mismo, aunque otro addon recoja el botín al instante.
+Leer capturas antiguas
+\nRecuerda %s peces
+También funciona con %s.
+Sí
+No
+Automático
+Idioma
+Tamaño de la ventana grande
+Tamaño de la ventana pequeña
+Los caracoles limpian hasta que el agua esté así de clara:
+Ventana pequeña al pescar
+La grande vuelve después.
+Abrir en los vuelos
+Se cierra al aterrizar.
+Ocultar en combate
+Salvapantallas cuando estés AUS
+Peces por toda la pantalla hasta que vuelvas.
+Opacidad del agua en el salvapantallas:
+Mostrar capturas
+#180
+Una pequeña tarjeta cuando se muda un pez vivo.
+Bajo
+Mediano
+Alto
+Burbujas
+Campanas
+Del juego
+Volumen del acuario
+Sonido de nivel nuevo y objetivos. El del juego es fuerte y no se puede bajar aquí.
+Sonidos pequeños
+Clics, comida, perlas y compras.
+Permitir visitas de amigos
+Vale para tu lista de amigos, hermandad y grupo.
+Botón del minimapa
+Versión %s. El acuario usa %.2f ms por actualización.
+Cómo se juega
+Haz clic en el agua para alimentar. Mantén pulsado y arrastra para frotar el cristal. Comida, agua limpia y adornos hacen peces felices, y los peces felices hacen más perlas.
+Ver la introducción otra vez
+Peces nuevos
+Cada captura real puede convertirse en un pez vivo. El primero de cada especie y tus récords siempre viven. Si el acuario está lleno, el pez va al estanque.
+Perlas
+Pasa el ratón sobre las perlas para recogerlas. Gástalas en la tienda en adornos, acuarios más grandes y equipo que poco a poco aprende a cuidar el acuario por ti.
+Temas y caracoles
+Reúne tres peces de las mismas aguas para conseguir su fondo. Añade dos adornos a juego y un caracol vendrá a limpiar el cristal. La Alianza y la Horda tienen cada una su camino a todos los temas.
+Recuerdos
+Al aterrizar tras un vuelo puedes encontrar un recuerdo. El álbum muestra dónde.
+Aspectos
+Mientras juegas
+La ventana se encoge mientras pescas y se oculta en combate. Clic derecho en el botón del minimapa para la ventana pequeña.
+Salvapantallas
+#210
+Para viajes largos y esperas: llena la pantalla de peces y mira el mundo detrás. Usa el botón o escribe /gillmates screensaver. Termina con Escape o en combate.
+Probar
+Amigos
+Visita a un amigo que también tenga GillMates: escribe /gillmates visit Nombre
+Se han leído %s capturas de tu registro y se han mudado %d peces.
+%s capturas leídas. Escribe /gillmates para ver tus %d peces.
+Ya está todo leído.
+¡Feliz Festival de Invierno! Hay un árbol para el acuario en el almacén de la tienda.
+Tu captura cobra vida
+%d peces, agua %d%%, %d perlas en la arena\nClic: abrir. Clic derecho: ventana pequeña.
+/gillmates abre y cierra. También puedes añadir screensaver, guide, small, big, photo, night o visit Nombre.
+Mientras no estabas, se han juntado %d perlas en la arena.
+Agua %d%%
+Dar una golosina
+Ir a casa
+Girar
+Guardar en el almacén
+Alimentar
+O haz clic en el agua
+Recoger %d perlas
+Sin perlas
+O pasa el ratón por encima
+Colocar adornos
+Arrastra los adornos a su sitio. Haz clic en uno para girarlo o guardarlo.
+Foto
+Hacer una imagen sin botones
+Peces por toda la pantalla con el mundo detrás. El ratón pasa a través. Cierra con Escape.
+Ocultar panel
+Mostrar panel
+De visita en casa de %s
+#240
+Ventana grande
+Ventana pequeña
+La imagen está en la carpeta Screenshots.
+Cerrar el salvapantallas
+¿Cómo se llama este pez?
+Guardar
+Cancelar
+Nueva especie en el acuario
+¡Vaya!
+¡Está vivo!
+ · en el estanque
+%s se ha mudado: %s.
+%s se ha mudado al estanque: %s.
+Nuevo aspecto desbloqueado
+¡Bienvenido! Saca la caña y se mudará tu primer pez.
+El cristal está verde. Mantén pulsado el ratón y frota.
+Un pez tiene hambre. Haz clic en el agua para alimentarlo.
+%d peces tienen hambre. Haz clic en el agua para alimentarlos.
+Hay perlas en la arena. Pasa el ratón por encima.
+Todo va bien. Haz clic en un pez para conocerlo.
+Pequeño
+Grande
+Muy grande
+Gigante
+Filtro
+Rascador magnético
+Ensalada de caracol
+Cangrejo ermitaño
+Comedero
+Reloj de agua
+#270
+Roble
+Leño marino
+Caoba
+Madera de elfo de la noche
+Bloques de hielo
+Oro goblin
+Hierba marina
+Alga roja
+Arco de piedra
+Coral
+Cofre del tesoro
+Ancla
+Estatua de múrloc
+Farol abisal
+Cráneo de dragón
+Naufragio
+Castillo hundido
+Árbol del Festival de Invierno
+Poste indicador
+Cactus
+Jarra enana
+Nido de raptor
+Costillas de kodo
+Palmera de la selva
+Tótem ogro
+Carámbanos
+Farol lunar
+Setas del pantano
+Lago del bosque
+Laguna
+#300
+Agua helada
+Manglar
+Abismo volcánico
+Ruinas de la selva
+Costa a la luz de la luna
+El oasis
+Bajo el hielo
+Puente de Villa del Lago
+El foso
+La presa
+Pantano de juncos
+Cementerio de kodos
+Selva tropical
+Cueva de cristal
+El templo sumergido
+Natural
+Cobre
+Musgo
+Crepúsculo
+Koi
+Tigre
+Leopardo
+Cebra
+Vil
+Escarcha
+Arcano
+Magma
+Azerita
+Fantasma
+Fundido en oro
+#330
+Cielo estrellado
+JuNNeZ
+Escarba en la arena buscando comida.
+Nada libremente.
+Se esconde de día y caza de noche.
+un naufragio, un castillo, un cráneo, costillas o un arco de piedra
+Va y viene sin descanso.
+Camina por el fondo.
+Se queda quieto y sale disparado.
+Descansa de día y despierta de noche.
+Es curioso y sigue tu cursor.
+Flota entre las plantas.
+algas, coral o una palmera
+Se mueve a impulsos.
+Guarda un adorno como si fuera suyo.
+un adorno que guardar
+Se desliza con calma por el agua.
+Se queda cerca de rocas y cuevas.
+Nada en banco con otros peces pequeños.
+al menos tres peces pequeños en el acuario
+Se queda cerca de la superficie y traga aire.
+El pez JuNNeZ
+El múrloc invitado
+El patito de goma
+El pez fantasma
+El mensaje en la botella
+El Anciano
+El truco del nombre
+El caracol dorado
+Viernes 13
+#360
+El pez disco
+Dibujo
+Joya
+Maestro
+Pesca %d peces
+Haz que los peces coman %d bolitas
+Frota %d manchas de algas
+Visita a %d de tus peces
+Común
+Poco común
+Raro
+Épico
+Legendario
+Informa de cada captura con su peso. Se leen las capturas antiguas.
+Se leen las capturas antiguas.
+Cuentan las capturas nuevas. No guarda las antiguas.
+Cuentan las capturas nuevas. Es un libro de consulta.
+Cuentan las capturas nuevas.
+Peces
+Temas
+Tienda
+Álbum
+Registro
+Opciones
+Curioso
+Tímido
+Glotón
+Perezoso
+Juguetón
+Valiente
+Sociable
+Travieso
+Tiene que verlo todo de cerca.
+Se esconde de los movimientos bruscos y los golpes en el cristal.
+Es el primero en comer y pide más.
+Se lo toma con calma y descansa en el fondo.
+Nada en círculos por pura diversión.
+Nada directo hacia los peces más grandes.
+Le gusta la compañía y hace amigos con facilidad.
+Se acerca a escondidas y pellizca la cola a los demás.
+%s y %s se han hecho amigos.
+Mejor amigo: %s.
+Echa de menos a %s, que vive en otro sitio.
+Tranquilo, estás asustando a los peces.
+Personalidad
+Cada pez tiene un rasgo propio que se nota en su forma de nadar. Los peces que viven juntos pueden hacerse amigos. Los amigos son más felices y se hacen compañía. Haz clic derecho en el agua para dar un toque al cristal.
+1 perla recogida.
+Recoger 1 perla
+Liberar 1 duplicado
+Necesita un caracol
+Las grandes raíces
+El faro
+La cala pirata
+El lago encantado
+Próximas metas
+Adornos a juego: %d de %d. Después se muda un caracol.
+Ya tienes los peces. Pulsa «Reunir peces» en Temas.
+Peces de %s: %d de %d. Después el fondo será tuyo.
+Puntos de especie: %d de %d. Después consigues el aspecto %s.
+Tiempo en el acuario
+Sigue el tiempo que hace donde estás en el juego.
+Tiempo
+La lluvia, la nieve y las tormentas de arena de donde estás también se ven en el acuario. Con mal tiempo los peces nadan algo más hondo.
+Si lo liberas, da %d puntos de especie y 1 perla.
+#424
+Fecha no registrada
+Especie desconocida
+Historia del pez
+Lugar de captura no registrado
+Captura
+Crecimiento: %s
+Diseño original: %s
+Aspectos desbloqueados: %d/3
+Mejor amigo: %s
+Creció: %s
+Se hizo amigo de %s
+Cambió a %s
+Ver mapa
+Tus lugares de captura
+Tu registro aún no tiene capturas de esta especie.
+%s capturas · tu registro
+\nPez más grande registrado: %s
+\nÚltima captura con fecha: %s
+Zona desconocida
+Lugares para probar
+#444
+Referencia de Classic. Los lugares y requisitos pueden ser distintos en WoW Forever. Tu propio registro aparece arriba.
+Misión de pesca de Nat Pagle
+Concurso de pesca de Tuercespina
+Prueba en las mismas aguas que la especie base.
+Da la bienvenida al caracol: %s
+Desbloquea %s
+%s · %s\nPeces en este acuario: %d/%d
+\nAdornos a juego: %d/%d
+%s/%s puntos de especie · faltan %s
+Soltar objetivo
+Fijar objetivo
+Volver al álbum
+Ninguna especie de tu registro o de la referencia de Classic coincide todavía.
+Tus capturas van primero. Las pistas de Classic pueden ser distintas en WoW Forever.
+Tu registro
+Pista de Classic
+Ver tema
+Especies a juego
+Adornos y recuerdos
+Ver especie
+#464
+Objetivo de colección fijado
+Metas
+%s capturas en tu registro
+ · récord %s
+\nÚltima captura: %s
+Quitar pez objetivo
+Elegir como pez objetivo
+Fase de crecimiento
+Diseños y aspectos desbloqueados
+Diseño: %s
+Aspecto: %s
+Especie: %s
+Decoración compartida: %s
+Elige un pez para ver su ficha.
+Exposición del anfitrión
+%s · nivel %d
+Ver pez
+Decoración %d
+Decoraciones guardadas
+Guardar actual
+#484
+Ocultar nombres y amigos
+Compartir nombres y amigos
+Guarda el tema y los adornos con su posición y orientación. Mira una vista previa antes de usar una decoración.
+%d adornos
+Compartida con visitantes
+Necesita adornos libres, un tema desbloqueado o un acuario más grande.
+Cerrar vista previa
+Ver decoración
+La decoración ya está en uso.
+Dejar de compartir
+Compartir con visitantes
+¿Borrar ahora?
+Borrar
+Vista previa
+Tu decoración actual solo cambia cuando eliges Usar.
+Elige un pez
+Todavía no hay peces vivos.
+Haz clic en un pez para ver tu captura y dónde vive.
+Total pescado: %s
+Vivos: %s
+#504
+Dulce: %d · Mar: %d · Estanque: %d
+Récord: %s
+Sin peso registrado
+Aquí: %s peces · %s%% del registro
+Pez de una vista semanal guardada
+Captura del registro, mostrada con un pez de ejemplo
+Dejar de seguir
+Seguir a este pez
+Acuario entero
+Primer plano
+%s pescados · %s%% del registro · %s aquí
+No hay especies en esta vista.
+%s peces
+Sin resultados
+%s a %s
+Peces en la vista: %s a %s
+Los totales y récords necesitan dos vistas semanales con historial de capturas.
+Una vista antigua solo guardó una muestra. Los cambios por especie no se pueden comparar aquí.
+En la vista: %s a %s
+Especie nueva en el registro
+#524
++%s pescados
+Nuevo récord: %s
+Sin cambios en los totales comparables.
+Elige un adorno para moverlo.
+No hay vistas guardadas
+Escribe primero un nombre.
+Borra primero una vista o guarda con el mismo nombre.
+Vista guardada.
+Vista elegida.
+Vista borrada.
+Lista de especies
+Haz clic en el agua para colocarlo.
+Plantas podadas.
+Cristal limpio.
+Seguir la hora del día
+Crepúsculo
+Vista semanal del %s · %d peces
+Se ven %s de %s capturas · pedidas %s · límite %d
+%s peces vivos · %d especies · haz clic en el agua para dar de comer o en un pez para ver sus capturas
+Elige una vista. El límite se aplica a las capturas del registro.
+#544
+Todas las capturas
+Peces vivos
+Los sitios se reparten según la parte de cada especie en tus capturas.
+Solo colores naturales
+Más antigua
+Más reciente
+Volver a ahora
+Comparar semanas
+Compara la vista elegida con la anterior. Desde ahora usa las dos más recientes.
+Efectos ligeros
+Oculta efectos como burbujas y sombras. Los peces y la comida siguen igual.
+Lugar desconocido
+Calendario de capturas
+Capturas vistas desde que existe el calendario. Hora local. Los totales cuentan peces pescados.
+%s pescados%s
+Mes anterior
+Mes siguiente
+Buscar especie
+Buscar una especie
+Quitar filtro
+#564
+No hay capturas registradas para esta vista.
+Más en un lugar conocido: %s (%s)
+Más durante %s (%s)
+%s pescados
+Nota personal
+Editar nota
+Nota del pez
+Quitar de la exposición
+Añadir a la exposición
+Tu exposición
+Elige hasta cinco peces desde sus fichas.
+Editar texto
+Texto de la exposición
+Compartida con visitas
+Compartir con visitas
+Quitar
+Notas
+Buscar notas
+No se encontraron notas.
+Guía de campo y pasaporte de pesca
+#584
+%s capturas · %d/%d especies para un sello
+Elegir zona
+Soltar zona
+Fijar zona
+Pasaporte de pesca
+Primera captura con fecha: %s\nRécord: %s · capturas especiales: %s
+Nada nuevo registrado
+Adorno recibido
+Recoger adorno de la zona
+Nota del lugar de pesca
+Nota de la zona
+Por pescar · referencia de Classic
+Tus capturas aquí
+El lugar puede ser distinto en WoW Forever
+Última salida de pesca
+Salida de pesca anterior
+%s · %s capturas · %d récords de zona nuevos
+Mapa de capturas
+Buscar en el Megaquarium
+Pesca un pez para empezar tu primer informe.
+#604
+Quitar de la ruta
+Añadir a la ruta
+Ruta de pesca
+Añade hasta tres zonas desde la guía de campo.
+Guía de campo
+Reabrir parada
+Marcar visitada
+Te faltan: %s
+No hay más pistas en la guía de campo.
+Quitar de la comparación
+Comparar
+Peso no registrado
+Comparar peces
+Ver uno junto a otro
+Elige otro pez de la misma especie.
+Elige Comparar en la ficha de un pez.
+Filtrar la colección
+Pescado en la zona
+Buscar nombre de zona
+Guardar filtro
+#624
+Nombre del filtro
+Restablecer
+Ningún pez coincide con estos filtros.
+Diagnóstico de capturas
+Muestra las observaciones recientes. Varias fuentes para un mismo lance solo cuentan hasta la mayor cantidad observada.
+Ventana de botín %d · chat %d · otro addon %d · ya contado %d
+Aviso directo de un addon
+Añadidos: %d
+Capturas de la salida: %s
+Esperando tu primera captura
+%s desbloqueado · mira el almacén
+%s · %d/%d especies en estas aguas
+Live Pond: %s se ha desbloqueado y está en el almacén.
+Quitar favorito
+Favorito
+Ver especie en el álbum
+Se quedan los favoritos, los peces con nombre, los récords, los raros y los de los acuarios.
+Vista tranquila
+Suaviza la luz y los rayos, y muestra menos partículas y fichas de capturas comunes.
+Los diseños se guardan mientras los acuarios muestran los colores propios de cada especie.
+#644
+Próxima parada: %s
+Aguas fijadas: %s
+%s/%s puntos para el próximo aspecto
+Todos los aspectos desbloqueados
+%s: %d libres
+Objetivo: %s
+Último: %s
+nada reciente
+Objetivo
+Parada visitada
+Inmersión
+Solo el acuario. Haz clic en un pez para saludarlo o en el agua para dar de comer. Sal con Escape.
+Megaquarium
+Acuario entero
+Cuadrado
+Encuadre de la foto
+Guardada en Screenshots
+Pez siguiente
+Centrar
+Congelar
+#664
+Efectos
+Hacer foto
+WoW no puede hacer una captura de pantalla aquí.
+Cerrar ficha
+Borrar búsqueda
+Pez seguido
+Plantas A
+Plantas B
+Arco de roca
+Podar
+Limpiar cristal
+Colocar y cuidar
+Parte (%)
+Máx. peces
+Aplicar
+Vistas guardadas
+Vista anterior
+Vista siguiente
+Cargar
+Nombre
+#684
+Un nombre ya usado reemplaza esa vista guardada.
+Vista y semanas
+Con nota
+Salidas
+Exposición
+Ruta
+Filtros de peces

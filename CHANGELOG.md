@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.8
+
+- Walk, cast and chat while Immersive or the Megaquarium is open. Only Escape stays with the aquarium.
+- The Megaquarium needs less computing time, most of all with hundreds of fish.
+- Live Pond recognizes Riverglades, Zephras Isle, Shen'dralas, Mount Hyjal and the classic fishing spots when the game is not in English. Fishing spots new in Forever get their zone's own decor in other languages.
+- Translated the album, field guide, trips, exhibit, layouts, Megaquarium and Live Pond texts into every supported language.
+- Fishing no longer tries to shrink the window while Immersive is open.
+
 ## 1.1.7
 
 - Added Live Pond scenes for Alterac Valley, Arathi Basin, The Drowned City, Excavation Site: Wetlands, The Hall of Thanes, Blackmaw Hold, Hyjal Summit, The Barrow Deeps, and Zul'Farrak after reviewing Forever fishing records.

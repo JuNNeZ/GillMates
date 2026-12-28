@@ -161,6 +161,23 @@ local function High(text, size, width)
 end
 
 local spoke
+-- Escape goes to the aquarium. Every other key still reaches the game, so you can walk, cast and chat.
+function ns.CatchEscape(frame, escape)
+    if not frame.EnableKeyboard then return end
+    if not escape then
+        frame:SetScript("OnKeyDown", nil)
+        frame:EnableKeyboard(false)
+        return
+    end
+    frame:SetScript("OnKeyDown", function(self, key)
+        -- Addons may not change this in a fight. Both full-screen views close when a fight begins.
+        if not InCombatLockdown() then self:SetPropagateKeyboardInput(key ~= "ESCAPE") end
+        if key == "ESCAPE" then escape() end
+    end)
+    if not InCombatLockdown() then frame:SetPropagateKeyboardInput(true) end
+    frame:EnableKeyboard(true)
+end
+
 function ns.CheckFont() -- called before the window is drawn
     local l = ns.Lang()
     if spoke == l then return end

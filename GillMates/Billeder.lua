@@ -1,4 +1,4 @@
--- Made by lav.js from the prototype. Do not edit by hand.
+-- Made by Source/art/build.js from the prototype. Do not edit by hand.
 local _, ns = ...
 ns.PATTERNS = { own = 0, koi = 1, bars = 2, spots = 3, vein = 4, scale = 5, star = 6, clown = 7 }
 ns.sheetHigh = { 1024, 1024, 1024, 256 }

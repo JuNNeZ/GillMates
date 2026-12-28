@@ -12,6 +12,7 @@ for _, p in ipairs(ns.PLACES) do
     canonical[p[1]] = p[2]
     waters[p[2]] = p[3]
 end
+for _, p in ipairs(ns.NEW_PLACES) do canonical[p[1]] = p[2] end
 
 local function State()
     local db = ns.db
@@ -557,7 +558,7 @@ function J.RouteRows()
         if mapID and open then buttons[#buttons + 1] = { L("Vis kort", "Show map"), function()
             if not InCombatLockdown() then open(mapID) end
         end } end
-        Add(rows, { title = place, color = place == nextPlace and ns.COLOR.gold or nil,
+        Add(rows, { title = ns.ZoneLabel(place), color = place == nextPlace and ns.COLOR.gold or nil,
             sub = #missing > 0 and L("Forslag du mangler: %s", "Uncaught leads: %s"):format(table.concat(missing, ", "))
                 or L("Ingen yderligere forslag i feltguiden.", "No further leads in the field guide."), buttons = buttons })
     end
@@ -1108,6 +1109,31 @@ do
         ["the eventide fountain"] = "The Eventide", ["eventide fountain"] = "The Eventide",
         ["violet hold"] = "The Violet Hold", ["sewers"] = "The Underbelly", ["the sewers"] = "The Underbelly",
     }
+    -- Area IDs of the named waters, so their decor also appears when the game is not in English.
+    -- The IDs of the places new in Forever are not known yet. In other languages these show the zone's own decor.
+    local AREAS = {
+        [442] = "auberdine", [1022] = "bluegill marsh", [35] = "booty bay", [445] = "cliffspring falls",
+        [18] = "crystal lake", [2297] = "darrowmere lake", [2299] = "darrowmere lake",
+        [2246] = "frostfire hot springs", [212] = "helm's bed lake", [211] = "iceflow lake",
+        [1582] = "ironclad cove", [68] = "lake everstill", [2251] = "lake kel'theril", [37] = "lake nazferiti",
+        [69] = "lakeshire", [2] = "longshore", [387] = "lushwater oasis", [150] = "menethil harbor",
+        [300] = "misty reed strand", [74] = "pool of tears", [392] = "ratchet", [702] = "rut'theran village",
+        [598] = "sar'theris strand", [2408] = "shadowprey village", [977] = "steamwheedle port",
+        [86] = "stone cairn lake", [146] = "stonewrought dam", [799] = "the darkened bank",
+        [1108] = "the forgotten coast", [556] = "the loch", [2521] = "verdantis river",
+        [988] = "wavestrider beach", [266] = "wellspring lake", [115] = "westfall lighthouse",
+    }
+    local spotKeys
+    local function SpotKey(spot)
+        if not spotKeys then
+            spotKeys = {}
+            for id, key in pairs(AREAS) do
+                local name = C_Map and C_Map.GetAreaInfo and C_Map.GetAreaInfo(id)
+                if name then spotKeys[name] = key end
+            end
+        end
+        return spotKeys[spot] or spot:lower():gsub("’", "'")
+    end
     local frame
     local swimmers = {}
     local pending = 0
@@ -1231,7 +1257,7 @@ do
     end
 
     local function DrawScene(scene)
-        frame.title:SetText("Live Pond · " .. L(scene.da, scene.en))
+        frame.title:SetText("Live Pond · " .. ns.ZoneLabel(L(scene.da, scene.en)))
         if frame.scene == scene then return end
         frame.scene = scene
         frame.backdrop:SetTexture(ns.MEDIA .. scene.backdrop, "CLAMP", "CLAMP", "NEAREST")
@@ -1265,7 +1291,7 @@ do
         end
         if frame.spotScene == scene and frame.spot == spot then return end
         frame.spotScene, frame.spot = scene, spot
-        local arrangement = scene.spots and scene.spots[spot:lower():gsub("’", "'")]
+        local arrangement = scene.spots and scene.spots[SpotKey(spot)]
         if arrangement then
             PlaceSpotArt(frame.spotArt, arrangement[1][1], arrangement[1][2])
             PlaceSpotArt(frame.spotExtra, arrangement[2][1], arrangement[2][2])
@@ -1308,7 +1334,7 @@ do
             end
         end
         frame.count:SetText(L("Fanget på turen: %s", "Trip catches: %s"):format(ns.Num(trip and trip.count or 0)))
-        local location = trip and trip.zone or L("Venter på din første fangst", "Waiting for your first catch")
+        local location = trip and trip.zone and ns.ZoneLabel(trip.zone) or L("Venter på din første fangst", "Waiting for your first catch")
         frame.location:SetText(trip and trip.spot and (location .. " · " .. trip.spot) or location)
         local progress = RewardProgress(state, key)
         local unlocked = progress and progress.unlocked

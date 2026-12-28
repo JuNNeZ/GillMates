@@ -1,0 +1,716 @@
+Skriv /gillmates visit och ett namn.
+Knackar på hos %s ...
+%s svarar inte. Ni måste båda vara inloggade med GillMates och vara vänner, i samma guild eller i samma grupp.
+%s tittar på ditt akvarium.
+Akvariet kunde inte läsas. Ni har kanske olika versioner.
+Välkommen till %s: %d fiskar och %d dekorationer.
+%s eller %s
+-
+Hemlighet hittad: %s.
+Har någon sett min pappa?
+Vart var det nu jag skulle?
+Murlocen lämnade en pärla till dig.
+Kvack!
+Badankan stannar hos dig.
+Ett spöke! Det lämnade %d pärlor.
+Om du läser det här, skicka fler maskar. Hälsningar, en hungrig fisk.
+Jag letade efter den stora fångsten i tio år. Den var bakom mig hela tiden.
+Den som klickar tio gånger på en anka får en vän för livet.
+Skattkartan låg också i flaskan, men den blev blöt.
+Dansa vid akvariet. Fiskarna älskar det.
+Murlocer knackar aldrig på.
+Håll ögonen på vattnet vid midnatt, när pumporna lyser.
+Den 23 juli nappar något alldeles särskilt.
+Stäng
+Något mycket gammalt glider förbi.
+Alla fiskar simmar baklänges i dag.
+Välkommen! Här bor fiskarna du har fångat i spelet.
+Klicka i vattnet för att mata fiskarna.
+Alger gör glaset grönt. Håll ner musknappen och dra för att skrubba bort dem.
+#30
+Glada fiskar gör pärlor. För musen över pärlan på sanden för att ta den.
+Klicka på en fisk för att se hur den mår.
+Nu är du redo. Ge dig ut och fiska så flyttar fler in. Hela guiden finns under ?
+Klar
+Nästa
+Hoppa över
+Alger växer %d%% långsammare
+Skrapar en femtedel av glaset var %d:e timme
+Sniglar äter %d%% snabbare
+Samlar %d pärlor i timmen
+Håller fiskarna minst %d%% mätta med din mat
+Akvariet sköter sig i upp till %d timmar utan dig
+Sötvatten
+Saltvatten
+Båda vattnen
+ Akvarierna kan nu växa till storleken %s.
+Du nådde akvarienivå %d.%s
+%s är fullt. Flytta en fisk till dammen eller bygg ut akvariet i butiken.
+%s släpptes fri. +%d artpoäng och +%d pärlor.
+%d fiskar släpptes fria. +%d artpoäng och +%d pärlor.
+Mål nått: tre fiskar från %s. Bakgrunden %s är din.
+Mål nått: %s är inrett. En snigel har flyttat in (%s).
+All utrustning är byggd. Akvariet sköter nu sig självt.
+%s är nu steg %d. %s.
+%s har nu storleken %s med plats för %d fiskar.
+Här finns bara plats för %d dekorationer. Ett större akvarium rymmer fler.
+Dagens uppgift klar: %s. +%d pärlor.
+Alla dagens uppgifter är klara. +%d pärlor och 20 extra mat.
+Du hittade en souvenir i %s: %s. Den ligger i förrådet i butiken.
+Du landade och hittade 3 pärlor till akvariet.
+#60
+Här bor inga fiskar än.
+Maten är slut. Varje fisk du fångar ger mer.
+Inga pärlor på sanden just nu. Glada fiskar gör fler.
+%d pärlor samlade.
+Vattnet är rent nog, så snigeln är ledig.
+Snigeln äter alger tills vattnet är %d%% rent.
+%s har vuxit!
+Till akvariet
+Till sött
+Till salt
+Akvariet är fullt.
+Till dammen
+Tillbaka
+Nivå %d av 10
+Praktexemplar, fullvuxen
+Unge
+Halvvuxen
+Vuxen
+Mättnad %d%%
+Humör %d%%
+Glada fiskar växer snabbare och gör fler pärlor.
+Vikt: %s
+Fångad i %s
+Lever i %s
+sötvatten
+saltvatten
+söt- och saltvatten
+Önskan uppfylld: %s.
+Önskar sig %s.
+Ge namn
+#90
+Byt utseende
+Säker? Släpp fri
+Släpp fri
+Släpps den fri ger den %d artpoäng och %d pärlor.
+Här är tomt än så länge. Fånga en fisk i spelet så flyttar den in. Den första av varje art överlever alltid.
+Alla
+Sött
+Salt
+Släpp %d dubbletter fria
+Namngivna, rekord, sällsynta och fiskar i akvarierna stannar.
+Varje fångst ger arten 1 poäng. Fiskar du släpper fria ger fler. Poängen låser upp nya utseenden.
+I dammen
+Nivå %d
+humör %d
+%s är fulländat. Fiskarna här gör 25%% fler pärlor.
+Samla tre fiskar från samma vatten så är bakgrunden din. Lägg till två passande dekorationer så flyttar en snigel in och håller glaset rent.
+%s\nFisk: %d/%d, du har %d\nDekor: %s%s
+\nSnigeln har flyttat in
+Samla fiskarna
+%d fiskar från %s är i akvariet. Resten är i dammen.
+Din bakgrund
+Kräver nivå %d
+%d pärlor
+Används
+Använd
+Köp
+Vatten
+Andra bakgrunder
+Akvarier
+Nästa: %s, %d fiskar och %d dekorationer.\n%s
+#120
+%s pärlor
+Största storleken, 14 fiskar och 16 dekorationer
+Bygg ut
+Utrustning, %d av 30 steg
+Utrustningen passar båda akvarierna. Varje steg gör dem lite mer självgående, och de sista kräver tusentals riktiga fångster.
+Inte köpt än
+Nästa: 
+Kräver %s fångster, du har %s
+Uppgradera
+Möbler
+Används
+Din
+Dekorationer, %d av %d i det här akvariet
+ (%d utplacerade)
+%d i förrådet
+Ställ ut
+Akvariet har inte plats för fler dekorationer.
+Inte hittad än
+Landa efter en flygtur i %s
+%d av %d arter, %d av %d skins och %d levande fiskar från %s fångster.
+Skins
+Souvenirer, %d av %d
+Hemligheter, %d av %d
+Akvariet gömmer hemligheter. Några kommer vissa dagar, andra måste du hitta själv.
+Dina arter
+%s fångade%s · levande: %s\n%s
+, rekord 
+%d av %d poäng till %s
+Alla tre utseendena är dina
+Saknas, %d arter
+#150
+Inte fångad än
+Dagens uppgifter
+%d av %d, ger %d pärlor
+Allt klart för i dag. Nya uppgifter i morgon.
+Klara alla tre för %d extra pärlor och 20 mat.
+Senaste fångsterna
+Inga nya fångster än.
+\nLevande: 
+Fiskeaddons
+The Fishing Log rapporterar dina fångster med deras riktiga vikt.
+Akvariet ser själv dina fångster, även när ett annat addon plockar upp dem blixtsnabbt.
+Hämta gamla fångster
+\nMinns %s fiskar
+Fungerar också med %s.
+På
+Av
+Automatiskt
+Språk
+Storlek på det stora fönstret
+Storlek på det lilla fönstret
+Sniglarna städar tills vattnet är så här klart:
+Litet fönster när du fiskar
+Det stora kommer tillbaka efteråt.
+Öppna på flygturer
+Stängs igen när du landar.
+Dölj i strid
+Pausfisk när du är AFK
+Fiskar över hela skärmen tills du är tillbaka.
+Så tydligt är vattnet i pausfisk:
+Visa fångster
+#180
+Ett litet kort när en levande fisk flyttar in.
+Låg
+Mellan
+Hög
+Bubblor
+Klockor
+Spelets
+Akvariets volym
+Ljud vid ny nivå och avklarade mål. Spelets eget är kraftigt och kan inte sänkas här.
+Små ljud
+Klick, foder, pärlor och köp.
+Låt vänner hälsa på
+Gäller din vänlista, ditt guild och din grupp.
+Knapp vid minikartan
+Version %s. Akvariet använder %.2f ms per uppdatering.
+Så gör du
+Klicka i vattnet för att mata. Håll ner och dra för att skrubba glaset. Mat, rent vatten och dekorationer ger glada fiskar, och glada fiskar gör fler pärlor.
+Visa introt igen
+Nya fiskar
+Varje riktig fångst kan bli en levande fisk. Den första av varje art och dina rekord överlever alltid. Är akvariet fullt hamnar fisken i dammen.
+Pärlor
+För musen över pärlorna för att samla dem. Använd dem i butiken till dekorationer, större akvarier och utrustning som långsamt lär sig sköta akvariet åt dig.
+Teman och sniglar
+Samla tre fiskar från samma vatten för att få dess bakgrund. Lägg till två passande dekorationer så flyttar en snigel in och gör glaset rent. Alliansen och Horden har var sin väg till alla teman.
+Souvenirer
+När du landar efter en flygtur kan du hitta en souvenir. Albumet visar var.
+Utseenden
+Medan du spelar
+Fönstret krymper när du fiskar och döljs i strid. Högerklicka på knappen vid minikartan för det lilla fönstret.
+Pausfisk
+#210
+För långa ritter och väntan: fyll hela skärmen med fiskar och se världen bakom dem. Använd knappen eller skriv /gillmates pause. Det slutar med Escape eller i strid.
+Prova
+Vänner
+Besök en vän som också har GillMates: skriv /gillmates visit Namn
+%s fångster hämtades från din logg och %d fiskar flyttade in.
+%s fångster hämtade. Skriv /gillmates för att se dina %d fiskar.
+Allt är redan hämtat.
+God vinterfest! En gran till akvariet ligger i förrådet i butiken.
+Din fångst får liv
+%d fiskar, vatten %d%%, %d pärlor på sanden\nKlick: öppna. Högerklick: litet fönster.
+/gillmates öppnar och stänger. Du kan också lägga till pause, guide, small, big, photo, night eller visit Namn.
+Medan du var borta har %d pärlor samlats på sanden.
+Vatten %d%%
+Ge en godbit
+Gå hem
+Vänd
+Lägg i förrådet
+Mata
+Eller klicka i vattnet
+Samla %d pärlor
+Inga pärlor
+Eller för musen över dem
+Flytta om
+Dra dekorationerna på plats. Klicka på en för att vända den eller lägga undan den.
+Foto
+Ta en bild utan knappar
+Fiskar över hela skärmen med världen bakom. Musen går rakt igenom. Stäng med Escape.
+Dölj panelen
+Visa panelen
+Hemma hos %s
+#240
+Stort fönster
+Litet fönster
+Bilden finns i mappen Screenshots.
+Stäng pausfisk
+Vad ska fisken heta?
+Spara
+Avbryt
+Ny art i akvariet
+Oj!
+Den lever!
+ · i dammen
+%s har flyttat in: %s.
+%s har flyttat in i dammen: %s.
+Nytt utseende upplåst
+Välkommen! Ta fram spöet så flyttar din första fisk in.
+Glaset är grönt. Håll ner musknappen och skrubba.
+En fisk är hungrig. Klicka i vattnet för att mata den.
+%d fiskar är hungriga. Klicka i vattnet för att mata dem.
+Det ligger pärlor på sanden. För musen över dem.
+Allt är bra. Klicka på en fisk för att lära känna den.
+Litet
+Stort
+Mycket stort
+Jättestort
+Filter
+Magnetskrapa
+Snigelsallad
+Eremitkräfta
+Foderautomat
+Vattenur
+#270
+Ek
+Drivved
+Mahogny
+Nattalvsträ
+Isblock
+Goblinguld
+Sjögräs
+Rödalger
+Stenvalv
+Korall
+Skattkista
+Ankare
+Murlocstaty
+Djuphavslykta
+Drakskalle
+Skeppsvrak
+Sjunket slott
+Vintergran
+Vägskylt
+Kaktus
+Dvärgsejdel
+Raptorbo
+Kodorevben
+Djungelpalm
+Ogretotem
+Istappar
+Månlykta
+Kärrsvampar
+Skogssjö
+Lagun
+#300
+Isvatten
+Mangrove
+Vulkandjup
+Djungelruiner
+Månskenskusten
+Oasen
+Under isen
+Bron vid Lakeshire
+Vallgraven
+Dammen
+Vasskärret
+Kodokyrkogården
+Regnskogen
+Kristallgrottan
+Det sjunkna templet
+Naturlig
+Koppar
+Mossa
+Skymning
+Koi
+Tiger
+Leopard
+Zebra
+Fel
+Frost
+Arkan
+Magma
+Azerit
+Spöke
+Gjuten i guld
+#330
+Stjärnhimmel
+JuNNeZ
+Gräver i sanden efter mat.
+Simmar fritt omkring.
+Gömmer sig på dagen och jagar på natten.
+ett vrak, ett slott, en skalle, revben eller ett stenvalv
+Far rastlöst fram och tillbaka.
+Vandrar längs botten.
+Står stilla och skjuter sedan iväg.
+Vilar på dagen och vaknar på natten.
+Är nyfiken och följer din muspekare.
+Svävar bland växterna.
+sjögräs, korall eller en palm
+Rör sig i stötar.
+Vaktar en dekoration som sin egen.
+en dekoration att vakta
+Glider lugnt genom vattnet.
+Håller sig nära klippor och hålor.
+Simmar i stim med andra småfiskar.
+minst tre småfiskar i akvariet
+Håller sig nära ytan och snappar efter luft.
+JuNNeZ-fisken
+Murlocgästen
+Badankan
+Spökfisken
+Flaskposten
+Den Gamle
+Namntricket
+Guldsnigeln
+Fredagen den 13:e
+#360
+Diskofisken
+Teckning
+Juvel
+Mästare
+Fånga %d fiskar
+Få fiskarna att äta %d foderkulor
+Skrubba bort %d alger
+Titta till %d av dina fiskar
+Vanlig
+Ovanlig
+Sällsynt
+Episk
+Legendarisk
+Rapporterar varje fångst med vikt. Gamla fångster hämtas.
+Gamla fångster hämtas.
+Nya fångster räknas. Det sparar inga gamla.
+Nya fångster räknas. Det är ett uppslagsverk.
+Nya fångster räknas.
+Fiskar
+Teman
+Butik
+Album
+Logg
+Val
+Nyfiken
+Skygg
+Glupsk
+Lat
+Lekfull
+Modig
+Sällskaplig
+Retsam
+Måste se allt på nära håll.
+Gömmer sig för häftiga rörelser och knackningar på glaset.
+Är först vid maten och tigger om mer.
+Tar det lugnt och vilar på botten.
+Simmar i ringar bara för skojs skull.
+Simmar rakt fram till de största fiskarna.
+Trivs med sällskap och får lätt vänner.
+Smyger sig på andra och nyper dem i stjärten.
+%s och %s har blivit vänner.
+Bästa vän: %s.
+Saknar %s, som bor någon annanstans.
+Lugn nu, du skrämmer fiskarna.
+Personlighet
+Varje fisk har ett eget drag som syns på hur den simmar. Fiskar som bor ihop kan bli vänner. Vänner är gladare och håller ihop. Högerklicka i vattnet för att knacka på glaset.
+1 pärla samlad.
+Samla 1 pärla
+Släpp 1 dubblett fri
+Kräver en snigel
+De stora rötterna
+Fyren
+Piratviken
+Den hemsökta sjön
+Nästa mål
+Passande dekorationer: %d av %d. Sedan flyttar en snigel in.
+Du har fiskarna. Tryck på Samla fiskarna under Teman.
+Fiskar från %s: %d av %d. Sedan är bakgrunden din.
+Artpoäng: %d av %d. Sedan får du utseendet %s.
+Väder i akvariet
+Följer vädret där du är i spelet.
+Väder
+Regn, snö och sandstormar där du är syns också i akvariet. Fiskarna går lite djupare i dåligt väder.
+Släpps den fri ger den %d artpoäng och 1 pärla.
+#424
+Datum ej sparat
+Okänd art
+Fiskens historia
+Fångstplats ej sparad
+Fångst
+Tillväxt: %s
+Ursprungligt skin: %s
+Upplåsta artutseenden: %d/3
+Bästa vän: %s
+Växte till %s
+Blev vän med en %s
+Bytte till %s
+Visa karta
+Dina fångstplatser
+Din logg har inga fångster av den här arten än.
+%s fångster · din logg
+\nStörsta sparade fisk: %s
+\nSenaste daterade fångst: %s
+Okänd zon
+Platser att prova
+#444
+Classic-referens. Fångstplatser och krav kan skilja sig i WoW Forever. Din egen logg visas ovanför.
+Nat Pagles fiskeuppdrag
+Fisketävlingen i Stranglethorn
+Prova samma vatten som grundarten.
+Välkomna snigeln i %s
+Lås upp %s
+%s · %s\nFiskar i det här akvariet: %d/%d
+\nPassande dekorationer: %d/%d
+%s/%s artpoäng · %s kvar
+Lossa mål
+Fäst mål
+Tillbaka till albumet
+Ingen art i din logg eller Classic-referensen passar än.
+Dina egna fångster kommer först. Classic-tips kan skilja sig i WoW Forever.
+Din logg
+Classic-tips
+Visa tema
+Passande arter
+Dekorationer och souvenirer
+Visa art
+#464
+Fäst samlarmål
+Milstolpar
+%s fångster i din logg
+ · rekord %s
+\nSenaste fångst: %s
+Ta bort målfisk
+Välj som målfisk
+Tillväxtsteg
+Upplåsta skins och utseenden
+Skin: %s
+Utseende: %s
+Art: %s
+Delad inredning: %s
+Välj en fisk för att se dess kort.
+Värdens utställning
+%s · nivå %d
+Visa fisk
+Inredning %d
+Sparade inredningar
+Spara nuvarande
+#484
+Dölj namn och vänner
+Dela namn och vänner
+Sparar tema och dekorationer med plats och riktning. Förhandsvisa en inredning innan du använder den.
+%d dekorationer
+Delas med gäster
+Kräver lediga dekorationer, ett upplåst tema eller ett större akvarium.
+Stäng förhandsvisning
+Visa inredning
+Inredningen används nu.
+Sluta dela
+Dela med gäster
+Radera nu?
+Radera
+Förhandsvisa
+Din nuvarande inredning ändras först när du väljer Använd.
+Välj en fisk
+Det finns inga levande fiskar än.
+Klicka på en fisk för att se din fångst och var den bor.
+Totalt fångade: %s
+Levande: %s
+#504
+Sött: %d · Salt: %d · Damm: %d
+Rekord: %s
+Ingen vikt sparad
+Här: %s fiskar · %s%% av loggen
+Fisk från en sparad veckobild
+Fångst från loggen, visad med en exempelfisk
+Sluta följa
+Följ den här fisken
+Hela akvariet
+Närbild
+%s fångade · %s%% av loggen · %s här
+Inga arter i den här vyn.
+%s fiskar
+Inga träffar
+%s till %s
+Fiskar i vyn: %s till %s
+Fångsttal och rekord kräver två veckobilder med sparad fångsthistorik.
+En äldre veckobild sparade bara ett urval. Ändringar per art kan inte jämföras här.
+I vyn: %s till %s
+Ny art i fångstloggen
+#524
++%s fångade
+Nytt rekord: %s
+Inga ändringar i jämförbara tal.
+Välj en dekoration för att flytta den.
+Inga sparade vyer
+Skriv ett namn först.
+Radera en vy först eller spara med samma namn.
+Vyn sparad.
+Vyn vald.
+Vyn raderad.
+Artöversikt
+Klicka i vattnet för att placera den.
+Växterna är klippta.
+Glaset är putsat.
+Följ dygnet
+Skymning
+Veckobild från %s · %d fiskar
+Visar %s av %s fångster · önskat %s · tak %d
+%s levande fiskar · %d arter · klicka i vattnet för att mata eller på en fisk för fångsttal
+Välj en vy. Taket gäller fångster från loggen.
+#544
+Alla fångster
+Levande fiskar
+Platserna följer arternas andel av dina fångster.
+Bara naturliga färger
+Äldre veckobild
+Nyare veckobild
+Tillbaka till nu
+Jämför veckobilder
+Jämför den valda veckobilden med närmast äldre. Från nuläget används de två nyaste.
+Lätta effekter
+Döljer effekter som bubblor och skuggor. Fiskar och matning fungerar som vanligt.
+Okänd plats
+Fångstkalender
+Fångster sedan kalendern lades till. Lokal tid. Talen visar antal fångade fiskar.
+%s fångade%s
+Äldre månad
+Nyare månad
+Hitta art
+Sök efter en art
+Rensa filter
+#564
+Inga sparade fångster för den här vyn.
+Flest på en känd plats: %s (%s)
+Flest under %s (%s)
+%s fångade
+Egen anteckning
+Ändra anteckning
+Anteckning om fisken
+Ta bort från utställning
+Till utställning
+Din utställning
+Välj upp till fem fiskar från deras fiskkort.
+Ändra text
+Utställningens text
+Delas med besökare
+Dela med besökare
+Ta bort
+Anteckningar
+Sök i anteckningar
+Inga anteckningar hittades.
+Fältguide och fiskepass
+#584
+%s fångster · %d/%d arter till en stämpel
+Välj zon
+Lossa zon
+Fäst zon
+Fiskepass
+Första daterade fångst: %s\nRekord: %s · särskilda fångster: %s
+Inget nytt sparat
+Dekoration mottagen
+Hämta zonens dekoration
+Anteckning om fiskeplatsen
+Anteckning om zonen
+Ej fångade tips · Classic-referens
+Dina fångster här
+Fångstplatsen kan skilja sig i WoW Forever
+Senaste fisketuren
+Förra fisketuren
+%s · %s fångster · %d nya zonrekord
+Fångstkarta
+Hitta i Megaquarium
+Fånga en fisk för att börja din första rapport.
+#604
+Ta bort från rutt
+Lägg till i rutt
+Fiskerutt
+Lägg till upp till tre zoner från fältguiden.
+Fältguide
+Öppna stopp igen
+Markera besökt
+Du saknar: %s
+Inga fler tips i fältguiden.
+Ta bort från jämförelse
+Jämför
+Vikt ej sparad
+Jämför fiskar
+Visa sida vid sida
+Välj en fisk till av samma art.
+Välj Jämför på ett fiskkort.
+Filtrera samlingen
+Fångad i zon
+Sök på zonens namn
+Spara filter
+#624
+Filternamn
+Återställ
+Inga fiskar passar filtren.
+Fångstdiagnostik
+Visar de senaste observationerna. Flera källor för samma kast räknas bara upp till det högsta observerade antalet.
+Bytesfönster %d · chatt %d · annat tillägg %d · redan räknat %d
+Direkt från ett tillägg
+Tillagda: %d
+Fångat på turen: %s
+Väntar på din första fångst
+%s upplåst · se förrådet
+%s · %d/%d arter i det här vattnet
+Live Pond: %s är upplåst och ligger i förrådet.
+Ta bort favorit
+Favorit
+Visa art i albumet
+Favoriter, namngivna, rekord, sällsynta och fiskar i akvarierna stannar.
+Lugn visning
+Dämpar ljus och blixtar och visar färre partiklar och kort för vanliga fångster.
+Skins sparas medan akvarierna visar arternas egna färger.
+#644
+Nästa stopp: %s
+Fäst vatten: %s
+%s/%s poäng till nästa utseende
+Alla utseenden upplåsta
+%s: %d lediga
+Målfisk: %s
+Senast: %s
+inget nytt sparat
+Målfisk
+Stopp besökt
+Helskärm
+Bara akvariet. Klicka på en fisk för att hälsa eller i vattnet för att mata. Avsluta med Escape.
+Megaquarium
+Hela akvariet
+Kvadrat
+Fotokomposition
+Sparad i Screenshots
+Nästa fisk
+Centrera
+Frys
+#664
+Effekter
+Ta foto
+WoW kan inte ta en skärmbild här.
+Stäng artkort
+Rensa sökning
+Fisk du följer
+Växter A
+Växter B
+Klippbåge
+Klipp
+Putsa glaset
+Inred och sköt om
+Andel (%)
+Max fiskar
+Använd
+Sparade vyer
+Förra vyn
+Nästa vy
+Ladda
+Namn
+#684
+Ett namn som redan finns ersätter den sparade vyn.
+Vy och veckobilder
+Har anteckning
+Fisketurer
+Utställning
+Rutt
+Fiskfilter

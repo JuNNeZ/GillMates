@@ -13,6 +13,15 @@ python3 Tools/package.py
 
 The ZIP is created in `dist/`. The project is distributed under [All Rights Reserved](GillMates/LICENSE.txt).
 
+## Pictures and languages
+
+Never edit these files by hand. They are generated:
+
+- `GillMates/Media/*.tga` and `GillMates/Billeder.lua`: draw in `Source/art/index.html`, then run `node Source/art/build.js`.
+- `GillMates/Sprog.lua`: a new text needs its English line at the end of `Source/text/keys.txt` and one line at the end of every list in `Source/text/languages`. Then run `python Source/text/build.py`. `traditional.py` makes the Traditional Chinese list from the simplified one on Windows.
+
+`tests/translations.lua` fails when a text is missing in a language.
+
 ## CurseForge betas
 
 The [CurseForge beta workflow](.github/workflows/curseforge.yml) tests and packages changes on pushes to `main` and stores a private ZIP in GitHub Actions. The file version and title include the workflow run number and commit. The workflow uses the top version section of [CHANGELOG.md](CHANGELOG.md).

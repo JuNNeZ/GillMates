@@ -1,0 +1,716 @@
+Skriv /gillmates visit ond en nam.
+Banka on doren hos %s ...
+%s svara nit. Thu bade skal vera online mid GillMates, ond vera frends, gildemats eller in de sam gruppen.
+%s kika on thin akvar.
+Akvaren kan nit redas. Thu hav mabi forskelig versions.
+Welkom hos %s: %d fisks ond %d pynts.
+%s eller %s
+-
+Hemlikhed finded: %s.
+Hav nen seed min fader?
+Hwar skulled ik nu hen?
+Murlocen leved en perl til thu.
+Kwak!
+Gummiduken bliva hos thu.
+En gost! It leved %d perls.
+Hif thu reda dis, so send mor worms. Hilsen, en hungrig fisk.
+Ik seeked de grot fangen in ti jars. It war bak mi al tiden.
+Klik ti tims on en duk, ond thu hav en frend for livet.
+Skattmappen war ogso in flasken, men it bled wat.
+Dans bi akvaren. Fisksen elska it.
+Murlocs banka nevri on.
+Hold ogen mid vatteren bi midnigt, hwen pumpkinsen glowa.
+De 23. juli bita noget helt serlik on kroken.
+Luk
+Noget mukel gamold glida forbi.
+Al fisks swimma bakwerds idag.
+Welkom! Her liva fisksen, thu hav fanged in gamen.
+Klik in vatteren for at fodda fisksen.
+Algs maka glasen gron. Hold musknopen ond drag for at skrubba dem av.
+Glad fisks maka perls. For musen over perlen on sanden for at taka it.
+#31
+Klik on en fisk for at se, hoe it hav it.
+Thu ar klar. Tak ud at fiska, so flita mor ind. De hel guiden ligga under ?
+Klar
+Nekst
+Spring over
+Algs groa %d%% slower
+Skrapa en fiftel av glasen ever %d timer
+Snegels eta %d%% snapper
+Samla %d perls in timen
+Holda fisks mindst %d%% ful mid thin fodder
+Akvaren kora op til %d timer udan thu
+Frisk vatter
+Salt vatter
+Bade vatters
+ Akvarsen kan nu groa til storelsen %s.
+Thu ar nu akvarnivel %d.%s
+%s ar ful. Flit en fisk til dammen, eller groa akvaren in kobhusen.
+%s bled setted fri. +%d artpunkts ond +%d perls.
+%d fisks bled setted fri. +%d artpunkts ond +%d perls.
+Mal reked: tre fisks fram %s. Bakgrunden %s ar thin.
+Mal reked: %s ar pynted. En snegel hav flited ind (%s).
+Al gearen ar bygged. Akvaren kan nu passa sig self.
+%s ar nu on stap %d. %s.
+%s ar nu storelsen %s mid rum til %d fisks.
+Her ar onli rum til %d pynts. En storer akvar holda mor.
+Dagens werk klared: %s. +%d perls.
+Al dagens werk ar klared. +%d perls ond 20 ekstra fodder.
+Thu finded en suvenir in %s: %s. It ligga on lageren in kobhusen.
+Thu landed ond finded 3 perls til akvaren.
+Her liva nen fisks endnu.
+#61
+Thu hav nit mor fodder. Ever fisk, thu fanga, giva mor.
+Nen perls on sanden nu. Glad fisks maka mor.
+%d perls samled.
+Vatteren ar klen nok, so snegelen hav fri.
+Snegelen eta algs, til vatteren ar %d%% klen.
+%s hav groed!
+Til akvaren
+Til frisk
+Til salt
+Akvaren ar ful.
+Til dammen
+Bak
+Nivel %d av 10
+Spesimen, helt udgroed
+Jung
+Halfgroed
+Folgroed
+Mathed %d%%
+Mod %d%%
+Glad fisks groa snapper ond maka mor perls.
+Vegt: %s
+Fanged in %s
+Liva in %s
+frisk vatter
+salt vatter
+frisk ond salt vatter
+Wisken ar komed: %s.
+Wiska sig %s.
+Giv nam
+Skift look
+#91
+Sikker? Set fri
+Set fri
+Setta thu it fri, giva it %d artpunkts ond %d perls.
+Her ar tom endnu. Fang en fisk in gamen, so flita it ind. De first av ever art liva altid.
+Al
+Frisk
+Salt
+Set %d dubbels fri
+Named fisks, rekords, selden ond dem in akvarsen bliva.
+Ever fang giva arten 1 punkt. Fisks, thu setta fri, giva mor. Punktsen opna ny looks.
+In dammen
+Nivel %d
+mod %d
+%s ar ful. Fisksen her maka 25%% mor perls.
+Saml tre fisks fram de sam vatteren, so ar bakgrunden thin. Set to passend pynts til, so flita en snegel ind ond holda glasen klen.
+%s\nFisks: %d/%d, thu hav %d\nPynt: %s%s
+\nSnegelen hav flited ind
+Saml fisksen
+%d fisks fram %s ar in akvaren. Resten ar in dammen.
+Thin bakgrund
+Neda nivel %d
+%d perls
+In bruk
+Bruk
+Kob
+Vatters
+Ander bakgrunds
+Akvars
+Nekst: %s, %d fisks ond %d pynts.\n%s
+%s perls
+#121
+Storst storels, 14 fisks ond 16 pynts
+Groa
+Gear, %d av 30 staps
+Gearen hjelpa bade akvars. Ever stap maka dem litt mor selfkorend, ond de last neda tusends av rigtig fangs.
+Nit kobed endnu
+Nekst: 
+Neda %s fangs, thu hav %s
+Opgrada
+Mobels
+In bruk
+Thin
+Pynts, %d av %d in dis akvar
+ (%d setted op)
+%d on lager
+Set op
+Akvaren hav nit rum til mor pynts.
+Nit finded endnu
+Land mid en flyg in %s
+%d av %d arts, %d av %d skins ond %d livend fisks fram %s fangs.
+Skins
+Suvenirs, %d av %d
+Hemlikheds, %d av %d
+Akvaren hida hemlikheds. Sum koma on serlik dags, ander skal thu finda self.
+Thin arts
+%s fanged%s · livend: %s\n%s
+, rekord 
+%d av %d punkts til %s
+Al tre looks ar thin
+Mangla, %d arts
+Nit fanged endnu
+#151
+Dagens werk
+%d av %d, giva %d perls
+Al ar klared idag. Ny werk koma imorgen.
+Klar al tre for %d mor perls ond 20 fodder.
+Nyest fangs
+Nen ny fangs endnu.
+\nLivend: 
+Fiskeaddons
+The Fishing Log melda thin fangs mid deres rigtig vegt.
+Akvaren se self thin fangs, ogso hwen en ander addon loota in et blink.
+Hent gamold fangs
+\nMinna %s fisks
+Werka ogso mid %s.
+On
+Av
+Automatik
+Spreg
+Storels on de grot vinduen
+Storels on de smal vinduen
+Snegels klena, til vatteren ar so klar:
+Smal vindu, hwen thu fiska
+De grot koma bak bagafter.
+Opna on flygs
+Luka agen, hwen thu landa.
+Hid in kamp
+Pausfisk, hwen thu ar AFK
+Fisks over de hel skermen, til thu ar bak.
+So tet ar vatteren in pausfisk:
+Vis fangs
+En smal kort, hwen en livend fisk flita ind.
+#181
+Lag
+Middel
+Hog
+Bobbels
+Bells
+Gamens
+Akvarens ludstyrk
+Lud bi ny nivel ond mals. Gamens ogen ar krafti ond kan nit skruvas ned her.
+Smal luds
+Kliks, fodder, perls ond kobs.
+Lat frends visita
+Gelda frendlisten, gilden ond gruppen.
+Knop bi minimappen
+Version %s. Akvaren bruka %.2f ms per bild.
+Hoe thu spila
+Klik in vatteren for at fodda. Hold ond drag for at skrubba glasen. Fodder, klen vatter ond pynt maka glad fisks, ond glad fisks maka mor perls.
+Vis introen agen
+Ny fisks
+Ever rigtig fang kan bliva en livend fisk. De first av ever art ond thin rekords liva altid. Ar akvaren ful, swimma fisken til dammen.
+Perls
+For musen over perls for at samla dem. Bruk dem in kobhusen on pynt, storer akvars ond gear, der slow lerna at passa akvaren for thu.
+Tems ond snegels
+Saml tre fisks fram de sam vatteren for at geta bakgrunden. Set to passend pynts til, so flita en snegel ind ond klena glasen. Alliance ond Horde hav ever deres ogen weg til ever tem.
+Suvenirs
+Thu kan finda en suvenir, hwen thu landa after en flyg. Albumen visa hwar.
+Looks
+Mens thu spila
+Vinduen krympa, hwen thu fiska, ond hida sig in kamp. Hogerklik on minimapknopen for de smal vinduen.
+Pausfisk
+Til lang rids ond waitetid: ful de hel skermen mid fisks ond se verlden bak dem. Bruk knopen eller skriv /gillmates pause. It stoppa mid Escape eller in kamp.
+#211
+Prov it
+Frends
+Visit en frend, der ogso hav GillMates: skriv /gillmates visit Nam
+%s fangs ar redd fram thin log, ond %d fisks ar flited ind.
+%s fangs redd. Skriv /gillmates for at se thin %d fisks.
+Al ar alredi redd.
+Glad Winterfest! En tre til akvaren ligga on lageren in kobhusen.
+Thin fangst bliva livend
+%d fisks, vatter %d%%, %d perls on sanden\nKlik: opna. Hogerklik: smal vindu.
+/gillmates opna ond luka. Thu kan ogso skriva pause, guide, small, big, photo, night eller visit Nam.
+Mens thu war weg, ar %d perls samled on sanden.
+Vatter %d%%
+Giv en godbit
+Ga hom
+Vend
+Leg on lager
+Fod
+Eller klik in vatteren
+Saml %d perls
+Nen perls
+Eller for musen over dem
+Flit pynt
+Drag pynten on plads. Klik on en for at venda it eller lega it weg.
+Foto
+Tak en bild udan knops
+Fisks over de hel skermen mid verlden bak dem. Musen ga lik igenom. Luk mid Escape.
+Hid panel
+Vis panel
+On visit hos %s
+Grot vindu
+#241
+Smal vindu
+Bilden ligga in mappen Screenshots.
+Luk pausfisk
+Hwat skal fisken heta?
+Gem
+Fortryd
+Ny art in akvaren
+Wau!
+It liva!
+ · in dammen
+%s ar flited ind: %s.
+%s ar flited ind in dammen: %s.
+Ny look opned
+Welkom! Find stangen frem, so flita thin first fisk ind.
+Glasen ar gron. Hold musknopen ond skrub.
+En fisk ar hungrig. Klik in vatteren for at fodda it.
+%d fisks ar hungrig. Klik in vatteren for at fodda dem.
+Der ar perls on sanden. For musen over dem.
+Al ar wel. Klik on en fisk for at kenna it beter.
+Smal
+Grot
+Mukel grot
+Kemp
+Filter
+Magnetskraper
+Snegelsalat
+Hermitkrab
+Foddermaskin
+Vatterklok
+Ek
+#271
+Drivtimmer
+Mahogni
+Nigtelfentre
+Isbloks
+Goblingold
+Segras
+Rod tang
+Stenbog
+Koral
+Skattkist
+Anker
+Murlocstatu
+Dybselampe
+Drageskul
+Skibsvrak
+Sunken slot
+Winterfesttre
+Wegskilt
+Kaktus
+Dvergkrus
+Raptornest
+Kodoribs
+Junglepalm
+Ogertotem
+Istaps
+Manlampe
+Sumpsvamps
+Skovso
+Lagun
+Isvatter
+#301
+Mangrov
+Vulkandyb
+Jungleruins
+Manskinkust
+De oasen
+Under isen
+Lakeshirebroen
+Voldgraven
+Dammuren
+Sivsumpen
+Kodograven
+Regnskoven
+Kristalhulen
+De sunken templen
+Naturlik
+Kobber
+Mos
+Skumring
+Koi
+Tiger
+Leopard
+Zebra
+Fel
+Frost
+Arkan
+Magma
+Azerit
+Gost
+Stoped in gold
+Sternhimmel
+#331
+JuNNeZ
+Dug in sanden after fodder.
+Swimma fri omkring.
+Hida om dagen ond jaga om nigten.
+en vrak, slot, skul, ribs eller stenbog
+Krysa restles frem ond bak.
+Walka on botten.
+Hanga stil, ond skyda so avsted.
+Hvila om dagen ond waka om nigten.
+Ar nysgerig ond folga thin markor.
+Sveva mellem plantsen.
+tang, koral eller en palm
+Flita sig in puls.
+Vakta en pynt som sin ogen.
+en pynt at vakta
+Glida rolig genom vatteren.
+Holda sig ner bi stens ond huls.
+Swimma in stim mid ander smal fisks.
+mindst tre smal fisks in akvaren
+Holda sig ner toppen ond snappa after luft.
+JuNNeZ-fisken
+Murlocgesten
+Gummiduken
+Gostfisken
+Flaskposten
+De Gamolden
+Namtriken
+Goldsnegelen
+Fredag de 13.
+Diskofisken
+#361
+Marks
+Juvel
+Mester
+Fang %d fisks
+Lat fisksen eta %d pillers
+Skrub %d algs av
+Kik til %d av thin fisks
+Almen
+Usedvanlik
+Selden
+Epik
+Legendar
+Melda ever fang mid vegt. Gamold fangs redas ind.
+Gamold fangs redas ind.
+Ny fangs tella. It gemma nen gamold.
+Ny fangs tella. It ar en opslagsbok.
+Ny fangs tella.
+Fisks
+Tems
+Kobhus
+Album
+Log
+Valgs
+Nysgirig
+Skai
+Gradig
+Doven
+Legfuld
+Modig
+Selskablig
+Drilsk
+Skal se al ting tet on.
+Hida sig fram brat movs ond bank on glasen.
+Ar first til fodderen ond tigga om mor.
+Taka it slow ond resta on bunden.
+Swimma in rings, kun for sjov.
+Swimma lik op til de storest fisksen.
+Lika selskab ond finda let en frend.
+Snika sig bagafter de andersen ond nippa dem in halen.
+%s ond %s ar nu frends.
+Best frend: %s.
+Savna %s, hwa liva en ander sted.
+Rolig nu, thu skrama fisksen.
+Personlighed
+Ever fisk hav sin ogen trek, ond thu kan se it on hoe han swimma. Fisks, hwa liva samen, kan bliva frends. Frends ar gladder ond swimma samen. Hogerklik in vatteren til at banka on glasen.
+1 perl samled.
+Saml 1 perl
+Set 1 dubbel fri
+Needa en snegel
+De grot rootsen
+Lyshusen
+Piratbayen
+De spooked laken
+Next mols
+Passend pynts: %d av %d. So flita en snegel ind.
+Thu hav fisksen. Klik Saml fisksen under Tems.
+Fisks fram %s: %d av %d. So ar bakgrunden thin.
+Artpunkts: %d av %d. So geta thu looken %s.
+Wether in akvariet
+Folga wetheren, hwar thu ar in spillen.
+Wether
+Regna, sneva eller stormsanda it, hwar thu ar, so kan thu se it in akvariet og. Fisksen swimma en lil diper in bad wether.
+Setta thu it fri, giva it %d artpunkts ond 1 perl.
+#424
+Dato nit gemmed
+Ukend art
+Fiskens saga
+Fangstad nit gemmed
+Fang
+Groing: %s
+First skin: %s
+Opned artlooks: %d/3
+Best frend: %s
+Groed til %s
+Bled frend mid en %s
+Skifted til %s
+Vis kort
+Thin fangstads
+In thin log ar nen fangs av dis art endnu.
+%s fangs · thin log
+\nStorst fisk in logen: %s
+\nNyest fang mid dato: %s
+Ukend zon
+Stads at prova
+#444
+Classic-raden. Fangstads ond kravs kan vera anders in WoW Forever. Thin egen log ligga over.
+Nat Pagles fiskequest
+Fiskekampen in Stranglethorn
+Prova in de sam vatter som grundarten.
+Seg welkom til snegelen in %s
+Opna %s
+%s · %s\nFisks in dis akvar: %d/%d
+\nPassend pynts: %d/%d
+%s/%s artpunkts · %s mangla
+Losna mal
+Pinna mal
+Bak til albumen
+Nen art in thin log eller Classic-raden passa endnu.
+Thin egen fangs koma forst. Classic-rads kan vera anders in WoW Forever.
+Thin log
+Classic-rad
+Se tema
+Passend arts
+Pynts ond suvenirs
+Se art
+#464
+Pinned samlemal
+Milstens
+%s fangs in thin log
+ · rekord %s
+\nNyest fang: %s
+Tak malfisk weg
+Maka til malfisk
+Groestap
+Opned skins ond looks
+Skin: %s
+Look: %s
+Art: %s
+Delt opset: %s
+Velg en fisk for at se kortet.
+Hostens show
+%s · nivel %d
+Se fisk
+Opset %d
+Gemmed opsets
+Gem nu
+#484
+Hid nams ond frends
+Del nams ond frends
+Gemma tema ond pynts mid stad ond vending. Kika on en opset, for thu bruka it.
+%d pynts
+Delt mid gests
+Needa fri pynts, en opned tema eller en storer akvar.
+Luk kiken
+Se opset
+Opseten ar nu in bruk.
+Stop deling
+Del mid gests
+Slet nu?
+Slet
+Kik
+Thin opset skifta forst, hwen thu trykka Bruk.
+Velg en fisk
+Der ar nen livend fisks endnu.
+Klik on en fisk for at se thin fang ond hwar it liva.
+Fanged in al: %s
+Livend: %s
+#504
+Frisk: %d · Salt: %d · Dam: %d
+Rekord: %s
+Nen vegt gemmed
+Her: %s fisks · %s%% av logen
+Fisk fram en gemmed ugebild
+Fang fram logen, vised som prova
+Stop at folga
+Folg dis fisk
+Hel akvaren
+Ner on
+%s fanged · %s%% av logen · %s her
+Nen arts in dis vis.
+%s fisks
+Nen finded
+%s til %s
+Fisks in visen: %s til %s
+Fangtals ond rekords needa to ugebilds mid gemmed fangsaga.
+En older ugebild gemmed onli en del. So kan arts nit matchas her.
+In visen: %s til %s
+Ny art in fanglogen
+#524
++%s fanged
+Ny rekord: %s
+Nen skift in tals, der kan matchas.
+Velg en pynt for at flitta it.
+Nen gemmed vis
+Skriv en nam forst.
+Slet en vis forst, eller gem mid de sam nam.
+Visen ar gemmed.
+Visen ar valged.
+Visen ar sletted.
+Al arts
+Klik in vatteren for at setta it.
+Plantsen ar klipped.
+Glasen ar klened.
+Folg dagen
+Skumring
+Ugebild fram %s · %d fisks
+Visa %s av %s fangs · wunsched %s · loft %d
+%s livend fisks · %d arts · klik in vatteren for at fodda eller on en fisk for fangtals
+Velg en vis. Loften gelda fangs fram logen.
+#544
+Al fangs
+Livend fisks
+Pladsen folga, hoe mukel av thin fangs ever art ar.
+Onli naturlik farvs
+Older bild
+Nyer bild
+Bak til nu
+Match ugebilds
+Matcha den valged ugebild mid den nekst older. Fram nu bruka it de to nyest.
+Let effekts
+Hida bobels, skuggas ond sulik. Fisks ond fodder werka som for.
+Ukend stad
+Fangkalender
+Fangs, siden kalenderen komed. Tiden ar thin egen. Talsen ar fanged fisks.
+%s fanged%s
+Older maned
+Nyer maned
+Find art
+Find en art
+Tom filter
+#564
+Nen gemmed fangs for dis vis.
+Mest on en kend stad: %s (%s)
+Mest in tiden %s (%s)
+%s fanged
+Egen not
+Ret not
+Not om fisken
+Tak ud av showen
+Til showen
+Thin show
+Velg op til fem fisks fram deres kort.
+Ret text
+Showens text
+Delt mid gests
+Del mid gests
+Tak weg
+Nots
+Find in nots
+Nen nots finded.
+Feltbog ond fiskepas
+#584
+%s fangs · %d/%d arts til en stempel
+Velg zon
+Losna zon
+Pinna zon
+Fiskepas
+First fang mid dato: %s\nRekord: %s · serlik fangs: %s
+Nen ny
+Pynt geted
+Hent zonens pynt
+Not om fiskestaden
+Not om zonen
+Nit fanged endnu · Classic-rad
+Thin fangs her
+Staden kan vera anders in WoW Forever
+Nyest fisketrip
+Fisketripen for
+%s · %s fangs · %d ny zonrekords
+Fangkort
+Find in Megaquarium
+Fang en fisk, so starta thin first rapport.
+#604
+Tak ud av ruten
+Til ruten
+Fiskerut
+Tak op til tre zons fram feltbogen.
+Feltbog
+Opna stop agen
+Hav vered der
+Thu mangla: %s
+Nen mor rads in feltbogen.
+Tak ud av matchen
+Match
+Vegt nit gemmed
+Match fisks
+Vis sid bi sid
+Velg en fisk mor av de sam art.
+Velg Match on en fiskekort.
+Sorter samlingen
+Fanged in zon
+Find zonens nam
+Gem filter
+#624
+Filternam
+Nulstil
+Nen fisks passa til filtersen.
+Fangtjek
+Visa de nyest fangs. Hwen flera kildes se de sam kast, telles onli de storst tal.
+Lootvindu %d · chat %d · ander addon %d · telled for %d
+Sagt lik av en addon
+Lagt til: %d
+Fanged on tripen: %s
+Venta on thin first fang
+%s ar opned · kik on lageren
+%s · %d/%d arts in dis vatter
+Live Pond: %s ar opned ond ligga on lageren.
+Tak elsking weg
+Elsked
+Se art in albumen
+Elsked fisks, dem mid nam, rekords, seldens ond dem in akvarsen bliva.
+Rolig vis
+Dempa ljus ond lyns ond visa ferre bits ond kort for vanlig fangs.
+Skinsen ar gemmed, mens akvarsen visa artsens egen farvs.
+#644
+Nekst stop: %s
+Pinned vatter: %s
+%s/%s punkts til nekst look
+Al looks ar opned
+%s: %d fri
+Malfisk: %s
+Nyest: %s
+nen ny
+Malfisk
+Stopen ar gjord
+Dyk ind
+Onli akvaren. Klik on en fisk for at hilsa eller in vatteren for at fodda. Ud mid Escape.
+Megaquarium
+Hel akvaren
+Firkant
+Fotobild
+Gemmed in Screenshots
+Nekst fisk
+In midten
+Frys
+#664
+Effekts
+Tak foto
+WoW kan nit taka en bild her.
+Luk artkort
+Tom find
+Fisk thu folga
+Plants A
+Plants B
+Stenbog
+Klip
+Klen glasen
+Pynt ond pas
+Del (%)
+Maks fisks
+Bruk
+Gemmed vis
+Vis for
+Nekst vis
+Hent
+Nam
+#684
+En nam, der alredi ar brukt, taka pladsen fra den gamold vis.
+Vis ond ugebilds
+Hav en not
+Trips
+Show
+Rut
+Fiskefilter
