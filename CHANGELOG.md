@@ -22,6 +22,11 @@ GillMates turns your WoW Forever 1.60.1 fishing catches into a living pixel aqua
 - The aquarium opens on the tank containing your first fish, including a first saltwater catch made while the window was closed.
 - Upgrades keep your aquarium collection and progress. New fish receive IDs above those already assigned to living fish or fish set aside by an older save.
 - Megaquarium labels and tooltips update when you reopen it after switching languages. Display controls keep their spacing at high resolutions.
+- Fixed a WoW Forever text-field error that prevented Megaquarium from opening.
+
+## 0.9.0 RC 3
+
+- Fix a WoW Forever error that prevented Megaquarium from opening. The search and settings fields use the EditBox font API without calling a FontString-only wrapping method.
 
 ## 0.9.0 RC 2
 
