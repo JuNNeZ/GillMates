@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.0.0
+
+GillMates turns your WoW Forever 1.60.1 fishing catches into a living pixel aquarium. Use `/gillmates` for your freshwater and saltwater tanks, or `/gillmates mega` to open Megaquarium.
+
+### Megaquarium
+
+- **Show your catch history at a glance.** All Catches divides available slots by each species' share of your recorded catches. A species with exactly 1% of the log fills five slots when 500 fish are displayed. Trophy and weight variants count toward their base species.
+- **Find and inspect any recorded species.** The Species Overview shows total caught, share of the log, and number on screen. Select a row to open the species card and highlight its fish. Species that round down to zero slots can still be inspected in All Catches.
+- **Save your favourite setups.** Named views remember your display mode, catch percentage, fish limit, and natural-colour setting. The Light Effects option reduces decorative effects while leaving fish movement, schooling, feeding, and mouse reactions active.
+- **Compare weekly views.** See changes in the number of fish on screen, new species in your catch log, and new weight records. Older snapshots can still be opened, and comparisons use the data those snapshots saved.
+
+### Catch Calendar and catch tracking
+
+- **See when and where you caught your fish.** Browse new recorded catches by local date, filter by species, and see locations, totals, and six-hour time ranges. Imported historical totals remain in the catch log.
+- **Count overlapping catch reports once.** Fishing loot, chat, and addon reports are reconciled for a cast. Repeated chat lines and creature loot are ignored, and localised stack messages with reordered fields are recognised.
+- **Keep catch weights and records.** GillMates preserves supplied catch weights and picks up better records for existing locations from supported logs, even when the catch total is unchanged.
+
+### First run, upgrades, and usability
+
+- The aquarium opens on the tank containing your first fish, including a first saltwater catch made while the window was closed.
+- Upgrades keep your aquarium collection and progress. New fish receive IDs above those already assigned to living fish or fish set aside by an older save.
+- Megaquarium labels and tooltips update when you reopen it after switching languages. Display controls keep their spacing at high resolutions.
+
 ## 0.9.0 RC 2
 
 - On a fresh profile, reopen the aquarium on the tank that contains your first fish. This also covers a first saltwater catch made while the window was closed.
