@@ -6,6 +6,7 @@ ns.extras = J
 
 local PASS = 3
 local editor, zone, query
+local calendarMonth, calendarDay, calendarQuery
 local canonical, waters = {}, {}
 for _, p in ipairs(ns.PLACES) do
     canonical[p[1]] = p[2]
@@ -52,14 +53,42 @@ local function Size(t)
     return n
 end
 
-local function DateKey()
-    local d = ns.Today()
+local function DateKey(d)
+    d = d or ns.Today()
     return d.year * 10000 + d.month * 100 + d.day
+end
+
+local function MonthKey(day)
+    return math.floor(day / 10000) * 12 + math.floor(day / 100) % 100 - 1
+end
+
+local function RecordCalendar(state, id, n, place, weight, date)
+    local day = DateKey(date)
+    local month = MonthKey(day)
+    local calendar = state.calendar or { days = {}, latest = month }
+    state.calendar = calendar
+    if month > calendar.latest then
+        calendar.latest = month
+        for key in pairs(calendar.days) do
+            if MonthKey(key) < month - 11 then calendar.days[key] = nil end
+        end
+    end
+    if month < calendar.latest - 11 then return end
+    local species = FishID(id)
+    local when = math.floor((date.hour or 0) / 6) + 1
+    local catches = calendar.days[day] or {}
+    local locations = catches[species] or {}
+    local entry = locations[place] or { n = 0, best = 0, hours = {} }
+    entry.n = entry.n + n
+    entry.best = math.max(entry.best, weight or 0)
+    entry.hours[when] = (entry.hours[when] or 0) + n
+    locations[place], catches[species], calendar.days[day] = entry, locations, catches
 end
 
 ns.On("catch", function(id, n, where, weight, f, record)
     local d = State()
     local place = J.Zone(where)
+    RecordCalendar(d, id, n, place or "?", weight, ns.Today())
     if place then
         local p = d.passes[place] or {}
         p.first = p.first or DateKey()
@@ -146,6 +175,123 @@ local function EditText(title, value, limit, save)
 end
 
 function J.HideEditor() if editor then editor:Hide() end end
+
+local function CalendarSpecies()
+    if not calendarQuery then return end
+    local selected, exact = {}, {}
+    local query = calendarQuery:lower()
+    for id, spec in pairs(ns.species) do
+        local name = spec.name:lower()
+        if name == query then exact[FishID(id)] = true end
+        if name:find(query, 1, true) then selected[FishID(id)] = true end
+    end
+    return next(exact) and exact or selected
+end
+
+local function CalendarZone(place)
+    return place == "?" and L("Ukendt sted", "Unknown location") or place
+end
+
+local function CalendarHours(slot)
+    local start = (slot - 1) * 6
+    return ("%02d:00–%02d:59"):format(start, start + 5)
+end
+
+local function CalendarRows()
+    local today = MonthKey(DateKey())
+    local state = State().calendar
+    local days = state and state.days or {}
+    local newest = state and math.max(today, state.latest) or today
+    local oldest = newest
+    for day in pairs(days) do oldest = math.min(oldest, MonthKey(day)) end
+    local month = ns.Clamp(calendarMonth or newest, oldest, newest)
+    local selected = CalendarSpecies()
+    local visible, zones, hours = {}, {}, {}
+    local amount = 0
+    for day, catches in pairs(days) do
+        if MonthKey(day) == month then
+            local total = 0
+            for id, locations in pairs(catches) do
+                if not selected or selected[id] then
+                    for place, entry in pairs(locations) do
+                        zones[place] = (zones[place] or 0) + entry.n
+                        for slot, n in pairs(entry.hours) do hours[slot] = (hours[slot] or 0) + n end
+                        total = total + entry.n
+                    end
+                end
+            end
+            if total > 0 then
+                visible[#visible + 1] = { day = day, total = total }
+                amount = amount + total
+            end
+        end
+    end
+    local function GoTo(target)
+        calendarMonth, calendarDay = target, nil
+        Again()
+    end
+    local rows = {
+        { head = L("Fangstkalender", "Catch calendar") },
+        { text = L("Fangster registreret efter kalenderens tilføjelse. Klokkeslæt er lokale. Tallene viser antal fanget.",
+            "Catches observed since the calendar was added. Times are local. Totals count fish caught.") },
+        { title = ("%02d.%04d"):format(month % 12 + 1, math.floor(month / 12)),
+            sub = L("%s fanget%s", "%s caught%s"):format(ns.Num(amount), calendarQuery and " · " .. calendarQuery or ""),
+            buttons = {
+                { L("Ældre måned", "Older month"), function() GoTo(month - 1) end, { off = month <= oldest } },
+                { L("Nyere måned", "Newer month"), function() GoTo(month + 1) end, { off = month >= newest } },
+                { L("Find art", "Find species"), function()
+                    EditText(L("Søg efter en art", "Find a species"), calendarQuery, 50, function(value)
+                        calendarQuery, calendarDay = value, nil
+                    end)
+                end },
+                { L("Ryd filter", "Clear filter"), function() calendarQuery, calendarDay = nil, nil; Again() end,
+                    { off = not calendarQuery } },
+            } },
+    }
+    if amount == 0 then
+        Add(rows, { text = L("Ingen registrerede fangster for denne visning.", "No observed catches for this view.") })
+        return rows
+    end
+    local busiest, busiestN
+    for place, n in pairs(zones) do
+        if place ~= "?" and (not busiestN or n > busiestN or n == busiestN and place < busiest) then
+            busiest, busiestN = place, n
+        end
+    end
+    local peak, peakN = 1, hours[1] or 0
+    for slot = 2, 4 do
+        local n = hours[slot] or 0
+        if n > peakN then peak, peakN = slot, n end
+    end
+    if busiest then Add(rows, { text = L("Flest på et kendt sted: %s (%s)", "Most at a known location: %s (%s)")
+        :format(busiest, ns.Num(busiestN)) }) end
+    Add(rows, { text = L("Flest i tidsrummet %s (%s)", "Most during %s (%s)"):format(CalendarHours(peak), ns.Num(peakN)) })
+    table.sort(visible, function(a, b) return a.day > b.day end)
+    for _, entry in ipairs(visible) do
+        local day = entry.day
+        Add(rows, { title = ns.albumPlus.FormatDay(day), sub = L("%s fanget", "%s caught"):format(ns.Num(entry.total)),
+            click = function() calendarDay = calendarDay ~= day and day or nil; Again() end })
+        if calendarDay == day then
+            local details = {}
+            for id, locations in pairs(days[day]) do
+                if not selected or selected[id] then
+                    for place, data in pairs(locations) do
+                        local name = ns.species[id] and ns.species[id].name
+                        if name then
+                            local title = name .. " · " .. CalendarZone(place)
+                            local facts = { L("%s fanget", "%s caught"):format(ns.Num(data.n)) }
+                            if data.best > 0 then facts[#facts + 1] = ns.Weight(data.best) end
+                            details[#details + 1] = { title = title, sub = table.concat(facts, " · ") }
+                        end
+                    end
+                end
+            end
+            table.sort(details, function(a, b) return a.title < b.title end)
+            for _, row in ipairs(details) do Add(rows, row) end
+        end
+    end
+    return rows
+end
 
 local function ViewFish(f)
     if ns.window.OpenTab("fisk") then ns.scene.Select(f.u) end
@@ -601,6 +747,7 @@ end
 local sections = {
     { key = "felt", title = { "Feltguide", "Field guide" }, rows = ZoneRows },
     { key = "tur", title = { "Fisketure", "Trips" }, rows = TripRows },
+    { key = "kalender", title = { "Fangstkalender", "Catch calendar" }, rows = CalendarRows },
     { key = "udstilling", title = { "Udstilling", "Exhibit" }, rows = ExhibitRows },
     { key = "noter", title = { "Noter", "Notes" }, rows = NotesRows },
     { key = "rute", title = { "Fiskerute", "Route" }, rows = J.RouteRows },

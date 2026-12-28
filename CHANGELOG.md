@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.3
+
+- Compare two Megaquarium weekly views to see changes in displayed species, first catches, and new personal records. Older snapshots can still be opened and compared using the totals they saved.
+- The new Catch Calendar groups newly observed catches by local date. Browse months and filter by species to see catch totals, locations, and six-hour time ranges. Imported historical totals keep their existing undated history.
+
 ## 0.8.2 Beta
 
 - Press Enter in Megaquarium's species search to open a matching species card. In All Catches, a unique match can be inspected even when its share rounds down to zero fish at the selected display limit.

@@ -258,3 +258,78 @@ Press("Visning og ugeblik")
 Press("Lette effekter")
 CheckEffects(false)
 print("OK: light effects persist, restore bubbles and retain swimming and feeding at 500 fish.")
+
+local date
+ns.Today = function() return date end
+db.megaWeek = {}
+ns.mega.Population(true, 100, 500)
+local function AdvanceDay(day)
+    date = { year = 2027, month = 1, day = day, hour = 8 }
+    for _ = 1, 25 do tank.scr.OnUpdate(tank, 0.1) end
+end
+AdvanceDay(2)
+local older = assert(db.megaWeek[1])
+assert(older.count == 500 and #older.fish == 350 and older.stats[6308].shown == 5)
+local observed = 6289
+ns.Catch(observed, 2, "Loch Modan", 3)
+ns.Catch(6309, 3, "Loch Modan", 4)
+ns.mega.Refresh()
+AdvanceDay(3)
+assert(#db.megaWeek == 2 and older.stats[6308].caught == 10)
+assert(db.megaWeek[1].stats[6308].caught == 13)
+local function OpenWeekComparison()
+    if not controls:IsShown() then Press("Visning og ugeblik") end
+    Press("Sammenlign ugeblik")
+    return frame.speciesPanel.list.items
+end
+local function FindRow(rows, text)
+    for _, row in ipairs(rows) do
+        if (row.title or row.head or row.text or ""):find(text, 1, true) then return row end
+    end
+end
+local comparison = OpenWeekComparison()
+local catfish = assert(FindRow(comparison, ns.species[6308].name))
+assert(catfish.sub:find("+3 fanget", 1, true) and catfish.sub:find("Ny rekord", 1, true))
+assert(FindRow(comparison, ns.species[observed].name).sub:find("Ny art i fangstloggen", 1, true))
+older.stats = nil
+comparison = OpenWeekComparison()
+assert(FindRow(comparison, "Et ældre ugeblik gemte kun et udsnit"))
+assert(FindRow(comparison, "Fangsttal og rekorder kan først sammenlignes"))
+assert(not FindRow(comparison, ns.species[6308].name))
+older.count, older.fish = 1, { { id = 6309 } }
+comparison = OpenWeekComparison()
+assert(FindRow(comparison, ns.species[6308].name).sub:find("I visningen: 1 til ", 1, true))
+assert(not FindRow(comparison, ns.species[6308].name).sub:find("Ny rekord", 1, true))
+print("OK: weekly comparison uses exact full-tank counts and dated catch totals, with a legacy sample fallback.")
+
+ns.mega.Close(false)
+local calendar = db.fieldBook.calendar
+assert(calendar.days[20270102][6308]["Loch Modan"].n == 3)
+assert(calendar.days[20270102][6308]["Loch Modan"].hours[2] == 3)
+date.hour = 20
+ns.Catch(observed, 4, "The Barrens", 2)
+ns.Import({ { 6291, "The Barrens", 10, 0, 0 } })
+assert(not calendar.days[20270103][6291])
+assert(calendar.days[20270103][observed]["The Barrens"].hours[4] == 4)
+assert(ns.window.OpenTab("kalender"))
+local calendarRows = ns.pages.kalender
+local rows = calendarRows()
+assert(FindRow(rows, "01.2027").sub:find("9 fanget", 1, true))
+assert(FindRow(rows, "06:00–11:59"))
+FindRow(rows, "03.01.2027").click()
+assert(FindRow(calendarRows(), ns.species[observed].name .. " · The Barrens"))
+FindRow(rows, "01.2027").buttons[3][2]()
+for _, o in ipairs(objs) do
+    if o.edit and o.ok and o:IsVisible() then
+        o.edit:SetText(ns.species[6309].name)
+        o.ok.click()
+        break
+    end
+end
+rows = calendarRows()
+assert(FindRow(rows, "01.2027").sub:find("3 fanget", 1, true))
+assert(not FindRow(rows, "03.01.2027"))
+date = { year = 2028, month = 1, day = 1, hour = 4 }
+ns.Catch(observed, 1, nil, 0)
+assert(not calendar.days[20270102] and calendar.days[20280101][observed]["?"].n == 1)
+print("OK: calendar records live catches by local day, location, and time; filters variants and excludes historical imports.")

@@ -95,6 +95,11 @@ local function ArchiveStock(live, total)
     end
 end
 
+local function Kin(id)
+    local spec = ns.species[id]
+    return spec and (ns.species[spec.kin] and spec.kin or id)
+end
+
 local function Collect()
     groups, individuals = {}, {}
     archiveTotal, desiredCount = 0, 0
@@ -106,10 +111,6 @@ local function Collect()
             byID[id], groups[#groups + 1] = g, g
         end
         return g
-    end
-    local function Kin(id)
-        local spec = ns.species[id]
-        return ns.species[spec.kin] and spec.kin or id
     end
     for _, f in ipairs(ns.db.fish) do
         if ns.species[f.id] then
@@ -961,7 +962,7 @@ end
 
 local function RefreshSpecies()
     local overview = frame.speciesPanel
-    if not overview:IsShown() then return end
+    if not overview:IsShown() or overview.comparing then return end
     local shownGroups, rows = {}, {}
     for _, g in ipairs(groups) do
         if g.first or (InArchive() and not snapshot and g.caught > 0) then
@@ -1028,6 +1029,88 @@ local function Snapshots()
     return ns.db.megaWeek
 end
 
+local function CaptureSpecies()
+    local stats = {}
+    for _, group in ipairs(groups) do
+        if group.shown then stats[group.id] = { shown = group.shown } end
+    end
+    for id in pairs(ns.db.seen) do
+        local base = Kin(id)
+        if base then
+            local n, best = ns.Caught(id), ns.Best(id)
+            if n > 0 then
+                local entry = stats[base] or {}
+                entry.caught = (entry.caught or 0) + n
+                entry.best = max(entry.best or 0, best)
+                stats[base] = entry
+            end
+        end
+    end
+    return stats
+end
+
+local function SnapshotSpecies(view)
+    if view.stats then return view.stats, true end
+    local stats = {}
+    for _, fish in ipairs(view.fish) do
+        local id = Kin(fish.id)
+        if id then
+            local entry = stats[id] or { shown = 0 }
+            entry.shown = entry.shown + 1
+            stats[id] = entry
+        end
+    end
+    return stats, #view.fish == view.count
+end
+
+local function CompareWeeks(newer, older)
+    local newerStats, newerComplete = SnapshotSpecies(newer)
+    local olderStats, olderComplete = SnapshotSpecies(older)
+    local datedCatches = newer.stats and older.stats
+    local complete = newerComplete and olderComplete
+    local rows = {
+        { head = L("%s til %s", "%s to %s"):format(ns.albumPlus.FormatDay(older.day), ns.albumPlus.FormatDay(newer.day)) },
+        { text = L("Fisk i visningen: %s til %s", "Fish in view: %s to %s"):format(ns.Num(older.count), ns.Num(newer.count)) },
+    }
+    if not datedCatches then
+        rows[#rows + 1] = { text = L("Fangsttal og rekorder kan først sammenlignes mellem to nye ugeblik.",
+            "Catch totals and records require two snapshots that saved catch history.") }
+    end
+    if not complete then
+        rows[#rows + 1] = { text = L("Et ældre ugeblik gemte kun et udsnit. Ændringer pr. art kan derfor ikke sammenlignes endnu.",
+            "An older snapshot stored a sample. Changes by species are unavailable for this pair.") }
+    end
+    local ids, seen = {}, {}
+    for _, stats in ipairs({ newerStats, olderStats }) do
+        for id in pairs(stats) do
+            if ns.species[id] and not seen[id] then ids[#ids + 1] = id; seen[id] = true end
+        end
+    end
+    table.sort(ids, function(a, b) return ns.species[a].name < ns.species[b].name end)
+    local unchanged = #rows
+    for _, id in ipairs(ids) do
+        local a, b = olderStats[id] or {}, newerStats[id] or {}
+        local before, after = a.shown or 0, b.shown or 0
+        local caughtBefore, caughtAfter = a.caught or 0, b.caught or 0
+        local facts = {}
+        if complete and before ~= after then
+            facts[#facts + 1] = L("I visningen: %s til %s", "In view: %s to %s"):format(ns.Num(before), ns.Num(after))
+        end
+        if datedCatches and caughtAfter > caughtBefore then
+            facts[#facts + 1] = caughtBefore == 0 and L("Ny art i fangstloggen", "New species in catch log")
+                or L("+%s fanget", "+%s caught"):format(ns.Num(caughtAfter - caughtBefore))
+        end
+        if datedCatches and (b.best or 0) > (a.best or 0) then
+            facts[#facts + 1] = L("Ny rekord: %s", "New record: %s"):format(ns.Weight(b.best))
+        end
+        if #facts > 0 then rows[#rows + 1] = { title = ns.species[id].name, sub = table.concat(facts, " · ") } end
+    end
+    if #rows == unchanged and complete then
+        rows[#rows + 1] = { text = L("Ingen ændringer i de tal, der kan sammenlignes.", "No changes in comparable totals.") }
+    end
+    return rows
+end
+
 local function CaptureView()
     if snapshot or clock < 2 or #individuals == 0 then return end
     local d = ns.Today()
@@ -1037,7 +1120,7 @@ local function CaptureView()
     local list = Snapshots()
     if list[1] and list[1].day == day then return end
     local state = { day = day, time = Now(), dark = dark, count = #individuals, positions = {},
-        trim = settings.trim, wipe = settings.wipe, fish = {} }
+        trim = settings.trim, wipe = settings.wipe, fish = {}, stats = CaptureSpecies() }
     for i, x in pairs(decorPositions) do state.positions[i] = x end
     local count = min(MAX_SNAPSHOT, #individuals)
     for i = 1, count do
@@ -1399,6 +1482,7 @@ local function Build()
     overview:EnableMouse(true)
     ns.Box(overview, C.deep, C.line, C.ink)
     local heading = Text(overview, 16, C.gold)
+    overview.heading = heading
     heading:SetPoint("TOPLEFT", 10, -8)
     heading:SetText(L("Artsoversigt", "Species overview"))
     overview.list = ns.List(overview)
@@ -1413,7 +1497,9 @@ local function Build()
         frame.edit:Hide()
         frame.controls:Hide()
         placing = nil
-        overview:SetShown(not overview:IsShown())
+        overview:SetShown(overview.comparing or not overview:IsShown())
+        overview.comparing = nil
+        heading:SetText(L("Artsoversigt", "Species overview"))
         RefreshSpecies()
     end)
     frame.marker = CreateFrame("Frame", nil, tank)
@@ -1573,6 +1659,7 @@ local function Build()
     controls.viewMessage:SetWidth(345)
     controls.viewMessage:SetPoint("TOPLEFT", 10, -232)
     controls.effects = ViewButton("", 8, -267, 140)
+    controls.compare = ViewButton("", 155, -267, 202)
     controls:SetScript("OnHide", function()
         viewInput:ClearFocus()
         controls.viewMessage:SetText("")
@@ -1781,6 +1868,17 @@ RefreshStatus = function(keepInput)
     c.older.Set(L("Ældre ugeblik", "Older view"), function() M.Weekly(index + 1) end, { off = index >= #Snapshots() })
     c.newer.Set(L("Nyere ugeblik", "Newer view"), function() M.Weekly(index - 1) end, { off = index < 2 })
     c.now.Set(L("Tilbage til nu", "Back to live"), function() M.Weekly(0) end, { off = index == 0 })
+    local newer = max(index, 1)
+    local views = Snapshots()
+    c.compare.Set(L("Sammenlign ugeblik", "Compare weekly views"), function()
+        local overview = frame.speciesPanel
+        overview.heading:SetText(L("Sammenlign ugeblik", "Compare weekly views"))
+        overview.comparing = true
+        c:Hide()
+        overview:Show()
+        overview.list.Set(CompareWeeks(views[newer], views[newer + 1]))
+    end, { off = newer >= #views, tip = L("Sammenligner det valgte ugeblik med det nærmeste ældre. Fra nuvisningen bruges de to nyeste.",
+        "Compares the selected snapshot with the next older one. From the live view it uses the two newest snapshots.") })
     c.effects.Set(L("Lette effekter", "Light effects"), function()
         ns.db.megaLightEffects = not lightEffects or nil
         SetEffects(ns.db.megaLightEffects)
