@@ -96,8 +96,8 @@ assert(room.backdrop.file == "Bag_t_d.tga" and room.decor[2].art == "d_sten")
 assert(room.location:GetText() == "Arathi Highlands")
 Catch(6291, 1, "?")
 assert(room.backdrop.file == "Bag_t_d.tga")
-Catch(6291, 1, "The Barrens")
-assert(room.backdrop.file == "Bag_t_a.tga" and room.location:GetText() == "The Barrens")
+Catch(6291, 1, "Unmapped Water")
+assert(room.backdrop.file == "Bag_t_a.tga" and room.location:GetText() == "Unmapped Water")
 assert(db.livePond.trip.count == 5 and room.rewardArt:IsShown() and db.store.lygte == priorLanterns + 1)
 
 local spot
@@ -181,12 +181,74 @@ assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_kiste" and db.store
 Catch(6291, 1, ZONE)
 assert(db.store.s_g == 1 and db.store.kiste == priorChests + 1 and db.store.s_f == 1)
 
+local newScenes = {
+    { "The Barrens", "Lushwater Oasis", "t_b", "s_b", "d_sten" },
+    { "Desolace", "Shadowprey Village", "t_e", "s_e", "d_vrag" },
+    { "Winterspring", "Lake Kel'Theril", "t_h", "s_h", "d_sten" },
+    { "Swamp of Sorrows", "Pool of Tears", "t_j", "s_j", "d_sten" },
+    { "Dun Morogh", "Iceflow Lake", "t_k", "jul", "d_s_c" },
+    { "Redridge Mountains", "Lakeshire", "t_l", "murloc", "d_kiste" },
+    { "Teldrassil", "Wellspring Lake", "t_m", "tang", "d_sten" },
+    { "Westfall", "Westfall Lighthouse", "t_n", "anker", "d_sten" },
+    { "Duskwood", "The Darkened Bank", "t_p", "slot", "d_lygte" },
+    { "Riverglades", "Powderfuse Port", "sump", "vrag", "d_kiste" },
+    { "Zephras Isle", "Windsong Lake", "lag", "koral", "d_s_a" },
+    { "Shen’dralas", "Outcast Hideaway", "soe", "rod", "d_murloc" },
+    { "Mount Hyjal", "Summit of Eternity", "vin", "sten", "p_tang" },
+}
+local knownBackdrops = {
+    ["Elwynn Forest"] = "t_a", ["Darkshore"] = "t_i", ["Wetlands"] = "t_d",
+    ["Loch Modan"] = "t_c", ["Stranglethorn Vale"] = "t_f", ["Feralas"] = "t_g", ["Tanaris"] = "t_o",
+}
+for _, spec in ipairs(newScenes) do
+    local zone, namedSpot, bag, reward, detail = unpack(spec)
+    local previous = db.store[reward] or 0
+    ZONE, spot = zone, namedSpot
+    Catch(6291, 1, ZONE)
+    assert(room.backdrop.file == ("Bag_%s.tga"):format(bag), zone)
+    assert(room.spotExtra:IsShown() and room.spotExtra.art == detail and not room.rewardArt:IsShown(), zone)
+    assert(room.location:GetText() == zone .. " · " .. namedSpot, zone)
+    Catch(6289, 1, ZONE)
+    assert((db.store[reward] or 0) == previous, zone)
+    Catch(6308, 1, ZONE)
+    local icon = (ns.decorBy[reward].plant and "p_" or "d_") .. reward
+    assert(room.rewardArt:IsShown() and room.rewardArt.art == icon and db.store[reward] == previous + 1, zone)
+    Catch(6309, 1, ZONE)
+    assert(db.store[reward] == previous + 1, zone)
+    knownBackdrops[zone] = bag
+end
+local function CheckNamedSpots()
+    for name, props in pairs(room.scene.spots or {}) do
+        spot = name
+        Catch(6291, 1, ZONE)
+        assert(room.spotArt:IsShown() and room.spotArt.art == props[1][1], name)
+        assert(room.spotExtra:IsShown() and room.spotExtra.art == props[2][1], name)
+    end
+end
+for _, spec in ipairs(newScenes) do
+    ZONE, spot = spec[1], ""
+    Catch(6291, 1, ZONE)
+    CheckNamedSpots()
+end
+for _, place in ipairs(ns.PLACES) do
+    ZONE, spot = place[2], ""
+    Catch(6291, 1, ZONE)
+    assert(room.backdrop.file == ("Bag_%s.tga"):format(assert(knownBackdrops[place[3]])), place[2])
+    assert(not room.spotArt:IsShown() and not room.spotExtra:IsShown(), place[2])
+    if place[2] == place[3] then CheckNamedSpots() end
+end
+ZONE, spot = "Western Plaguelands", "Darrowmere Lake"
+Catch(6291, 1, ZONE)
+assert(room.backdrop.file == "Bag_t_p.tga" and room.spotExtra.art == "p_rodLav")
+assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_slot" and db.store.slot == 1)
+
 local rewardsInShop = {}
 for _, row in ipairs(ns.pages.butik()) do
     if row.art then rewardsInShop[row.art] = true end
 end
 assert(rewardsInShop.d_s_i and rewardsInShop.d_s_d and rewardsInShop.d_s_c and rewardsInShop.d_s_f)
 assert(rewardsInShop.d_s_g and rewardsInShop.d_kiste)
+assert(rewardsInShop.p_tangLav and rewardsInShop.p_rodLav and rewardsInShop.d_slot)
 
 room:ClearAllPoints()
 room:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 100, 670)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5
+
+- Live Pond now covers all 16 GillMates water groups, including the remaining Barrens, Desolace, Winterspring, Swamp of Sorrows, Dun Morogh, Redridge, Teldrassil, Westfall, and Duskwood themes.
+- Riverglades, Zephras Isle, Shen'dralas, and Mount Hyjal also have scenes. Each added scene has its own decoration reward and at least one named fishing spot arrangement. Existing trip records, rewards, and progress carry forward.
+
 ## 1.1.4
 
 - Live Pond adds Feralas and Tanaris with separate three-species rewards. Unlock an Ogre Totem in Feralas or a Treasure Chest in Tanaris.

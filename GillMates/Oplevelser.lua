@@ -790,16 +790,28 @@ do
             backdrop = "Bag_t_a.tga", da = "Elwynn", en = "Elwynn", reward = "lygte",
             decor = { { "p_tang", 30, 2 }, { "p_tangLav", 315, 2 }, { "d_vrag", 270, 1 } },
             accents = { "d_sten", "p_tangLav", "d_vrag" },
+            spots = {
+                ["crystal lake"] = { { "p_tang", 170 }, { "d_sten", 235 } },
+                ["stone cairn lake"] = { { "d_sten", 162 }, { "d_s_a", 225 } },
+            },
         },
         Darkshore = {
             backdrop = "Bag_t_i.tga", da = "Mørkekysten", en = "Darkshore", reward = "s_i",
             decor = { { "p_rod", 22, 2 }, { "d_anker", 294, 1 }, { "p_tangLav", 334, 2 } },
             accents = { "p_rodLav", "d_vrag", "d_anker" },
+            spots = {
+                auberdine = { { "d_anker", 172 }, { "d_vrag", 231 } },
+                ["cliffspring falls"] = { { "d_sten", 164 }, { "p_rod", 239 } },
+            },
         },
         Wetlands = {
             backdrop = "Bag_t_d.tga", da = "Vådområderne", en = "Wetlands", reward = "s_d",
             decor = { { "p_tang", 19, 2 }, { "d_sten", 276, 1 }, { "p_rod", 325, 2 } },
             accents = { "p_rodLav", "p_tangLav", "d_vrag" },
+            spots = {
+                ["menethil harbor"] = { { "d_anker", 170 }, { "d_kiste", 233 } },
+                ["bluegill marsh"] = { { "p_tang", 162 }, { "p_rodLav", 230 } },
+            },
         },
         ["Loch Modan"] = {
             backdrop = "Bag_t_c.tga", da = "Loch Modan", en = "Loch Modan", reward = "s_c",
@@ -837,6 +849,121 @@ do
                 ["wavestrider beach"] = { { "d_koral", 172 }, { "d_sten", 230 } },
             },
         },
+        ["The Barrens"] = {
+            backdrop = "Bag_t_b.tga", da = "The Barrens", en = "The Barrens", reward = "s_b",
+            decor = { { "d_sten", 28, 1 }, { "d_kranie", 286, 1 }, { "p_tangLav", 330, 2 } },
+            accents = { "d_sten", "p_tangLav", "d_anker" },
+            spots = {
+                ["lushwater oasis"] = { { "p_tang", 174 }, { "d_sten", 236 } },
+                ratchet = { { "d_anker", 168 }, { "d_kiste", 232 } },
+            },
+        },
+        Desolace = {
+            backdrop = "Bag_t_e.tga", da = "Desolace", en = "Desolace", reward = "s_e",
+            decor = { { "d_kranie", 26, 1 }, { "d_sten", 285, 1 }, { "d_anker", 347, 1 } },
+            accents = { "d_koral", "d_kranie", "d_vrag" },
+            spots = {
+                ["shadowprey village"] = { { "d_anker", 166 }, { "d_vrag", 239 } },
+                ["sar'theris strand"] = { { "d_koral", 162 }, { "d_kranie", 232 } },
+            },
+        },
+        Winterspring = {
+            backdrop = "Bag_t_h.tga", da = "Winterspring", en = "Winterspring", reward = "s_h",
+            decor = { { "d_sten", 24, 1 }, { "d_lygte", 292, 1 }, { "d_jul", 341, 1 } },
+            accents = { "d_sten", "d_lygte", "p_rodLav" },
+            spots = {
+                ["frostfire hot springs"] = { { "d_sten", 172 }, { "d_kiste", 229 } },
+                ["lake kel'theril"] = { { "d_lygte", 162 }, { "d_sten", 231 } },
+            },
+        },
+        ["Swamp of Sorrows"] = {
+            backdrop = "Bag_t_j.tga", da = "Swamp of Sorrows", en = "Swamp of Sorrows", reward = "s_j",
+            decor = { { "p_rod", 25, 2 }, { "d_kranie", 284, 1 }, { "p_tangLav", 335, 2 } },
+            accents = { "d_murloc", "d_koral", "p_rodLav" },
+            spots = {
+                ["pool of tears"] = { { "d_murloc", 174 }, { "d_sten", 237 } },
+                ["misty reed strand"] = { { "p_rod", 167 }, { "d_koral", 230 } },
+            },
+        },
+        ["Dun Morogh"] = {
+            backdrop = "Bag_t_k.tga", da = "Dun Morogh", en = "Dun Morogh", reward = "jul",
+            decor = { { "d_s_h", 25, 1 }, { "d_sten", 280, 1 }, { "d_s_h", 343, 1 } },
+            accents = { "d_s_h", "d_s_c", "d_sten" },
+            spots = {
+                ["iceflow lake"] = { { "d_s_h", 166 }, { "d_s_c", 232 } },
+                ["helm's bed lake"] = { { "d_sten", 168 }, { "d_kiste", 234 } },
+            },
+        },
+        ["Redridge Mountains"] = {
+            backdrop = "Bag_t_l.tga", da = "Redridge", en = "Redridge", reward = "murloc",
+            decor = { { "d_anker", 24, 1 }, { "p_tangLav", 284, 2 }, { "d_lygte", 343, 1 } },
+            accents = { "d_kiste", "p_tang", "d_vrag" },
+            spots = {
+                lakeshire = { { "d_anker", 165 }, { "d_kiste", 233 } },
+                ["lake everstill"] = { { "p_tang", 166 }, { "d_vrag", 238 } },
+            },
+        },
+        Teldrassil = {
+            backdrop = "Bag_t_m.tga", da = "Teldrassil", en = "Teldrassil", reward = "tang",
+            decor = { { "p_rod", 24, 2 }, { "d_sten", 285, 1 }, { "d_lygte", 344, 1 } },
+            accents = { "p_rodLav", "d_koral", "d_sten" },
+            spots = {
+                ["wellspring lake"] = { { "p_rod", 171 }, { "d_sten", 237 } },
+                ["rut'theran village"] = { { "d_koral", 166 }, { "d_vrag", 234 } },
+            },
+        },
+        Westfall = {
+            backdrop = "Bag_t_n.tga", da = "Westfall", en = "Westfall", reward = "anker",
+            decor = { { "d_lygte", 25, 1 }, { "d_vrag", 273, 1 }, { "d_koral", 350, 1 } },
+            accents = { "d_lygte", "d_vrag", "d_koral" },
+            spots = {
+                longshore = { { "d_koral", 168 }, { "d_vrag", 234 } },
+                ["westfall lighthouse"] = { { "d_lygte", 171 }, { "d_sten", 238 } },
+            },
+        },
+        Duskwood = {
+            backdrop = "Bag_t_p.tga", da = "Duskwood", en = "Duskwood", reward = "slot",
+            decor = { { "d_kranie", 25, 1 }, { "d_sten", 281, 1 }, { "d_lygte", 344, 1 } },
+            accents = { "d_kranie", "d_lygte", "p_rodLav" },
+            spots = {
+                ["the darkened bank"] = { { "d_kranie", 171 }, { "d_lygte", 232 } },
+                ["darrowmere lake"] = { { "d_sten", 166 }, { "p_rodLav", 239 } },
+            },
+        },
+        Riverglades = {
+            backdrop = "Bag_sump.tga", da = "Riverglades", en = "Riverglades", reward = "vrag",
+            decor = { { "p_tang", 22, 2 }, { "d_anker", 285, 1 }, { "p_rodLav", 338, 2 } },
+            accents = { "d_anker", "p_tangLav", "d_sten" },
+            spots = {
+                ["powderfuse port"] = { { "d_anker", 170 }, { "d_kiste", 232 } },
+                ["windstead lake"] = { { "p_tang", 165 }, { "d_sten", 236 } },
+            },
+        },
+        ["Zephras Isle"] = {
+            backdrop = "Bag_lag.tga", da = "Zephras Isle", en = "Zephras Isle", reward = "koral",
+            decor = { { "d_sten", 25, 1 }, { "d_vrag", 265, 1 }, { "p_tangLav", 340, 2 } },
+            accents = { "d_sten", "d_anker", "p_tangLav" },
+            spots = {
+                ["windsong lake"] = { { "p_tang", 166 }, { "d_s_a", 231 } },
+            },
+        },
+        ["Shen'dralas"] = {
+            backdrop = "Bag_soe.tga", da = "Shen'dralas", en = "Shen'dralas", reward = "rod",
+            decor = { { "p_tang", 25, 2 }, { "d_murloc", 284, 1 }, { "d_kranie", 334, 1 } },
+            accents = { "d_murloc", "d_sten", "p_tangLav" },
+            spots = {
+                ["outcast hideaway"] = { { "d_kranie", 168 }, { "d_murloc", 236 } },
+            },
+        },
+        ["Mount Hyjal"] = {
+            backdrop = "Bag_vin.tga", da = "Mount Hyjal", en = "Mount Hyjal", reward = "sten",
+            decor = { { "p_tang", 28, 2 }, { "d_lygte", 286, 1 }, { "p_tangLav", 339, 2 } },
+            accents = { "d_lygte", "d_vrag", "p_tangLav" },
+            spots = {
+                ["summit of eternity"] = { { "d_lygte", 168 }, { "p_tang", 236 } },
+                ["cradle of tranquility"] = { { "d_vrag", 174 }, { "p_tangLav", 238 } },
+            },
+        },
     }
     local frame
     local swimmers = {}
@@ -849,6 +976,7 @@ do
     end
 
     local function SceneKey(place)
+        place = place and place:gsub("’", "'")
         if SCENES[place] then return place end
         local water = waters[place]
         if SCENES[water] then return water end
@@ -949,7 +1077,8 @@ do
             art:SetSize(art.w * spec[3], art.h * spec[3])
             art:SetPoint("BOTTOMLEFT", spec[2], 8)
         end
-        local reward = ns.SetArt(frame.rewardArt, "d_" .. scene.reward)
+        local decoration = ns.decorBy[scene.reward]
+        local reward = ns.SetArt(frame.rewardArt, (decoration.plant and "p_" or "d_") .. scene.reward)
         reward:SetSize(reward.w, reward.h)
     end
 
@@ -969,7 +1098,7 @@ do
         end
         if frame.spotScene == scene and frame.spot == spot then return end
         frame.spotScene, frame.spot = scene, spot
-        local arrangement = scene.spots and scene.spots[spot:lower()]
+        local arrangement = scene.spots and scene.spots[spot:lower():gsub("’", "'")]
         if arrangement then
             PlaceSpotArt(frame.spotArt, arrangement[1][1], arrangement[1][2])
             PlaceSpotArt(frame.spotExtra, arrangement[2][1], arrangement[2][2])
