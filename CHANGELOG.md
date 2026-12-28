@@ -24,6 +24,12 @@ GillMates turns your WoW Forever 1.60.1 fishing catches into a living pixel aqua
 - Megaquarium labels and tooltips update when you reopen it after switching languages. Display controls keep their spacing at high resolutions.
 - Fixed a WoW Forever text-field error that prevented Megaquarium from opening.
 - Reopening the regular aquarium now closes Megaquarium and releases its keyboard focus.
+- Megaquarium food appears only when the player feeds the fish. Bottom-dwelling fish still stir up sand, and the species button stays clear of the decoration and view panels.
+
+## 0.9.0 RC 5
+
+- Food in Megaquarium now appears only when the player feeds the fish. Bottom-dwelling fish still stir up sand without spawning food.
+- Keep the species button clear of the decoration and view panels. Fit the top buttons to their labels and leave room for the title and search field.
 
 ## 0.9.0 RC 4
 
