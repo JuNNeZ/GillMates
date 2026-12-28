@@ -1,0 +1,32 @@
+## Interface: 16001
+## Title: GillMates
+## Notes: Your Catch Comes Alive. A living pixel aquarium filled with the fish you really catch. Type /gillmates
+## Notes-daDK: Din fangst bliver levende. Et levende pixelakvarie med de fisk, du selv fanger. Skriv /gillmates
+## Author: JuNNeZ
+## Category-enUS: Professions
+## X-License: All Rights Reserved
+## Version: 0.8.1
+## SavedVariables: GillMatesDB
+## OptionalDeps: TheFishingLog, OneCast, SBF, FishingBuddy, BetterFishing, Angleur, AnglerAtlas, ForeverFishing, FishFry, FishMate
+## IconTexture: Interface\AddOns\GillMates\Media\Ikon.tga
+## AddonCompartmentFunc: GillMates_Toggle
+
+Grund.lua
+Sprog.lua
+Billeder.lua
+Regler.lua
+Indretninger.lua
+Fangst.lua
+Fisk.lua
+AlbumPlus.lua
+Scene.lua
+Dele.lua
+Sider.lua
+Oplevelser.lua
+Vindue.lua
+Mega.lua
+Intro.lua
+Hemmelig.lua
+Vejr.lua
+Besoeg.lua
+Start.lua

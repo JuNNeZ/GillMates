@@ -1,0 +1,6 @@
+GillMates: Your Catch Comes Alive
+Copyright (c) 2026 JuNNeZ. All Rights Reserved.
+
+You may install and use this addon for free. You may not copy, change or
+republish its code, art or sounds without written permission from the author.
+Other addons are welcome to call GillMates.AddCatch.

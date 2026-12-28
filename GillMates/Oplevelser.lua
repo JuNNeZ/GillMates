@@ -1,0 +1,627 @@
+-- The fishing journal uses the same recorded catches as Album.
+local _, ns = ...
+local L = ns.L
+local J = {}
+ns.extras = J
+
+local PASS = 3
+local editor, zone, query
+local canonical, waters = {}, {}
+for _, p in ipairs(ns.PLACES) do
+    canonical[p[1]] = p[2]
+    waters[p[2]] = p[3]
+end
+
+local function State()
+    local db = ns.db
+    if not db.fieldBook then db.fieldBook = { passes = {}, fish = {}, places = {}, exhibit = { fish = {} } } end
+    return db.fieldBook
+end
+
+function J.Zone(name)
+    if not name or name == "?" then return end
+    local _, id = ns.Zone(name)
+    return canonical[id] or name
+end
+
+local function FishID(id)
+    local spec = ns.species[id]
+    return spec and (ns.species[spec.kin] and spec.kin or id)
+end
+
+local function ZoneData(place)
+    local result = {}
+    for id, entries in pairs(ns.db.seen) do
+        local base = FishID(id)
+        if base then
+            for where, data in pairs(entries) do
+                if J.Zone(where) == place and data[1] > 0 then
+                    local e = result[base] or { n = 0, best = 0 }
+                    e.n, e.best = e.n + data[1], math.max(e.best, data[2] or 0)
+                    result[base] = e
+                end
+            end
+        end
+    end
+    return result
+end
+
+local function Size(t)
+    local n = 0
+    for _ in pairs(t) do n = n + 1 end
+    return n
+end
+
+local function DateKey()
+    local d = ns.Today()
+    return d.year * 10000 + d.month * 100 + d.day
+end
+
+ns.On("catch", function(id, n, where, weight, f, record)
+    local d = State()
+    local place = J.Zone(where)
+    if place then
+        local p = d.passes[place] or {}
+        p.first = p.first or DateKey()
+        if ns.species[id].trophy or f and f.sp then p.special = (p.special or 0) + n end
+        d.passes[place] = p
+    end
+    local now = GetServerTime and GetServerTime() or time()
+    local character = ns.catch.CharKey()
+    local trip = d.trip
+    if not trip or trip.character ~= character or now - trip.last > 900 or now < trip.last then
+        d.previousTrip = trip
+        trip = { character = character, day = DateKey(), last = now, n = 0, records = 0, catches = {} }
+        d.trip = trip
+    end
+    trip.last, trip.n, trip.records = now, trip.n + n, trip.records + (record and 1 or 0)
+    local key = id .. "@" .. (where or "?")
+    local row = trip.catches[key] or { id = id, place = where, n = 0, best = 0 }
+    row.n, row.best = row.n + n, math.max(row.best, weight or 0)
+    row.order = trip.n
+    if f then
+        row.uid, trip.latestFish = f.u, f.u
+        d.arrival = f.u
+    end
+    trip.catches[key] = row
+end)
+
+function J.TakeArrival()
+    local d = State()
+    local u = d.arrival
+    d.arrival = nil
+    return u
+end
+
+function J.Pinned() return State().pinned end
+
+local function Again() ns.Fire("page") end
+
+function J.OpenZone(place)
+    zone = J.Zone(place)
+    return ns.window.OpenTab("felt")
+end
+
+local function Add(rows, row) rows[#rows + 1] = row end
+
+local function EditText(title, value, limit, save)
+    if not editor then
+        local p = CreateFrame("Frame", nil, UIParent)
+        editor = p
+        p:SetFrameStrata("DIALOG")
+        p:EnableMouse(true)
+        p:SetPoint("CENTER")
+        p:SetSize(380, 106)
+        ns.Box(p, ns.COLOR.deep, ns.COLOR.gold, ns.COLOR.woodDark)
+        p.label = ns.Text(p, 14)
+        p.label:SetPoint("TOPLEFT", 12, -9)
+        p.edit = CreateFrame("EditBox", nil, p)
+        ns.SetFont(p.edit, 14)
+        p.edit:SetTextColor(1, 1, 1)
+        p.edit:SetAutoFocus(false)
+        p.edit:SetPoint("TOPLEFT", 12, -31)
+        p.edit:SetSize(356, 26)
+        ns.Fill(p.edit, ns.COLOR.ink):SetAllPoints()
+        p.ok, p.close = ns.Button(p), ns.Button(p)
+        p.ok:SetSize(88, 24)
+        p.close:SetSize(88, 24)
+        p.ok:SetPoint("BOTTOMLEFT", 12, 12)
+        p.close:SetPoint("LEFT", p.ok, "RIGHT", 6, 0)
+        p.edit:SetScript("OnEscapePressed", function() p:Hide() end)
+        p.edit:SetScript("OnEnterPressed", function() p.ok.click() end)
+        p:SetScript("OnHide", function() p.edit:ClearFocus() end)
+    end
+    editor.label:SetText(title)
+    editor.edit:SetMaxLetters(limit)
+    editor.edit:SetText(value or "")
+    editor.ok.Set(L("Gem", "Save"), function()
+        local value = editor.edit:GetText():gsub("[%c|]", ""):match("^%s*(.-)%s*$")
+        editor:Hide()
+        save(value ~= "" and value or nil)
+        Again()
+    end)
+    editor.close.Set(L("Luk", "Close"), function() editor:Hide() end)
+    editor:Show()
+    editor.edit:SetFocus()
+end
+
+function J.HideEditor() if editor then editor:Hide() end end
+
+local function ViewFish(f)
+    if ns.window.OpenTab("fisk") then ns.scene.Select(f.u) end
+end
+
+local function ExhibitFishList()
+    local e = State().exhibit
+    local fish, owned = {}, {}
+    for _, f in ipairs(ns.db.fish) do owned[f.u] = f end
+    for _, u in ipairs(e.fish) do
+        if owned[u] then fish[#fish + 1] = owned[u] end
+    end
+    return fish, e
+end
+
+local function ToggleExhibit(f)
+    local fish, e = ExhibitFishList()
+    local ids, removed = {}, false
+    for _, v in ipairs(fish) do
+        if v.u == f.u then removed = true else ids[#ids + 1] = v.u end
+    end
+    if not removed then
+        if #ids >= 5 then return end
+        ids[#ids + 1] = f.u
+    end
+    e.fish = ids
+    Again()
+end
+
+function J.FishRow(f)
+    local s, fish = State(), ExhibitFishList()
+    local active
+    for _, v in ipairs(fish) do if v.u == f.u then active = true end end
+    return { title = L("Personlig note", "Personal note"), sub = s.fish[f.u],
+        buttons = {
+            { L("Redigér note", "Edit note"), function()
+                EditText(L("Note til fisken", "Fish note"), s.fish[f.u], 160, function(v) s.fish[f.u] = v end)
+            end },
+            { active and L("Fjern fra udstilling", "Remove from exhibit") or L("Til udstilling", "Add to exhibit"),
+                function() ToggleExhibit(f) end, { lit = active, off = not active and #fish >= 5 } },
+        } }
+end
+
+function J.SharedExhibit()
+    local fish, e = ExhibitFishList()
+    if not e.shared or #fish == 0 then return end
+    return fish, e.caption
+end
+
+local function ExhibitRows()
+    local fish, e = ExhibitFishList()
+    local rows = { { head = L("Din udstilling", "Your exhibit") },
+        { text = e.caption or L("Vælg op til fem fisk fra deres fiskekort.", "Choose up to five fish from their fish cards."),
+            buttons = { { L("Redigér tekst", "Edit caption"), function()
+                EditText(L("Udstillingens tekst", "Exhibit caption"), e.caption, 90, function(v) e.caption = v end)
+            end }, { e.shared and L("Delt ved besøg", "Shared with visitors") or L("Del ved besøg", "Share with visitors"), function()
+                e.shared = not e.shared
+                Again()
+            end, { lit = e.shared } } } } }
+    for _, f in ipairs(fish) do
+        local fish = f
+        Add(rows, { fish = { fish.id, ns.FishStyle(fish) }, title = ns.FishName(fish), click = function() ViewFish(fish) end,
+            buttons = { { L("Fjern", "Remove"), function() ToggleExhibit(fish) end } } })
+    end
+    return rows
+end
+
+local function NotesRows()
+    local s = State()
+    local rows = { { head = L("Noter", "Notes") },
+        { text = query or "", buttons = { { L("Søg i noter", "Search notes"), function()
+            EditText(L("Søg i noter", "Search notes"), query, 50, function(v) query = v end)
+        end } } } }
+    local function Match(text) return not query or text:lower():find(query:lower(), 1, true) end
+    for _, f in ipairs(ns.db.fish) do
+        local f = f
+        local note = s.fish[f.u]
+        if note and Match(ns.FishName(f) .. " " .. note) then
+            Add(rows, { title = ns.FishName(f), sub = note, click = function() ViewFish(f) end })
+        end
+    end
+    local places = {}
+    for place, note in pairs(s.places) do if Match(place .. " " .. note) then places[#places + 1] = place end end
+    table.sort(places)
+    for _, place in ipairs(places) do
+        local place = place
+        Add(rows, { title = place, sub = s.places[place], click = function() J.OpenZone(place) end })
+    end
+    if #rows == 2 then Add(rows, { text = L("Ingen noter fundet.", "No notes found.") }) end
+    return rows
+end
+
+local function Prize(place)
+    local water = waters[place] or place
+    for _, th in ipairs(ns.themes) do
+        if th.zone == water then
+            for _, key in ipairs(th.decor or {}) do if ns.decorBy[key] then return key end end
+        end
+    end
+    return "sten"
+end
+
+function J.Claim(place)
+    local s = State()
+    local p = s.passes[place] or {}
+    if p.claimed or Size(ZoneData(place)) < PASS then return false end
+    local key = Prize(place)
+    p.claimed = true
+    s.passes[place] = p
+    ns.db.store[key] = (ns.db.store[key] or 0) + 1
+    Again()
+    return true
+end
+
+local function ZoneRows()
+    local s = State()
+    local rows = { { head = L("Feltguide og fangstpas", "Field guide and fishing passport") } }
+    if not zone then
+        local names = {}
+        for place in pairs(waters) do names[place] = true end
+        for _, locations in pairs(ns.db.seen) do
+            for z in pairs(locations) do local place = J.Zone(z); if place then names[place] = true end end
+        end
+        local ordered = {}
+        for place in pairs(names) do ordered[#ordered + 1] = place end
+        table.sort(ordered)
+        for _, place in ipairs(ordered) do
+            local place = place
+            Add(rows, { title = place, click = function() J.OpenZone(place) end })
+        end
+        return rows
+    end
+    local data = ZoneData(zone)
+    local place = zone
+    local p = s.passes[place] or {}
+    local known, total, best = Size(data), 0, 0
+    for _, e in pairs(data) do total, best = total + e.n, math.max(best, e.best) end
+    local ribbon = L("%s fangster · %d/%d arter til passtempel", "%s catches · %d/%d species for a passport stamp")
+        :format(ns.Num(total), math.min(PASS, known), PASS)
+    Add(rows, { title = zone, sub = ribbon, buttons = {
+        { L("Vælg zone", "Choose zone"), function() J.OpenZone() end },
+        J.RouteButton(place),
+        { s.pinned == zone and L("Frigør zone", "Unpin zone") or L("Fastgør zone", "Pin zone"), function()
+            s.pinned = s.pinned ~= place and place or nil
+            ns.Fire("fishingTarget")
+        end, { lit = s.pinned == zone } },
+    } })
+    local prize = Prize(zone)
+    Add(rows, { art = "d_" .. prize, title = L("Fangstpas", "Fishing passport"),
+        sub = L("Første daterede fangst: %s\nRekord: %s · særlige fangster: %s", "First dated catch: %s\nRecord: %s · special catches: %s")
+            :format(ns.albumPlus.FormatDay(p.first), ns.Weight(best) or "—", p.special and ns.Num(p.special) or L("Ingen nye registreret", "None newly recorded")),
+        buttons = { { p.claimed and L("Pynt modtaget", "Decoration collected") or L("Hent zonepynt", "Claim zone decoration"),
+            function() J.Claim(place) end, { off = p.claimed or known < PASS } } } })
+    Add(rows, { title = L("Note om fiskestedet", "Fishing spot note"), sub = s.places[place], buttons = {
+        { L("Redigér note", "Edit note"), function()
+            EditText(L("Note om zonen", "Zone note"), s.places[place], 160, function(v) s.places[place] = v end)
+        end },
+    } })
+    local function FishRows(ids, missing)
+        if #ids == 0 then return end
+        table.sort(ids, function(a, b) return ns.species[a].name < ns.species[b].name end)
+        Add(rows, { head = missing and L("Ufangede forslag · Classic-reference", "Uncaught leads · Classic reference")
+            or L("Dine fangster her", "Your catches here") })
+        for _, id in ipairs(ids) do
+            local id = id
+            local e = data[id]
+            Add(rows, { title = ns.species[id].name, fish = { id, ns.Style(id, "nat") },
+                sub = e and (ns.Num(e.n) .. (e.best > 0 and " · " .. ns.Weight(e.best) or "")) or
+                    L("Fangststed kan afvige i WoW Forever", "Catch location may differ in WoW Forever"),
+                click = function() ns.albumPlus.Open(id) end })
+        end
+    end
+    local caught, missing = {}, {}
+    for id in pairs(data) do caught[#caught + 1] = id end
+    for id in pairs(ns.albumPlus.ZoneHints(zone)) do if not data[id] then missing[#missing + 1] = id end end
+    FishRows(caught, false)
+    FishRows(missing, true)
+    return rows
+end
+
+local function TripRows()
+    local d = State()
+    local rows = {}
+    for i, trip in ipairs({ d.trip, d.previousTrip }) do
+        Add(rows, { head = i == 1 and L("Seneste fisketur", "Latest fishing trip") or L("Forrige fisketur", "Previous fishing trip") })
+        Add(rows, { text = L("%s · %s fangster · %d nye zonerekorder", "%s · %s catches · %d new zone records")
+            :format(ns.albumPlus.FormatDay(trip.day), ns.Num(trip.n), trip.records) })
+        local catches = {}
+        for _, row in pairs(trip.catches) do catches[#catches + 1] = row end
+        table.sort(catches, function(a, b) return (a.order or 0) > (b.order or 0) or (a.order or 0) == (b.order or 0) and a.id < b.id end)
+        for _, row in ipairs(catches) do
+            local row = row
+            local buttons = { { L("Fangstkort", "Catch map"), function() ns.albumPlus.Open(row.id) end } }
+            if row.uid and ns.FishBy(row.uid) then
+                buttons[#buttons + 1] = { L("Find i Megaakvariet", "Find in Megaquarium"), function() ns.mega.Find(row.uid) end }
+            end
+            Add(rows, { title = ns.species[row.id].name, fish = { row.id, ns.Style(row.id, "nat") },
+                sub = ns.Num(row.n) .. " · " .. (row.place or "?") .. (row.best > 0 and " · " .. ns.Weight(row.best) or ""), buttons = buttons })
+        end
+    end
+    if #rows == 0 then Add(rows, { text = L("Fang en fisk for at starte din første rapport.", "Catch a fish to start your first report.") }) end
+    return rows
+end
+
+local function Workshop()
+    local s = State()
+    if not s.workshop then s.workshop = { route = {}, filters = {}, saved = {}, ledger = {}, comparison = {} } end
+    return s.workshop
+end
+
+function J.RouteNext()
+    for _, stop in ipairs(Workshop().route) do if not stop.done then return stop.place end end
+end
+
+function J.MarkStop(place)
+    for _, stop in ipairs(Workshop().route) do
+        if stop.place == place then stop.done = not stop.done; ns.Fire("fishingTarget"); return end
+    end
+end
+
+function J.ChangeRoute(place)
+    local place = J.Zone(place)
+    if not place then return false end
+    local route = Workshop().route
+    for i, stop in ipairs(route) do
+        if stop.place == place then table.remove(route, i); ns.Fire("fishingTarget"); return true end
+    end
+    if #route >= 3 then return false end
+    route[#route + 1] = { place = place }
+    ns.Fire("fishingTarget")
+    return true
+end
+
+function J.RouteButton(place)
+    local route = Workshop().route
+    local found
+    for _, stop in ipairs(route) do if place == stop.place then found = true; break end end
+    return { found and L("Fjern fra rute", "Remove from route") or L("Til fiskerute", "Add to route"),
+        function() J.ChangeRoute(place) end, { lit = found, off = not found and #route >= 3 } }
+end
+
+function J.RouteRows()
+    local rows = { { head = L("Fiskerute", "Fishing route") } }
+    local route, nextPlace = Workshop().route, J.RouteNext()
+    if #route == 0 then Add(rows, { text = L("Tilføj op til tre zoner fra feltguiden.", "Add up to three zones from the field guide.") }) end
+    for _, stop in ipairs(route) do
+        local place = stop.place
+        local caught = ZoneData(place)
+        local missing = {}
+        for id in pairs(ns.albumPlus.ZoneHints(place)) do
+            if not caught[id] then missing[#missing + 1] = ns.species[id].name end
+        end
+        table.sort(missing)
+        local buttons = {
+            { L("Feltguide", "Field guide"), function() J.OpenZone(place) end },
+            { stop.done and L("Genåbn stop", "Reopen stop") or L("Markér besøgt", "Mark visited"), function() J.MarkStop(place) end, { lit = stop.done } },
+            J.RouteButton(place),
+        }
+        local _, mapID = ns.Zone(place)
+        local open = OpenWorldMap or C_Map and C_Map.OpenWorldMap
+        if mapID and open then buttons[#buttons + 1] = { L("Vis kort", "Show map"), function()
+            if not InCombatLockdown() then open(mapID) end
+        end } end
+        Add(rows, { title = place, color = place == nextPlace and ns.COLOR.gold or nil,
+            sub = #missing > 0 and L("Forslag du mangler: %s", "Uncaught leads: %s"):format(table.concat(missing, ", "))
+                or L("Ingen yderligere forslag i feltguiden.", "No further leads in the field guide."), buttons = buttons })
+    end
+    return rows
+end
+
+local function SameSpecies(a, b) return FishID(a.id) == FishID(b.id) end
+
+function J.ToggleCompare(f)
+    local ids = Workshop().comparison
+    if ids[1] == f.u then
+        ids[1], ids[2] = ids[2], nil
+    elseif ids[2] == f.u then
+        ids[2] = nil
+    else
+        local a = ns.FishBy(ids[1])
+        if not a or not SameSpecies(a, f) then ids[1], ids[2] = f.u, nil
+        else ids[2] = f.u end
+    end
+    Again()
+end
+
+function J.CompareButton(f)
+    local ids = Workshop().comparison
+    local active = ids[1] == f.u or ids[2] == f.u
+    return { active and L("Fjern fra sammenligning", "Remove from comparison") or L("Sammenlign", "Compare"),
+        function() J.ToggleCompare(f) end, { lit = active } }
+end
+
+local comparison
+local function ShowComparison(a, b)
+    if not comparison then
+        local p = CreateFrame("Frame", nil, UIParent)
+        comparison = p
+        p:SetFrameStrata("DIALOG")
+        p:EnableMouse(true)
+        p:SetPoint("CENTER")
+        p:SetSize(524, 326)
+        ns.Box(p, ns.COLOR.deep, ns.COLOR.gold, ns.COLOR.woodDark)
+        p.columns = {}
+        for i = 1, 2 do
+            local c = CreateFrame("Frame", nil, p)
+            c:SetSize(242, 138)
+            c:SetPoint("TOPLEFT", 12 + (i - 1) * 256, -24)
+            c.fish = ns.NewFish(c)
+            c.facts = ns.Text(p, 14)
+            c.facts:SetPoint("TOPLEFT", c, "BOTTOMLEFT", 4, -10)
+            c.facts:SetWidth(234)
+            c.facts:SetSpacing(4)
+            p.columns[i] = c
+        end
+        local close = ns.Button(p)
+        close.Set(L("Luk", "Close"), function() p:Hide() end)
+        close:SetSize(84, 24)
+        close:SetPoint("BOTTOMRIGHT", -12, 12)
+        p:SetScript("OnUpdate", function(self)
+            local beat = math.floor(GetTime() * 5) % 4 + 1
+            if beat ~= self.beat then
+                self.beat = beat
+                for _, c in ipairs(self.columns) do c.fish:Animate(beat); c.fish:Face(1, 1, 0, beat) end
+            end
+        end)
+    end
+    for i, f in ipairs({ a, b }) do
+        local c = comparison.columns[i]
+        ns.Portrait(c.fish, f.id, ns.FishStyle(f), c, nil, 4, nil, ns.Stage(f))
+        local _, trait = ns.Trait(f)
+        c.facts:SetText(table.concat({
+            ns.FishName(f), ns.Weight(f.w) or L("Vægt ikke gemt", "Weight not recorded"),
+            f.z and f.z ~= "?" and f.z or L("Fangststed ikke gemt", "Catch location not recorded"),
+            ns.albumPlus.StageName(ns.Stage(f)) .. " · " .. L(trait[2], trait[3]), ns.SkinName(f.sk),
+        }, "\n"))
+    end
+    comparison:Show()
+end
+
+function J.CloseComparison() if comparison then comparison:Hide() end end
+
+function J.CompareRows()
+    local rows = { { head = L("Sammenlign fisk", "Compare fish") } }
+    local ids = Workshop().comparison
+    local a, b = ns.FishBy(ids[1]), ns.FishBy(ids[2])
+    if a and b then
+        Add(rows, { title = ns.FishName(a) .. " / " .. ns.FishName(b), buttons = {
+            { L("Vis side om side", "View side by side"), function() ShowComparison(a, b) end },
+        } })
+    elseif a then
+        Add(rows, { text = L("Vælg en fisk mere fra samme art.", "Choose another fish of the same species.") })
+        for _, f in ipairs(ns.db.fish) do
+            local fish = f
+            if fish ~= a and SameSpecies(a, fish) then
+                Add(rows, { title = ns.FishName(fish), fish = { fish.id, ns.FishStyle(fish) },
+                    sub = (ns.Weight(fish.w) or "") .. " · " .. ns.SkinName(fish.sk),
+                    click = function() J.ToggleCompare(fish) end })
+            end
+        end
+    else
+        Add(rows, { text = L("Vælg Sammenlign fra et fiskekort.", "Choose Compare from a fish card.") })
+    end
+    return rows
+end
+
+local FILTERS = {
+    { key = "pond", label = { "I dammen", "In the pond" }, test = function(f) return not f.tank end },
+    { key = "noted", label = { "Med note", "Has a note" }, test = function(f, s) return s.fish[f.u] ~= nil end },
+    { key = "star", label = { "Favorit", "Favourite" }, test = function(f) return f.favorite end },
+}
+local function CopyFilters(f)
+    return { pond = f.pond, noted = f.noted, star = f.star, from = f.from }
+end
+
+function J.FilterRows()
+    local w, s = Workshop(), State()
+    local f = w.filters
+    local rows = { { head = L("Filtrér samlingen", "Filter the collection") } }
+    local buttons = {}
+    for _, item in ipairs(FILTERS) do
+        local item = item
+        buttons[#buttons + 1] = { L(unpack(item.label)), function() f[item.key] = not f[item.key]; Again() end, { lit = f[item.key] } }
+    end
+    Add(rows, { text = f.from and L("Fanget i %s", "Caught in %s"):format(f.from) or "", buttons = buttons })
+    Add(rows, { text = "", buttons = {
+        { L("Fanget i zone", "Caught in zone"), function()
+            EditText(L("Søg i zonens navn", "Match zone name"), f.from, 50, function(value) f.from = value end)
+        end },
+        { L("Gem filter", "Save filter"), function()
+            EditText(L("Filternavn", "Filter name"), "", 36, function(name)
+                if name then
+                    for _, old in ipairs(w.saved) do if old.name == name then old.filters = CopyFilters(f); return end end
+                    if #w.saved == 8 then table.remove(w.saved, 1) end
+                    w.saved[#w.saved + 1] = { name = name, filters = CopyFilters(f) }
+                end
+            end)
+        end },
+        { L("Nulstil", "Reset"), function() w.filters = {}; Again() end },
+    } })
+    for i, value in ipairs(w.saved) do
+        local i, value = i, value
+        Add(rows, { title = value.name, buttons = {
+            { L("Brug", "Use"), function() w.filters = CopyFilters(value.filters); Again() end },
+            { L("Fjern", "Remove"), function() table.remove(w.saved, i); Again() end },
+        } })
+    end
+    local matched = 0
+    local from = f.from and f.from:lower()
+    for _, fish in ipairs(ns.db.fish) do
+        local fish = fish
+        local good = not from or (J.Zone(fish.z) or ""):lower():find(from, 1, true)
+        for _, item in ipairs(FILTERS) do if f[item.key] and not item.test(fish, s) then good = false; break end end
+        if good then
+            matched = matched + 1
+            Add(rows, { title = ns.FishName(fish), fish = { fish.id, ns.FishStyle(fish) }, sub = s.fish[fish.u] or fish.z,
+                click = function() ViewFish(fish) end })
+        end
+    end
+    if matched == 0 then Add(rows, { text = L("Ingen fisk matcher de valgte filtre.", "No fish match these filters.") }) end
+    return rows
+end
+
+function J.Diagnostic(id, n, zone, evidence)
+    local ledger = Workshop().ledger
+    local row = { id = id, n = n, zone = zone, evidence = evidence,
+        time = GetServerTime and GetServerTime() or time() }
+    table.insert(ledger, 1, row)
+    if #ledger > 40 then table.remove(ledger) end
+end
+
+function J.DiagnosticRows()
+    local rows = { { head = L("Fangstdiagnostik", "Catch diagnostics") },
+        { text = L("Viser de seneste registreringer. Flere kilder for samme kast tælles kun op til det højeste observerede antal.",
+            "Shows recent observations. Multiple sources for one cast count only up to the largest observed amount.") } }
+    local ledger = Workshop().ledger
+    for _, r in ipairs(ledger) do
+        local e = r.evidence
+        local facts = { date("%d.%m %H:%M:%S", r.time) }
+        if r.zone and r.zone ~= "?" then facts[#facts + 1] = r.zone end
+        if e.source == "cast" then
+            facts[#facts + 1] = L("Byttevindue %d · chat %d · andet addon %d · talt før %d", "Loot window %d · chat %d · other addon %d · already counted %d")
+                :format(e.window, e.chat, e.other, e.before)
+        else
+            facts[#facts + 1] = e.source == "tfl" and "The Fishing Log" or L("Direkte addonmelding", "Direct addon report")
+        end
+        facts[#facts + 1] = L("Tilføjet: %d", "Added: %d"):format(r.n)
+        Add(rows, { title = ns.species[r.id].name, sub = table.concat(facts, " · ") })
+    end
+    return rows
+end
+
+local sections = {
+    { key = "felt", title = { "Feltguide", "Field guide" }, rows = ZoneRows },
+    { key = "tur", title = { "Fisketure", "Trips" }, rows = TripRows },
+    { key = "udstilling", title = { "Udstilling", "Exhibit" }, rows = ExhibitRows },
+    { key = "noter", title = { "Noter", "Notes" }, rows = NotesRows },
+    { key = "rute", title = { "Fiskerute", "Route" }, rows = J.RouteRows },
+    { key = "sammenlign", title = { "Sammenlign", "Compare" }, rows = J.CompareRows },
+    { key = "filtre", title = { "Filtrér fisk", "Fish filters" }, rows = J.FilterRows },
+    { key = "diagnostik", title = { "Fangstdiagnostik", "Catch diagnostics" }, rows = J.DiagnosticRows },
+}
+function J.Navigation(active)
+    local buttons = {}
+    for _, v in ipairs(sections) do
+        local section = v
+        buttons[#buttons + 1] = { L(unpack(section.title)), function() ns.window.OpenTab(section.key) end, { lit = active == section.key } }
+    end
+    if active then buttons[#buttons + 1] = { L("Album", "Album"), function() ns.albumPlus.Close(); ns.window.OpenTab("album") end } end
+    return { text = "", buttons = buttons }
+end
+for _, v in ipairs(sections) do
+    local section = v
+    ns.pages[section.key] = function()
+        local rows = section.rows()
+        table.insert(rows, 1, J.Navigation(section.key))
+        return rows
+    end
+end

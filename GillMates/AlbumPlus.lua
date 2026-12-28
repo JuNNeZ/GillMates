@@ -1,0 +1,366 @@
+-- Album details, catch provenance and the collecting journal.
+local _, ns = ...
+local L = ns.L
+local floor, max, min = math.floor, math.max, math.min
+local A = {}
+ns.albumPlus = A
+
+local function Data()
+    local db = ns.db
+    if not db.albumPlus then db.albumPlus = { catches = {}, milestones = {} } end
+    return db.albumPlus
+end
+
+local function Today()
+    local d = ns.Today()
+    return d.year * 10000 + d.month * 100 + d.day
+end
+
+function A.FormatDay(day)
+    if type(day) ~= "number" then return L("Dato ikke gemt", "Date not recorded") end
+    return ("%02d.%02d.%04d"):format(day % 100, floor(day / 100) % 100, floor(day / 10000))
+end
+
+function A.LastCatch(id)
+    local e = ns.db.albumPlus and ns.db.albumPlus.catches[id]
+    return e and e.day, e and e.zone
+end
+
+ns.On("catch", function(id, _, zone)
+    local db = Data()
+    local e = db.catches[id] or { zones = {} }
+    local day = Today()
+    e.day, e.zone = day, zone
+    if zone then e.zones[zone] = day end
+    db.catches[id] = e
+end)
+
+function A.CaughtFish(f)
+    f.caughtDay = Today()
+end
+
+local function Track(f, event, details)
+    if not f or f.u < 1 then return end
+    local h = f.journal or {}
+    h[#h + 1] = { day = Today(), event = event, details = details }
+    if #h > 12 then table.remove(h, 1) end
+    f.journal = h
+end
+
+ns.On("grown", function(f) Track(f, "grown", ns.Stage(f)) end)
+ns.On("friends", function(f, pal)
+    Track(f, "friend", pal.id)
+    Track(pal, "friend", f.id)
+end)
+function A.ChangedLook(f) Track(f, "look", f.look or 0) end
+
+local STAGES = { { "Unge", "Young" }, { "Halvvoksen", "Half grown" }, { "Voksen", "Adult" }, { "Stor", "Large" } }
+function A.StageName(stage) return L(unpack(STAGES[stage] or STAGES[3])) end
+local function SpeciesName(id)
+    return ns.species[id] and ns.species[id].name or L("Ukendt art", "Unknown species")
+end
+
+function A.FishJournal(f)
+    local rows = { { head = L("Fiskens historie", "Fish history") } }
+    local place = f.z and f.z ~= "?" and f.z or L("Fangststed ikke gemt", "Catch location not recorded")
+    rows[#rows + 1] = { title = L("Fangst", "Catch"), sub = place .. " · " .. A.FormatDay(f.caughtDay) }
+    local pal = ns.Pal(f)
+    local facts = { L("Vækst: %s", "Growth: %s"):format(A.StageName(ns.Stage(f))),
+        L("Oprindeligt skin: %s", "Original skin: %s"):format(ns.SkinName(f.sk)),
+        L("Optjente artsudseender: %d/3", "Unlocked species looks: %d/3"):format(ns.LookRank(f.id)) }
+    if pal then facts[#facts + 1] = L("Bedste ven: %s", "Best friend: %s"):format(ns.FishName(pal)) end
+    rows[#rows + 1] = { text = table.concat(facts, "\n") }
+    for i = #(f.journal or {}), 1, -1 do
+        local e = f.journal[i]
+        local sub
+        if e.event == "grown" then sub = L("Voksede til %s", "Grew to %s"):format(A.StageName(e.details))
+        elseif e.event == "friend" then sub = L("Blev ven med en %s", "Became friends with a %s"):format(SpeciesName(e.details))
+        elseif e.event == "look" then
+            local look = ns.LOOKS[e.details]
+            sub = L("Skiftede til %s", "Changed to %s"):format(look and L(look[1], look[2]) or ns.SkinName(f.sk))
+        end
+        if sub then rows[#rows + 1] = { title = A.FormatDay(e.day), sub = sub } end
+    end
+    return rows
+end
+
+-- Example waters from the prototype's Classic reference and in-game fishing quests.
+-- Selling Fish (127) identifies Lake Everstill in Redridge for Spotted Sunfish.
+-- These are leads, not a second source of player catches. See the label on each entry.
+local FISH_WATERS = {
+    [1467] = "r", [6289] = "cbd", [6291] = "aci", [6299] = "a", [6303] = "bi",
+    [6308] = "rd", [6317] = "c", [6358] = "bdi", [6359] = "def", [6360] = "i", [6361] = "bdi", [6362] = "ef",
+    [6458] = "ib", [6522] = "b", [8365] = "efgj", [12238] = "i",
+    [13422] = "fg", [13754] = "fg", [13755] = "fg", [13756] = "fg", [13757] = "fg", [13758] = "gh",
+    [13759] = "gph", [13760] = "gh", [13888] = "fg", [13889] = "h", [13890] = "fg", [13893] = "fg",
+    [16967] = "g", [16968] = "e", [16969] = "f", [16970] = "j", [19803] = "f", [19805] = "f",
+    [19806] = "f", [19807] = "f", [19808] = "f", [19975] = "f", [21071] = "d", [21153] = "efgj", [4603] = "fg",
+}
+local WATERS = { a = "Elwynn Forest", b = "The Barrens", c = "Loch Modan", d = "Wetlands", e = "Desolace",
+    f = "Stranglethorn Vale", g = "Feralas", h = "Winterspring", i = "Darkshore", j = "Swamp of Sorrows", p = "Western Plaguelands", r = "Redridge Mountains" }
+
+function A.ZoneHints(zone)
+    local result = {}
+    for id, hints in pairs(FISH_WATERS) do
+        for c in hints:gmatch(".") do
+            if WATERS[c] == zone then
+                local sp = ns.species[id]
+                if sp then result[sp.kin or id] = true end
+            end
+        end
+    end
+    return result
+end
+
+local function MapButton(zone)
+    local _, id = ns.Zone(zone)
+    local open = OpenWorldMap or C_Map and C_Map.OpenWorldMap
+    if not id or not open then return end
+    return { L("Vis kort", "Show map"), function()
+        if not InCombatLockdown() then open(id) end
+    end, { off = InCombatLockdown() } }
+end
+
+function A.CatchRows(id)
+    local e = ns.db.albumPlus and ns.db.albumPlus.catches[id]
+    local out, seen, zones = {}, ns.db.seen[id] or {}, {}
+    for z, catch in pairs(seen) do zones[#zones + 1] = { z, catch } end
+    table.sort(zones, function(a, b)
+        if a[2][1] ~= b[2][1] then return a[2][1] > b[2][1] end
+        return a[1] < b[1]
+    end)
+    out[1] = { head = L("Dine fangststeder", "Your catch locations") }
+    if #zones == 0 then out[#out + 1] = { text = L("Din log har ingen fangster af denne art endnu.", "Your log has no catches of this species yet.") } end
+    for _, row in ipairs(zones) do
+        local z, catch = row[1], row[2]
+        local sub = L("%s fangster · din log", "%s catches · your log"):format(ns.Num(catch[1]))
+        if catch[2] > 0 then sub = sub .. L("\nStørste registrerede fisk: %s", "\nLargest recorded fish: %s"):format(ns.Weight(catch[2])) end
+        local day = e and e.zones[z]
+        if day then sub = sub .. L("\nSeneste daterede fangst: %s", "\nLatest dated catch: %s"):format(A.FormatDay(day)) end
+        local map = z ~= "?" and MapButton(z)
+        out[#out + 1] = { title = z == "?" and L("Ukendt zone", "Unknown zone") or z, sub = sub, buttons = map and { map } or nil }
+    end
+    local sp = ns.species[id]
+    local hints = (id >= 13876 and id <= 13880) and FISH_WATERS[4603] or FISH_WATERS[id] or FISH_WATERS[sp.kin]
+    if hints then
+        out[#out + 1] = { head = L("Steder at prøve", "Places to try") }
+        out[#out + 1] = { text = L("Classic-reference. Fangststeder og krav kan afvige i WoW Forever. Dine egne logdata står ovenfor.",
+            "Classic reference. Catch locations and requirements may differ in WoW Forever. Your own log is shown above.") }
+        local quest = id >= 16967 and id <= 16970
+        local event = id >= 19803 and id <= 19808
+        for c in hints:gmatch(".") do
+            local zone = WATERS[c]
+            local map = MapButton(zone)
+            out[#out + 1] = { title = zone, sub = quest and L("Nat Pagles fiskeopgave", "Nat Pagle’s fishing quest")
+                or event and L("Stranglethorn-fiskekonkurrencen", "Stranglethorn fishing event") or (sp.trophy or sp.bloated) and
+                L("Søg i samme farvand som grundarten.", "Try the same waters as the base fish.") or nil, buttons = map and { map } or nil }
+        end
+    end
+    return out
+end
+
+local function OpenTab(tab)
+    ns.window.OpenTab(tab)
+end
+
+function A.Open(id)
+    if not ns.species[id] then return end
+    if A.selected ~= id then A.preview = { stage = 3, skin = "nat" } end
+    A.selected, A.suggest = id, nil
+    OpenTab("album")
+end
+
+function A.Close()
+    A.selected, A.suggest = nil, nil
+    ns.Fire("page")
+end
+
+local function GoalKey(g) return g.kind .. ":" .. g.id .. ":" .. (g.step or 1) end
+
+local function GoalDetails(g)
+    if g.kind == "theme" then
+        local th = ns.themeBy[g.id]
+        if not th or not th.zone then return end
+        local fish = ns.ThemeFish(th, g.tank)
+        local decor, placed = ns.ThemeDecor(th, g.tank)
+        local title = g.step == 2 and L("Få sneglen i %s", "Welcome the snail in %s"):format(ns.Named(th)) or L("Lås %s op", "Unlock %s"):format(ns.Named(th))
+        local progress = ns.db.themeGoals[th.key] or 0
+        local status = L("%s · %s\nFisk i dette akvarium: %d/%d", "%s · %s\nFish in this aquarium: %d/%d"):format(ns.Places(th.zone), ns.WaterName(g.tank), min(fish, ns.THEME_FISH), ns.THEME_FISH)
+        if g.step == 2 then
+            status = status .. L("\nPassende pynt: %d/%d", "\nMatching decorations: %d/%d"):format(min(decor, ns.THEME_DECOR), ns.THEME_DECOR)
+            local needed = {}
+            for _, key in ipairs(th.decor) do
+                local d = ns.decorBy[key]
+                if not placed[key] and d then
+                    needed[#needed + 1] = ns.Named(d) .. (d.souvenir and not ns.db.souvenirs[key] and " (" .. ns.Places(d.souvenir, true) .. ")" or "")
+                end
+            end
+            if decor < ns.THEME_DECOR and #needed > 0 then status = status .. "\n" .. table.concat(needed, ", ") end
+        end
+        return title, status, progress >= g.step or g.step == 1 and ns.db.ownThemes[th.key]
+    elseif g.kind == "look" then
+        local look, need = ns.LOOKS[g.step], ns.species[g.id] and ns.Goals(g.id)[g.step]
+        if not look or not need then return end
+        local have = ns.Points(g.id)
+        return SpeciesName(g.id) .. " · " .. L(look[1], look[2]), L("%s/%s artspoint · %s mangler", "%s/%s species points · %s to go"):format(ns.Num(have), ns.Num(need), ns.Num(max(0, need - have))), have >= need
+    end
+end
+
+function A.CheckGoal()
+    local db = ns.db and ns.db.albumPlus
+    if not db or not db.goal then return end
+    local goal = db.goal
+    local title, _, done = GoalDetails(goal)
+    if title and done then
+        local key = GoalKey(goal)
+        if not db.milestones[key] then
+            db.milestones[key] = { day = Today(), goal = goal }
+        end
+        db.goal = nil
+        return true
+    elseif not title then db.goal = nil end
+end
+
+function A.IsPinned(kind, id, step)
+    local g = ns.db.albumPlus and ns.db.albumPlus.goal
+    return g and g.kind == kind and g.id == id and g.step == step
+end
+
+function A.Pin(kind, id, step, tank)
+    local db = Data()
+    A.CheckGoal()
+    local goal = { kind = kind, id = id, step = step, tank = tank }
+    local title, _, done = GoalDetails(goal)
+    if A.IsPinned(kind, id, step) then db.goal = nil
+    elseif title and not done then db.goal = goal end
+    ns.Fire("page")
+end
+
+function A.PinButton(kind, id, step, tank)
+    local on = A.IsPinned(kind, id, step)
+    return { on and L("Fjern mål", "Unpin goal") or L("Fastgør mål", "Pin goal"), function() A.Pin(kind, id, step, tank) end, { lit = on } }
+end
+
+for _, event in ipairs({ "fish", "decor", "look", "stats" }) do ns.On(event, A.CheckGoal) end
+ns.On("sound", function(name) if name == "goal" then A.CheckGoal() end end)
+
+function A.SuggestedRows()
+    local goal = A.suggest
+    local th = goal and ns.themeBy[goal.id]
+    if not th then return end
+    local rows = {
+        { text = "", buttons = { { L("Tilbage til album", "Back to album"), A.Close } } },
+        { head = ns.Named(th) .. " · " .. ns.WaterName(goal.tank) },
+    }
+    local matches = {}
+    local function Match(zone) return ns.Zone(zone) == th.zone end
+    for id, species in pairs(ns.species) do
+        if ns.Fits({ id = id }, goal.tank) then
+            local known = false
+            for zone in pairs(ns.db.seen[id] or {}) do if Match(zone) then known = true; break end end
+            local hints = FISH_WATERS[id] or FISH_WATERS[species.kin] or ""
+            local lead = false
+            for key in hints:gmatch(".") do if Match(WATERS[key]) then lead = true; break end end
+            if known or lead then matches[#matches + 1] = { id = id, known = known } end
+        end
+    end
+    table.sort(matches, function(a, b)
+        if a.known ~= b.known then return a.known end
+        local x, y = SpeciesName(a.id), SpeciesName(b.id)
+        return x == y and a.id < b.id or x < y
+    end)
+    rows[#rows + 1] = { text = #matches == 0 and L("Ingen arter i din log eller Classic-referencen matcher endnu.", "No species in your log or the Classic reference match yet.")
+        or L("Fangster i din log står først. Classic-forslag kan afvige i WoW Forever.", "Your logged catches come first. Classic leads may differ in WoW Forever.") }
+    for _, match in ipairs(matches) do
+        local id = match.id
+        rows[#rows + 1] = { fish = { id, ns.Style(id, "nat") }, title = SpeciesName(id),
+            sub = match.known and L("Din log", "Your log") or L("Classic-forslag", "Classic lead"),
+            click = function() A.Open(id) end }
+    end
+    return rows
+end
+
+function A.GoalRows()
+    A.CheckGoal()
+    local db = ns.db.albumPlus
+    local rows = {}
+    if not db then return rows end
+    if db.goal then
+        local goal = db.goal
+        local title, sub = GoalDetails(goal)
+        local buttons = { A.PinButton(goal.kind, goal.id, goal.step, goal.tank) }
+        if goal.kind == "theme" then
+            buttons[#buttons + 1] = { L("Se tema", "View theme"), function()
+                A.theme = goal.id; ns.db.view = goal.tank; ns.Fire("size"); OpenTab("tema")
+            end }
+            buttons[#buttons + 1] = { L("Relevante arter", "Matching species"), function()
+                A.selected, A.suggest = nil, goal; OpenTab("album"); ns.Fire("page")
+            end }
+            if goal.step == 2 then buttons[#buttons + 1] = { L("Pynt og souvenirs", "Decorations and souvenirs"), function() OpenTab("butik") end } end
+        else buttons[#buttons + 1] = { L("Se art", "View species"), function() A.Open(goal.id) end } end
+        rows[#rows + 1] = { head = L("Fastgjort samlemål", "Pinned collecting goal") }
+        rows[#rows + 1] = { title = title, sub = sub }
+        rows[#rows + 1] = { text = "", buttons = buttons }
+    end
+    local seen = {}
+    for key, entry in pairs(db.milestones) do
+        local title = GoalDetails(entry.goal)
+        if title then seen[#seen + 1] = { key = key, title = title, day = entry.day } end
+    end
+    table.sort(seen, function(a, b) return a.day > b.day or a.day == b.day and a.key < b.key end)
+    if #seen > 0 then
+        rows[#rows + 1] = { head = L("Milepæle", "Milestones") }
+        for _, entry in ipairs(seen) do rows[#rows + 1] = { title = entry.title, sub = A.FormatDay(entry.day) } end
+    end
+    return rows
+end
+
+function A.SpeciesRows(id)
+    local db, preview = ns.db, A.preview
+    local look = preview.look and ns.LookRank(id) >= preview.look and preview.look or nil
+    local skin = db.skins[preview.skin] and preview.skin or "nat"
+    local title = SpeciesName(id)
+    local style = ns.Style(id, skin, look)
+    local sp = ns.species[id]
+    local way = ns.WAYS[sp.way]
+    local info = ns.WaterName(sp.water) .. (way and "\n" .. L(way[1], way[2]) or "")
+    local latest, zone = A.LastCatch(id)
+    local best = ns.Best(id)
+    local overview = L("%s fangster i din log", "%s catches in your log"):format(ns.Num(ns.Caught(id)))
+    if best > 0 then overview = overview .. L(" · rekord %s", " · record %s"):format(ns.Weight(best)) end
+    if latest then overview = overview .. L("\nSeneste fangst: %s", "\nLatest catch: %s"):format(A.FormatDay(latest)) ..
+        (zone and zone ~= "?" and " · " .. zone or "") end
+    local actions = { { L("Tilbage til album", "Back to album"), A.Close } }
+    if ns.SetFishingTarget then
+        actions[#actions + 1] = { ns.db.fishingTarget == id and L("Fjern målfisk", "Clear target fish") or L("Gør til målfisk", "Set as target fish"),
+            function()
+                if ns.db.fishingTarget == id then ns.SetFishingTarget(nil) else ns.SetFishingTarget(id) end
+            end }
+    end
+    local rank = ns.LookRank(id)
+    if rank < 3 then actions[#actions + 1] = A.PinButton("look", id, rank + 1) end
+    local rows = {
+        { text = "", buttons = actions },
+        { hero = true, livePreview = { stage = preview.stage }, fish = { id, style }, title = title, sub = info },
+        { text = overview },
+    }
+    local stageButtons, skinButtons = {}, {}
+    for i = 1, 4 do
+        local st = i
+        stageButtons[#stageButtons + 1] = { A.StageName(st), function() preview.stage = st; ns.Fire("page") end, { lit = preview.stage == st } }
+    end
+    rows[#rows + 1] = { text = L("Væksttrin", "Growth stage"), buttons = stageButtons }
+    for _, s in ipairs(ns.skins) do
+        local key = s.key
+        if key == "nat" or db.skins[key] then
+            skinButtons[#skinButtons + 1] = { ns.SkinName(key), function() preview.skin, preview.look = key, nil; ns.Fire("page") end, { lit = not look and skin == key } }
+        end
+    end
+    for i = 1, rank do
+        local modifier, name = i, ns.LOOKS[i]
+        skinButtons[#skinButtons + 1] = { L(name[1], name[2]), function() preview.look = modifier; ns.Fire("page") end, { lit = look == modifier } }
+    end
+    rows[#rows + 1] = { text = L("Optjente skins og udseender", "Unlocked skins and looks"), buttons = skinButtons }
+    for _, row in ipairs(A.CatchRows(id)) do rows[#rows + 1] = row end
+    return rows
+end

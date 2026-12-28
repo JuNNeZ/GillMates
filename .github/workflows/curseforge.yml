@@ -1,0 +1,72 @@
+name: CurseForge beta
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'GillMates/**'
+      - 'Tools/**'
+      - 'tests/**'
+      - 'CHANGELOG.md'
+      - '.github/workflows/curseforge.yml'
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload the checked build to CurseForge
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curseforge-beta
+  cancel-in-progress: false
+
+env:
+  WOW_VERSION: 1.60.1
+
+jobs:
+  beta:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the addon
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      - name: Validate addon code and Megaquarium catch shares
+        run: |
+          find GillMates -name '*.lua' -exec luac5.1 -p {} +
+          lua5.1 tests/mega-proportions.lua
+
+      - name: Package the beta
+        id: package
+        run: |
+          suffix="${GITHUB_RUN_NUMBER}.${GITHUB_SHA:0:8}"
+          zip_file=$(python3 Tools/package.py --build-id "$suffix")
+          echo "path=$zip_file" >> "$GITHUB_OUTPUT"
+          python3 Tools/curseforge.py "$zip_file" --wow-version "$WOW_VERSION" --changelog CHANGELOG.md --dry-run
+
+      - name: Save ZIP in GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: GillMates-beta-${{ github.run_number }}
+          path: ${{ steps.package.outputs.path }}
+          if-no-files-found: error
+
+      - name: Upload beta to CurseForge
+        if: github.event_name == 'push' || inputs.upload
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          ZIP_PATH: ${{ steps.package.outputs.path }}
+        run: |
+          if [ -z "$CF_API_KEY" ]; then
+            echo '::warning::CF_API_KEY is missing. The build is available as a GitHub Actions artifact.'
+            exit 0
+          fi
+          python3 Tools/curseforge.py "$ZIP_PATH" --wow-version "$WOW_VERSION" --changelog CHANGELOG.md

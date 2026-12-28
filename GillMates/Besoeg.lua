@@ -1,0 +1,258 @@
+-- Visits: ask a friend for a look at their aquarium. Sent as short addon messages, shown as a guest that is never saved.
+local _, ns = ...
+local L = ns.L
+local floor = math.floor
+local PREFIX, VERSION = "GillMates", "1"
+local V = {}
+ns.visit = V
+local asked, incoming, answered = nil, nil, {}
+
+local function Send(text, to)
+    if C_ChatInfo and C_ChatInfo.SendAddonMessage then C_ChatInfo.SendAddonMessage(PREFIX, text, "WHISPER", to) end
+end
+
+---------------------------------------------------------------- packing: known keys and bounded escaped labels
+local MAX_CHUNK, MAX_CHUNKS = 230, 20
+local MAX_LABEL_BYTES = 48
+
+local function Encode(label)
+    if type(label) ~= "string" then return "~" end
+    label = label:gsub("[%c|]", ""):match("^%s*(.-)%s*$")
+    if #label > MAX_LABEL_BYTES then
+        local cut = MAX_LABEL_BYTES + 1
+        while cut > 1 and label:byte(cut) >= 128 and label:byte(cut) < 192 do cut = cut - 1 end
+        label = label:sub(1, cut - 1)
+    end
+    if label == "" then return "~" end
+    return (label:gsub("[^A-Za-z0-9._ %-]", function(c) return ("%%%02X"):format(c:byte()) end))
+end
+
+local function Decode(label)
+    if not label or label == "~" or #label > 3 * MAX_LABEL_BYTES then return end
+    if label:gsub("%%[%x][%x]", ""):find("[^A-Za-z0-9._ %-]") then return end
+    label = label:gsub("%%([%x][%x])", function(h) return string.char(tonumber(h, 16)) end)
+    if #label == 0 or #label > MAX_LABEL_BYTES or label:find("[%c|]") then return end
+    return label
+end
+function V.Pack(t)
+    local tank, out = ns.Tank(t), {}
+    local layout, label
+    if ns.layouts then layout, label = ns.layouts.ForVisit(t) end
+    local display = layout or tank
+    out[1] = ("T,%s,%s,%d,%s"):format(VERSION, t, tank.size, display.theme)
+    local fish, positions = ns.InTank(t), {}
+    for i, f in ipairs(fish) do positions[f.u] = i end
+    for _, f in ipairs(fish) do out[#out + 1] = ("F,%d,%s,%d,%d,%d,%d,%d,%d"):format(f.id, f.sk, f.lv, f.sp and 1 or 0, f.look or 0, (select(3, ns.Trait(f))), ns.Stage(f), ns.FishStyle(f, true) == ns.NEMO and 1 or 0) end
+    for _, d in ipairs(display.decor) do out[#out + 1] = ("D,%s,%d,%d,%d"):format(d.k, d.x, d.y, d.f and 1 or 0) end
+    for _, s in ipairs(tank.snails) do out[#out + 1] = ("S,%s"):format(s.k) end
+    -- Older clients already skip unknown record types after T.
+    if label then out[#out + 1] = "L," .. Encode(label) end
+    if ns.db.opts.visitNames then
+        for i, f in ipairs(fish) do
+            local friend = positions[f.pal]
+            if friend == i or friend and fish[friend].pal ~= f.u then friend = nil end
+            local name = Encode(f.name)
+            if name ~= "~" or friend then
+                out[#out + 1] = ("N,%d,%s,%d"):format(i, name, friend or 0)
+            end
+        end
+    end
+    local pack = table.concat(out, ";")
+    if ns.extras then
+        local exhibit, caption = ns.extras.SharedExhibit()
+        if exhibit then
+            local extra = { "X," .. Encode(caption) }
+            for _, f in ipairs(exhibit) do
+                extra[#extra + 1] = ("Y,%d,%s,%d,%d,%s"):format(f.id, f.sk, f.look or 0, ns.Stage(f),
+                    Encode(ns.db.opts.visitNames and f.name or nil))
+            end
+            local suffix = ";" .. table.concat(extra, ";")
+            if #pack + #suffix <= MAX_CHUNK * MAX_CHUNKS then pack = pack .. suffix end
+        end
+    end
+    return pack
+end
+
+-- Everything from outside is checked against what this addon knows. Returns nil if anything is off.
+function V.Unpack(text, name)
+    if #text > MAX_CHUNK * MAX_CHUNKS then return end
+    local guest = { name = name, fish = {}, tank = { size = 1, theme = "soe", decor = {}, pearls = {}, algae = {}, snails = {}, growth = 0 } }
+    for i = 1, ns.COLS * ns.ROWS do guest.tank.algae[i] = 0 end
+    local z, extra = nil, {}
+    for part in text:gmatch("[^;]+") do
+        local p = {}
+        for v in part:gmatch("[^,]+") do p[#p + 1] = v end
+        if p[1] == "T" then
+            local size = tonumber(p[4])
+            if z or p[2] ~= VERSION or p[3] ~= "F" and p[3] ~= "S" or not ns.SIZES[size] or not ns.themeBy[p[5]] then return end
+            guest.water = p[3]
+            guest.tank.size, guest.tank.theme, z = size, p[5], ns.SIZES[size]
+        elseif not z then return
+        elseif p[1] == "F" then
+            local id, lv = tonumber(p[2]), tonumber(p[4])
+            if not ns.species[id] or not ns.skinBy[p[3]] or not lv or #guest.fish >= z.fish then return end
+            local look, trait, size = tonumber(p[6]), tonumber(p[7]), tonumber(p[8]) -- the size and Nemo came with 0.6.3
+            guest.fish[#guest.fish + 1] = { u = -#guest.fish - 1, id = id, sk = p[3], lv = ns.Clamp(floor(lv), 1, 10), sp = p[5] == "1" or nil, look = look and ns.LOOKS[look] and look or nil, st = size and (size == 1 or size == 2 or size == 3 or size == 4) and size or nil, nemo = p[9] == "1" or nil, xp = 0, fd = 70, pa = 0, tank = "G",
+                tr = trait and ns.TRAITS[trait] and trait or #guest.fish % #ns.TRAITS + 1 }
+        elseif p[1] == "D" then
+            local x, y = tonumber(p[3]), tonumber(p[4])
+            if not ns.decorBy[p[2]] or not x or not y or #guest.tank.decor >= z.decor then return end
+            table.insert(guest.tank.decor, { k = p[2], x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 150, 178), f = p[5] == "1" or nil })
+        elseif p[1] == "S" then
+            if not ns.art["s_" .. (p[2] or "") .. "1"] or #guest.tank.snails > 12 then return end
+            table.insert(guest.tank.snails, { k = p[2], x = z.x + 20 + #guest.tank.snails * 23 % (z.w - 40), y = 150 - #guest.tank.snails * 9 % 60 })
+        elseif p[1] == "L" and not guest.layout then
+            guest.layout = Decode(p[2])
+        elseif p[1] == "X" and not guest.exhibit then
+            guest.exhibit = { caption = Decode(p[2]), fish = {} }
+        elseif p[1] == "Y" and guest.exhibit and #guest.exhibit.fish < 5 then
+            local id, look, stage = tonumber(p[2]), tonumber(p[4]), tonumber(p[5])
+            if ns.species[id] and ns.skinBy[p[3]] and stage and stage >= 1 and stage <= 4 and stage == floor(stage) then
+                local fish = guest.exhibit.fish
+                fish[#fish + 1] = { id = id, sk = p[3], look = ns.LOOKS[look] and look or nil, stage = stage, name = Decode(p[6]) }
+            end
+        elseif p[1] == "N" then
+            local index, pal = tonumber(p[2]), tonumber(p[4])
+            if index and index == floor(index) and index >= 1 and index <= z.fish and not extra[index] then
+                extra[index] = { name = Decode(p[3]), pal = pal }
+            end
+        end
+    end
+    for i, f in ipairs(guest.fish) do
+        local details = extra[i]
+        if details then
+            f.name = details.name
+            local friend = guest.fish[details.pal]
+            local other = extra[details.pal]
+            if friend and friend ~= f and other and other.pal == i then f.pal = friend.u end
+        end
+    end
+    return z and guest or nil
+end
+
+function V.Card(f)
+    local guest = ns.guest
+    local species = ns.species[f.id]
+    local friend = f.pal and ns.FishBy(f.pal)
+    local title = ns.FishName(f)
+    local facts = {
+        L("Niveau %d af 10", "Level %d of 10"):format(f.lv),
+        L("Skin: %s", "Skin: %s"):format(ns.SkinName(f.sk)),
+    }
+    if f.look and ns.LOOKS[f.look] then
+        local style = ns.LOOKS[f.look]
+        facts[#facts + 1] = L("Udseende: %s", "Look: %s"):format(L(style[1], style[2]))
+    end
+    if f.name then facts[#facts + 1] = L("Art: %s", "Species: %s"):format(species.name) end
+    if friend then facts[#facts + 1] = L("Bedste ven: %s", "Best friend: %s"):format(ns.FishName(friend)) end
+    local items = {
+        { text = "", buttons = { { L("Tilbage", "Back"), function() ns.scene.Select(nil) end } } },
+        { hero = true, fish = { f.id, ns.FishStyle(f) }, title = title, sub = table.concat(facts, "\n") },
+    }
+    if guest and guest.layout then items[#items + 1] = { text = L("Delt indretning: %s", "Shared layout: %s"):format(guest.layout) } end
+    return items
+end
+
+function V.Rows()
+    local guest = ns.guest
+    if not guest then return {} end
+    local items = {
+        { head = L("På besøg hos %s", "Visiting %s"):format(guest.name) },
+        { text = guest.layout and L("Delt indretning: %s", "Shared layout: %s"):format(guest.layout)
+            or L("Vælg en fisk for at se dens kort.", "Select a fish to see its card.") },
+    }
+    if guest.layout then
+        local layout = { theme = guest.tank.theme, size = guest.tank.size, decor = guest.tank.decor }
+        items[#items + 1] = { hero = true, bag = layout.theme, layout = layout, title = guest.layout }
+    end
+    if guest.exhibit and #guest.exhibit.fish > 0 then
+        items[#items + 1] = { head = L("Værtens udstilling", "Host's exhibit") }
+        if guest.exhibit.caption then items[#items + 1] = { text = guest.exhibit.caption } end
+        for _, fish in ipairs(guest.exhibit.fish) do
+            items[#items + 1] = { title = fish.name or ns.species[fish.id].name,
+                fish = { fish.id, ns.Style(fish.id, fish.sk, fish.look) }, livePreview = { stage = fish.stage } }
+        end
+    end
+    for _, fish in ipairs(guest.fish) do
+        local f = fish
+        local open = function() ns.scene.Select(f.u) end
+        items[#items + 1] = { title = ns.FishName(f), fish = { f.id, ns.FishStyle(f) },
+            sub = L("%s · niveau %d", "%s · level %d"):format(ns.SkinName(f.sk), f.lv), click = open,
+            buttons = { { L("Se fisk", "View fish"), open } } }
+    end
+    return items
+end
+
+---------------------------------------------------------------- who may look
+local function Short(name) return Ambiguate and Ambiguate(name, "none") or name end
+-- Lower case also for the letters outside a-z that names use: Ø, É, Я
+local function Fold(name)
+    return (name:lower():gsub("\195([\128-\158])", function(c) return "\195" .. string.char(c:byte() + 32) end)
+        :gsub("\208([\144-\159])", function(c) return "\208" .. string.char(c:byte() + 32) end)
+        :gsub("\208([\160-\175])", function(c) return "\209" .. string.char(c:byte() - 32) end))
+end
+local function Known(name)
+    local short = Short(name)
+    if C_FriendList and C_FriendList.GetFriendInfo and C_FriendList.GetFriendInfo(short) then return true end
+    if UnitInParty and UnitInParty(short) or UnitInRaid and UnitInRaid(short) then return true end
+    if IsInGuild and IsInGuild() and GetNumGuildMembers then
+        for i = 1, GetNumGuildMembers() do
+            local n = GetGuildRosterInfo(i)
+            if n and Short(n) == short then return true end
+        end
+    end
+    return false
+end
+
+function V.Ask(name)
+    name = name and name:match("^%s*(%S+)%s*$")
+    if not name then ns.Say(L("Skriv /gillmates besøg og et navn.", "Type /gillmates visit and a name.")); ns.window.Show(); return end
+    asked, incoming = { name = name, at = GetTime() }, nil
+    Send("ASK", name)
+    ns.window.Show()
+    ns.Say(L("Banker på hos %s ...", "Knocking on %s's door ..."):format(name))
+    local mine = asked
+    C_Timer.After(8, function()
+        if asked == mine then
+            asked = nil
+            ns.Say(L("%s svarer ikke. I skal begge være på og have GillMates, og I skal være venner, i samme guild eller gruppe.",
+                "%s does not answer. You both need to be online with GillMates, and be friends, guild mates or in the same group."):format(name))
+        end
+    end)
+end
+
+function V.OnMessage(prefix, text, _, sender)
+    if issecretvalue and issecretvalue(prefix) or prefix ~= PREFIX or issecretvalue and (issecretvalue(text) or issecretvalue(sender)) then return end
+    if text == "ASK" then
+        local now = GetTime()
+        if not ns.db.opts.visits or answered[sender] and now - answered[sender] < 15 or not Known(sender) then return end
+        answered[sender] = now
+        local pack = V.Pack(ns.db.view)
+        local n = math.ceil(#pack / MAX_CHUNK)
+        for i = 1, n do
+            C_Timer.After((i - 1) * 0.3, function() Send(("%d/%d:%s"):format(i, n, pack:sub((i - 1) * MAX_CHUNK + 1, i * MAX_CHUNK)), sender) end)
+        end
+        ns.Say(L("%s kigger på dit akvarie.", "%s is looking at your aquarium."):format(Short(sender)))
+        return
+    end
+    if not asked or Fold(Short(sender)) ~= Fold(Short(asked.name)) then return end
+    local i, n, part = text:match("^(%d+)/(%d+):(.*)$")
+    i, n = tonumber(i), tonumber(n)
+    if not i or n > MAX_CHUNKS or i < 1 or i > n or #part > MAX_CHUNK then return end
+    if not incoming then incoming = { n = n, got = 0 } end
+    if incoming[i] or n ~= incoming.n then return end
+    incoming[i], incoming.got = part, incoming.got + 1
+    if incoming.got < n then return end
+    local guest = V.Unpack(table.concat(incoming, "", 1, n), Short(sender))
+    asked, incoming = nil, nil
+    if not guest then ns.Say(L("Akvariet kunne ikke læses. I har måske hver sin version.", "The aquarium could not be read. You may have different versions.")); return end
+    ns.guest = guest
+    ns.scene.Select(nil)
+    ns.scene.edit = false
+    ns.Fire("size")
+    ns.Say(L("Velkommen hos %s: %d fisk og %d stykker pynt.", "Welcome to %s: %d fish and %d decorations."):format(guest.name, #guest.fish, #guest.tank.decor))
+end
+
+function V.Start()
+    if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then C_ChatInfo.RegisterAddonMessagePrefix(PREFIX) end
+end
