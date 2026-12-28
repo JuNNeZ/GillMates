@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ADDON = ROOT / "GillMates"
 
 
-def build(output, build_id):
+def build(output, build_id, release_candidate=None):
     toc = (ADDON / "GillMates.toc").read_text(encoding="utf-8-sig")
     core = (ADDON / "Grund.lua").read_text(encoding="utf-8-sig")
     version = re.search(r"^## Version: ([0-9]+\.[0-9]+(?:\.[0-9]+)?)$", toc, re.M).group(1)
@@ -19,7 +19,13 @@ def build(output, build_id):
     if build_id and not re.fullmatch(r"[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*", build_id):
         raise SystemExit("Invalid build suffix.")
 
-    version_label = f"{version}-beta.{build_id}" if build_id else version
+    version_label = version
+    if build_id:
+        version_label = f"{version}-beta.{build_id}"
+    if release_candidate is not None:
+        if release_candidate < 1:
+            raise SystemExit("The release candidate number must be positive.")
+        version_label = f"{version}-rc.{release_candidate}"
     files = {path.name: path.read_bytes() for path in (ADDON / "LICENSE.txt",)}
     for line in toc.splitlines():
         if line.strip() and not line.startswith("#"):
@@ -49,6 +55,8 @@ def build(output, build_id):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
-    parser.add_argument("--build-id", default="")
+    build_type = parser.add_mutually_exclusive_group()
+    build_type.add_argument("--build-id", default="")
+    build_type.add_argument("--release-candidate", type=int)
     args = parser.parse_args()
-    print(build(args.out, args.build_id))
+    print(build(args.out, args.build_id, args.release_candidate))

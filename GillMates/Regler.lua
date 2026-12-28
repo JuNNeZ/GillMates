@@ -125,6 +125,13 @@ function ns.Upgrade(db)
         for i = #list, 1, -1 do if not known(list[i]) then away[#away + 1] = table.remove(list, i) end end
     end
     Sort(db.fish, lost.fish, function(f) return ns.species[f.id] ~= nil end)
+    local nextFish = max(1, floor(tonumber(db.nextFish) or 1))
+    for _, fish in ipairs({ db.fish, lost.fish }) do
+        for _, f in ipairs(fish) do
+            if type(f.u) == "number" then nextFish = max(nextFish, floor(f.u) + 1) end
+        end
+    end
+    db.nextFish = nextFish
     for _, f in ipairs(db.fish) do
         if not ns.skinBy[f.sk] then f.sk = "nat" end
         if f.look and not ns.LOOKS[f.look] then f.look = nil end

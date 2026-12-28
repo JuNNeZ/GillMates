@@ -2,7 +2,7 @@
 local _, ns = ...
 
 ns.MEDIA = "Interface\\AddOns\\GillMates\\Media\\"
-ns.VERSION = "0.8.3"
+ns.VERSION = "0.9.0"
 
 ---------------------------------------------------------------- languages
 -- Danish and English stand side by side in the code: ns.L("dansk", "english").

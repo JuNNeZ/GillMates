@@ -39,9 +39,12 @@ jobs:
       - name: Install Lua 5.1
         run: sudo apt-get update && sudo apt-get install -y lua5.1
 
-      - name: Validate addon code and Megaquarium catch shares
+      - name: Validate addon code, catches, saved data and Megaquarium
         run: |
           find GillMates -name '*.lua' -exec luac5.1 -p {} +
+          lua5.1 tests/catch-and-saves.lua own
+          lua5.1 tests/catch-and-saves.lua tfl
+          lua5.1 tests/catch-and-saves.lua legacy
           lua5.1 tests/mega-proportions.lua
 
       - name: Package the beta

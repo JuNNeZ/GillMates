@@ -100,7 +100,7 @@ local function Count(id, n, zone, weight, spec, evidence)
 end
 
 ---------------------------------------------------------------- our own listener
-local cast, prev, window
+local cast, prev, window, unlinked
 local fishingName
 
 local function IsFishing(spellID)
@@ -125,20 +125,20 @@ end
 -- The cast that loot seen now belongs to. A fresh bobber cannot have caught anything for the first two seconds.
 local function Current()
     local now = GetTime()
-    if cast and prev and now - cast.at < 2 then
-        if prev.stop and now - prev.stop < 5 then return prev end
+    if cast and not cast.confirmed and now - cast.at < 2 then
+        if prev and prev.stop and now - prev.stop < 5 then return prev end
         return
     end
     if cast and now - cast.at < 35 and (not cast.stop or now - cast.stop < 5) then return cast end
 end
 
-local function Settle(c, id)
+local function Settle(c, id, weight)
     local w, chat, other, before = c.window[id] or 0, c.chat[id] or 0, c.other[id] or 0, c.done[id] or 0
     local n = max(w, chat, other) - before
     if n > 0 then c.done[id] = before + n end
     if C.mode ~= "own" then return end
     local e = { source = "cast", window = w, chat = chat, other = other, before = before }
-    if n > 0 then Count(id, n, c.zone, nil, nil, e)
+    if n > 0 then Count(id, n, c.zone, weight, nil, e)
     elseif ns.extras and before > 0 then
         local key = w .. "/" .. chat .. "/" .. other
         c.diagnostic = c.diagnostic or {}
@@ -163,11 +163,26 @@ local function ReadWindow()
     window = window or {}
     local c = window.cast or Current()
     -- The game can be a moment late in saying that this is fishing loot. A bobber that was just clicked is proof enough.
-    if not real and (Corpse() or not (c and c.stop and GetTime() - c.stop < 1.5)) then window.other = true; return end
+    if Corpse() or (not real and not (c and c.stop and GetTime() - c.stop < 1.5)) then
+        window.other = true
+        return
+    end
     if not c then
         if not real then return end
         NewCast()
         c, window = cast, {}
+        c.stop = c.at
+    end
+    if real then
+        c.confirmed = true
+        if unlinked and GetTime() - unlinked.at < 2 and unlinked.zone == (c.zone or ZoneHere()) then
+            for id, amount in pairs(unlinked.other) do
+                -- The addon report arrived before a loot window linked it to a cast.
+                c.other[id] = max(c.other[id] or 0, amount)
+                c.done[id] = max(c.done[id] or 0, amount)
+            end
+        end
+        unlinked = nil
     end
     window.cast, window.other = c, nil
     c.zone = c.zone or ZoneHere()
@@ -187,14 +202,29 @@ local function ReadWindow()
 end
 
 local patterns
-local function Pattern(text) -- "You receive loot: %sx%d." -> a Lua pattern
-    text = text:gsub("[%(%)%.%+%-%*%?%[%]%^%$]", "%%%0")
-    return "^" .. text:gsub("%%s", "(.+)"):gsub("%%d", "(%%d+)")
+local function Pattern(text)
+    local parts, captures = { "^" }, {}
+    local start, count = 1, 0
+    while true do
+        local first, last, kind = text:find("%%%d*%$?([sd%%])", start)
+        parts[#parts + 1] = text:sub(start, first and first - 1 or -1):gsub("([%%%(%)%.%+%-%*%?%[%]%^%$])", "%%%1")
+        if not first then break end
+        if kind == "%" then
+            parts[#parts + 1] = "%%"
+        else
+            count = count + 1
+            captures[kind] = count
+            parts[#parts + 1] = kind == "d" and "(%d+)" or "(.+)"
+        end
+        start = last + 1
+    end
+    parts[#parts + 1] = "$"
+    return { match = table.concat(parts), link = captures.s, amount = captures.d }
 end
 
 local BUSY = { "MerchantFrame", "MailFrame", "TradeFrame", "BankFrame", "AuctionHouseFrame", "AuctionFrame", "QuestFrame" }
 
-local function ReadChat(text, guid)
+local function ReadChat(text, guid, lineID)
     if Secret(text) or Secret(guid) or type(text) ~= "string" then return end
     if guid and guid ~= "" and guid ~= UnitGUID("player") then return end
     if window and window.other then return end
@@ -202,11 +232,22 @@ local function ReadChat(text, guid)
     if not patterns then
         patterns = { Pattern(LOOT_ITEM_SELF_MULTIPLE or "You receive loot: %sx%d."), Pattern(LOOT_ITEM_SELF or "You receive loot: %s.") }
     end
-    local link, amount = text:match(patterns[1])
-    if not link then link = text:match(patterns[2]) end
+    local pattern = patterns[1]
+    local a, b = text:match(pattern.match)
+    if not a then
+        pattern = patterns[2]
+        a, b = text:match(pattern.match)
+    end
+    local link = pattern.link == 1 and a or b
+    local amount = pattern.amount == 1 and a or pattern.amount == 2 and b
     local id = ItemID(link)
-    local c = id and ns.species[id] and Current()
+    local c = id and ns.species[id] and (window and window.cast or Current())
     if not c then return end
+    if not Secret(lineID) and type(lineID) == "number" and lineID > 0 then
+        c.lines = c.lines or {}
+        if c.lines[lineID] then return end
+        c.lines[lineID] = true
+    end
     c.zone = c.zone or ZoneHere()
     c.chat[id] = (c.chat[id] or 0) + (tonumber(amount) or 1)
     Settle(c, id)
@@ -218,13 +259,20 @@ function C.AddCatch(id, n, zone, weight)
     id, n = tonumber(id), floor(tonumber(n) or 1)
     if not id or not ns.species[id] or not (n >= 1 and n <= 1000) or not ns.db then return false end
     if C.mode == "tfl" then return false end -- The Fishing Log already reports every catch
-    local c = Current()
+    weight = tonumber(weight)
+    if not (weight and weight > 0 and weight < math.huge) then weight = nil end
+    local c = window and window.cast or Current()
     if c then
         c.zone = c.zone or zone
         c.other[id] = (c.other[id] or 0) + n
-        Settle(c, id)
+        Settle(c, id, weight)
     else
-        Count(id, n, zone, tonumber(weight), nil, { source = "addon" })
+        local now, place = GetTime(), ZoneHere()
+        if not unlinked or now - unlinked.at >= 2 or unlinked.zone ~= place then
+            unlinked = { at = now, zone = place, other = {} }
+        end
+        unlinked.other[id] = (unlinked.other[id] or 0) + n
+        Count(id, n, zone, weight, nil, { source = "addon" })
     end
     return true
 end
@@ -328,7 +376,9 @@ function C.Sync()
             local known = math.min(missing, pool[id] or 0)
             if known > 0 then pool[id] = pool[id] - known end
             mine[id] = e.total
-            if missing > known then Take(e, missing - known) end
+            Take(e, missing - known)
+        else
+            Take(e, 0)
         end
     end
     for id, e in pairs(ReadAll("all")) do
@@ -336,8 +386,8 @@ function C.Sync()
         for _, c in pairs(db.credit) do have = have + (c[id] or 0) end
         if e.total > have then
             pool[id] = (pool[id] or 0) + e.total - have
-            Take(e, e.total - have)
         end
+        Take(e, max(0, e.total - have))
     end
     if #rows == 0 then return 0, {} end
     table.sort(rows, function(a, b) if a[1] ~= b[1] then return a[1] < b[1] end return a[2] < b[2] end)
@@ -378,8 +428,8 @@ function C.OnEvent(event, ...)
         local w = window
         C_Timer.After(0.3, function() if window == w then window = nil end end)
     elseif event == "CHAT_MSG_LOOT" then
-        local text, guid = ..., (select(12, ...))
-        C_Timer.After(0, function() ReadChat(text, guid) end)
+        local text, lineID, guid = ..., select(11, ...)
+        C_Timer.After(0, function() ReadChat(text, guid, lineID) end)
     end
 end
 

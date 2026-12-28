@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 RC 1
+
+- Reconcile catches reported by an addon before the matching fishing loot window arrives. Ignore replayed loot chat lines and creature loot, and recognise localised stack messages with reordered format placeholders.
+- Keep reported catch weights when an addon supplies the catch. Refresh an existing location's weight record when a supported log knows a better record, even when the catch count is unchanged.
+- Keep new fish IDs above IDs already used by living fish and fish set aside by an older save.
+- Includes the 0.8.2 and 0.8.3 updates to Megaquarium species search, saved views, effects and weekly comparisons, plus the catch calendar.
+
 ## 0.8.3
 
 - Compare two Megaquarium weekly views to see changes in displayed species, first catches, and new personal records. Older snapshots can still be opened and compared using the totals they saved.
