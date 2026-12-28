@@ -253,7 +253,9 @@ function P.butik()
     local z = ns.Size(t)
     items[#items + 1] = { head = L("Pynt, %d af %d i dette akvarie", "Decorations, %d of %d in this aquarium"):format(#ns.Tank(t).decor, z.decor) }
     local list = {}
-    for _, d in ipairs(ns.decor) do if not d.souvenir or db.souvenirs[d.key] then list[#list + 1] = d end end
+    for _, d in ipairs(ns.decor) do
+        if not d.souvenir or db.souvenirs[d.key] or (db.store[d.key] or 0) > 0 then list[#list + 1] = d end
+    end
     table.sort(list, function(a, b)
         local x, y = (db.store[a.key] or 0) > 0, (db.store[b.key] or 0) > 0
         if x ~= y then return x end

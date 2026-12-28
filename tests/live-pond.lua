@@ -25,14 +25,16 @@ local room = assert(GillMatesLivePond)
 assert(room:IsShown() and not ns.window.IsShown())
 if saved then
     assert(room:GetLeft() == 70 and room:GetTop() == 650)
-    assert(room.backdrop.file == "Bag_t_i.tga" and room.lantern:IsShown() and db.store.lygte == 1)
+    assert(room.backdrop.file == "Bag_t_i.tga" and not room.rewardArt:IsShown() and db.store.lygte == 1)
     assert(room.count:GetText() == ns.L("Fanget på turen: 9", "Trip catches: 9"))
     assert(db.livePond.trip.recent[1].id == 6291)
-    print("OK: a saved 1.1 pond restores its catches, location, lantern and window position.")
+    assert(GillMates.AddCatch(6291, 1, "Elwynn Forest", 0.3))
+    assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_lygte" and db.store.lygte == 1)
+    print("OK: a saved 1.1 pond restores its catches and position, and keeps its Elwynn lantern without awarding it again.")
     return
 end
 assert(room.count:GetText() == ns.L("Fanget på turen: 0", "Trip catches: 0"))
-assert(not room.lantern:IsShown())
+assert(not room.rewardArt:IsShown())
 local priorLanterns = db.store.lygte or 0
 
 local function Catch(id, count, place)
@@ -60,11 +62,11 @@ local swimmingAge = first.age
 Catch(6309, 2)
 assert(first.catch == originalCatch and first.age == swimmingAge)
 assert(room.count:GetText() == ns.L("Fanget på turen: 3", "Trip catches: 3"))
-assert(not room.lantern:IsShown() and (db.store.lygte or 0) == priorLanterns)
+assert(not room.rewardArt:IsShown() and (db.store.lygte or 0) == priorLanterns)
 Catch(6291, 1)
-assert(not room.lantern:IsShown())
+assert(not room.rewardArt:IsShown())
 Catch(6289, 1)
-assert(db.livePond.unlocked and room.lantern:IsShown() and db.store.lygte == priorLanterns + 1)
+assert(db.livePond.unlocked and room.rewardArt:IsShown() and db.store.lygte == priorLanterns + 1)
 Catch(6289, 1)
 assert(db.store.lygte == priorLanterns + 1)
 
@@ -84,19 +86,49 @@ assert(poolSize == 16)
 NOW = NOW + 901
 Catch(6291, 1)
 assert(db.livePond.trip.count == 1 and #FishInPond() == 1)
-assert(room.lantern:IsShown() and db.store.lygte == priorLanterns + 1)
+assert(room.rewardArt:IsShown() and db.store.lygte == priorLanterns + 1)
 local swimming = assert(FishInPond()[1])
 Catch(6291, 1, "Darkshore")
 assert(room.backdrop.file == "Bag_t_i.tga" and room.decor[2].art == "d_anker")
 assert(room.location:GetText() == "Darkshore" and FishInPond()[1] == swimming)
 Catch(6291, 1, "Arathi Highlands")
-assert(room.backdrop.file == "Bag_t_d.tga" and room.decor[2].art == "d_s_d")
+assert(room.backdrop.file == "Bag_t_d.tga" and room.decor[2].art == "d_sten")
 assert(room.location:GetText() == "Arathi Highlands")
 Catch(6291, 1, "?")
 assert(room.backdrop.file == "Bag_t_d.tga")
 Catch(6291, 1, "The Barrens")
 assert(room.backdrop.file == "Bag_t_a.tga" and room.location:GetText() == "The Barrens")
-assert(db.livePond.trip.count == 5 and room.lantern:IsShown() and db.store.lygte == priorLanterns + 1)
+assert(db.livePond.trip.count == 5 and room.rewardArt:IsShown() and db.store.lygte == priorLanterns + 1)
+
+local spot
+function GetSubZoneText() return spot end
+ZONE, spot = "Darkshore", "Test Inlet"
+Catch(6308, 1, "Darkshore")
+assert(room.spotArt:IsShown() and room.location:GetText() == "Darkshore · Test Inlet")
+local inletArt, inletX = room.spotArt.art, room.spotArt:GetLeft()
+assert(not room.rewardArt:IsShown() and not db.store.s_i)
+spot = "Test Shore"
+Catch(6309, 1, "Darkshore")
+assert(room.spotArt.art ~= inletArt or room.spotArt:GetLeft() ~= inletX)
+assert(room.location:GetText() == "Darkshore · Test Shore" and not db.store.s_i)
+Catch(6289, 1, "Darkshore")
+assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_s_i" and db.store.s_i == 1)
+Catch(6289, 1, "Darkshore")
+assert(db.store.s_i == 1)
+
+ZONE, spot = "Wetlands", "Test Reeds"
+Catch(6289, 1, "Darkshore")
+assert(not room.spotArt:IsShown() and room.location:GetText() == "Darkshore")
+Catch(6308, 1, "Wetlands")
+assert(room.spotArt:IsShown() and room.location:GetText() == "Wetlands · Test Reeds" and not db.store.s_d)
+Catch(6289, 1, "Wetlands")
+assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_s_d" and db.store.s_d == 1)
+assert(db.store.lygte == priorLanterns + 1 and not db.souvenirs.s_i and not db.souvenirs.s_d)
+local rewardsInShop = {}
+for _, row in ipairs(ns.pages.butik()) do
+    if row.art == "d_s_i" or row.art == "d_s_d" then rewardsInShop[row.art] = true end
+end
+assert(rewardsInShop.d_s_i and rewardsInShop.d_s_d)
 
 room:ClearAllPoints()
 room:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 100, 670)
@@ -110,4 +142,4 @@ Press("Live Pond")
 assert(not room:IsShown())
 Press("Live Pond")
 assert(room:IsShown() and ns.window.IsShown())
-print(("OK: Live Pond (%s), live catch entry, trip and lantern, scene switches with fallback, and saved position."):format(LANG))
+print(("OK: Live Pond (%s), live catches, distinct scene rewards, shop stock, subzone layouts, saved position and fallback."):format(LANG))

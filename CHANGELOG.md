@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- Each Live Pond scene now has its own decoration reward after three different species caught in its waters. Elwynn keeps the Deep Sea Lantern and your existing progress. Darkshore awards a Moon Lantern and Wetlands awards a Raptor Nest. Each reward is added to aquarium storage once.
+- When WoW reports a fishing subzone, Live Pond shows its name and adds a decoration arrangement tied to that spot. Catches with zone-only location data use the scene's default arrangement.
+
 ## 1.1.1
 
 - Live Pond adds Darkshore and Wetlands scenes with distinct backdrops and decorations. A new catch switches the scene to its fishing waters. Locations without a dedicated scene use Elwynn, and the window still shows the recorded catch location.

@@ -784,13 +784,23 @@ do
 
     local WIDTH, HEIGHT = 392, 174
     local LIMIT, GOAL, ARRIVAL = 16, 3, 2.4
+    local DEFAULT_SCENE = "Elwynn Forest"
     local SCENES = {
-        ["Elwynn Forest"] = { "Bag_t_a.tga", "Elwynn", "Elwynn",
-            { { "p_tang", 30, 2 }, { "p_tangLav", 315, 2 }, { "d_vrag", 270, 1 } } },
-        Darkshore = { "Bag_t_i.tga", "Mørkekysten", "Darkshore",
-            { { "p_rod", 22, 2 }, { "d_anker", 294, 1 }, { "p_tangLav", 334, 2 } } },
-        Wetlands = { "Bag_t_d.tga", "Vådområderne", "Wetlands",
-            { { "p_tang", 19, 2 }, { "d_s_d", 276, 1 }, { "p_rod", 325, 2 } } },
+        ["Elwynn Forest"] = {
+            backdrop = "Bag_t_a.tga", da = "Elwynn", en = "Elwynn", reward = "lygte",
+            decor = { { "p_tang", 30, 2 }, { "p_tangLav", 315, 2 }, { "d_vrag", 270, 1 } },
+            accents = { "d_sten", "p_tangLav", "d_vrag" },
+        },
+        Darkshore = {
+            backdrop = "Bag_t_i.tga", da = "Mørkekysten", en = "Darkshore", reward = "s_i",
+            decor = { { "p_rod", 22, 2 }, { "d_anker", 294, 1 }, { "p_tangLav", 334, 2 } },
+            accents = { "p_rodLav", "d_vrag", "d_anker" },
+        },
+        Wetlands = {
+            backdrop = "Bag_t_d.tga", da = "Vådområderne", en = "Wetlands", reward = "s_d",
+            decor = { { "p_tang", 19, 2 }, { "d_sten", 276, 1 }, { "p_rod", 325, 2 } },
+            accents = { "p_rodLav", "p_tangLav", "d_vrag" },
+        },
     }
     local frame
     local swimmers = {}
@@ -800,6 +810,43 @@ do
         local n = 0
         for _ in pairs(species) do n = n + 1 end
         return n
+    end
+
+    local function SceneKey(place)
+        if SCENES[place] then return place end
+        local water = waters[place]
+        if SCENES[water] then return water end
+    end
+
+    local function CatchSpot(place)
+        local current = GetRealZoneText and GetRealZoneText()
+        if J.Zone(current) ~= place or not GetSubZoneText then return end
+        local spot = GetSubZoneText()
+        if spot and spot ~= "" and spot ~= current and spot ~= place then return spot end
+    end
+
+    local function RewardProgress(state, key)
+        if not state then return end
+        if key == DEFAULT_SCENE then return state end
+        return state.sceneRewards and state.sceneRewards[key]
+    end
+
+    local function RecordSpecies(state, key, id)
+        if not key then return end
+        local progress = RewardProgress(state, key)
+        if not progress then
+            progress = { species = {} }
+            state.sceneRewards = state.sceneRewards or {}
+            state.sceneRewards[key] = progress
+        end
+        if progress.unlocked then return end
+        local base = ns.species[id].kin
+        progress.species[ns.species[base] and base or id] = true
+        if SpeciesCount(progress.species) < GOAL then return end
+        progress.unlocked = true
+        local reward = SCENES[key].reward
+        ns.db.store[reward] = (ns.db.store[reward] or 0) + 1
+        return ns.Named(ns.decorBy[reward])
     end
 
     local function Pose(fish)
@@ -854,19 +901,35 @@ do
         Pose(fish)
     end
 
-    local function DrawScene(place)
-        local scene = SCENES[place] or SCENES[waters[place]] or SCENES["Elwynn Forest"]
-        frame.title:SetText("Live Pond · " .. L(scene[2], scene[3]))
+    local function DrawScene(scene)
+        frame.title:SetText("Live Pond · " .. L(scene.da, scene.en))
         if frame.scene == scene then return end
         frame.scene = scene
-        frame.backdrop:SetTexture(ns.MEDIA .. scene[1], "CLAMP", "CLAMP", "NEAREST")
+        frame.backdrop:SetTexture(ns.MEDIA .. scene.backdrop, "CLAMP", "CLAMP", "NEAREST")
         frame.backdrop:SetTexCoord(0, 320 / 512, (180 - HEIGHT * 320 / WIDTH) / 256, 180 / 256)
-        for i, spec in ipairs(scene[4]) do
+        for i, spec in ipairs(scene.decor) do
             local art = frame.decor[i]
             ns.SetArt(art, spec[1])
             art:SetSize(art.w * spec[3], art.h * spec[3])
             art:SetPoint("BOTTOMLEFT", spec[2], 8)
         end
+        local reward = ns.SetArt(frame.rewardArt, "d_" .. scene.reward)
+        reward:SetSize(reward.w, reward.h)
+    end
+
+    local function DrawSpot(scene, spot)
+        frame.spotArt:SetShown(spot ~= nil)
+        if not spot then
+            frame.spotScene, frame.spot = nil, nil
+            return
+        end
+        if frame.spotScene == scene and frame.spot == spot then return end
+        frame.spotScene, frame.spot = scene, spot
+        local seed = 0
+        for i = 1, #spot do seed = (seed * 31 + spot:byte(i)) % 4093 end
+        local art = ns.SetArt(frame.spotArt, scene.accents[seed % #scene.accents + 1])
+        art:SetSize(art.w, art.h)
+        art:SetPoint("BOTTOM", frame.water, "BOTTOMLEFT", 176 + seed % 66, 10)
     end
 
     local function Refresh(arrivals)
@@ -874,7 +937,10 @@ do
         local state = ns.db.livePond
         local trip = state and state.trip
         if trip and trip.character ~= ns.catch.CharKey() then trip = nil end
-        DrawScene(trip and trip.zone)
+        local key = SceneKey(trip and trip.zone) or DEFAULT_SCENE
+        local scene = SCENES[key]
+        DrawScene(scene)
+        DrawSpot(scene, trip and trip.spot)
         local active, wanted = {}, {}
         local recent = trip and trip.recent or {}
         for _, catch in ipairs(recent) do wanted[catch] = true end
@@ -897,11 +963,15 @@ do
             end
         end
         frame.count:SetText(L("Fanget på turen: %s", "Trip catches: %s"):format(ns.Num(trip and trip.count or 0)))
-        frame.location:SetText(trip and trip.zone or L("Venter på din første fangst", "Waiting for your first catch"))
-        local unlocked = state and state.unlocked
-        frame.lantern:SetShown(unlocked == true)
-        frame.reward:SetText(unlocked and L("Dybhavslygte låst op · se lageret", "Deep Sea Lantern unlocked · check storage")
-            or L("Lås lygten op: %d/%d arter", "Unlock the lantern: %d/%d species"):format(state and SpeciesCount(state.species) or 0, GOAL))
+        local location = trip and trip.zone or L("Venter på din første fangst", "Waiting for your first catch")
+        frame.location:SetText(trip and trip.spot and (location .. " · " .. trip.spot) or location)
+        local progress = RewardProgress(state, key)
+        local unlocked = progress and progress.unlocked
+        local name = ns.Named(ns.decorBy[scene.reward])
+        frame.rewardArt:SetShown(unlocked == true)
+        frame.reward:SetText(unlocked and L("%s låst op · se lageret", "%s unlocked · check storage"):format(name)
+            or L("%s · %d/%d arter i dette farvand", "%s · %d/%d species in these waters")
+                :format(name, progress and SpeciesCount(progress.species) or 0, GOAL))
     end
 
     local function Build()
@@ -947,9 +1017,9 @@ do
         frame.backdrop:SetAllPoints()
         frame.decor = {}
         for i = 1, 3 do frame.decor[i] = ns.Art(water, "d_sten", "ARTWORK") end
-        frame.lantern = ns.Art(water, "d_lygte", "ARTWORK")
-        frame.lantern:SetSize(frame.lantern.w, frame.lantern.h)
-        frame.lantern:SetPoint("BOTTOMLEFT", 105, 12)
+        frame.spotArt = ns.Art(water, "d_sten", "ARTWORK")
+        frame.rewardArt = ns.Art(water, "d_lygte", "ARTWORK")
+        frame.rewardArt:SetPoint("BOTTOMLEFT", 105, 12)
 
         frame.count = ns.Text(frame, 14, C.gold, nil, true)
         frame.count:SetPoint("TOPLEFT", 10, -(HEIGHT + 42))
@@ -980,14 +1050,10 @@ do
             state.trip = trip
         end
         trip.count = trip.count + n
-        trip.zone = ns.extras.Zone(zone) or trip.zone
-        local base = ns.species[id].kin
-        state.species[ns.species[base] and base or id] = true
-        local unlocked = not state.unlocked and SpeciesCount(state.species) >= GOAL
-        if unlocked then
-            state.unlocked = true
-            ns.db.store.lygte = (ns.db.store.lygte or 0) + 1
-        end
+        local place = J.Zone(zone)
+        trip.zone = place or trip.zone
+        trip.spot = place and CatchSpot(place)
+        local unlocked = RecordSpecies(state, SceneKey(place), id)
 
         local arrivals, visible = {}, min(n, LIMIT)
         local recent = trip.recent
@@ -1001,7 +1067,7 @@ do
         end
         Refresh(arrivals)
         if unlocked then
-            ns.Say(L("Live Pond: Dybhavslygten er låst op og lagt på lager.", "Live Pond: The Deep Sea Lantern was unlocked and added to storage."))
+            ns.Say(L("Live Pond: %s er låst op og lagt på lager.", "Live Pond: %s was unlocked and added to storage."):format(unlocked))
             ns.Fire("page")
         end
     end)
