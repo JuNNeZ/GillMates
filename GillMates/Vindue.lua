@@ -230,6 +230,7 @@ local function DrawTools()
         for _, t in ipairs({ "F", "S" }) do
             Add(t, ("%s %d/%d"):format(small and (t == "F" and L("Fersk", "Fresh") or L("Salt", "Salt")) or ns.WaterName(t), ns.CountIn(t), ns.Size(t).fish), function() db.view = t; S.Select(nil); ns.Fire("size") end, { lit = db.view == t })
         end
+        Add("pond", "Live Pond", ns.pond.Toggle)
         if small then
             Add("target", L("Målfisk", "Target"), function() W.OpenTab("album") end, { lit = FishingTarget() ~= nil })
             local nextPlace = RouteStop()

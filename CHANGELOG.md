@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Open **Live Pond** from the aquarium or with `/gillmates pond`. This small, movable pond shows your latest catches as they swim in, reports the trip total and last catch location, and keeps up to 16 fish on screen.
+- The first Live Pond uses an Elwynn-inspired theme. Record three different species to unlock a Deep Sea Lantern in the pond and receive one lantern in your aquarium storage. Trophy variants count toward their base species.
+- Live Pond only records new catches and keeps the current trip through a UI reload. A new fishing trip starts after 15 minutes without a catch or when you switch characters.
+
 ## 1.0.0
 
 GillMates turns your WoW Forever 1.60.1 fishing catches into a living pixel aquarium. Use `/gillmates` for your freshwater and saltwater tanks, or `/gillmates mega` to open Megaquarium.

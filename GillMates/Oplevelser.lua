@@ -103,6 +103,7 @@ ns.On("catch", function(id, n, where, weight, f, record)
         trip = { character = character, day = DateKey(), last = now, n = 0, records = 0, catches = {} }
         d.trip = trip
     end
+    trip.started = trip.started or now
     trip.last, trip.n, trip.records = now, trip.n + n, trip.records + (record and 1 or 0)
     local key = id .. "@" .. (where or "?")
     local row = trip.catches[key] or { id = id, place = where, n = 0, best = 0 }
@@ -772,4 +773,206 @@ for _, v in ipairs(sections) do
         table.insert(rows, 1, J.Navigation(section.key))
         return rows
     end
+end
+
+-- A small aquarium for the current fishing trip. Only the live catch event adds fish.
+do
+    local C = ns.COLOR
+    local floor, min, max, sin, cos = math.floor, math.min, math.max, math.sin, math.cos
+    local Pond = {}
+    ns.pond = Pond
+
+    local WIDTH, HEIGHT = 392, 174
+    local LIMIT, GOAL, ARRIVAL = 16, 3, 2.4
+    local frame
+    local swimmers = {}
+    local pending = 0
+
+    local function SpeciesCount(species)
+        local n = 0
+        for _ in pairs(species) do n = n + 1 end
+        return n
+    end
+
+    local function Pose(fish)
+        local age = fish.age
+        if age < 0 then return end
+        local swim = max(0, age - ARRIVAL)
+        local angle = fish.phase + swim * (0.32 + fish.lane % 4 * 0.045)
+        local radius = max(8, WIDTH / 2 - fish.half - 12)
+        local x = WIDTH / 2 + sin(angle) * radius
+        local y = fish.y + sin(swim * 0.9 + fish.phase) * 5
+        local progress = min(1, age / ARRIVAL)
+        if progress < 1 then
+            local ease = progress * progress * (3 - 2 * progress)
+            x = -fish.half + ease * (x + fish.half)
+        end
+        local direction = progress < 1 and 1 or (cos(angle) >= 0 and 1 or -1)
+        if fish.dir ~= direction then fish.dir = direction; fish:Layout() end
+        fish:Animate(floor(age * (6 + fish.lane % 3)) % 4 + 1)
+        fish:Face(floor(age * 2) % 4 == 0 and 2 or 1, 1, 0, floor(age * 4) % 4 + 1)
+        x, y = ns.Round(x), ns.Round(y)
+        if x ~= fish.drawX or y ~= fish.drawY then
+            fish:SetPoint("CENTER", frame.water, "TOPLEFT", x, -y)
+            fish.drawX, fish.drawY = x, y
+        end
+        if not fish:IsShown() then fish:Show() end
+    end
+
+    local function Update(_, elapsed)
+        pending = pending + elapsed
+        if pending < 0.04 then return end
+        local dt = min(pending, 0.1)
+        pending = 0
+        for _, fish in ipairs(swimmers) do
+            if fish.catch then fish.age = fish.age + dt; Pose(fish) end
+        end
+    end
+
+    local function Attach(fish, catch, delay)
+        fish.catch = catch
+        fish.age = delay and -delay or ARRIVAL + fish.lane * 0.19
+        fish.phase = delay and ((fish.lane * 37) % 19 - 9) / 8 or fish.lane * 2.3
+        fish.drawX, fish.drawY = nil, nil
+        fish.dir, fish.step, fish.gape, fish.gaze, fish.lid, fish.flap = 1, 1, 1, 1, 0, 2
+        local style = ns.FishStyle(catch)
+        local shape = ns.Shape(style.shape or ns.species[catch.id].look, catch.stage)
+        local scale = max(1, min(2, floor(145 / shape.w), floor(61 / shape.h)))
+        fish:Dress(catch.id, style, catch.stage, scale)
+        fish.half = shape.w * scale / 2
+        local halfHeight = shape.h * scale / 2
+        fish.y = ns.Clamp(29 + (fish.lane * 41) % 98, halfHeight + 8, HEIGHT - halfHeight - 33)
+        fish:Hide()
+        Pose(fish)
+    end
+
+    local function Refresh(arrivals)
+        if not frame or not frame:IsShown() then return end
+        local state = ns.db.livePond
+        local trip = state and state.trip
+        if trip and trip.character ~= ns.catch.CharKey() then trip = nil end
+        local active, wanted = {}, {}
+        local recent = trip and trip.recent or {}
+        for _, catch in ipairs(recent) do wanted[catch] = true end
+        for _, fish in ipairs(swimmers) do
+            if fish.catch and wanted[fish.catch] then active[fish.catch] = true
+            else fish.catch = nil; fish:Hide() end
+        end
+        for _, catch in ipairs(recent) do
+            if ns.species[catch.id] and not active[catch] then
+                local slot
+                for _, fish in ipairs(swimmers) do
+                    if not fish.catch then slot = fish; break end
+                end
+                if not slot then
+                    slot = ns.NewFish(frame.water)
+                    slot.lane = #swimmers + 1
+                    swimmers[slot.lane] = slot
+                end
+                Attach(slot, catch, arrivals and arrivals[catch])
+            end
+        end
+        frame.count:SetText(L("Fanget på turen: %s", "Trip catches: %s"):format(ns.Num(trip and trip.count or 0)))
+        frame.location:SetText(trip and trip.zone or L("Venter på din første fangst", "Waiting for your first catch"))
+        local unlocked = state and state.unlocked
+        frame.lantern:SetShown(unlocked == true)
+        frame.reward:SetText(unlocked and L("Dybhavslygte låst op · se lageret", "Deep Sea Lantern unlocked · check storage")
+            or L("Lås lygten op: %d/%d arter", "Unlock the lantern: %d/%d species"):format(state and SpeciesCount(state.species) or 0, GOAL))
+    end
+
+    local function Build()
+        frame = CreateFrame("Frame", "GillMatesLivePond", UIParent)
+        frame:SetSize(WIDTH + 16, HEIGHT + 98)
+        frame:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -28, -212)
+        frame:SetFrameStrata("MEDIUM")
+        frame:SetClampedToScreen(true)
+        frame:SetMovable(true)
+        frame:Hide()
+        ns.Box(frame, C.deep, C.woodLight, C.woodDark)
+        local drag = CreateFrame("Frame", nil, frame)
+        drag:SetPoint("TOPLEFT", 8, -5)
+        drag:SetSize(WIDTH - 28, 27)
+        drag:EnableMouse(true)
+        drag:RegisterForDrag("LeftButton")
+        drag:SetScript("OnDragStart", function() frame:StartMoving() end)
+        drag:SetScript("OnDragStop", function() frame:StopMovingOrSizing() end)
+        local title = ns.Text(drag, 19, C.gold, nil, true)
+        title:SetPoint("LEFT", 3, 0)
+        title:SetText("Live Pond")
+        local close = ns.Button(frame, 14, true)
+        close:SetSize(25, 23)
+        close:SetPoint("TOPRIGHT", -8, -7)
+        close.Set("×", function() frame:Hide() end)
+
+        local water = CreateFrame("Frame", nil, frame)
+        frame.water = water
+        water:SetPoint("TOPLEFT", 8, -37)
+        water:SetSize(WIDTH, HEIGHT)
+        water:SetClipsChildren(true)
+        local backdrop = ns.Tex(water, "Bag_t_a.tga", "BACKGROUND")
+        backdrop:SetAllPoints()
+        backdrop:SetTexCoord(0, 320 / 512, (180 - HEIGHT * 320 / WIDTH) / 256, 180 / 256)
+        for _, spec in ipairs({ { "p_tang", 30, 2 }, { "p_tangLav", 315, 2 }, { "d_vrag", 270, 1 } }) do
+            local art = ns.Art(water, spec[1], "ARTWORK")
+            art:SetSize(art.w * spec[3], art.h * spec[3])
+            art:SetPoint("BOTTOMLEFT", spec[2], 8)
+        end
+        frame.lantern = ns.Art(water, "d_lygte", "ARTWORK")
+        frame.lantern:SetSize(frame.lantern.w, frame.lantern.h)
+        frame.lantern:SetPoint("BOTTOMLEFT", 105, 12)
+
+        frame.count = ns.Text(frame, 14, C.gold, nil, true)
+        frame.count:SetPoint("TOPLEFT", 10, -(HEIGHT + 42))
+        frame.location = ns.Text(frame, 12, C.soft, nil, true)
+        frame.location:SetPoint("TOPLEFT", 10, -(HEIGHT + 62))
+        frame.location:SetWidth(WIDTH - 4)
+        frame.location:SetWordWrap(false)
+        frame.reward = ns.Text(frame, 12, C.text, nil, true)
+        frame.reward:SetPoint("BOTTOMLEFT", 10, 7)
+        frame:SetScript("OnUpdate", Update)
+    end
+
+    function Pond.Toggle()
+        if not frame then Build() end
+        if frame:IsShown() then frame:Hide(); return end
+        frame:Show()
+        Refresh()
+    end
+
+    ns.On("catch", function(id, n, zone, _, fish)
+        local journal = State().trip
+        if not journal then return end
+        local state = ns.db.livePond
+        if not state then state = { species = {} }; ns.db.livePond = state end
+        local trip = state.trip
+        if not trip or trip.character ~= journal.character or trip.started ~= journal.started then
+            trip = { character = journal.character, started = journal.started, count = 0, recent = {} }
+            state.trip = trip
+        end
+        trip.count = trip.count + n
+        trip.zone = ns.extras.Zone(zone) or trip.zone
+        local base = ns.species[id].kin
+        state.species[ns.species[base] and base or id] = true
+        local unlocked = not state.unlocked and SpeciesCount(state.species) >= GOAL
+        if unlocked then
+            state.unlocked = true
+            ns.db.store.lygte = (ns.db.store.lygte or 0) + 1
+        end
+
+        local arrivals, visible = {}, min(n, LIMIT)
+        local recent = trip.recent
+        while #recent + visible > LIMIT do table.remove(recent, 1) end
+        for i = 1, visible do
+            local actual = i == visible and fish
+            local catch = { id = id, sk = actual and actual.sk or "nat", stage = actual and ns.Stage(actual) or 3,
+                look = actual and actual.look or nil }
+            recent[#recent + 1] = catch
+            arrivals[catch] = (i - 1) * 0.12
+        end
+        Refresh(arrivals)
+        if unlocked then
+            ns.Say(L("Live Pond: Dybhavslygten er låst op og lagt på lager.", "Live Pond: The Deep Sea Lantern was unlocked and added to storage."))
+            ns.Fire("page")
+        end
+    end)
 end
