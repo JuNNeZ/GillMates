@@ -8,8 +8,13 @@ objs, SW, SH = {}, SW or 1920, SH or 1080
 local seq = 0
 local LV = { BACKGROUND = 0, BORDER = 1, ARTWORK = 2, OVERLAY = 3, HIGHLIGHT = 9 }
 local R = {}
+local fontStringOnly = { SetNonSpaceWrap = true, SetWordWrap = true, GetStringHeight = true, GetStringWidth = true }
+local editBoxOnly = { ClearFocus = true, SetFocus = true, SetAutoFocus = true, SetMaxLetters = true }
+local textureOnly = { SetTexture = true, SetTexCoord = true, SetVertexOffset = true, SetGradient = true }
 R.__index = function(t, k)
-    if k == "SetNonSpaceWrap" and rawget(t, "objectType") == "EditBox" then return nil end
+    local kind = rawget(t, "_kind")
+    if fontStringOnly[k] and kind ~= "fs" or editBoxOnly[k] and rawget(t, "objectType") ~= "EditBox"
+        or textureOnly[k] and kind ~= "tex" then return nil end
     local v = R[k]
     if v == nil and type(k) == "string" and k:match("^[A-Z]") then error("ukendt metode " .. k, 2) end
     return v
@@ -74,7 +79,7 @@ function R:SetIgnoreParentScale() end function R:SetScale(s) end function R:SetF
 function R:EnableMouse(b) self.mouse = b end function R:EnableMouseWheel() end function R:SetClampedToScreen() end function R:RegisterForDrag() end function R:RegisterForClicks() end function R:StartMoving() end function R:StopMovingOrSizing() end
 function R:SetParent(p) if self.parent == p then return end for i, c in ipairs(self.parent.kids) do if c == self then table.remove(self.parent.kids, i) break end end self.parent = p; table.insert(p.kids, self) end
 function R:SetClipsChildren(b) self.clip = b end function R:GetEffectiveScale() return 1 end
-function R:SetAutoFocus() end function R:SetMaxLetters() end function R:SetFocus() end
+function R:SetAutoFocus() end function R:SetMaxLetters() end function R:SetFocus() end function R:ClearFocus() end
 -- text
 local function Chars(s) return s:gmatch("[%z\1-\127\194-\244][\128-\191]*") end
 local function Code(c) local b, d, e = c:byte(1, 3); if b < 128 then return b elseif b < 224 then return (b - 192) * 64 + d - 128 else return (b - 224) * 4096 + (d - 128) * 64 + e - 128 end end

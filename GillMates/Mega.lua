@@ -1977,8 +1977,8 @@ end
 function M.Show()
     if InCombatLockdown() or ns.window.photo or ns.window.immersive or (frame and frame:IsShown()) then return end
     previous = ns.window.IsShown() and ns.window.mode or nil
-    ns.window.Hide()
     if not frame then Build() end
+    ns.window.Hide()
     local w, h = GetPhysicalScreenSize()
     frame:SetScale(768 / h)
     width, height, clock, pending = w - 24, h - 86, 0, 0

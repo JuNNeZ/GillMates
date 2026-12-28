@@ -48,6 +48,7 @@ jobs:
           lua5.1 tests/mega-proportions.lua
           lua5.1 tests/release-smoke.lua da 1280 720
           lua5.1 tests/release-smoke.lua en 3840 2160
+          lua5.1 tests/release-ui-audit.lua
 
       - name: Package the beta
         id: package

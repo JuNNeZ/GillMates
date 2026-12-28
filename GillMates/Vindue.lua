@@ -867,6 +867,7 @@ end
 function W.IsShown() return win and win:IsShown() end
 function W.Show(mode)
     if W.immersive then return end
+    if ns.mega then ns.mega.Close(false) end
     if not win then Build() end
     if mode then W.mode = mode end
     if not win:IsShown() then
