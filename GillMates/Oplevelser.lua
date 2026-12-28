@@ -937,6 +937,9 @@ do
             spots = {
                 ["powderfuse port"] = { { "d_anker", 170 }, { "d_kiste", 232 } },
                 ["windstead lake"] = { { "p_tang", 165 }, { "d_sten", 236 } },
+                ["bristle hills"] = { { "p_rodLav", 168 }, { "d_sten", 232 } },
+                ["farholde keep"] = { { "d_slot", 173 }, { "p_tangLav", 240 } },
+                ["krol'dok stronghold"] = { { "d_kranie", 170 }, { "d_sten", 239 } },
             },
         },
         ["Zephras Isle"] = {
@@ -945,6 +948,8 @@ do
             accents = { "d_sten", "d_anker", "p_tangLav" },
             spots = {
                 ["windsong lake"] = { { "p_tang", 166 }, { "d_s_a", 231 } },
+                ["gustberry lowlands"] = { { "p_rodLav", 168 }, { "d_sten", 237 } },
+                valanaar = { { "d_lygte", 167 }, { "d_s_a", 240 } },
             },
         },
         ["Shen'dralas"] = {
@@ -962,8 +967,146 @@ do
             spots = {
                 ["summit of eternity"] = { { "d_lygte", 168 }, { "p_tang", 236 } },
                 ["cradle of tranquility"] = { { "d_vrag", 174 }, { "p_tangLav", 238 } },
+                ["felblood scar"] = { { "d_kranie", 170 }, { "d_sten", 241 } },
             },
         },
+        ["City of Dalaran"] = {
+            backdrop = "Bag_t_c.tga", tint = { 0.79, 0.72, 1 },
+            da = "Dalaran i Alterac", en = "Dalaran in Alterac", reward = "slot",
+            decor = { { "d_lygte", 25, 1 }, { "d_slot", 263, 1 }, { "d_sten", 343, 1 } },
+            accents = { "d_lygte", "d_sten", "p_tangLav" },
+            spots = {
+                ["the eventide"] = { { "d_lygte", 164 }, { "d_sten", 236 } },
+                ["the violet hold"] = { { "d_slot", 166 }, { "d_kiste", 235 } },
+                ["the underbelly"] = { { "p_tangLav", 170 }, { "d_kranie", 238 } },
+            },
+        },
+        ["Blackfathom Deeps"] = {
+            backdrop = "Bag_lag.tga", da = "Blackfathom Deeps", en = "Blackfathom Deeps", reward = "koral",
+            decor = { { "d_koral", 28, 1 }, { "d_murloc", 270, 1 }, { "p_tangLav", 343, 2 } },
+            accents = { "d_koral", "d_sten", "p_tangLav" },
+        },
+        ["The Deadmines"] = {
+            backdrop = "Bag_t_n.tga", da = "The Deadmines", en = "The Deadmines", reward = "anker",
+            decor = { { "d_sten", 26, 1 }, { "d_vrag", 270, 1 }, { "d_anker", 345, 1 } },
+            accents = { "d_anker", "d_vrag", "d_kiste" },
+            spots = { ["ironclad cove"] = { { "d_anker", 168 }, { "d_kiste", 236 } } },
+        },
+        ["Wailing Caverns"] = {
+            backdrop = "Bag_t_b.tga", da = "Wailing Caverns", en = "Wailing Caverns", reward = "tang",
+            decor = { { "p_tangLav", 27, 2 }, { "d_sten", 271, 1 }, { "p_rodLav", 339, 2 } },
+            accents = { "p_tangLav", "d_sten", "p_rodLav" },
+        },
+        ["Scarlet Monastery"] = {
+            backdrop = "Bag_t_p.tga", da = "Scarlet Monastery", en = "Scarlet Monastery", reward = "lygte", goal = 2,
+            decor = { { "d_lygte", 34, 1 }, { "d_sten", 275, 1 }, { "d_lygte", 344, 1 } },
+            accents = { "d_lygte", "d_sten", "d_kranie" },
+        },
+        Maraudon = {
+            backdrop = "Bag_soe.tga", da = "Maraudon", en = "Maraudon", reward = "rod",
+            decor = { { "p_rodLav", 29, 2 }, { "d_sten", 275, 1 }, { "p_tang", 342, 2 } },
+            accents = { "p_rodLav", "d_sten", "p_tang" },
+        },
+        ["Temple of Atal'Hakkar"] = {
+            backdrop = "Bag_sump.tga", da = "Sunken Temple", en = "Sunken Temple", reward = "murloc",
+            decor = { { "p_tang", 25, 2 }, { "d_murloc", 276, 1 }, { "d_kranie", 339, 1 } },
+            accents = { "d_murloc", "d_kranie", "p_tang" },
+        },
+        Scholomance = {
+            backdrop = "Bag_t_p.tga", tint = { 0.72, 0.83, 1 },
+            da = "Scholomance", en = "Scholomance", reward = "kranie", goal = 1,
+            decor = { { "d_kranie", 27, 1 }, { "d_lygte", 276, 1 }, { "p_rodLav", 337, 2 } },
+            accents = { "d_kranie", "d_lygte", "p_rodLav" },
+        },
+        Stratholme = {
+            backdrop = "Bag_t_p.tga", tint = { 1, 0.8, 0.7 },
+            da = "Stratholme", en = "Stratholme", reward = "kiste",
+            decor = { { "d_sten", 31, 1 }, { "d_slot", 258, 1 }, { "d_kranie", 339, 1 } },
+            accents = { "d_sten", "d_kiste", "d_kranie" },
+        },
+        ["Zul'Gurub"] = {
+            backdrop = "Bag_t_f.tga", da = "Zul'Gurub", en = "Zul'Gurub", reward = "s_f",
+            decor = { { "p_rodLav", 25, 2 }, { "d_murloc", 270, 1 }, { "d_sten", 342, 1 } },
+            accents = { "p_rodLav", "d_sten", "p_tangLav" },
+            spots = { ["pagle's point"] = { { "d_vrag", 168 }, { "d_kiste", 236 } } },
+        },
+        ["Alterac Valley"] = {
+            backdrop = "Bag_t_h.tga", da = "Alterac Valley", en = "Alterac Valley", reward = "jul",
+            decor = { { "d_sten", 25, 1 }, { "d_lygte", 278, 1 }, { "p_tangLav", 338, 2 } },
+            accents = { "d_sten", "d_lygte", "p_tangLav" },
+        },
+        ["Arathi Basin"] = {
+            backdrop = "Bag_t_d.tga", da = "Arathi Basin", en = "Arathi Basin", reward = "s_d",
+            decor = { { "p_tang", 25, 2 }, { "d_kiste", 267, 1 }, { "d_sten", 341, 1 } },
+            accents = { "p_tang", "d_kiste", "d_sten" },
+        },
+        ["The Drowned City"] = {
+            backdrop = "Bag_lag.tga", tint = { 0.73, 0.92, 0.94 },
+            da = "The Drowned City", en = "The Drowned City", reward = "vrag",
+            decor = { { "d_koral", 25, 1 }, { "d_slot", 262, 1 }, { "d_vrag", 344, 1 } },
+            accents = { "d_koral", "d_slot", "d_vrag" },
+        },
+        ["Excavation Site: Wetlands"] = {
+            backdrop = "Bag_t_d.tga", da = "Excavation Site: Wetlands", en = "Excavation Site: Wetlands",
+            reward = "s_c", goal = 2,
+            decor = { { "d_sten", 27, 1 }, { "d_kiste", 278, 1 }, { "p_rodLav", 337, 2 } },
+            accents = { "d_sten", "d_kiste", "p_rodLav" },
+        },
+        ["The Hall of Thanes"] = {
+            backdrop = "Bag_t_k.tga", da = "The Hall of Thanes", en = "The Hall of Thanes", reward = "slot", goal = 1,
+            decor = { { "d_lygte", 25, 1 }, { "d_sten", 277, 1 }, { "d_kiste", 343, 1 } },
+            accents = { "d_lygte", "d_sten", "d_kiste" },
+        },
+        ["Blackmaw Hold"] = {
+            backdrop = "Bag_t_p.tga", da = "Blackmaw Hold", en = "Blackmaw Hold", reward = "sten", goal = 1,
+            decor = { { "d_sten", 22, 1 }, { "p_rodLav", 280, 2 }, { "d_kranie", 344, 1 } },
+            accents = { "d_sten", "p_rodLav", "d_kranie" },
+        },
+        ["Hyjal Summit"] = {
+            backdrop = "Bag_vin.tga", da = "Hyjal Summit", en = "Hyjal Summit", reward = "lygte",
+            decor = { { "p_tang", 25, 2 }, { "d_lygte", 275, 1 }, { "d_sten", 341, 1 } },
+            accents = { "p_tang", "d_lygte", "d_sten" },
+        },
+        ["The Barrow Deeps"] = {
+            backdrop = "Bag_t_p.tga", tint = { 0.82, 0.75, 1 },
+            da = "The Barrow Deeps", en = "The Barrow Deeps", reward = "kranie", goal = 1,
+            decor = { { "p_rodLav", 26, 2 }, { "d_kranie", 275, 1 }, { "d_lygte", 343, 1 } },
+            accents = { "p_rodLav", "d_kranie", "d_lygte" },
+        },
+        ["Zul'Farrak"] = {
+            backdrop = "Bag_t_o.tga", da = "Zul'Farrak", en = "Zul'Farrak", reward = "murloc",
+            decor = { { "d_sten", 26, 1 }, { "d_murloc", 277, 1 }, { "p_tangLav", 341, 2 } },
+            accents = { "d_sten", "d_murloc", "p_tangLav" },
+        },
+    }
+    -- Instance IDs, distinct from the area and world-map IDs used elsewhere.
+    local instanceScenes = {
+        [2959] = "City of Dalaran", [48] = "Blackfathom Deeps", [36] = "The Deadmines",
+        [43] = "Wailing Caverns", [189] = "Scarlet Monastery", [349] = "Maraudon",
+        [109] = "Temple of Atal'Hakkar", [289] = "Scholomance", [329] = "Stratholme", [309] = "Zul'Gurub",
+        [30] = "Alterac Valley", [529] = "Arathi Basin", [2970] = "The Drowned City",
+        [2998] = "Excavation Site: Wetlands", [3065] = "The Hall of Thanes", [2974] = "Blackmaw Hold",
+        [2981] = "Hyjal Summit", [3052] = "The Barrow Deeps", [209] = "Zul'Farrak",
+    }
+    -- Some fishing addons label instance catches with the enclosing world map.
+    local instanceWorldZones = {
+        ["City of Dalaran"] = "Alterac Mountains", ["The Drowned City"] = "Stranglethorn Vale",
+        ["Excavation Site: Wetlands"] = "Wetlands", ["Hyjal Summit"] = "Mount Hyjal",
+        ["The Barrow Deeps"] = "Mount Hyjal", ["Zul'Farrak"] = "Tanaris",
+        ["The Deadmines"] = "Westfall", ["Wailing Caverns"] = "The Barrens",
+        ["Blackfathom Deeps"] = "Ashenvale", ["Scarlet Monastery"] = "Tirisfal Glades",
+        Maraudon = "Desolace", ["Temple of Atal'Hakkar"] = "Swamp of Sorrows",
+        Scholomance = "Western Plaguelands", Stratholme = "Eastern Plaguelands", ["Zul'Gurub"] = "Stranglethorn Vale",
+    }
+    local sceneAliases = {
+        ["Dalaran"] = "City of Dalaran", ["Dalaran in Alterac"] = "City of Dalaran",
+        ["Deadmines"] = "The Deadmines", ["The Wailing Caverns"] = "Wailing Caverns",
+        ["Sunken Temple"] = "Temple of Atal'Hakkar", ["The Temple of Atal'Hakkar"] = "Temple of Atal'Hakkar",
+        ["Excavation Site: Wetland"] = "Excavation Site: Wetlands",
+    }
+    local dalaranSpots = {
+        ["the eventide fountain"] = "The Eventide", ["eventide fountain"] = "The Eventide",
+        ["violet hold"] = "The Violet Hold", ["sewers"] = "The Underbelly", ["the sewers"] = "The Underbelly",
     }
     local frame
     local swimmers = {}
@@ -975,18 +1118,39 @@ do
         return n
     end
 
+    local function NamedPlace(place)
+        return place and (sceneAliases[place:gsub("’", "'")] or place)
+    end
+
     local function SceneKey(place)
+        place = NamedPlace(place)
         place = place and place:gsub("’", "'")
         if SCENES[place] then return place end
         local water = waters[place]
         if SCENES[water] then return water end
     end
 
-    local function CatchSpot(place)
+    local function CatchLocation(zone)
+        local place = NamedPlace(J.Zone(zone))
+        if not place then return end
         local current = GetRealZoneText and GetRealZoneText()
-        if J.Zone(current) ~= place or not GetSubZoneText then return end
-        local spot = GetSubZoneText()
-        if spot and spot ~= "" and spot ~= current and spot ~= place then return spot end
+        local here = NamedPlace(J.Zone(current))
+        local spot = GetSubZoneText and GetSubZoneText()
+        local instance
+        if GetInstanceInfo then
+            local name, _, _, _, _, _, _, id = GetInstanceInfo()
+            local mapped = instanceScenes[id]
+            if mapped and (place == here or place == mapped or zone == name or zone == spot
+                or place == instanceWorldZones[mapped]) then
+                instance = mapped
+                place = mapped
+            end
+        end
+        if (instance or here == place) and spot and spot ~= "" and spot ~= current and NamedPlace(spot) ~= place then
+            if place == "City of Dalaran" then spot = dalaranSpots[spot:lower()] or spot end
+            return place, spot
+        end
+        return place
     end
 
     local function RewardProgress(state, key)
@@ -1006,9 +1170,10 @@ do
         if progress.unlocked then return end
         local base = ns.species[id].kin
         progress.species[ns.species[base] and base or id] = true
-        if SpeciesCount(progress.species) < GOAL then return end
+        local scene = SCENES[key]
+        if SpeciesCount(progress.species) < (scene.goal or GOAL) then return end
         progress.unlocked = true
-        local reward = SCENES[key].reward
+        local reward = scene.reward
         ns.db.store[reward] = (ns.db.store[reward] or 0) + 1
         return ns.Named(ns.decorBy[reward])
     end
@@ -1070,6 +1235,8 @@ do
         if frame.scene == scene then return end
         frame.scene = scene
         frame.backdrop:SetTexture(ns.MEDIA .. scene.backdrop, "CLAMP", "CLAMP", "NEAREST")
+        local tint = scene.tint
+        frame.backdrop:SetVertexColor(tint and tint[1] or 1, tint and tint[2] or 1, tint and tint[3] or 1)
         frame.backdrop:SetTexCoord(0, 320 / 512, (180 - HEIGHT * 320 / WIDTH) / 256, 180 / 256)
         for i, spec in ipairs(scene.decor) do
             local art = frame.decor[i]
@@ -1149,7 +1316,7 @@ do
         frame.rewardArt:SetShown(unlocked == true)
         frame.reward:SetText(unlocked and L("%s låst op · se lageret", "%s unlocked · check storage"):format(name)
             or L("%s · %d/%d arter i dette farvand", "%s · %d/%d species in these waters")
-                :format(name, progress and SpeciesCount(progress.species) or 0, GOAL))
+                :format(name, progress and SpeciesCount(progress.species) or 0, scene.goal or GOAL))
     end
 
     local function Build()
@@ -1230,9 +1397,9 @@ do
             state.trip = trip
         end
         trip.count = trip.count + n
-        local place = J.Zone(zone)
+        local place, spot = CatchLocation(zone)
         trip.zone = place or trip.zone
-        trip.spot = place and CatchSpot(place)
+        trip.spot = spot
         local unlocked = RecordSpecies(state, SceneKey(place), id)
 
         local arrivals, visible = {}, min(n, LIMIT)

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.7
+
+- Added Live Pond scenes for Alterac Valley, Arathi Basin, The Drowned City, Excavation Site: Wetlands, The Hall of Thanes, Blackmaw Hold, Hyjal Summit, The Barrow Deeps, and Zul'Farrak after reviewing Forever fishing records.
+- Recognize the world-map zones reported by fishing addons for supported instances, including Alterac Mountains for City of Dalaran. Reward thresholds in waters with only one or two documented species are now reachable.
+
+## 1.1.6
+
+- Live Pond adds City of Dalaran in Alterac, with a violet backdrop, separate arrangements for the Eventide, Violet Hold, and Underbelly, and a Sunken Castle to unlock across its fishing spots.
+- Added nine fishing instance scenes, each with its own progress, and more named fishing spot arrangements in Riverglades, Zephras Isle, and Mount Hyjal.
+- Live Pond recognizes supported dungeons by instance ID when they report a different zone name.
+
 ## 1.1.5
 
 - Live Pond now covers all 16 GillMates water groups, including the remaining Barrens, Desolace, Winterspring, Swamp of Sorrows, Dun Morogh, Redridge, Teldrassil, Westfall, and Duskwood themes.

@@ -242,6 +242,55 @@ Catch(6291, 1, ZONE)
 assert(room.backdrop.file == "Bag_t_p.tga" and room.spotExtra.art == "p_rodLav")
 assert(room.rewardArt:IsShown() and room.rewardArt.art == "d_slot" and db.store.slot == 1)
 
+local mapID, instanceName
+function GetInstanceInfo() return instanceName, "party", 1, "", 5, false, 0, mapID end
+
+local castles = db.store.slot
+ZONE, mapID, instanceName, spot = "Alterac Mountains", 2959, "Cité de Dalaran", "The Eventide Fountain"
+Catch(6289, 1, ZONE)
+assert(room.location:GetText() == "City of Dalaran · The Eventide")
+assert(room.backdrop.color[3] == 1 and room.backdrop.color[1] < 1 and room.spotArt.art == "d_lygte")
+ZONE, spot = "Dalaran", "The Violet Hold"
+Catch(6291, 1, "Alterac Mountains")
+assert(room.spotArt.art == "d_slot" and not room.rewardArt:IsShown())
+spot = "The Sewers"
+Catch(8365, 1, "Dalaran")
+assert(room.location:GetText() == "City of Dalaran · The Underbelly" and room.spotArt.art == "p_tangLav")
+assert(room.rewardArt:IsShown() and db.store.slot == castles + 1)
+Catch(6289, 1, "Dalaran")
+assert(db.store.slot == castles + 1)
+Catch(6291, 1, "Arathi Highlands")
+assert(room.location:GetText() == "Arathi Highlands" and room.backdrop.color[1] == 1 and not room.spotArt:IsShown())
+
+local instances = {
+    { 48, "Blackfathom Deeps" }, { 36, "The Deadmines" }, { 43, "Wailing Caverns" },
+    { 189, "Scarlet Monastery", 2 }, { 349, "Maraudon" }, { 109, "Temple of Atal'Hakkar" },
+    { 289, "Scholomance", 1 }, { 329, "Stratholme" }, { 309, "Zul'Gurub" },
+    { 30, "Alterac Valley" }, { 529, "Arathi Basin" }, { 2970, "The Drowned City" },
+    { 2998, "Excavation Site: Wetlands", 2 }, { 3065, "The Hall of Thanes", 1 },
+    { 2974, "Blackmaw Hold", 1 }, { 2981, "Hyjal Summit" }, { 3052, "The Barrow Deeps", 1 },
+    { 209, "Zul'Farrak" },
+}
+local samples = { 6291, 6289, 6308 }
+for _, instance in ipairs(instances) do
+    mapID, instanceName, spot = instance[1], instance[2], ""
+    local prior = {}
+    for key, amount in pairs(db.store) do prior[key] = amount end
+    local goal = instance[3] or 3
+    for i = 1, goal do
+        Catch(samples[i], 1, ZONE)
+        assert(room.location:GetText() == instanceName and room.rewardArt:IsShown() == (i == goal), instanceName)
+    end
+    local reward = room.scene.reward
+    local previous = prior[reward] or 0
+    assert(room.rewardArt:IsShown() and db.store[reward] == previous + 1, instanceName)
+    Catch(samples[1], 1, ZONE)
+    assert(db.store[reward] == previous + 1, instanceName)
+end
+ZONE, spot, mapID = "Alterac Mountains", "", nil
+Catch(6291, 1, ZONE)
+assert(room.location:GetText() == ZONE and room.backdrop.file == "Bag_t_k.tga")
+
 local rewardsInShop = {}
 for _, row in ipairs(ns.pages.butik()) do
     if row.art then rewardsInShop[row.art] = true end
