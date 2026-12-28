@@ -15,8 +15,10 @@ The ZIP is created in `dist/`. The project is distributed under [All Rights Rese
 
 ## CurseForge betas
 
-The [CurseForge beta workflow](.github/workflows/curseforge.yml) builds changes to the addon on pushes to `main`. The file version and title include the workflow run number and commit. The workflow uses the top version section of [CHANGELOG.md](CHANGELOG.md).
+The [CurseForge beta workflow](.github/workflows/curseforge.yml) tests and packages changes on pushes to `main` and stores a private ZIP in GitHub Actions. The file version and title include the workflow run number and commit. The workflow uses the top version section of [CHANGELOG.md](CHANGELOG.md).
 
-Set the repository Actions secret `CF_API_KEY` to an [author upload token](https://support.curseforge.com/en/support/solutions/articles/9000197321-curseforge-upload-api) with access to CurseForge project 1911893. Until the secret is present, the workflow builds a downloadable private artifact and skips CurseForge. Manual runs can build without uploading. After CurseForge approval, publish the uploaded beta from the project's Files tab.
+Batch routine changes into a single beta. When the batch is ready, run **CurseForge beta** from the Actions tab on `main` and enable **Upload a scheduled beta or an urgent hotfix to CurseForge**. Use the same switch to ship an urgent fix separately. Leave the switch off for a private test build.
+
+Uploads require the repository Actions secret `CF_API_KEY` with an [author upload token](https://support.curseforge.com/en/support/solutions/articles/9000197321-curseforge-upload-api) for project 1911893. After CurseForge approval, publish the uploaded beta from the project's Files tab.
 
 When switching WoW Forever client versions, update both the addon's `Interface` value and the workflow's `WOW_VERSION` setting. The upload step resolves the configured version against CurseForge before sending the file.

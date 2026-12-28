@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: Upload the checked build to CurseForge
+        description: Upload a scheduled beta or an urgent hotfix to CurseForge
         type: boolean
         default: false
 
@@ -60,13 +60,13 @@ jobs:
           if-no-files-found: error
 
       - name: Upload beta to CurseForge
-        if: github.event_name == 'push' || inputs.upload
+        if: github.event_name == 'workflow_dispatch' && inputs.upload == true
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           ZIP_PATH: ${{ steps.package.outputs.path }}
         run: |
           if [ -z "$CF_API_KEY" ]; then
-            echo '::warning::CF_API_KEY is missing. The build is available as a GitHub Actions artifact.'
-            exit 0
+            echo '::error::CF_API_KEY is missing. The build is available as a GitHub Actions artifact.'
+            exit 1
           fi
           python3 Tools/curseforge.py "$ZIP_PATH" --wow-version "$WOW_VERSION" --changelog CHANGELOG.md
