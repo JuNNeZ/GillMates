@@ -6,7 +6,9 @@ local f = CreateFrame("Frame")
 ---------------------------------------------------------------- sound
 -- The game cannot play one sound more quietly, so our own sounds come in three strengths.
 local OWN = { click = "klik", feed = "foder", pearl = "perle", buy = "koeb", place = "stil", quack = "rap", tap = "klik" }
-local GAME = { goal = { "IG_QUEST_LIST_COMPLETE", "IG_QUEST_LIST_OPEN" }, level = { "UI_EPICLOOT_TOAST", "IG_QUEST_LIST_COMPLETE" } }
+local GAME = { goal = { "IG_QUEST_LIST_COMPLETE", "IG_QUEST_LIST_OPEN" }, level = { "UI_EPICLOOT_TOAST", "IG_QUEST_LIST_COMPLETE" },
+    record = { "IG_QUEST_LIST_COMPLETE" }, skin = { "UI_EPICLOOT_TOAST", "IG_QUEST_LIST_COMPLETE" }, trophy = { "UI_EPICLOOT_TOAST", "IG_QUEST_LIST_COMPLETE" } }
+local FANFARE = { goal = "maal_", level = "niveau_", record = "rekord_", skin = "skin_", trophy = "trofae_" }
 local MURLOC = 416 -- the sound kit murlocs use when they see you
 local last = {}
 ns.On("sound", function(name)
@@ -20,7 +22,7 @@ ns.On("sound", function(name)
         for _, k in ipairs(big) do if SOUNDKIT and SOUNDKIT[k] then PlaySound(SOUNDKIT[k], "SFX"); return end end
         return
     end
-    local file = big and (name == "goal" and "maal_" or "niveau_") .. (o.fanfare == "bell" and "k" or "b") or OWN[name]
+    local file = big and FANFARE[name] .. (o.fanfare == "bell" and "k" or "b") or OWN[name]
     PlaySoundFile(ns.MEDIA .. "Lyd\\" .. file .. o.volume .. ".ogg", "SFX")
 end)
 
@@ -30,6 +32,13 @@ local function Sync(tell)
     if n > 0 then
         ns.Say(L("%s fangster er hentet fra din log, og %d fisk er flyttet ind.", "%s catches were read from your log and %d fish moved in."):format(ns.Num(n), #list))
         if #list > 3 then print("|cff5cbfe0GillMates|r: " .. L("%s fangster hentet. Skriv /gillmates for at se dine %d fisk.", "%s catches read. Type /gillmates to see your %d fish."):format(ns.Num(n), #ns.db.fish)) end
+        -- a first visit with an old log: a little to begin with
+        local db = ns.db
+        if n >= 20 and not db.gift and db.casts == n then
+            db.gift = math.min(200, 60 + math.floor(n / 25))
+            db.pearls, db.food = db.pearls + db.gift, math.min(ns.MAX_FOOD, db.food + 20)
+            ns.Say(L("Velkommen! For dine gamle fangster får du %d perler. Brug dem i butikken.", "Welcome! Your old catches give you %d pearls. Spend them in the shop."):format(db.gift))
+        end
         ns.Fire("fish")
     elseif tell then ns.Say(L("Alt er allerede hentet.", "Everything has already been read.")) end
 end
@@ -43,6 +52,17 @@ local function Present()
     ns.db.present = year
     ns.db.store.jul = (ns.db.store.jul or 0) + 1
     ns.Say(L("Glædelig vinterfest! Et juletræ til akvariet ligger på lageret i butikken.", "Merry Winter Veil! A tree for the aquarium is in storage in the shop."))
+end
+
+-- One line in chat the first time each day
+local function Daily()
+    local db, day = ns.db, date("%Y%m%d")
+    if not db.opts.daily or #db.fish == 0 or db.today == day then return end
+    db.today = day
+    local jobs, text = ns.Jobs(), {}
+    for i = 1, 3 do if not jobs[i].done then text[#text + 1] = (ns.JobText(jobs[i])) end end
+    if #text == 0 then return end
+    print("|cff5cbfe0GillMates|r: " .. L("Perler på bunden: %d. Dagens opgaver: %s.", "Pearls on the sand: %d. Daily jobs: %s."):format(#db.tanks.F.pearls + #db.tanks.S.pearls, table.concat(text, ", ")))
 end
 
 ---------------------------------------------------------------- fishing, flying and fighting
@@ -188,6 +208,8 @@ function E.PLAYER_LOGIN()
                 "Your aquarium is ready. Go fishing and your first catch moves in. Open it with the fish by the minimap, or type /gillmates."))
         end
         Present()
+        ns.CheckPrizes()
+        Daily()
         if away > 1 and #ns.db.fish > 0 then
             local n = #ns.db.tanks.F.pearls + #ns.db.tanks.S.pearls
             if n > 0 then ns.Say(L("Mens du var væk, er der kommet %d perler på bunden.", "While you were away, %d pearls have gathered on the sand."):format(n)) end

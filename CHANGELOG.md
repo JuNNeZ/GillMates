@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0
+
+- Every fifth catch brings a pearl, and a growing collection of species and skins gives pearls along the way. What you have already collected counts.
+- Give a fish any skin you have found, for pearls. Try it on the card first. Its own skin stays its own and is always free.
+- The first look of a species now comes at 25 points, the second at 150 and the third at 500.
+- Records, new skins and trophies have a heading and a sound of their own, and your target fish is celebrated when it bites.
+- One line in chat a day with the daily jobs and the pearls on the sand. It can be turned off in Options.
+- New players with an old catch log start with a gift of pearls.
+- The last two steps of equipment and the finest cabinets cost much less.
+
 ## 1.7.1
 
 - Favourites can no longer be set free. Remove the favourite first.

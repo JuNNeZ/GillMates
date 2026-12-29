@@ -198,7 +198,7 @@ Show the intro again
 New fish
 Every real catch can become a living fish, and about one in eight does. The first of each species and your records always live. If the aquarium is full, the fish waits in the reserve until you swap it in.
 Pearls
-Move the mouse over pearls to gather them. Spend them in the shop on decorations, larger aquariums and equipment that slowly learns to look after the aquarium for you.
+Move the mouse over pearls to gather them. Every fifth catch brings a pearl too, and so do daily jobs and a growing collection. Spend them in the shop on decorations, larger aquariums and equipment that slowly learns to look after the aquarium for you.
 Themes and snails
 Gather three fish from the same water to get its background. Add two matching decorations and a snail moves in to clean the glass. Alliance and Horde each have their own way to every theme.
 Souvenirs
@@ -738,7 +738,7 @@ Algae turn the water green and the fish less happy. Hold the mouse button and dr
 Click to see the fish
 Every catch gives 1 food, and you can hold %d. Full fish cost no food.
 Food
-Happy fish make pearls. Daily jobs and fish you set free give pearls too. Spend them in the shop.
+Happy fish make pearls. Every fifth catch, daily jobs, your collection and fish you set free give pearls too. Spend them in the shop.
 Look at a friend's aquarium
 Visit
 Who do you want to visit?
@@ -746,3 +746,20 @@ Natural colours only is on, so the aquarium does not show skins and looks.
 Show skins
 Favourites cannot be set free. Remove favourite first.
 %s is in storage in the shop.
+%s got a new skin: %s.
+Your collection: %d species and %d skins. +%d pearls.
+Give the fish a skin you have found. The number is the price in pearls. Its own skin is always free.
+Wear %s for %d pearls
+%d species give %d pearls
+%d skins give %d pearls
+Daily line in chat
+The daily jobs and the pearls on the sand, the first time you log in.
+ · +1 pearl
+ · +%d pearls
+Target fish caught!
+A trophy!
+New skin found!
+New record!
+Choose the next one in the album.
+Welcome! Your old catches give you %d pearls. Spend them in the shop.
+Pearls on the sand: %d. Daily jobs: %s.

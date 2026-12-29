@@ -204,7 +204,7 @@ Vis introen agen
 Ny fisks
 Ever rigtig fang kan bliva en livend fisk, ond circa ever ottend gor det. De first av ever art ond thin rekords liva altid. Ar akvaren ful, venta fisken in reserven til thu swappa den ind.
 Perls
-For musen over perls for at samla dem. Bruk dem in kobhusen on pynt, storer akvars ond gear, der slow lerna at passa akvaren for thu.
+Moova musen ower perlsen for at samla dem. Evry femte fangst bringa og en perl, og daglys jobs og en growing samling gora det og. Bruka dem in shoppen på pynts, bigger akvars og gears der slowly lerna at passa akvarsen for dig.
 Tems ond snegels
 Saml tre fisks fram de sam vatteren for at geta bakgrunden. Set to passend pynts til, so flita en snegel ind ond klena glasen. Alliance ond Horde hav ever deres ogen weg til ever tem.
 Suvenirs
@@ -764,7 +764,7 @@ Alger gor vanden gron ond fisken mindar glad. Hold musen ned ond drag for at skr
 Klik for at se fisken
 Ever fang giva 1 fod, ond thu kan hav %d. Mat fisks kosta ik fod.
 Fod
-Glad fisks laga perls. Dagens werk ond fisks, thu setta fri, giva ogso perls. Brug dem in kobhusen.
+Glad fisks maka perls. Evry femte fangst, daglys jobs, din samling og fisks du setta fri giva og perls. Bruka dem in shoppen.
 Kik po en frends akvarie
 Visit
 Hvem vil thu visita?
@@ -772,3 +772,20 @@ Onli naturlik farvs ar on, so akvarsen visa ikk skins og looks.
 Visa skins
 Elskeds kan ikk blive set fri. Tak elsking weg fyrst.
 %s ligga på lageren in shoppen.
+%s har fået en ny skin: %s.
+Din samling: %d arts og %d skins. +%d perls.
+Giva fisken en skin du har finded. Numbren ar prisen in perls. Dens egen skin ar altid fri.
+Tag %s på for %d perls
+%d arts giva %d perls
+%d skins giva %d perls
+Dagly line in chatten
+Daglys jobs og perlsen på bunden, fyrste gang du logga in.
+ · +1 perl
+ · +%d perls
+Målfisk catched!
+En trofæ!
+Ny skin finded!
+Ny rekord!
+Vælga den næxte in albummen.
+Welkommen! Din gamle catches giva dig %d perls. Bruka dem in shoppen.
+Perls på bunden: %d. Daglys jobs: %s.

@@ -204,7 +204,7 @@ Revoir l'introduction
 Nouveaux poissons
 Chaque vraie prise peut devenir un poisson vivant, environ une sur huit. Le premier de chaque espèce et vos records survivent toujours. Si l'aquarium est plein, le poisson attend dans la réserve que vous l'échangiez.
 Perles
-Passez la souris sur les perles pour les ramasser. Dépensez-les à la boutique en décorations, aquariums plus grands et équipement qui apprend peu à peu à s'occuper de l'aquarium.
+Passez la souris sur les perles pour les ramasser. Une prise sur cinq apporte aussi une perle, tout comme les tâches du jour et une collection qui grandit. Dépensez-les à la boutique en décorations, en aquariums plus grands et en équipement qui apprend peu à peu à s'occuper de l'aquarium à votre place.
 Thèmes et escargots
 Réunissez trois poissons des mêmes eaux pour obtenir leur décor. Avec deux décorations assorties, un escargot vient nettoyer la vitre. L'Alliance et la Horde ont chacune leur chemin vers chaque thème.
 Souvenirs
@@ -764,7 +764,7 @@ Les algues verdissent l'eau et rendent les poissons moins heureux. Maintenez le 
 Cliquez pour voir le poisson
 Chaque prise donne 1 nourriture, et vous pouvez en avoir %d. Les poissons rassasiés n'en coûtent pas.
 Nourriture
-Les poissons heureux font des perles. Les tâches du jour et les poissons relâchés en donnent aussi. Dépensez-les à la boutique.
+Les poissons heureux font des perles. Une prise sur cinq, les tâches du jour, votre collection et les poissons relâchés en donnent aussi. Dépensez-les à la boutique.
 Voir l'aquarium d'un ami
 Visiter
 À qui voulez-vous rendre visite ?
@@ -772,3 +772,20 @@ Visiter
 Montrer les apparences
 Un favori ne peut pas être relâché. Retirez-le d'abord des favoris.
 %s est en réserve dans la boutique.
+%s a une nouvelle apparence : %s.
+Votre collection : %d espèces et %d apparences. +%d perles.
+Donnez au poisson une apparence que vous avez trouvée. Le nombre est le prix en perles. Sa propre apparence est toujours gratuite.
+Mettre %s pour %d perles
+%d espèces rapportent %d perles
+%d apparences rapportent %d perles
+Ligne quotidienne dans le chat
+Les tâches du jour et les perles au fond, à la première connexion de la journée.
+ · +1 perle
+ · +%d perles
+Poisson cible attrapé !
+Un trophée !
+Nouvelle apparence trouvée !
+Nouveau record !
+Choisissez le suivant dans l'album.
+Bienvenue ! Vos anciennes prises vous donnent %d perles. Dépensez-les à la boutique.
+Perles au fond : %d. Tâches du jour : %s.

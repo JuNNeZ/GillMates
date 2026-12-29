@@ -204,7 +204,7 @@ Mostrar a introdução de novo
 Peixes novos
 Cada captura real pode virar um peixe vivo, cerca de uma em cada oito. O primeiro de cada espécie e seus recordes sempre vivem. Se o aquário estiver cheio, o peixe espera na reserva até você trocá-lo.
 Pérolas
-Passe o mouse sobre as pérolas para juntá-las. Gaste-as na loja em enfeites, aquários maiores e equipamento que aos poucos aprende a cuidar do aquário por você.
+Passe o mouse sobre as pérolas para juntá-las. Uma em cada cinco capturas também traz uma pérola, assim como as tarefas diárias e uma coleção que cresce. Gaste-as na loja em decoração, aquários maiores e equipamentos que aos poucos aprendem a cuidar do aquário para você.
 Temas e caracóis
 Junte três peixes das mesmas águas para ganhar o fundo delas. Coloque dois enfeites que combinem e um caracol vem limpar o vidro. A Aliança e a Horda têm cada uma seu caminho para todos os temas.
 Lembranças
@@ -764,7 +764,7 @@ As algas deixam a água verde e os peixes menos felizes. Segure o botão do mous
 Clique para ver o peixe
 Cada captura dá 1 de comida, e você pode ter %d. Peixes cheios não gastam comida.
 Comida
-Peixes felizes fazem pérolas. As tarefas do dia e os peixes que você solta também dão pérolas. Gaste-as na loja.
+Peixes felizes fazem pérolas. Uma em cada cinco capturas, as tarefas diárias, sua coleção e os peixes soltos também dão pérolas. Gaste-as na loja.
 Veja o aquário de um amigo
 Visitar
 Quem você quer visitar?
@@ -772,3 +772,20 @@ Quem você quer visitar?
 Mostrar estampas
 Favoritos não podem ser soltos. Tire primeiro dos favoritos.
 %s está no depósito da loja.
+%s ganhou uma nova estampa: %s.
+Sua coleção: %d espécies e %d estampas. +%d pérolas.
+Dê ao peixe uma estampa que você encontrou. O número é o preço em pérolas. A estampa dele é sempre grátis.
+Vestir %s por %d pérolas
+%d espécies dão %d pérolas
+%d estampas dão %d pérolas
+Linha diária no chat
+As tarefas diárias e as pérolas no fundo, na primeira vez que você entra no dia.
+ · +1 pérola
+ · +%d pérolas
+Peixe-alvo capturado!
+Um troféu!
+Nova estampa encontrada!
+Novo recorde!
+Escolha o próximo no álbum.
+Boas-vindas! Suas capturas antigas rendem %d pérolas. Gaste-as na loja.
+Pérolas no fundo: %d. Tarefas diárias: %s.

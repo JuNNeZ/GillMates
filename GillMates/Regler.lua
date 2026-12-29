@@ -28,17 +28,17 @@ end
 
 ns.GEAR_CATCHES = { 0, 400, 2000, 5000, 10000 }
 ns.GEAR = {
-    { key = "filter", da = "Filter", en = "Filter", price = { 80, 240, 650, 1700, 4200 }, value = { [0] = 0, 10, 20, 30, 40, 50 },
+    { key = "filter", da = "Filter", en = "Filter", price = { 80, 240, 650, 1400, 2800 }, value = { [0] = 0, 10, 20, 30, 40, 50 },
         text = function(v) return L("Alger vokser %d %% langsommere", "Algae grow %d%% slower"):format(v) end },
-    { key = "magnet", da = "Magnetskraber", en = "Magnet scraper", price = { 90, 280, 750, 1900, 4600 }, value = { [0] = 0, 12, 8, 6, 4, 2 },
+    { key = "magnet", da = "Magnetskraber", en = "Magnet scraper", price = { 90, 280, 750, 1500, 3000 }, value = { [0] = 0, 12, 8, 6, 4, 2 },
         text = function(v) return L("Skraber en femtedel af ruden hver %d. time", "Scrapes a fifth of the glass every %d hours"):format(v) end },
-    { key = "snegl", da = "Sneglesalat", en = "Snail salad", price = { 50, 150, 400, 1100, 2800 }, value = { [0] = 0, 25, 50, 75, 100, 125 },
+    { key = "snegl", da = "Sneglesalat", en = "Snail salad", price = { 50, 150, 400, 900, 1900 }, value = { [0] = 0, 25, 50, 75, 100, 125 },
         text = function(v) return L("Snegle spiser %d %% hurtigere", "Snails eat %d%% faster"):format(v) end },
-    { key = "krebs", da = "Eremitkrebs", en = "Hermit crab", price = { 100, 300, 800, 2000, 5000 }, value = { [0] = 0, 2, 5, 10, 20, 40 },
+    { key = "krebs", da = "Eremitkrebs", en = "Hermit crab", price = { 100, 300, 800, 1600, 3300 }, value = { [0] = 0, 2, 5, 10, 20, 40 },
         text = function(v) return L("Samler %d perler i timen", "Gathers %d pearls an hour"):format(v) end },
-    { key = "fod", da = "Foderautomat", en = "Feeder", price = { 60, 180, 500, 1300, 3200 }, value = { [0] = 0, 50, 60, 70, 75, 80 },
+    { key = "fod", da = "Foderautomat", en = "Feeder", price = { 60, 180, 500, 1100, 2200 }, value = { [0] = 0, 50, 60, 70, 75, 80 },
         text = function(v) return L("Holder fiskene mindst %d %% mætte med dit foder", "Keeps fish at least %d%% full with your food"):format(v) end },
-    { key = "ur", da = "Vandur", en = "Water clock", price = { 70, 200, 550, 1500, 3800 }, value = { [0] = 12, 16, 20, 24, 36, 48 },
+    { key = "ur", da = "Vandur", en = "Water clock", price = { 70, 200, 550, 1200, 2500 }, value = { [0] = 12, 16, 20, 24, 36, 48 },
         text = function(v) return L("Akvariet kører op til %d timer uden dig", "The aquarium runs up to %d hours without you"):format(v) end },
 }
 
@@ -47,9 +47,9 @@ ns.WOODS = {
     { key = "eg", da = "Eg", en = "Oak", price = 0, c = { { 0.45, 0.28, 0.16 }, { 0.62, 0.41, 0.23 }, { 0.24, 0.14, 0.09 } } },
     { key = "driv", da = "Drivtømmer", en = "Driftwood", price = 400, c = { { 0.47, 0.45, 0.40 }, { 0.66, 0.64, 0.57 }, { 0.23, 0.22, 0.20 } } },
     { key = "mahogni", da = "Mahogni", en = "Mahogany", price = 1500, c = { { 0.42, 0.13, 0.10 }, { 0.66, 0.26, 0.18 }, { 0.20, 0.06, 0.06 } } },
-    { key = "nat", da = "Natalvernes træ", en = "Night elf wood", price = 5000, c = { { 0.30, 0.23, 0.45 }, { 0.54, 0.43, 0.74 }, { 0.14, 0.10, 0.23 } } },
-    { key = "is", da = "Isblokke", en = "Blocks of ice", price = 12000, c = { { 0.32, 0.55, 0.68 }, { 0.68, 0.88, 0.96 }, { 0.13, 0.27, 0.37 } } },
-    { key = "guld", da = "Goblinguld", en = "Goblin gold", price = 30000, c = { { 0.66, 0.46, 0.13 }, { 0.98, 0.82, 0.38 }, { 0.32, 0.20, 0.06 } } },
+    { key = "nat", da = "Natalvernes træ", en = "Night elf wood", price = 3000, c = { { 0.30, 0.23, 0.45 }, { 0.54, 0.43, 0.74 }, { 0.14, 0.10, 0.23 } } },
+    { key = "is", da = "Isblokke", en = "Blocks of ice", price = 6000, c = { { 0.32, 0.55, 0.68 }, { 0.68, 0.88, 0.96 }, { 0.13, 0.27, 0.37 } } },
+    { key = "guld", da = "Goblinguld", en = "Goblin gold", price = 12000, c = { { 0.66, 0.46, 0.13 }, { 0.98, 0.82, 0.38 }, { 0.32, 0.20, 0.06 } } },
 }
 function ns.Wood()
     for _, w in ipairs(ns.WOODS) do if w.key == ns.db.wood then return w end end
@@ -102,8 +102,8 @@ function ns.NewDB()
         pearls = 40, food = 20, xp = 0, level = 1, casts = 0, dry = 0, goal = 80,
         album = {}, skins = { nat = 1 }, free = {}, seen = {}, mystery = {}, credit = {}, gear = {}, store = {}, souvenirs = {},
         eggs = { found = {}, duck = 0, wait = { murloc = 60 * random(20, 60), duck = 60 * random(4, 15), old = 60 } },
-        ownThemes = { soe = 1, lag = 1 }, themeGoals = {}, flights = 0, time = 0, recent = {}, wood = "eg", woods = { eg = 1 },
-        opts = { lang = "auto", zoom = 0, small = 2, volume = 2, fanfare = "soft", taps = true, fishing = true, flight = true, combat = true, minimap = 200, toast = true, calm = false, visits = true, button = true, panel = true, afk = false, glass = 40, weather = true, ticker = true },
+        ownThemes = { soe = 1, lag = 1 }, prizes = { species = 0, skins = 0 }, themeGoals = {}, flights = 0, time = 0, recent = {}, wood = "eg", woods = { eg = 1 },
+        opts = { lang = "auto", zoom = 0, small = 2, volume = 2, fanfare = "soft", taps = true, fishing = true, flight = true, combat = true, minimap = 200, toast = true, daily = true, calm = false, visits = true, button = true, panel = true, afk = false, glass = 40, weather = true, ticker = true },
     }
 end
 
@@ -187,6 +187,7 @@ function ns.Upgrade(db)
     for _, f in ipairs(db.fish) do
         if not ns.skinBy[f.sk] then f.sk = "nat" end
         if f.look and not ns.LOOKS[f.look] then f.look = nil end
+        if f.wear and not ns.skinBy[f.wear] then f.wear = nil end
     end
     for id, e in pairs(lost.seen) do if ns.species[id] then db.seen[id], lost.seen[id] = db.seen[id] or e, nil end end
     for id, e in pairs(db.seen) do if not ns.species[id] then lost.seen[id], db.seen[id] = e, nil end end
@@ -243,7 +244,7 @@ function ns.Room(t) return ns.Size(t).fish - ns.CountIn(t) end
 
 function ns.SetFishingTarget(id)
     if id ~= nil and not ns.species[id] then return false end
-    ns.db.fishingTarget = id
+    ns.db.fishingTarget, ns.db.targetHit = id, nil
     ns.Fire("fishingTarget", id)
     return true
 end
@@ -472,7 +473,7 @@ ns.LOOKS = { { "Aftegning", "Markings" }, { "Juvel", "Jewel" }, { "Mester", "Mas
 function ns.Goals(id)
     local s = ns.species[id]
     if s.trophy or s.bloated then return { 10, 25, 60 } end
-    return { 50, 200, 600 }
+    return { 25, 150, 500 }
 end
 
 function ns.Caught(id)
@@ -547,7 +548,27 @@ function ns.FishStyle(f, stored)
     if not stored and ns.db and ns.db.opts.naturals then return ns.Style(f.id, "nat") end
     if ns.LookOf(f) == "junnez" then return ns.Style(f.id, "jz") end
     if f.nemo or f.name and f.name:lower() == "nemo" then return NEMO end
-    return ns.Style(f.id, f.sk, f.look)
+    return ns.Style(f.id, f.wear or f.sk, f.look)
+end
+-- The skin it wears. A fish is born with one (sk) and may be given another that you have found (wear).
+function ns.Worn(f) return f.wear or f.sk end
+ns.SKIN_PRICE = { 10, 25, 60, 200, 600 }
+function ns.SkinPrice(f, key) return key == f.sk and 0 or ns.SKIN_PRICE[ns.skinBy[key].rank] end
+function ns.CanDress(f)
+    local style = ns.FishStyle(f, true)
+    return f.tank ~= "G" and style ~= NEMO and ns.LookOf(f) ~= "junnez"
+end
+function ns.Dress(f, key)
+    local db, skin = ns.db, ns.skinBy[key]
+    if not skin or skin.secret or not ns.CanDress(f) or key ~= f.sk and not db.skins[key] or key == ns.Worn(f) and not f.look then return false end
+    local price = key == ns.Worn(f) and 0 or ns.SkinPrice(f, key)
+    if db.pearls < price then return false end
+    db.pearls = db.pearls - price
+    f.wear, f.look = key ~= f.sk and key or nil, nil
+    ns.Fire("sound", "buy")
+    ns.Say(L("%s har fået et nyt skin: %s.", "%s got a new skin: %s."):format(ns.FishName(f), ns.SkinName(key)))
+    ns.Fire("fish")
+    return true
 end
 function ns.FishRank(f) return ns.skinBy[f.sk].rank end
 local RARITY = { "Almindelig", "Usædvanlig", "Sjælden", "Episk", "Legendarisk" }
@@ -599,6 +620,7 @@ local function Note(f, quiet)
     if first then a = { 0, 0, 0, 0, 0 }; db.album[f.id] = a end
     a[r] = a[r] + 1
     local fresh = a[r] == 1
+    f.newSkin = not db.skins[f.sk] or nil
     db.skins[f.sk] = 1
     if fresh and not quiet then ns.Gain(ALBUM_XP[r]) end
     f.newSpecies, f.newRank = first or nil, fresh or nil
@@ -609,6 +631,40 @@ local function NewFish(id, sk, w, spec, lv, zone)
     local f = { u = db.nextFish, id = id, sk = sk, w = w > 0 and floor(w * 100 + 0.5) / 100 or nil, sp = spec or nil, lv = lv, z = zone, xp = 0, fd = 80, pa = random() }
     db.nextFish = db.nextFish + 1
     return f
+end
+
+ns.CATCH_PEARL = 5
+---------------------------------------------------------------- rewards for the collection
+-- { how many, pearls }, once each. Trophies and mystery fish are extra and do not count.
+ns.PRIZES = {
+    species = { { 5, 25 }, { 10, 40 }, { 15, 60 }, { 20, 80 }, { 25, 100 }, { 30, 150 }, { 35, 200 }, { 40, 400 } },
+    skins = { { 3, 20 }, { 6, 40 }, { 9, 80 }, { 12, 150 }, { 15, 250 }, { 17, 500 } },
+}
+function ns.Collected(kind)
+    local n = 0
+    if kind == "species" then
+        for id in pairs(ns.db.album) do local s = ns.species[id]; if s and not s.trophy and not s.mystery then n = n + 1 end end
+    else
+        for key in pairs(ns.db.skins) do if ns.skinBy[key] and not ns.skinBy[key].secret then n = n + 1 end end
+    end
+    return n
+end
+function ns.NextPrize(kind) return ns.PRIZES[kind][ns.db.prizes[kind] + 1] end
+function ns.CheckPrizes()
+    local db, pearls = ns.db, 0
+    for kind in pairs(ns.PRIZES) do
+        local n, prize = ns.Collected(kind), ns.NextPrize(kind)
+        while prize and n >= prize[1] do
+            pearls, db.prizes[kind] = pearls + prize[2], db.prizes[kind] + 1
+            prize = ns.NextPrize(kind)
+        end
+    end
+    if pearls == 0 then return 0 end
+    db.pearls = db.pearls + pearls
+    ns.Say(L("Din samling: %d arter og %d skins. +%d perler.", "Your collection: %d species and %d skins. +%d pearls."):format(ns.Collected("species"), ns.Collected("skins"), pearls))
+    ns.Fire("sound", "goal")
+    ns.Fire("stats")
+    return pearls
 end
 
 -- One catch. rec: the heaviest from this water. Returns the living fish, if it became one.
@@ -676,7 +732,16 @@ function ns.Catch(id, n, zone, w, spec)
     end
     Remember(id, zone, n, w, spec, best)
     ns.Did("catch", n)
-    ns.Fire("catch", id, n, zone, w, best, record)
+    -- What was special about it, for the card and the sound
+    local news = { record = record and old and old[2] > 0, skin = best and best.newSkin, trophy = ns.species[id].trophy and best and true, species = best and best.newSpecies }
+    if best then best.newSkin = nil end
+    if db.fishingTarget == id and not db.targetHit then db.targetHit, news.target = true, true end
+    -- Every fifth catch brings a pearl along
+    db.netted = (db.netted or 0) + n
+    news.pearls = floor(db.netted / ns.CATCH_PEARL)
+    db.netted, db.pearls = db.netted - news.pearls * ns.CATCH_PEARL, db.pearls + news.pearls
+    ns.Fire("catch", id, n, zone, w, best, record, news)
+    ns.CheckPrizes()
     local rank = ns.LookRank(id)
     if rank > before then ns.Fire("look", id, rank) end
     ns.CheckThemes()
@@ -698,7 +763,7 @@ function ns.Import(rows)
                 local rec = better and i == n
                 local f = Roll(id, zone, best, rec and spec >= best, rec, true)
                 if f then
-                    f.newSpecies, f.newRank = nil, nil
+                    f.newSpecies, f.newRank, f.newSkin = nil, nil, nil
                     local k, rank = f.id .. f.sk, ns.FishRank(f)
                     if (kept[k] or 0) >= 1 and rank < 4 and not f.w then
                         db.free[id] = (db.free[id] or 0) + FREE_POINTS[rank] -- one more of the same kind goes straight to species points
@@ -776,7 +841,7 @@ function ns.Swap(f, t)
     return true
 end
 
-local function Keep(f) return f.favorite or f.tank or f.name or f.w or f.sp or f.look or ns.FishRank(f) > 2 end
+local function Keep(f) return f.favorite or f.tank or f.name or f.wear or f.w or f.sp or f.look or ns.FishRank(f) > 2 end
 
 -- Ordinary fish in the pond that you have another of
 function ns.Duplicates()

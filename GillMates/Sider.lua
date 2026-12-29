@@ -20,7 +20,7 @@ end
 
 local function Skin(f)
     if f.look then local l = ns.LOOKS[f.look]; return L(l[1], l[2]) end
-    return ns.SkinName(f.sk)
+    return ns.SkinName(ns.Worn(f))
 end
 
 local function MoveButtons(f, rooms) -- rooms: free places and who would give way, already found when many fish are listed
@@ -42,14 +42,14 @@ local function MoveButtons(f, rooms) -- rooms: free places and who would give wa
 end
 
 ---------------------------------------------------------------- one fish
-local sure
+local sure, dressing, trying -- dressing: the skins are on show for this fish, trying: one of them
 function ns.Card(f)
     local s, r = ns.species[f.id], ns.FishRank(f)
     local clean = f.tank and ns.WaterClean(f.tank)
     local mood, way = ns.Mood(f, clean), ns.WAYS[ns.Way(f)]
     local items = {
         { text = "", buttons = { { L("Tilbage", "Back"), function() ns.scene.Select(nil) end } } },
-        { hero = true, fish = { f.id, ns.FishStyle(f, true) }, stage = ns.Growing(f), title = ns.FishName(f), color = Rank(r),
+        { hero = true, fish = { f.id, trying and dressing == f.u and ns.Style(f.id, trying) or ns.FishStyle(f, true) }, stage = ns.Growing(f), title = ns.FishName(f), color = Rank(r),
             sub = ("%s · %s%s"):format(Skin(f), ns.RarityName(r), f.name and " · " .. s.name or "") },
         { title = L("Niveau %d af 10", "Level %d of 10"):format(f.lv), sub = f.sp and L("Specimen, fuldt udvokset", "Specimen, fully grown") or ({ L("Unge. Bliver halvvoksen på niveau 3.", "Young. Half grown at level 3."), L("Halvvoksen. Bliver voksen på niveau 6.", "Half grown. Adult at level 6."), L("Voksen", "Adult") })[f.lv < 3 and 1 or f.lv < 6 and 2 or 3], bar = { f.lv > 9 and 1 or f.xp / (10 * f.lv), C.gold } },
         { title = L("Mæthed %d %%", "Fullness %d%%"):format(f.fd), bar = { f.fd / 100, f.fd < 38 and C.bad or C.good } },
@@ -68,9 +68,26 @@ function ns.Card(f)
         local met = ns.WishMet(f)
         facts[#facts + 1] = met and L("Ønsket er opfyldt: %s.", "Wish granted: %s."):format(L(way[3], way[4])) or L("Ønsker sig %s.", "Wishes for %s."):format(L(way[3], way[4]))
     end
-    if ns.db.opts.naturals and (f.look or f.sk ~= "nat") then
+    if ns.db.opts.naturals and (f.look or ns.Worn(f) ~= "nat") then
         table.insert(items, 3, { text = L("Kun naturfarver er slået til, så akvariet viser ikke skins og udseender.", "Natural colours only is on, so the aquarium does not show skins and looks."),
             buttons = { { L("Vis skins", "Show skins"), function() ns.db.opts.naturals = nil; ns.Fire("fish"); Again() end } } })
+    end
+    if dressing == f.u then
+        local db, skins = ns.db, {}
+        for _, k in ipairs(ns.skins) do
+            if (db.skins[k.key] or k.key == f.sk) and not k.secret then
+                local on, price = not f.look and ns.Worn(f) == k.key, ns.SkinPrice(f, k.key)
+                skins[#skins + 1] = { ns.SkinName(k.key) .. (on and "" or " · " .. price), function() trying = k.key; Again() end, { lit = trying == k.key or on and not trying, tip = ns.RarityName(k.rank) } }
+            end
+        end
+        local row = { text = L("Giv fisken et skin, du har fundet. Tallet er prisen i perler. Dens eget skin er altid gratis.", "Give the fish a skin you have found. The number is the price in pearls. Its own skin is always free."), color = C.text, buttons = skins }
+        table.insert(items, 3, row)
+        if trying and (trying ~= ns.Worn(f) or f.look) then
+            local price = trying == ns.Worn(f) and 0 or ns.SkinPrice(f, trying)
+            table.insert(items, 4, { text = "", buttons = { { L("Tag %s på for %d perler", "Wear %s for %d pearls"):format(ns.SkinName(trying), price),
+                function() local key = trying; trying, dressing = nil, nil; ns.Dress(f, key); Again() end, { lit = true, off = db.pearls < price } },
+                { L("Fortryd", "Cancel"), function() trying, dressing = nil, nil; Again() end } } })
+        end
     end
     items[#items + 1] = { text = table.concat(facts, "\n"), color = C.text }
     if A then for _, row in ipairs(A.FishJournal(f)) do items[#items + 1] = row end end
@@ -93,6 +110,7 @@ function ns.Card(f)
             ns.Fire("fish")
         end }
     end
+    if ns.CanDress(f) then act[#act + 1] = { L("Skins", "Skins"), function() dressing, trying = dressing ~= f.u and f.u or nil, nil; Again() end, { lit = dressing == f.u } } end
     act[#act + 1] = f.favorite and { L("Sæt fri", "Set free"), function() end, { off = true, tip = L("Favoritter kan ikke sættes fri. Fjern favorit først.", "Favourites cannot be set free. Remove favourite first.") } }
         or sure == f.u and { L("Sikker? Sæt fri", "Sure? Set free"), function()
         sure = nil
@@ -103,7 +121,7 @@ function ns.Card(f)
         or L("Sættes den fri, giver den %d artspoint og %d perler.", "Set free, it gives %d species points and %d pearls.")):format(ns.FREE_POINTS[r], ns.FREE_PEARLS[r]), buttons = act }
     return items
 end
-ns.On("select", function() sure = nil end)
+ns.On("select", function() sure, dressing, trying = nil, nil, nil end)
 
 ---------------------------------------------------------------- fish
 local kind, sureAll = "all", nil
@@ -150,7 +168,7 @@ function P.fisk()
     local same = {}
     for _, f in ipairs(db.fish) do
         if kind == "all" or ns.Fits(f, kind) then
-            local key = not f.favorite and not f.tank and not f.name and not f.w and not f.sp and not f.look and f.id .. f.sk
+            local key = not f.favorite and not f.tank and not f.name and not f.w and not f.sp and not f.look and not f.wear and f.id .. f.sk
             if key and same[key] then same[key].n = same[key].n + 1; if f.lv > same[key].f.lv then same[key].f = f end
             else
                 local e = { f = f, n = 1 }
@@ -337,6 +355,13 @@ function P.album()
     items[1] = { text = L("%d af %d arter, %d af %d skins og %d levende fisk af %s fangster.", "%d of %d species, %d of %d skins and %d living fish from %s catches."):format(#known, #known + #hidden, nskin, kinds, live, ns.Num(db.casts)), color = C.text }
     if ns.extras then items[#items + 1] = ns.extras.Navigation() end
     if A then for _, row in ipairs(A.GoalRows()) do items[#items + 1] = row end end
+    for _, kind in ipairs({ "species", "skins" }) do
+        local prize, n = ns.NextPrize(kind), ns.Collected(kind)
+        if prize then
+            items[#items + 1] = { title = (kind == "species" and L("Ved %d arter får du %d perler", "%d species give %d pearls") or L("Ved %d skins får du %d perler", "%d skins give %d pearls")):format(prize[1], prize[2]),
+                sub = n .. "/" .. prize[1], bar = { min(1, n / prize[1]), C.gold } }
+        end
+    end
     items[#items + 1] = { head = L("Skins", "Skins") }
     items[#items + 1] = { text = L("En ny levende fisk får et tilfældigt skin: %s. Et episk eller legendarisk kommer senest om %d levende fisk.",
         "A new living fish gets a random skin: %s. An epic or legendary one comes within %d living fish."):format(ns.OddsText(), ns.SureIn()) }
@@ -469,6 +494,7 @@ function P.valg()
     items[#items + 1] = { text = L("Så tydeligt er vandet i pausefisk:", "How solid the water is in the screensaver:"), color = C.text, buttons = glass }
     Switch("toast", L("Vis fangster", "Show catches"), L("Et lille kort, når en levende fisk flytter ind.", "A small card when a living fish moves in."))
     Switch("ticker", L("Svar på hver fangst", "Answer every catch"), L("En kort linje med artspoint, når fisken ikke flytter ind.", "A short line with species points when the fish does not move in."))
+    Switch("daily", L("Daglig linje i chatten", "Daily line in chat"), L("Dagens opgaver og perlerne på bunden, første gang du logger ind.", "The daily jobs and the pearls on the sand, the first time you log in."))
     Switch("calm", L("Rolig visning", "Calm viewing"), L("Dæmper lys og lyn og viser færre partikler og almindelige fangstkort.", "Dims light and lightning and shows fewer particles and common catch cards."))
     local loud, fan = {}, {}
     for i, n in ipairs({ L("Fra", "Off"), L("Lav", "Low"), L("Mellem", "Medium"), L("Høj", "High") }) do
@@ -511,8 +537,8 @@ function P.guide()
     Part(L("Tallene øverst", "The numbers on top"), L("Hold musen over niveau, perler, foder eller vand for at se, hvad de gør, og hvordan du får mere.", "Point at the level, pearls, food or water to see what they do and how to get more."))
     Part(L("Personlighed", "Personality"), L("Hver fisk har sit eget træk, som du kan se på måden, den svømmer på. Fisk, der bor sammen, kan blive venner. Venner er gladere og følges ad. Højreklik i vandet for at banke på ruden.",
         "Every fish has a trait of its own that shows in the way it swims. Fish that live together can become friends. Friends are happier and keep each other company. Right-click the water to tap the glass."))
-    Part(L("Perler", "Pearls"), L("Før musen hen over perlerne for at samle dem. Brug dem i butikken på pynt, større akvarier og udstyr, der langsomt lærer at passe akvariet for dig.",
-        "Move the mouse over pearls to gather them. Spend them in the shop on decorations, larger aquariums and equipment that slowly learns to look after the aquarium for you."))
+    Part(L("Perler", "Pearls"), L("Før musen hen over perlerne for at samle dem. Hver femte fangst giver også en perle, og det samme gør dagens opgaver og en voksende samling. Brug dem i butikken på pynt, større akvarier og udstyr, der langsomt lærer at passe akvariet for dig.",
+        "Move the mouse over pearls to gather them. Every fifth catch brings a pearl too, and so do daily jobs and a growing collection. Spend them in the shop on decorations, larger aquariums and equipment that slowly learns to look after the aquarium for you."))
     Part(L("Temaer og snegle", "Themes and snails"), L("Saml tre fisk fra samme farvand, så får du dets baggrund. Stil to stykker passende pynt til, så flytter en snegl ind og gør ruden ren. Alliance og Horde har hver deres vej til alle temaer.",
         "Gather three fish from the same water to get its background. Add two matching decorations and a snail moves in to clean the glass. Alliance and Horde each have their own way to every theme."))
     Part(L("Vejr", "Weather"), L("Regner, sner eller stormer det, hvor du er, kan det også ses i akvariet. Fiskene søger lidt dybere i dårligt vejr.",

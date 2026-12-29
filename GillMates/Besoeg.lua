@@ -42,7 +42,7 @@ function V.Pack(t)
     out[1] = ("T,%s,%s,%d,%s"):format(VERSION, t, tank.size, display.theme)
     local fish, positions = ns.InTank(t), {}
     for i, f in ipairs(fish) do positions[f.u] = i end
-    for _, f in ipairs(fish) do out[#out + 1] = ("F,%d,%s,%d,%d,%d,%d,%d,%d"):format(f.id, f.sk, f.lv, f.sp and 1 or 0, f.look or 0, (select(3, ns.Trait(f))), ns.Stage(f), ns.FishStyle(f, true) == ns.NEMO and 1 or 0) end
+    for _, f in ipairs(fish) do out[#out + 1] = ("F,%d,%s,%d,%d,%d,%d,%d,%d"):format(f.id, ns.Worn(f), f.lv, f.sp and 1 or 0, f.look or 0, (select(3, ns.Trait(f))), ns.Stage(f), ns.FishStyle(f, true) == ns.NEMO and 1 or 0) end
     for _, d in ipairs(display.decor) do out[#out + 1] = ("D,%s,%d,%d,%d"):format(d.k, d.x, d.y, d.f and 1 or 0) end
     for _, s in ipairs(tank.snails) do out[#out + 1] = ("S,%s"):format(s.k) end
     -- Older clients already skip unknown record types after T.
@@ -63,7 +63,7 @@ function V.Pack(t)
         if exhibit then
             local extra = { "X," .. Encode(caption) }
             for _, f in ipairs(exhibit) do
-                extra[#extra + 1] = ("Y,%d,%s,%d,%d,%s"):format(f.id, f.sk, f.look or 0, ns.Stage(f),
+                extra[#extra + 1] = ("Y,%d,%s,%d,%d,%s"):format(f.id, ns.Worn(f), f.look or 0, ns.Stage(f),
                     Encode(ns.db.opts.visitNames and f.name or nil))
             end
             local suffix = ";" .. table.concat(extra, ";")

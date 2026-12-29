@@ -239,7 +239,7 @@ local function Details()
     end
     if selected.still then info[#info + 1] = L("Fisk fra et gemt ugeblik", "Fish in a saved weekly view")
     elseif selected.archived then info[#info + 1] = L("Fangst fra loggen · vist som eksempel", "Logged catch shown as a representative fish")
-    elseif f then info[#info + 1] = ns.FishName(f) .. " · " .. ns.SkinName(f.sk) end
+    elseif f then info[#info + 1] = ns.FishName(f) .. " · " .. ns.SkinName(ns.Worn(f)) end
     panel.facts:SetText(table.concat(info, "\n"))
     panel.fish:Show()
     panel.follow:SetShown(f ~= nil and not snapshot)
@@ -1158,7 +1158,7 @@ local function CaptureView()
     for i = 1, count do
         local index = 1 + floor((i - 1) * #individuals / count)
         local q, f = swimmers[index], individuals[index].fish
-        state.fish[i] = { id = f.id, sk = f.sk, look = f.look, stage = q.stage, natural = ns.db.opts.naturals,
+        state.fish[i] = { id = f.id, sk = ns.Worn(f), look = f.look, stage = q.stage, natural = ns.db.opts.naturals,
             x = q.x / width, y = q.y / bottom, dir = q.sprite.dir, level = q.level }
     end
     table.insert(list, 1, state)

@@ -782,7 +782,7 @@ local function NextToast()
     ns.Portrait(toast.fish, f.id, style, toast.pic, nil, nil, nil, nil, f.u and ns.Growing(f) or nil)
     toast.top:SetText(e.top or f.newSpecies and ns.species[f.id].mystery and L("Mystisk fisk", "Mystery fish") or f.newSpecies and L("Ny art i akvariet", "New species in the aquarium") or r > 3 and L("Hold da op!", "Wow!") or L("Den er levende!", "It's alive!"))
     toast.name:SetText(ns.FishName(f)); toast.name:SetTextColor(c[2], c[3], c[4])
-    toast.sub:SetText(e.sub or ns.SkinName(f.sk) .. (r > 1 and " · " .. ns.RarityName(r) or "") .. (f.w and " · " .. ns.Weight(f.w) or "") .. (f.tank and "" or L(" · fuldt, i reserven", " · full, in the reserve")))
+    toast.sub:SetText(e.sub or ns.SkinName(ns.Worn(f)) .. (r > 1 and " · " .. ns.RarityName(r) or "") .. (f.w and " · " .. ns.Weight(f.w) or "") .. (f.tank and "" or L(" · fuldt, i reserven", " · full, in the reserve")))
     toast.life = r > 3 and 8 or 5
     toast.left = toast.life
     toast:Show()
@@ -802,10 +802,11 @@ local function CatchText(id, n)
     local l = ns.LOOKS[ns.LookRank(id) + 1]
     return L("%s +%d · %s af %s point til %s", "%s +%d · %s of %s points to %s"):format(name, n, ns.Num(ns.Points(id)), ns.Num(goal), L(l[1], l[2]))
 end
-local function Answer(id, n)
+local function Answer(id, n, pearls)
     local o = ns.db.opts
     if not o.ticker then return end
     local text = CatchText(id, n)
+    if pearls and pearls > 0 then text = text .. (pearls == 1 and L(" · +1 perle", " · +1 pearl") or L(" · +%d perler", " · +%d pearls"):format(pearls)) end
     if W.IsShown() then
         if not ns.guest and not W.immersive and not W.photo and not W.resting then
             S.Splash()
@@ -836,13 +837,29 @@ local function Answer(id, n)
     ticker:Show()
 end
 
-ns.On("catch", function(id, n, zone, w, f)
-    if not f then Answer(id, n) end
+-- The most special thing about a catch gives the card its heading and the sound
+local function Special(news)
+    if news.target then return L("Målfisk fanget!", "Target fish caught!"), "trophy"
+    elseif news.trophy then return L("Et trofæ!", "A trophy!"), "trophy"
+    elseif news.species then return nil, "goal"
+    elseif news.skin then return L("Nyt skin fundet!", "New skin found!"), "skin"
+    elseif news.record then return L("Ny rekord!", "New record!"), "record" end
+end
+ns.On("catch", function(id, n, zone, w, f, _, news)
+    news = news or {}
+    local top, sound = Special(news)
+    if not f then
+        Answer(id, n, news.pearls)
+        if news.target then
+            ns.Toast({ f = { id = id, sk = "nat" }, top = top, sub = L("Vælg den næste i albummet.", "Choose the next one in the album.") })
+            ns.Fire("sound", sound)
+        end
+    end
     if f then
         if f.tank == ns.db.view and not ns.guest then S.Arrive(f) end
-        ns.Toast({ f = f })
+        ns.Toast({ f = f, top = top })
         if W.IsShown() or not ns.db.opts.toast then ns.Say((f.tank and L("%s er flyttet ind: %s.", "%s moved in: %s.") or L("Akvariet er fuldt. %s venter i reserven: %s.", "The aquarium is full. %s is waiting in the reserve: %s.")):format(ns.species[id].name, ns.SkinName(f.sk))) end
-        ns.Fire("sound", ns.FishRank(f) > 3 and "level" or "goal")
+        ns.Fire("sound", sound or ns.FishRank(f) > 3 and "level" or "goal")
     end
 end)
 ns.On("look", function(id, rank)
@@ -903,8 +920,8 @@ local function Build()
             "%d of %d experience to the next level.\nYou gain experience by feeding, scrubbing, finishing daily jobs and finding new species and skins. Levels open larger aquariums and more backgrounds."):format(ns.db.xp, ns.NeedXP(ns.db.level))
     end)
     Explain(head.pearlIcon, head.pearls, function() return L("Perler", "Pearls") end, function()
-        return L("Glade fisk laver perler. Du får også perler for dagens opgaver og for fisk, du sætter fri. Brug dem i butikken.",
-            "Happy fish make pearls. Daily jobs and fish you set free give pearls too. Spend them in the shop.")
+        return L("Glade fisk laver perler. Hver femte fangst, dagens opgaver, din samling og fisk, du sætter fri, giver også perler. Brug dem i butikken.",
+            "Happy fish make pearls. Every fifth catch, daily jobs, your collection and fish you set free give pearls too. Spend them in the shop.")
     end)
     Explain(head.foodIcon, head.food, function() return L("Foder", "Food") end, function()
         return L("Hver fangst giver 1 foder, og du kan have %d. Mætte fisk koster ikke foder.", "Every catch gives 1 food, and you can hold %d. Full fish cost no food."):format(ns.MAX_FOOD)

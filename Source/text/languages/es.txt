@@ -204,7 +204,7 @@ Ver la introducción otra vez
 Peces nuevos
 Cada captura real puede convertirse en un pez vivo, más o menos una de cada ocho. El primero de cada especie y tus récords siempre viven. Si el acuario está lleno, el pez espera en la reserva hasta que lo cambies.
 Perlas
-Pasa el ratón sobre las perlas para recogerlas. Gástalas en la tienda en adornos, acuarios más grandes y equipo que poco a poco aprende a cuidar el acuario por ti.
+Pasa el ratón sobre las perlas para recogerlas. Una de cada cinco capturas también trae una perla, igual que las tareas diarias y una colección que crece. Gástalas en la tienda en decoración, acuarios más grandes y equipo que poco a poco aprende a cuidar el acuario por ti.
 Temas y caracoles
 Reúne tres peces de las mismas aguas para conseguir su fondo. Añade dos adornos a juego y un caracol vendrá a limpiar el cristal. La Alianza y la Horda tienen cada una su camino a todos los temas.
 Recuerdos
@@ -764,7 +764,7 @@ Las algas ponen el agua verde y a los peces menos felices. Mantén pulsado el ra
 Haz clic para ver el pez
 Cada captura da 1 de comida, y puedes tener %d. Los peces llenos no gastan comida.
 Comida
-Los peces felices hacen perlas. Las tareas diarias y los peces que liberas también dan perlas. Gástalas en la tienda.
+Los peces felices hacen perlas. Una de cada cinco capturas, las tareas diarias, tu colección y los peces que liberas también dan perlas. Gástalas en la tienda.
 Mira el acuario de un amigo
 Visitar
 ¿A quién quieres visitar?
@@ -772,3 +772,20 @@ Visitar
 Mostrar diseños
 Los favoritos no se pueden liberar. Quita primero el favorito.
 %s está en el almacén de la tienda.
+%s tiene un diseño nuevo: %s.
+Tu colección: %d especies y %d diseños. +%d perlas.
+Dale al pez un diseño que hayas encontrado. El número es el precio en perlas. Su propio diseño siempre es gratis.
+Poner %s por %d perlas
+%d especies dan %d perlas
+%d diseños dan %d perlas
+Línea diaria en el chat
+Las tareas diarias y las perlas del fondo, la primera vez que entras cada día.
+ · +1 perla
+ · +%d perlas
+¡Pez objetivo capturado!
+¡Un trofeo!
+¡Nuevo diseño encontrado!
+¡Nuevo récord!
+Elige el siguiente en el álbum.
+¡Te damos la bienvenida! Tus capturas antiguas te dan %d perlas. Gástalas en la tienda.
+Perlas en el fondo: %d. Tareas diarias: %s.

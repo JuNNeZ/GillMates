@@ -731,7 +731,7 @@ local function ShowComparison(a, b)
         c.facts:SetText(table.concat({
             ns.FishName(f), ns.Weight(f.w) or L("Vægt ikke gemt", "Weight not recorded"),
             f.z and f.z ~= "?" and f.z or L("Fangststed ikke gemt", "Catch location not recorded"),
-            ns.albumPlus.StageName(ns.Stage(f)) .. " · " .. L(trait[2], trait[3]), ns.SkinName(f.sk),
+            ns.albumPlus.StageName(ns.Stage(f)) .. " · " .. L(trait[2], trait[3]), ns.SkinName(ns.Worn(f)),
         }, "\n"))
     end
     comparison:Show()
@@ -753,7 +753,7 @@ function J.CompareRows()
             local fish = f
             if fish ~= a and SameSpecies(a, fish) then
                 Add(rows, { title = ns.FishName(fish), fish = { fish.id, ns.FishStyle(fish) },
-                    sub = (ns.Weight(fish.w) or "") .. " · " .. ns.SkinName(fish.sk),
+                    sub = (ns.Weight(fish.w) or "") .. " · " .. ns.SkinName(ns.Worn(fish)),
                     click = function() J.ToggleCompare(fish) end })
             end
         end

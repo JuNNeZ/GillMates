@@ -204,7 +204,7 @@ Vis introen igjen
 Nye fisker
 Hver ekte fangst kan bli en levende fisk, og omtrent hver åttende blir det. Den første av hver art og rekordene dine overlever alltid. Er akvariet fullt, venter fisken i reserven til du bytter den inn.
 Perler
-Før musen over perlene for å samle dem. Bruk dem i butikken på pynt, større akvarier og utstyr som langsomt lærer å passe akvariet for deg.
+Før musen over perlene for å samle dem. Hver femte fangst gir også en perle, og det samme gjør dagens oppgaver og en voksende samling. Bruk dem i butikken på pynt, større akvarier og utstyr som langsomt lærer å passe akvariet for deg.
 Temaer og snegler
 Samle tre fisker fra samme farvann for å få bakgrunnen. Sett ut to passende pyntegjenstander, så flytter en snegle inn og gjør glasset rent. Alliansen og Horden har hver sin vei til alle temaer.
 Suvenirer
@@ -764,7 +764,7 @@ Alger gjør vannet grønt og fiskene mindre glade. Hold museknappen inne og dra 
 Klikk for å se fisken
 Hver fangst gir 1 fôr, og du kan ha %d. Mette fisker koster ikke fôr.
 Fôr
-Glade fisker lager perler. Dagens oppgaver og fisker du slipper fri, gir også perler. Bruk dem i butikken.
+Glade fisker lager perler. Hver femte fangst, dagens oppgaver, samlingen din og fisker du setter fri, gir også perler. Bruk dem i butikken.
 Se på akvariet til en venn
 Besøk
 Hvem vil du besøke?
@@ -772,3 +772,20 @@ Bare naturlige farger er på, så akvariet viser ikke skins og utseender.
 Vis skins
 Favoritter kan ikke settes fri. Fjern favoritt først.
 %s ligger på lageret i butikken.
+%s har fått et nytt skin: %s.
+Samlingen din: %d arter og %d skins. +%d perler.
+Gi fisken et skin du har funnet. Tallet er prisen i perler. Fiskens eget skin er alltid gratis.
+Ta på %s for %d perler
+%d arter gir %d perler
+%d skins gir %d perler
+Daglig linje i chatten
+Dagens oppgaver og perlene på bunnen, første gang du logger inn.
+ · +1 perle
+ · +%d perler
+Målfisk fanget!
+Et trofé!
+Nytt skin funnet!
+Ny rekord!
+Velg den neste i albumet.
+Velkommen! For de gamle fangstene dine får du %d perler. Bruk dem i butikken.
+Perler på bunnen: %d. Dagens oppgaver: %s.

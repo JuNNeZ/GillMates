@@ -62,6 +62,8 @@ jobs:
           lua5.1 tests/first-steps.lua da
           lua5.1 tests/fixes.lua
           lua5.1 tests/fixes.lua da
+          lua5.1 tests/rewards.lua
+          lua5.1 tests/rewards.lua da
 
       - name: Package the beta
         id: package

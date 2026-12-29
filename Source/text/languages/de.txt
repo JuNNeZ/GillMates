@@ -204,7 +204,7 @@ Einführung noch einmal zeigen
 Neue Fische
 Jeder echte Fang kann zu einem lebenden Fisch werden, etwa jeder achte wird es. Der erste jeder Art und deine Rekorde überleben immer. Ist das Aquarium voll, wartet der Fisch in der Reserve, bis du ihn eintauschst.
 Perlen
-Fahre mit der Maus über Perlen, um sie zu sammeln. Gib sie im Laden für Deko, größere Aquarien und Ausrüstung aus, die langsam lernt, das Aquarium für dich zu pflegen.
+Fahre mit der Maus über Perlen, um sie einzusammeln. Auch jeder fünfte Fang bringt eine Perle, ebenso Tagesaufgaben und eine wachsende Sammlung. Gib sie im Laden für Dekoration, größere Aquarien und Ausrüstung aus, die langsam lernt, sich für dich um das Aquarium zu kümmern.
 Themen und Schnecken
 Sammle drei Fische aus demselben Gewässer, um seinen Hintergrund zu bekommen. Mit zwei passenden Dekorationen zieht eine Schnecke ein und putzt die Scheibe. Allianz und Horde haben jeweils ihren eigenen Weg zu allen Themen.
 Andenken
@@ -764,7 +764,7 @@ Algen machen das Wasser grün und die Fische weniger glücklich. Halte die Maust
 Klicke, um den Fisch zu sehen
 Jeder Fang gibt 1 Futter, und du kannst %d haben. Satte Fische kosten kein Futter.
 Futter
-Glückliche Fische machen Perlen. Auch Tagesaufgaben und freigelassene Fische geben Perlen. Gib sie im Laden aus.
+Glückliche Fische machen Perlen. Auch jeder fünfte Fang, Tagesaufgaben, deine Sammlung und freigelassene Fische geben Perlen. Gib sie im Laden aus.
 Sieh dir das Aquarium eines Freundes an
 Besuchen
 Wen möchtest du besuchen?
@@ -772,3 +772,20 @@ Wen möchtest du besuchen?
 Skins zeigen
 Favoriten können nicht freigelassen werden. Entferne zuerst den Favoriten.
 %s liegt im Lager im Laden.
+%s hat einen neuen Skin: %s.
+Deine Sammlung: %d Arten und %d Skins. +%d Perlen.
+Gib dem Fisch einen Skin, den du gefunden hast. Die Zahl ist der Preis in Perlen. Sein eigener Skin ist immer kostenlos.
+%s für %d Perlen anziehen
+%d Arten bringen %d Perlen
+%d Skins bringen %d Perlen
+Tägliche Zeile im Chat
+Die Tagesaufgaben und die Perlen auf dem Grund beim ersten Einloggen des Tages.
+ · +1 Perle
+ · +%d Perlen
+Zielfisch gefangen!
+Eine Trophäe!
+Neuer Skin gefunden!
+Neuer Rekord!
+Wähle den nächsten im Album.
+Willkommen! Für deine alten Fänge bekommst du %d Perlen. Gib sie im Laden aus.
+Perlen auf dem Grund: %d. Tagesaufgaben: %s.

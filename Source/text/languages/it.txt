@@ -204,7 +204,7 @@ Mostra di nuovo l'introduzione
 Nuovi pesci
 Ogni cattura vera può diventare un pesce vivo, circa una su otto. Il primo di ogni specie e i tuoi record vivono sempre. Se l'acquario è pieno, il pesce aspetta nella riserva finché non lo scambi.
 Perle
-Passa il mouse sulle perle per raccoglierle. Spendile nel negozio in decorazioni, acquari più grandi e attrezzatura che pian piano impara a curare l'acquario per te.
+Passa il mouse sulle perle per raccoglierle. Anche una cattura su cinque porta una perla, e così i compiti del giorno e una collezione che cresce. Spendile nel negozio per decorazioni, acquari più grandi e attrezzatura che pian piano impara a badare all'acquario al posto tuo.
 Temi e lumache
 Riunisci tre pesci delle stesse acque per averne lo sfondo. Aggiungi due decorazioni adatte e una lumaca verrà a pulire il vetro. Alleanza e Orda hanno ognuna la propria via per ogni tema.
 Ricordi
@@ -764,7 +764,7 @@ Le alghe rendono l'acqua verde e i pesci meno felici. Tieni premuto il mouse e t
 Clicca per vedere il pesce
 Ogni cattura dà 1 cibo, e puoi averne %d. I pesci sazi non costano cibo.
 Cibo
-I pesci felici fanno perle. Anche i compiti del giorno e i pesci che liberi danno perle. Spendile nel negozio.
+I pesci felici fanno perle. Anche una cattura su cinque, i compiti del giorno, la tua collezione e i pesci liberati danno perle. Spendile nel negozio.
 Guarda l'acquario di un amico
 Visita
 Chi vuoi visitare?
@@ -772,3 +772,20 @@ Chi vuoi visitare?
 Mostra livree
 I preferiti non si possono liberare. Togli prima il preferito.
 %s è nel deposito del negozio.
+%s ha una nuova livrea: %s.
+La tua collezione: %d specie e %d livree. +%d perle.
+Dai al pesce una livrea che hai trovato. Il numero è il prezzo in perle. La sua livrea è sempre gratuita.
+Metti %s per %d perle
+%d specie danno %d perle
+%d livree danno %d perle
+Riga giornaliera in chat
+I compiti del giorno e le perle sul fondo, al primo accesso della giornata.
+ · +1 perla
+ · +%d perle
+Pesce obiettivo catturato!
+Un trofeo!
+Nuova livrea trovata!
+Nuovo record!
+Scegli il prossimo nell'album.
+Ti diamo il benvenuto! Le tue vecchie catture ti danno %d perle. Spendile nel negozio.
+Perle sul fondo: %d. Compiti del giorno: %s.

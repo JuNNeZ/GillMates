@@ -204,7 +204,7 @@ Visa introt igen
 Nya fiskar
 Varje riktig fångst kan bli en levande fisk, och ungefär var åttonde blir det. Den första av varje art och dina rekord överlever alltid. Är akvariet fullt väntar fisken i reserven tills du byter in den.
 Pärlor
-För musen över pärlorna för att samla dem. Använd dem i butiken till dekorationer, större akvarier och utrustning som långsamt lär sig sköta akvariet åt dig.
+För musen över pärlorna för att samla dem. Var femte fångst ger också en pärla, och det gör även dagens uppgifter och en växande samling. Använd dem i butiken till dekorationer, större akvarier och utrustning som långsamt lär sig att sköta akvariet åt dig.
 Teman och sniglar
 Samla tre fiskar från samma vatten för att få dess bakgrund. Lägg till två passande dekorationer så flyttar en snigel in och gör glaset rent. Alliansen och Horden har var sin väg till alla teman.
 Souvenirer
@@ -764,7 +764,7 @@ Alger gör vattnet grönt och fiskarna mindre glada. Håll ner musknappen och dr
 Klicka för att se fisken
 Varje fångst ger 1 foder, och du kan ha %d. Mätta fiskar kostar inget foder.
 Foder
-Glada fiskar gör pärlor. Dagens uppgifter och fiskar du släpper fria ger också pärlor. Använd dem i butiken.
+Glada fiskar gör pärlor. Var femte fångst, dagens uppgifter, din samling och fiskar du släpper fria ger också pärlor. Använd dem i butiken.
 Titta på en väns akvarium
 Besök
 Vem vill du besöka?
@@ -772,3 +772,20 @@ Bara naturliga färger är på, så akvariet visar inte skins och utseenden.
 Visa skins
 Favoriter kan inte släppas fria. Ta bort favoriten först.
 %s ligger i lagret i butiken.
+%s har fått ett nytt skin: %s.
+Din samling: %d arter och %d skins. +%d pärlor.
+Ge fisken ett skin du har hittat. Siffran är priset i pärlor. Fiskens eget skin är alltid gratis.
+Ta på %s för %d pärlor
+%d arter ger %d pärlor
+%d skins ger %d pärlor
+Daglig rad i chatten
+Dagens uppgifter och pärlorna på bottnen, första gången du loggar in.
+ · +1 pärla
+ · +%d pärlor
+Målfisk fångad!
+En trofé!
+Nytt skin hittat!
+Nytt rekord!
+Välj nästa i albumet.
+Välkommen! För dina gamla fångster får du %d pärlor. Använd dem i butiken.
+Pärlor på bottnen: %d. Dagens uppgifter: %s.

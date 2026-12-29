@@ -77,7 +77,7 @@ function A.FishJournal(f)
         elseif e.event == "friend" then sub = L("Blev ven med en %s", "Became friends with a %s"):format(SpeciesName(e.details))
         elseif e.event == "look" then
             local look = ns.LOOKS[e.details]
-            sub = L("Skiftede til %s", "Changed to %s"):format(look and L(look[1], look[2]) or ns.SkinName(f.sk))
+            sub = L("Skiftede til %s", "Changed to %s"):format(look and L(look[1], look[2]) or ns.SkinName(ns.Worn(f)))
         end
         if sub then rows[#rows + 1] = { title = A.FormatDay(e.day), sub = sub } end
     end
