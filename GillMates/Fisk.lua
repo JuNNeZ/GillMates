@@ -30,13 +30,23 @@ function ns.Art(parent, name, layer, sub) return ns.SetArt(ns.Tex(parent, "Ting.
 -- Cells in order: 4 tails, 4 tail outlines, the body layers (times 4 for fish whose whole body moves), 4 side fins,
 -- 8 patterns (times 4 like the body), 4 mouths, 4 eyes and 2 eyelids.
 local PARTS = { "fin", "line", "back", "belly", "nat", "det" }
+
+-- Which drawing a fish wears: one of its own, the hand-shaped layers, or the first simple shape for fish that have no other.
+function ns.Drawing(id, style)
+    return style.shape or ns.looks["c" .. id] and "c" .. id or ns.species[id].look
+end
+
 function ns.Shape(look, stage)
     local l = ns.looks[look]
+    if l.kin then -- a weighed trophy is drawn once, at its own size. In its first days it looks like a grown fish of its kind.
+        if stage == 1 then return ns.Shape(l.kin, 4) end
+        stage = 1
+    end
     local s = l[stage]
     if type(s) == "table" then return s end
     local n = {}
     for v in s:gmatch("%-?%d+") do n[#n + 1] = tonumber(v) end
-    s = { w = n[1], h = n[2], half = n[3], up = n[4], down = n[5], mouth = n[6], len = n[7], file = "Fisk" .. l.sheet .. ".tga", high = ns.sheetHigh[l.sheet], anim = l.anim }
+    s = { w = n[1], h = n[2], half = n[3], up = n[4], down = n[5], mouth = n[6], len = n[7], file = l.file or "Fisk" .. l.sheet .. ".tga", high = l.high or ns.sheetHigh[l.sheet], anim = l.anim, whole = l.whole, split = l.split }
     local i, count = 8, l.anim and 4 or 1
     local function Cells(m)
         local out = {}
@@ -63,7 +73,7 @@ local LAYERS = { -- part, colour (index in the style), layer, sublevel
     { "belly", 2, "ARTWORK", 3 }, { "pattern", 4, "ARTWORK", 4 }, { "nat", nil, "ARTWORK", 5 }, { "det", nil, "ARTWORK", 6 }, { "pec", 3, "OVERLAY", 3 },
     { "mouths", nil, "OVERLAY", 0 }, { "eyes", nil, "OVERLAY", 1 }, { "lids", 1, "OVERLAY", 2 },
 }
-local WATER = { 0.10, 0.36, 0.38 }
+local WATER, WHITE = { 0.10, 0.36, 0.38 }, { 1, 1, 1 }
 
 local Fish = {}
 
@@ -92,13 +102,13 @@ local function Lay(f, i)
     elseif part == "pec" and not f.shape.anim then c = cells[f.flap]
     elseif f.folded and f.shape.fold and (part == "fin" or part == "line") then c = f.shape.fold[part == "fin" and 1 or 2]
     else c = cells and (cells[f.step] or cells[1]) end
-    if not c or c[3] == 0 or (part == "nat" and not f.style.natural) or (f.shadow and i > 5) then
+    if not c or c[3] == 0 or (part == "nat" and not f.style.natural) or (f.shadow and i > 5 and not f.shape.whole and not f.shape.split) then
         t:Hide()
         return
     end
     local l, r = c[1] / SHEET, (c[1] + c[3]) / SHEET
     local x = c[5]
-    if f.dir < 0 then l, r, x = r, l, f.shape.w - c[5] - c[3] end
+    if f.dir < 0 then l, r, x = r, l, f.shape.w - x - c[3] end
     local high = f.shape.high
     t:SetTexCoord(l, r, c[2] / high, (c[2] + c[4]) / high)
     t:SetSize(c[3] * f.k * f.sx, c[4] * f.k * f.sy)
@@ -135,10 +145,13 @@ local function Blend(a, b, t) return a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[
 
 -- depth 0 is right in front, 1 is lost in the water. cycle 0-1 is for skins that change colour.
 function Fish:Colour(cycle)
-    local st, d = self.style, self.depth
+    local st, d, whole = self.style, self.depth, self.shape.whole
     for i, l in ipairs(LAYERS) do
         local t = self.tex[i]
         if self.shadow then t:SetVertexColor(self.shadow[1], self.shadow[2], self.shadow[3])
+        elseif whole then -- drawn in its own colours, so only the water tints it
+            t:SetVertexColor(Blend(WHITE, WATER, d))
+            t:SetAlpha(1)
         elseif l[2] then
             local c = st.colors[l[2]]
             if cycle and st.colors2 then c = { Blend(c, st.colors2[l[2]], cycle) } end
@@ -153,7 +166,7 @@ end
 
 -- shadow: one flat colour, for species that are not found yet
 function Fish:Dress(id, style, stage, k, shadow)
-    self.shape, self.style, self.k, self.shadow = ns.Shape(style.shape or ns.species[id].look, stage), style, k, shadow
+    self.shape, self.style, self.k, self.shadow = ns.Shape(ns.Drawing(id, style), stage), style, k, shadow
     for i = 1, #LAYERS do self.tex[i]:SetTexture(ns.MEDIA .. self.shape.file, "CLAMP", "CLAMP", "NEAREST") end
     self:Colour()
     self:Layout()
@@ -180,16 +193,16 @@ end
 local PORTRAIT_PAD = 8
 
 function ns.PortraitMinimum(id, style)
-    local box = PortraitBounds(ns.Shape(style.shape or ns.species[id].look, 1))
+    local box = PortraitBounds(ns.Shape(ns.Drawing(id, style), 1))
     return box.w + PORTRAIT_PAD, box.h + PORTRAIT_PAD
 end
 
-function ns.Portrait(f, id, style, frame, shadow, most, caption, exactStage)
-    local look = style.shape or ns.species[id].look
+function ns.Portrait(f, id, style, frame, shadow, most, caption, exactStage, topStage) -- topStage: no older than this
+    local look = ns.Drawing(id, style)
     local w, h = frame:GetSize()
     h = h - (caption or 0)
     local bounds, stage, k
-    for st = exactStage or 3, exactStage or 1, -1 do
+    for st = exactStage or topStage or 3, exactStage or 1, -1 do
         bounds, stage = PortraitBounds(ns.Shape(look, st)), st
         k = floor(min((w - PORTRAIT_PAD) / bounds.w, (h - PORTRAIT_PAD) / bounds.h, most or 9))
         if k >= 1 then break end

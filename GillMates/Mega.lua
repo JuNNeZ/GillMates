@@ -17,7 +17,7 @@ local decorPositions, critters, tracks, smudges = {}, {}, {}, {}
 local settings, placing, zoom, cameraX, cameraY, requested
 local arrival, decorScale, decorTick, viewX, viewY
 local population, archiveTotal, desiredCount, snapshot, snapshotIndex, currentDay, RefreshStatus
-local temporaryLiving, steeringStep, avoidStep, lightEffects
+local temporaryLiving, steeringStep, avoidStep, lightEffects, spritePreview
 local MAX_ARCHIVE, MAX_SNAPSHOT = 500, 350
 local MAX_VIEWS = 8
 local ripples, rays, shadows = {}, {}, {}
@@ -46,7 +46,7 @@ local DECOR = {
 local FEED_DEPTH = { top = "surface", bund = "bottom", klo = "bottom" }
 
 local function InArchive()
-    return population.archive and not temporaryLiving
+    return population.archive and not temporaryLiving and not spritePreview
 end
 
 local function SavedViews()
@@ -95,8 +95,12 @@ local function ArchiveStock(live, total)
     end
 end
 
+-- A weighed trophy belongs with the species it is drawn as: Yellowtail with Yellowtail, Salmon with Salmon
 local function Kin(id)
     local spec = ns.species[id]
+    local look = spec and spec.trophy and ns.looks["n" .. id]
+    local drawn = look and look.kin and tonumber(look.kin:match("%d+"))
+    if drawn and ns.species[drawn] then return drawn end
     return spec and (ns.species[spec.kin] and spec.kin or id)
 end
 
@@ -111,6 +115,19 @@ local function Collect()
             byID[id], groups[#groups + 1] = g, g
         end
         return g
+    end
+    if spritePreview then
+        local ids = {}
+        for id, s in pairs(ns.species) do if s.kin == id and not s.mystery then ids[#ids + 1] = id end end
+        table.sort(ids)
+        for i, id in ipairs(ids) do
+            local g = Group(id)
+            g.names[1], g.caught, g.shown = ns.species[id].name:lower(), ns.Caught(id), 1
+            g.best, g.zone = ns.Best(id)
+            local entry = { id = id, fish = { id = id, u = -i, sk = "nat", lv = 6, st = 4 }, group = g }
+            g.first, individuals[i] = entry, entry
+        end
+        return
     end
     for _, f in ipairs(ns.db.fish) do
         if ns.species[f.id] then
@@ -211,7 +228,7 @@ local function Details()
     local info = {
         L("Fanget i alt: %s", "Total caught: %s"):format(ns.Num(g.caught)),
         L("Levende: %s", "Living: %s"):format(ns.Num(g.count)),
-        L("Ferskvand: %d · Saltvand: %d · Dam: %d", "Fresh: %d · Salt: %d · Pond: %d"):format(g.F, g.S, g.pond),
+        L("Ferskvand: %d · Saltvand: %d · Reserve: %d", "Fresh: %d · Salt: %d · Reserve: %d"):format(g.F, g.S, g.pond),
         best > 0 and L("Rekord: %s", "Record: %s"):format(ns.Weight(best)) or L("Ingen registreret vægt", "No recorded weight"),
     }
     if InArchive() and not snapshot then
@@ -1117,7 +1134,7 @@ local function CompareWeeks(newer, older)
 end
 
 local function CaptureView()
-    if snapshot or clock < 2 or #individuals == 0 then return end
+    if snapshot or spritePreview or clock < 2 or #individuals == 0 then return end
     local d = ns.Today()
     local day = d.year * 10000 + d.month * 100 + d.day
     if currentDay == day then return end
@@ -1209,13 +1226,19 @@ local function Update(_, elapsed)
         q.y = ns.Clamp(q.y + q.vy * dt, q.ry, bottom - q.ry)
         local f = q.sprite
         if clock < q.signalUntil and not food then
-            if f.dir ~= q.signalDir then f.dir = q.signalDir; f:Layout() end
+            if f.dir ~= q.signalDir then
+                f.dir = q.signalDir
+                f:Layout()
+            end
         elseif abs(q.vx) > 4 then
             local dir = q.vx > 0 and 1 or -1
-            if f.dir ~= dir then f.dir = dir; f:Layout() end
+            if f.dir ~= dir then
+                f.dir = dir
+                f:Layout()
+            end
         end
-        f:Animate(floor(clock * q.beat + q.seed) % 4 + 1)
         if food then Bite(q) end
+        f:Animate(floor(clock * q.beat + q.seed) % 4 + 1)
         if clock < q.biteUntil or clock < q.signalUntil or i % 4 == steeringStep then
             local breath = floor(clock * 2 + q.seed) % 5
             local gape = clock < q.biteUntil and 3 or breath == 1 and 2 or breath == 2 and 3 or 1
@@ -1776,10 +1799,11 @@ local function Stock()
         local f = q.sprite
         local fish = entry.fish
         local still = entry.still
-        local style = still and still.natural and ns.Style(fish.id, "nat") or ns.FishStyle(fish)
+        local style = (spritePreview or still and still.natural) and ns.Style(fish.id, "nat") or ns.FishStyle(fish)
         local stage = still and still.stage or min(ns.Stage(fish), stageLimit)
         q.stage = stage
         f.dir, f.sx, f.sy, f.step, f.flap, f.depth, f.folded = i % 2 == 0 and 1 or -1, 1, 1, 1, 2, 0, false
+        if still then f.dir = still.dir end
         f:Dress(fish.id, style, stage, scale)
         local s = f.shape
         q.level = (scale == 2 or s.len > 55) and 7 or 2 + i % 4
@@ -1818,9 +1842,8 @@ local function Stock()
         if still then
             q.x = ns.Clamp(still.x * width, q.rx, width - q.rx)
             q.y = ns.Clamp(still.y * bottom, q.ry, bottom - q.ry)
-            q.level, f.dir = still.level or 4, still.dir
+            q.level = still.level or 4
             f:SetFrameLevel(tank:GetFrameLevel() + q.level)
-            f:Layout()
         end
         Place(q)
         f:Show()
@@ -1843,7 +1866,9 @@ end
 RefreshStatus = function(keepInput)
     local c = frame.controls
     local text
-    if snapshot then
+    if spritePreview then
+        text = L("Spriteprøve · %d eksempelfisk", "Sprite preview · %d sample fish"):format(#individuals)
+    elseif snapshot then
         text = L("Ugeblik fra %s · %d fisk", "Weekly view from %s · %d fish"):format(ns.albumPlus.FormatDay(snapshot.day), #individuals)
     elseif InArchive() then
         text = L("Viser %s af %s fangster · ønsket %s · loft %d", "Showing %s of %s catches · requested %s · cap %d")
@@ -1893,7 +1918,8 @@ RefreshStatus = function(keepInput)
         tip = L("Skjuler bl.a. bobler og skygger. Fisk og fodring fortsætter.",
             "Hides effects such as bubbles and shadows. Fish and feeding keep working.") })
     RefreshViews()
-    frame.remodel:SetShown(not snapshot)
+    frame.remodel:SetShown(not snapshot and not spritePreview)
+    frame.viewsButton:SetShown(not spritePreview)
 end
 
 function M.Refresh()
@@ -1927,6 +1953,7 @@ function M.Refresh()
 end
 
 function M.Population(archive, percent, cap)
+    spritePreview = nil
     temporaryLiving = nil
     if archive ~= nil then population.archive = archive end
     if percent then population.percent = ns.Clamp(floor(percent), 1, 100) end
@@ -1937,6 +1964,7 @@ end
 
 function M.Weekly(index)
     if index < 0 then return end
+    spritePreview = nil
     if index == 0 then snapshot, snapshotIndex = nil, nil
     else
         local view = Snapshots()[index]
@@ -1960,8 +1988,9 @@ local function PrepareView(screenWidth)
     overview.list.Resize(panelWidth - 16, panelHeight - 39)
 end
 
-function M.Show()
+function M.Show(preview)
     if InCombatLockdown() or ns.window.photo or ns.window.immersive or (frame and frame:IsShown()) then return end
+    spritePreview = preview == true
     previous = ns.window.IsShown() and ns.window.mode or nil
     if not frame then Build() end
     ns.window.Hide()
@@ -2013,7 +2042,7 @@ function M.Show()
     panel:Hide()
     Collect()
     Stock()
-    local new = not InArchive() and ns.extras.TakeArrival()
+    local new = not spritePreview and not InArchive() and ns.extras.TakeArrival()
     for i, entry in ipairs(individuals) do
         if entry.fish.u == new then StartArrival(i) end
         if entry.fish.u == requested then
@@ -2046,7 +2075,8 @@ end
 function M.Find(uid)
     if not uid or ns.guest or not ns.FishBy(uid) then return end
     if frame and frame:IsShown() then
-        if not snapshot and FollowFish(uid) then return end
+        if not spritePreview and not snapshot and FollowFish(uid) then return end
+        spritePreview = nil
         snapshot, snapshotIndex = nil, nil
         temporaryLiving = population.archive
         M.Refresh()
@@ -2066,4 +2096,17 @@ end
 
 function M.Toggle()
     if frame and frame:IsShown() then M.Close() else M.Show() end
+end
+
+function M.PreviewSprites()
+    if frame and frame:IsShown() then
+        spritePreview = not spritePreview
+        snapshot, snapshotIndex = nil, nil
+        frame.controls:Hide()
+        frame.edit:Hide()
+        placing = nil
+        M.Refresh()
+    else
+        M.Show(true)
+    end
 end

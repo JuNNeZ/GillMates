@@ -45,7 +45,7 @@ Salt vatter
 Bade vatters
  Akvarsen kan nu groa til storelsen %s.
 Thu ar nu akvarnivel %d.%s
-%s ar ful. Flit en fisk til dammen, eller groa akvaren in kobhusen.
+%s ar ful. Flit en fisk til reserven, eller groa akvaren in kobhusen.
 %s bled setted fri. +%d artpunkts ond +%d perls.
 %d fisks bled setted fri. +%d artpunkts ond +%d perls.
 Mal reked: tre fisks fram %s. Bakgrunden %s ar thin.
@@ -70,7 +70,7 @@ Til akvaren
 Til frisk
 Til salt
 Akvaren ar ful.
-Til dammen
+Til reserven
 Bak
 Nivel %d av 10
 Spesimen, helt udgroed
@@ -101,7 +101,7 @@ Salt
 Set %d dubbels fri
 Named fisks, rekords, selden ond dem in akvarsen bliva.
 Ever fang giva arten 1 punkt. Fisks, thu setta fri, giva mor. Punktsen opna ny looks.
-In dammen
+In reserven
 Nivel %d
 mod %d
 %s ar ful. Fisksen her maka 25%% mor perls.
@@ -109,7 +109,7 @@ Saml tre fisks fram de sam vatteren, so ar bakgrunden thin. Set to passend pynts
 %s\nFisks: %d/%d, thu hav %d\nPynt: %s%s
 \nSnegelen hav flited ind
 Saml fisksen
-%d fisks fram %s ar in akvaren. Resten ar in dammen.
+%d fisks fram %s ar in akvaren. Resten ar in reserven.
 Thin bakgrund
 Neda nivel %d
 %d perls
@@ -174,7 +174,7 @@ Storels on de grot vinduen
 Storels on de smal vinduen
 Snegels klena, til vatteren ar so klar:
 Smal vindu, hwen thu fiska
-De grot koma bak bagafter.
+De grot koma bak bagafter. Feltbog, album ond fiskkorts bliva open, mens thu lesa.
 Opna on flygs
 Luka agen, hwen thu landa.
 Hid in kamp
@@ -202,7 +202,7 @@ Hoe thu spila
 Klik in vatteren for at fodda. Hold ond drag for at skrubba glasen. Fodder, klen vatter ond pynt maka glad fisks, ond glad fisks maka mor perls.
 Vis introen agen
 Ny fisks
-Ever rigtig fang kan bliva en livend fisk. De first av ever art ond thin rekords liva altid. Ar akvaren ful, swimma fisken til dammen.
+Ever rigtig fang kan bliva en livend fisk, ond circa ever ottend gor det. De first av ever art ond thin rekords liva altid. Ar akvaren ful, venta fisken in reserven til thu swappa den ind.
 Perls
 For musen over perls for at samla dem. Bruk dem in kobhusen on pynt, storer akvars ond gear, der slow lerna at passa akvaren for thu.
 Tems ond snegels
@@ -217,7 +217,7 @@ Til lang rids ond waitetid: ful de hel skermen mid fisks ond se verlden bak dem.
 #211
 Prov it
 Frends
-Visit en frend, der ogso hav GillMates: skriv /gillmates visit Nam
+Trykka po Visit for at se en frends akvarie. Thu bod skal hav GillMates. Thu kan ogso skriva /gillmates visit Nam
 %s fangs ar redd fram thin log, ond %d fisks ar flited ind.
 %s fangs redd. Skriv /gillmates for at se thin %d fisks.
 Al ar alredi redd.
@@ -255,9 +255,9 @@ Fortryd
 Ny art in akvaren
 Wau!
 It liva!
- · in dammen
+ · ful, in reserven
 %s ar flited ind: %s.
-%s ar flited ind in dammen: %s.
+Akvaren ar ful. %s venta in reserven: %s.
 Ny look opned
 Welkom! Find stangen frem, so flita thin first fisk ind.
 Glasen ar gron. Hold musknopen ond skrub.
@@ -484,7 +484,7 @@ Milstens
 Tak malfisk weg
 Maka til malfisk
 Groestap
-Opned skins ond looks
+Prova thin skins ond looks her. Det andra ik fisken in akvaren.
 Skin: %s
 Look: %s
 Art: %s
@@ -518,7 +518,7 @@ Klik on en fisk for at se thin fang ond hwar it liva.
 Fanged in al: %s
 Livend: %s
 #504
-Frisk: %d · Salt: %d · Dam: %d
+Frisk: %d · Salt: %d · Reserv: %d
 Rekord: %s
 Nen vegt gemmed
 Her: %s fisks · %s%% av logen
@@ -723,3 +723,48 @@ Ingen arter skrevet her endnu.
 Dine fangs: %s
 Ingen fiskevands skrevet endnu.
 Adgangssteds
+Spriteprøve · %d prøvefisk
+Mystisk fisks
+Fisken er nyere end denne GillMates og svømmer i stjernefarves, til den får sin egen tegning. Dine fangs bliver gemt.
+Ny i WoW Forever. Stedet kommer fra spillernes fangs.
+ %d fisks ar nyar end thin version ond kan ik visas.
+Frend
+Grup
+Guild
+%s ar flited ind. %s venta in reserven.
+Al ar mat. Foden ar gemt til senar.
+En ny livend fisk fo en tilfaldig skin: %s. En epik eller legendar koma senest om %d livend fisks.
+En kort lin med artpoints, nar fisken ik flita ind.
+Svar po ever fang
+Ever ny livend fisk fo en tilfaldig skin: %s. After 40 fisks uden en epik eller legendar ar de nast mindst epik. Fisken behold sin skin. De first av ever trofe ar altid natural.
+Halfgroed. Folgroed po level 6.
+So groa fisks
+Grot fisks med vagten in namet. De talla ik som arts.
+Ny fisks ar jung. De ar halfgroed po level 3 ond folgroed po level 6. Glad fisks groa fastest. Trofes ond fisks, der slo thin rekord, ar grot fram starten.
+Ingen fram thin frendlist, grup eller guild ar online.
+Online nu
+Vag en, der ar online, eller skriv en nam. Thu bod skal hav GillMates, ond listen kan ik visa, hvem der hav det.
+Hold musen over level, perls, fod eller vand for at se, hvad de gor, ond hvordan thu fo mer.
+Opdater
+Swap ind
+Swap ind in frisk
+Swap ind in salt
+Akvaren ar ful. Swappa plads med %s.
+Tallen overst
+Trofes, %d av %d
+Skriv en nam
+Jung. Halfgroed po level 3.
+Thin akvarie ar klar. Go ut ond fisk, so flita thin first fang ind. Open det med fisken ved minikorten, eller skriv /gillmates.
+ · +%d fod
+%d av %d erfaring til nast level.\nThu fo erfaring, nar thu foda, skrubba, klara dagens werk ond finda ny arts ond skins. Levels opena groter akvars ond mer bagrunds.
+%s +%d · %s av %s points til %s
+%s +%d · al looks ar thin
+En smol vindu, der filla sig med turens fangs, mens thu fiska
+Alger gor vanden gron ond fisken mindar glad. Hold musen ned ond drag for at skrubba.
+Klik for at se fisken
+Ever fang giva 1 fod, ond thu kan hav %d. Mat fisks kosta ik fod.
+Fod
+Glad fisks laga perls. Dagens werk ond fisks, thu setta fri, giva ogso perls. Brug dem in kobhusen.
+Kik po en frends akvarie
+Visit
+Hvem vil thu visita?

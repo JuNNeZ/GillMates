@@ -45,7 +45,7 @@ Agua salada
 Ambas aguas
  Los acuarios ya pueden crecer hasta el tamaño %s.
 Has alcanzado el nivel de acuario %d.%s
-%s: está lleno. Mueve un pez al estanque o amplía el acuario en la tienda.
+%s: está lleno. Mueve un pez a la reserva o amplía el acuario en la tienda.
 %s ha sido liberado. +%d puntos de especie y +%d perlas.
 %d peces han sido liberados. +%d puntos de especie y +%d perlas.
 Objetivo cumplido: tres peces de %s. El fondo %s es tuyo.
@@ -70,7 +70,7 @@ Al acuario
 Al agua dulce
 Al agua salada
 El acuario está lleno.
-Al estanque
+A la reserva
 Volver
 Nivel %d de 10
 Ejemplar, adulto
@@ -101,7 +101,7 @@ Salada
 Liberar %d duplicados
 Se quedan los que tienen nombre, los récords, los raros y los de los acuarios.
 Cada captura da 1 punto a la especie. Los peces que liberas dan más. Los puntos desbloquean nuevos aspectos.
-En el estanque
+En la reserva
 Nivel %d
 ánimo %d
 %s está completo. Los peces de aquí hacen un 25%% más de perlas.
@@ -109,7 +109,7 @@ Reúne tres peces de las mismas aguas y el fondo será tuyo. Añade dos adornos 
 %s\nPeces: %d/%d, tienes %d\nAdornos: %s%s
 \nEl caracol se ha mudado
 Reunir peces
-%d peces de %s están en el acuario. Los demás están en el estanque.
+%d peces de %s están en el acuario. Los demás están en la reserva.
 Tu fondo
 Requiere nivel %d
 %d perlas
@@ -174,7 +174,7 @@ Tamaño de la ventana grande
 Tamaño de la ventana pequeña
 Los caracoles limpian hasta que el agua esté así de clara:
 Ventana pequeña al pescar
-La grande vuelve después.
+La grande vuelve después. La guía de campo, el álbum y las fichas siguen abiertos mientras lees.
 Abrir en los vuelos
 Se cierra al aterrizar.
 Ocultar en combate
@@ -202,7 +202,7 @@ Cómo se juega
 Haz clic en el agua para alimentar. Mantén pulsado y arrastra para frotar el cristal. Comida, agua limpia y adornos hacen peces felices, y los peces felices hacen más perlas.
 Ver la introducción otra vez
 Peces nuevos
-Cada captura real puede convertirse en un pez vivo. El primero de cada especie y tus récords siempre viven. Si el acuario está lleno, el pez va al estanque.
+Cada captura real puede convertirse en un pez vivo, más o menos una de cada ocho. El primero de cada especie y tus récords siempre viven. Si el acuario está lleno, el pez espera en la reserva hasta que lo cambies.
 Perlas
 Pasa el ratón sobre las perlas para recogerlas. Gástalas en la tienda en adornos, acuarios más grandes y equipo que poco a poco aprende a cuidar el acuario por ti.
 Temas y caracoles
@@ -217,7 +217,7 @@ Salvapantallas
 Para viajes largos y esperas: llena la pantalla de peces y mira el mundo detrás. Usa el botón o escribe /gillmates screensaver. Termina con Escape o en combate.
 Probar
 Amigos
-Visita a un amigo que también tenga GillMates: escribe /gillmates visit Nombre
+Pulsa Visitar para ver el acuario de un amigo. Los dos necesitáis GillMates. También puedes escribir /gillmates visit Nombre
 Se han leído %s capturas de tu registro y se han mudado %d peces.
 %s capturas leídas. Escribe /gillmates para ver tus %d peces.
 Ya está todo leído.
@@ -255,9 +255,9 @@ Cancelar
 Nueva especie en el acuario
 ¡Vaya!
 ¡Está vivo!
- · en el estanque
+ · lleno, en la reserva
 %s se ha mudado: %s.
-%s se ha mudado al estanque: %s.
+El acuario está lleno. %s espera en la reserva: %s.
 Nuevo aspecto desbloqueado
 ¡Bienvenido! Saca la caña y se mudará tu primer pez.
 El cristal está verde. Mantén pulsado el ratón y frota.
@@ -484,7 +484,7 @@ Metas
 Quitar pez objetivo
 Elegir como pez objetivo
 Fase de crecimiento
-Diseños y aspectos desbloqueados
+Prueba aquí tus diseños y aspectos. No cambia los peces del acuario.
 Diseño: %s
 Aspecto: %s
 Especie: %s
@@ -518,7 +518,7 @@ Haz clic en un pez para ver tu captura y dónde vive.
 Total pescado: %s
 Vivos: %s
 #504
-Dulce: %d · Mar: %d · Estanque: %d
+Dulce: %d · Mar: %d · Reserva: %d
 Récord: %s
 Sin peso registrado
 Aquí: %s peces · %s%% del registro
@@ -723,3 +723,48 @@ Aún no se han documentado especies aquí.
 Tus capturas: %s
 Aún no se han documentado lugares de pesca.
 Puntos de acceso
+Vista previa de sprites · %d peces de muestra
+Pez misterioso
+Este pez es más nuevo que esta versión de GillMates y nada con colores estelares hasta que tenga su propio dibujo. Tus capturas se conservan.
+Nuevo en WoW Forever. El lugar procede de capturas de jugadores.
+ %d peces son más nuevos que tu versión y no se pueden mostrar.
+Amigo
+Grupo
+Hermandad
+%s ha entrado. %s espera en la reserva.
+Todos están llenos. La comida se guarda para después.
+Un pez vivo nuevo recibe un diseño al azar: %s. Uno épico o legendario llega como mucho en %d peces vivos.
+Una línea corta con puntos de especie cuando el pez no se queda.
+Responder a cada captura
+Cada pez vivo nuevo recibe un diseño al azar: %s. Tras 40 peces sin uno épico o legendario, el siguiente es al menos épico. Un pez conserva su diseño. El primero de cada trofeo siempre es natural.
+Joven. Adulto en el nivel 6.
+Cómo crecen los peces
+Peces grandes con el peso en el nombre. No cuentan como especies.
+Los peces nuevos son crías. Son jóvenes en el nivel 3 y adultos en el nivel 6. Los peces felices crecen más rápido. Los trofeos y los peces que baten tu récord son grandes desde el principio.
+No hay nadie conectado de tu lista de amigos, grupo o hermandad.
+Conectados ahora
+Elige a alguien conectado o escribe un nombre. Los dos necesitáis GillMates, y la lista no puede mostrar quién lo tiene.
+Señala el nivel, las perlas, la comida o el agua para ver qué hacen y cómo conseguir más.
+Actualizar
+Cambiar
+Cambiar a agua dulce
+Cambiar a agua salada
+El acuario está lleno. Cambia su sitio con %s.
+Los números de arriba
+Trofeos, %d de %d
+Escribir un nombre
+Cría. Joven en el nivel 3.
+Tu acuario está listo. Ve a pescar y tu primera captura se mudará. Ábrelo con el pez junto al minimapa o escribe /gillmates.
+ · +%d de comida
+%d de %d de experiencia para el siguiente nivel.\nGanas experiencia al alimentar, frotar, terminar las tareas diarias y encontrar especies y diseños nuevos. Los niveles abren acuarios más grandes y más fondos.
+%s +%d · %s de %s puntos para %s
+%s +%d · todos los aspectos son tuyos
+Una ventanita que se llena con las capturas de esta salida mientras pescas
+Las algas ponen el agua verde y a los peces menos felices. Mantén pulsado el ratón y arrastra para frotar.
+Haz clic para ver el pez
+Cada captura da 1 de comida, y puedes tener %d. Los peces llenos no gastan comida.
+Comida
+Los peces felices hacen perlas. Las tareas diarias y los peces que liberas también dan perlas. Gástalas en la tienda.
+Mira el acuario de un amigo
+Visitar
+¿A quién quieres visitar?

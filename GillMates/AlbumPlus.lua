@@ -95,6 +95,7 @@ local FISH_WATERS = {
     [13759] = "gph", [13760] = "gh", [13888] = "fg", [13889] = "h", [13890] = "fg", [13893] = "fg",
     [16967] = "g", [16968] = "e", [16969] = "f", [16970] = "j", [19803] = "f", [19805] = "f",
     [19806] = "f", [19807] = "f", [19808] = "f", [19975] = "f", [21071] = "d", [21153] = "efgj", [4603] = "fg",
+    [251524] = "r",
 }
 local WATERS = { a = "Elwynn Forest", b = "The Barrens", c = "Loch Modan", d = "Wetlands", e = "Desolace",
     f = "Stranglethorn Vale", g = "Feralas", h = "Winterspring", i = "Darkshore", j = "Swamp of Sorrows", p = "Western Plaguelands", r = "Redridge Mountains" }
@@ -144,7 +145,7 @@ function A.CatchRows(id)
     local hints = (id >= 13876 and id <= 13880) and FISH_WATERS[4603] or FISH_WATERS[id] or FISH_WATERS[sp.kin]
     if hints then
         out[#out + 1] = { head = L("Steder at prøve", "Places to try") }
-        out[#out + 1] = { text = L("Classic-reference. Fangststeder og krav kan afvige i WoW Forever. Dine egne logdata står ovenfor.",
+        out[#out + 1] = { text = id > 200000 and L("Ny i WoW Forever. Stedet kommer fra spilleres fangster.", "New in WoW Forever. The location comes from players' catches.") or L("Classic-reference. Fangststeder og krav kan afvige i WoW Forever. Dine egne logdata står ovenfor.",
             "Classic reference. Catch locations and requirements may differ in WoW Forever. Your own log is shown above.") }
         local quest = id >= 16967 and id <= 16970
         local event = id >= 19803 and id <= 19808
@@ -344,6 +345,10 @@ function A.SpeciesRows(id)
         { hero = true, livePreview = { stage = preview.stage }, fish = { id, style }, title = title, sub = info },
         { text = overview },
     }
+    if sp.mystery then
+        rows[#rows + 1] = { text = L("Fisken er nyere end denne version af GillMates og svømmer i stjernefarver, til den får sin egen tegning. Dine fangster bliver gemt.",
+            "This fish is newer than this version of GillMates and swims in starry colours until it gets a drawing of its own. Your catches are kept.") }
+    end
     local stageButtons, skinButtons = {}, {}
     for i = 1, 4 do
         local st = i
@@ -360,7 +365,7 @@ function A.SpeciesRows(id)
         local modifier, name = i, ns.LOOKS[i]
         skinButtons[#skinButtons + 1] = { L(name[1], name[2]), function() preview.look = modifier; ns.Fire("page") end, { lit = look == modifier } }
     end
-    rows[#rows + 1] = { text = L("Optjente skins og udseender", "Unlocked skins and looks"), buttons = skinButtons }
+    rows[#rows + 1] = { text = L("Prøv dine skins og udseender her. Det ændrer ikke fiskene i akvariet.", "Try your skins and looks here. It does not change the fish in the aquarium."), buttons = skinButtons }
     for _, row in ipairs(A.CatchRows(id)) do rows[#rows + 1] = row end
     return rows
 end

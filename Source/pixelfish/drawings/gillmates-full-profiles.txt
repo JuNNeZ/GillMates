@@ -1,0 +1,42 @@
+1467|sunfish|Afrundet kind, mørk gælleklap og adskilte flankepletter. Sø- og åfiskens høje profil bevares.|25,16:dd;28,18:dl;21,21:d;25,22:d;29,23:d;25,24:ll;31,25:l
+4603|barracuda|Lang kæbe og adskilte rygfinner fra barracuda. Gul hale og flankebånd følger GillMates.|
+6289|bass|Den lange mundvig under øjet er vigtigere end en spids underlæbe. Beholder ferskvandsprofilen.|
+6291|shiner|Lille hoved, slank sølvflanke og diskrete varme finnekanter.|
+6299|shiner|Navnet beskriver fiskens tilstand. Samlet, mat flankefelt og smal bug, uden at udlede en virkelig art.|13,11:dddll;19,11:l;23,12:ddll;29,12:ld;18,14:llll;25,14:dd;34,14:l
+6303|mackerel|Mørke bølgemærker samles højt på ryggen. Beholder kystfiskens slanke krop og kløftede hale.|17,11:dd;19,12:dd;24,10:d;25,11:dd;29,10:d;30,11:dd;35,12:dd;23,15:llllll;33,15:lll
+6308|catfish|Flad pande, skægtråde fra mundvigene og lavt, glat flankefelt. De tidligere gydeprøver ligger for sig.|
+6317|piranha|Kort, dyb profil med kompakt kæbe som visuel reference. Fangstprofilen er fortsat ferskvand og stime fra GillMates.|28,18:ll;33,18:ddd;31,20:dddlll;34,21:ddlllll;35,22:lllll;37,24:ddlll;39,25:d
+6358|monkfish|Bred underkæbe med to synlige tænder. Havtasken bruges til kæben. Blackmouths fangstdata peger på en kystfisk.|
+6359|snapper|Adskil det mørke rygfinnefæste fra den lysere kind og lad varme farvefelter følge kroppens dybde.|27,16:ddd;33,16:dd;35,17:ddl;28,20:lllld;34,22:ddd;37,23:ddlll;42,25:llll;45,28:dd
+6360|rockfish|Tungt hoved og tydelig pigget rygprofil. Grupper af kølige skjoldagtige felter i stedet for ens skæl over hele kroppen.|26,18:dd;28,19:llld;33,19:dllld;23,23:llld;29,23:dllld;35,23:lllld;25,26:dddll;34,28:llld
+6361|albacore|Afgrænset brystfinne som albacorens kendetegn. Beholder WoW-fiskens pink farve på finne og stribe.|38,16:dllll;36,18:ddd;35,19:dd;33,20:ldd;31,21:lld;29,22:lld;26,23:lld;45,22:ll
+6362|cod|Tre adskilte rygfinner, lys sidelinje og en kort hagetråd.|
+6458|shiner|Olieoverfladen er en tilstand, ikke en ny art. Afgræns skæret i få refleksfelter og behold mørk kropskontur.|15,11:dd;17,12:llld;23,12:ll;18,15:llllldd;25,16:llld;28,17:dllll;32,18:ll
+6522|perch|Tværbånd følger kroppens runding. WoW-farver og rundere hoved bevares.|
+8365|trout|Lavere rygfinne, lille fedtfinne og uregelmæssige pletter på overflanken.|
+12238|grouper|Tung kind og en mundspalte, der går ind under øjet. Mørke, større marmorfelter langs ryggen.|21,14:dddd;26,15:ddlll;33,17:ddd;34,20:llld;34,22:llddd;36,24:dddllll;38,25:llll;41,26:ddd
+13422|eel|Snoende åleprofil med smal hovedovergang. Større, flydende sidefelter følger kroppens positur.|28,16:dddlll;39,17:ddll;47,17:llld;53,18:llllld;66,19:lllld;72,20:dllll;79,20:llll;83,22:ddl
+13754|grouper|Kompakt, grøn WoW-fisk med mere defineret kind og kæbe. Formtrækket er inspireret af en grouper.|32,18:ddlldd;37,20:llld;42,22:ddlll;44,26:lldd;46,29:ddddll;46,31:ddlllll;52,33:llll;58,34:ddd
+13755|squid|Vinterblækspruttens finner sidder på kappen. Kappens lyse felt holdes samlet væk fra armenheden.|50,19:ddll;55,20:llld;59,21:llllll;65,22:lllllld;70,23:llllld;74,24:llld;80,25:lld;70,28:ddll;76,31:ddd
+13756|bassmarine|Afgræns den skrå kind og den lave forreste del af sidelinjen. Beholder gul WoW-farve og dagsprofil.|28,16:dd;32,19:llld;33,20:dddd;34,21:llllld;43,22:dddd;47,25:ddll;51,27:ddddll;53,30:llll
+13757|electric|Elektrisk ål som reference til en rolig, lang kropsbevægelse. De lysende pigge er WoW-stilisering.|22,16:dddd;28,18:ddll;36,19:lldddd;45,19:llldd;53,20:llllld;64,21:ddllld;74,22:llll;82,24:ddd
+13758|snapper|Rødgællen er et bryd i farve langs gællelåget. Mere sammenhængende kindform og roligere flankefelt.|32,19:dd;36,20:llll;44,22:dlll;49,24:ddll;50,25:dll;49,26:ddll;48,27:ddllll;54,29:llll
+13759|gray|Mørk ryg, lysere bug og kompakt snude. Nataktivitet fra GillMates, ingen antagelse om en dokumenteret lyd- eller lysmekanik.|28,17:dddlll;36,18:llldd;43,21:llld;50,22:dddd;49,25:ddddll;52,26:ddllll;56,27:lllll;62,29:llll
+13760|salmon|Guldpaletten som WoW-træk. En lys flanke, lille fedtfinne og kort, sammenhængende kæbe.|38,20:dd;43,21:dlld;50,23:lllld;55,24:lllll;61,25:lllll;71,28:dddd;73,29:ddllll;74,30:llll
+13888|lobster|Marker skel mellem kloled, kloskal og haleled. Forhåndsvisning bruger de originale klopositurer.|16,10:ll;19,12:dd;27,12:ddd;34,13:dllld;39,14:ll;46,12:ddd;55,10:llldd;60,17:ddllll;60,20:llll
+13889|salmon|Blank laks har sølvflanke og jævn snude. Mundvigen ligger tæt på øjets niveau.|
+13890|armor|Større panserplader i forskudte rækker på en høj, grøn fisk med orange finner.|
+13893|grouper|Bredt hoved og større pletter, der følger krumningen. Bevarer WoW-fiskens mørkeblå og turkise farver.|36,20:ddllld;42,24:ddll;49,25:lldd;50,29:llllld;56,31:ddllll;56,34:dddll;61,39:ddlllll;67,42:llll
+16967|yellowfin|Feralas Ahi låner den strømlinede midterkrop og en kort række finneaccenter. Farverne følger GillMates.|21,26:dddd;26,23:dd;32,25:llld;38,28:ddll;47,30:llldd;46,35:ddddll;44,36:ddllll;55,39:lllll
+16968|barracuda|Fokuser på en lang profil med tydeligt siddende kæbe. De blå tværpartier placeres i større, uens klynger.|28,18:dddd;32,20:llldd;38,22:ddllld;43,21:ddll;50,25:llld;53,27:ddddll;58,28:ddllll;62,30:llll
+16969|sailfish|Bevar næb og stort sejl. Skift mellem få finnelinjer, der stråler ud fra sejlets fæste.|48,30:dd;49,28:dd;50,26:dd;51,24:ll;52,22:ll;53,20:ll;60,26:dd;63,23:dd;66,20:ll;70,16:ll;58,38:lllll
+16970|mahi|Mahi-mahi har lang rygfinne og varieret pandeprofil. Behold lilla WoW-palet, afgræns pande og gælledel.|41,13:dd;47,12:dd;49,14:ddll;54,16:llld;58,18:llld;59,22:dddd;59,24:ddllll;59,26:llll
+19803|yellowfin|Et hurtigt, langstrakt fantasy-design. Tæm de lige bånd med krumning omkring flanken og et roligere hoved.|35,20:dd;38,23:llld;40,25:llld;48,26:dddll;50,27:dddlll;54,30:llldd;61,27:ddll;68,32:llll;73,32:ddll
+19805|angelfish|Saltvandsfisk i GillMates. En havengelfisk er reference til høj krop og adskilt ryg- og gatfinne.|39,42:ddll;45,44:llld;48,47:lllld;54,50:llldd;59,52:lllll;62,55:ddllll;62,59:ddlll;58,63:lllll;55,68:llll
+19806|queen|Det virkelige forbillede er langt og sølvfarvet. Her lånes kun forskudte sidepletter. Den varme WoW-form bevares.|36,21:dd;37,22:dd;43,24:dddll;46,27:ddd;47,28:ddll;54,29:ddd;57,31:ddll;59,34:llld;63,35:llll
+19807|perch|Høj profil med roligere overflanke og ujævnt placeret spættet mønster. WoW-lilla bevares.|26,12:dd;22,15:dd;29,15:d;25,17:ddd;30,18:ddd;35,19:dll;23,21:llll;29,21:llld;35,23:llll
+19808|rockfish|Bred stenbunden profil. Store mørke felter på ryggen og en læselig, kort mundspalte.|31,18:ddd;36,19:dddd;43,22:ddll;43,25:ddd;51,28:ddlll;55,31:dddddd;56,33:dddllll;60,35:llll
+19975|bowfin|Langstrakt ferskvandsprofil med marmorering. Buet overgang mellem pande, kæbe og flankefelt.|26,20:dddl;31,21:ddll;38,22:ddlll;43,23:ddddll;48,25:ddll;51,28:ddllll;58,29:llll;66,30:ddd
+21071|shiner|Lys flankerefleks samlet til en flade. Den almindelige Sagefish bevarer lavere krop end Greater.|25,14:dd;28,15:ddll;33,17:llll;35,19:llllld;38,22:dddll;42,23:lllll;45,24:lll
+21153|shiner|Dyb, lilla WoW-profil med bredere flankefelt. Finnekammen er et fantasy-kendetegn.|28,18:dd;32,19:ddll;35,21:llldd;39,23:lll;42,25:llllld;45,27:ddllll;49,29:lllld;54,31:llll
+251524|sunfish|Rund gylden krop og store lyseblå slørfinner efter spillets ikon.|24,20:dd;30,19:dd;36,21:dd;27,24:ll;33,25:ll

@@ -110,7 +110,7 @@ end
 local dims = setmetatable({}, { __mode = "k" }) -- asked for a few hundred times per picture, changes a few times a day
 local function Dim(f)
     local d = dims[f]
-    if not d then d = ns.Shape(ns.LookOf(f), ns.Stage(f)); dims[f] = d end
+    if not d then d = ns.Shape(ns.FormOf(f), ns.Stage(f)); dims[f] = d end
     return d
 end
 local function Top(f) return view.y + max(14, Dim(f).up + 6) end
@@ -329,8 +329,12 @@ local function Act(f, q, m, dt)
         local there = abs(q.x - InX(a.x, Side(f))) < 9
         if a.hide and there then q.hid = true; return 0.5 end
         return a.slow or 3
+    elseif a.k == "watch" then -- the rod is out: up to the surface to see what comes
+        q.tx, q.ty = a.x, Top(f) + 8 + f.u % 3 * 8
+        return 1.3
     elseif a.k == "see" then
-        local x, y = a.x or o.x, a.y or o.y
+        local p = b or o
+        local x, y = a.x or p.x, a.y or p.y
         local side = q.x < x and 1 or -1
         q.tx, q.ty = x - side * (m.half + 5), y
         if hypot(q.tx - q.x, q.ty - q.y) < 10 then q.face = side end
@@ -374,6 +378,51 @@ local function Act(f, q, m, dt)
         end
         return 2.2
     end
+end
+
+-- Clicked: every fish answers in its own way
+local function Greet(f)
+    local q, m = Body(f), Dim(f)
+    for i = 1, 3 do Part(q.x + q.dir * m.mouth, q.y - i * 2, q.dir * (4 + i * 3), -10 - i * 4, 2, nil, Asleep(f) and "z" or true) end
+    if Asleep(f) or q.food or q.pair or ns.Way(f) == "klo" then return end
+    local trait = ns.Trait(f)
+    if trait == "sky" then
+        q.act = { k = "flee", t = 1.1, slow = 1.7, x = q.x - q.dir * 34, y = q.y + 12 }
+    elseif trait == "legesyg" or trait == "selskabelig" then
+        q.act = { k = "loop", t = 2.4, x = InX(q.x, 40), y = Clamp(q.y, view.y + 40, 130), a = 0, d = q.dir }
+    elseif trait == "graadig" then q.act = { k = "beg", t = 2.5, x = q.x }
+    elseif trait == "doven" then q.face = -q.dir; q.dir = -q.dir
+    else q.act = { k = "see", t = 2.5, x = mouse and mouse.x or q.x + q.dir * (m.half + 20), y = mouse and mouse.y or q.y } end
+end
+
+-- The rod goes in: a few come up to look. A new fish gets visitors, and the shy ones keep away.
+local function Free(f) local q = Body(f); return not Asleep(f) and not q.food and not q.pair and ns.Way(f) ~= "klo" and not RAM[Kind(f)] end
+ns.On("fishing", function(on)
+    if not on or not water or not water:IsVisible() or ns.guest then return end
+    local n = 0
+    for i = 1, #list do
+        local f = list[(i + floor(clock)) % #list + 1]
+        if n < 4 and ns.Trait(f) ~= "sky" and Free(f) then
+            n = n + 1
+            Body(f).act = { k = "watch", t = 4 + random() * 3, x = InX(Body(f).x + (random() - 0.5) * 50, 20) }
+        end
+    end
+end)
+local function Welcome(new)
+    local n, q = 0, Body(new)
+    for _, f in ipairs(list) do
+        if f ~= new and Free(f) then
+            if ns.Trait(f) == "sky" then Flee(f, Body(f), q.x, q.y, 1.6)
+            elseif n < 3 then n = n + 1; Body(f).act = { k = "see", t = 4 + random() * 2, o = new } end
+        end
+    end
+end
+-- A catch that does not stay still makes a splash
+function S.Splash()
+    if not water or not water:IsVisible() then return end
+    local x = AnyX(40)
+    for _ = 1, 9 do Part(x, view.y + 8, (random() - 0.5) * 44, -random() * 10, 0.7) end
+    for _ = 1, 3 do Part(x + random(-6, 6), view.y + 20, 0, -12, 2, nil, true) end
 end
 
 -- A right-click taps the glass. Everyone answers in their own way; too much of it scares them all.
@@ -433,6 +482,14 @@ function S.Feed(x)
         ns.Say(L("Foderet er sluppet op. Du får mere, hver gang du fanger en fisk.", "You are out of food. Every fish you catch gives more."))
         return false
     end
+    local hungry, room = false, false
+    for _, f in ipairs(list) do if f.fd < 96 then hungry = true; break end end
+    for _, p in ipairs(pellets) do if not p.live then room = true; break end end
+    if not hungry then
+        for _, f in ipairs(list) do local q, m = Body(f), Dim(f); Part(q.x + q.dir * m.mouth, q.y, q.dir * 3, -14, 2, nil, true) end
+        ns.Say(L("Alle er mætte. Foderet er gemt til senere.", "Everyone is full. The food is saved for later."))
+        return false
+    elseif not room then return false end -- there is plenty in the water already
     if not ns.guest then db.food = db.food - 1 end
     S.fedAt = x or S.fedAt
     local n = 0
@@ -651,9 +708,10 @@ local function PlaceFish(f, r, q, m)
         -round((q.y - camera.y + bob - m.h * r.sy / 2) * S.k))
 end
 
--- Only the interactive aquarium adds a direct, gentle response to the pointer.
+-- A direct, gentle response to the pointer. In the ordinary window only one curious fish follows, so the others stay easy to click.
+local function Follows() return ns.window.immersive or not S.small and not S.edit and not ns.window.photo and not ns.window.resting end
 local function FollowPointer(f, q, m)
-    if not ns.window.immersive or not mouse or q.food or q.pair or Asleep(f)
+    if not Follows() or not mouse or q.food or q.pair or Asleep(f)
         or ns.Way(f) == "klo" or q.act and q.act.k == "flee" then return end
     local trait = ns.Trait(f)
     local dx, dy = mouse.x - q.x, mouse.y - q.y
@@ -667,7 +725,7 @@ local function FollowPointer(f, q, m)
             q.tx, q.ty, q.face = q.x, q.y, side
         end
         return 0.96
-    elseif trait == "sky" and distance < m.half + 32 and mouse.idle < 0.9 then
+    elseif ns.window.immersive and trait == "sky" and distance < m.half + 32 and mouse.idle < 0.9 then
         local side = dx < 0 and 1 or -1
         if abs(dx) < 1 then side = q.dir end
         q.tx, q.ty = q.x + side * 31, q.y + (dy > 0 and -9 or 9)
@@ -1225,6 +1283,7 @@ local function Newcomer(f) -- falls in through the surface
     for _ = 1, 22 do Part(body[f.u].x, view.y + 9, (random() - 0.5) * 60, random() * 18, 1.1, { r[2], r[3], r[4] }) end
     for _ = 1, 6 do Part(body[f.u].x + random(-8, 8), view.y + 30, 0, -14, 3, nil, true) end
     S.Select(f.u, 6)
+    Welcome(f)
 end
 
 local function DrawFish()
@@ -1372,7 +1431,10 @@ function S.Select(u, time)
     sel, S.selTime = u, time
     local f = u and ns.FishBy(u)
     if f and not time then
-        if water and f.fd > 60 then Body(f).heart = 1.4 end
+        if water and f.tank == t0 then
+            if f.fd > 60 then Body(f).heart = 1.4 end
+            Greet(f)
+        end
         if not ns.guest then ns.Did("look", 1) end
     end
     ns.Fire("select", f, time)
@@ -1424,6 +1486,7 @@ local function Up()
     press = nil
     if S.edit then if p.moved then DrawDecor(); ns.CheckThemes(); ns.Fire("stats") end return end
     if p.moved then ns.Fire("stats"); return end
+    if S.pickedAt and clock - S.pickedAt < 0.4 then return end -- the second half of a double-click
     if ns.Eggs.Click(x, y) then return end
     local f = FishAt(x, y)
     if f then
@@ -1431,7 +1494,9 @@ local function Up()
             S.Select(f.u)
             S.selTime = 4
         else
-            S.Select(sel == f.u and not S.selTime and nil or f.u)
+            local again = sel == f.u and not S.selTime
+            S.Select(not again and f.u or nil)
+            S.pickedAt = not again and clock or nil
         end
     else
         for _, n in ipairs(ns.Tank(t0).snails) do
@@ -1457,7 +1522,7 @@ local function UpdateMouse(dt)
     if abs(mouse.x - x) + abs(mouse.y - y) > 0.5 then mouse.idle = 0 else mouse.idle = mouse.idle + dt end
     mouse.speed = hypot(mouse.x - x, mouse.y - y) / max(dt, 0.001)
     mouse.x, mouse.y = x, y
-    if ns.window.immersive and mouse.idle < 4 and not press then
+    if Follows() and mouse.idle < 4 and not press then
         local a, b, near, second = nil, nil, 100, 100
         for _, f in ipairs(list) do
             local q = Body(f)
@@ -1470,7 +1535,7 @@ local function UpdateMouse(dt)
         mouse.watch = mouse.watch or {}
         for id in pairs(mouse.watch) do mouse.watch[id] = nil end
         if a then mouse.watch[a.u] = true end
-        if b then mouse.watch[b.u] = true end
+        if b and ns.window.immersive then mouse.watch[b.u] = true end
     else mouse.watch = nil end
     if press then
         if not press.moved and hypot(x - press.x, y - press.y) > 3 then press.moved = true end

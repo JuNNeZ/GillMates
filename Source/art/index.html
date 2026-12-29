@@ -172,7 +172,8 @@ const FISH=[
 [13758,'Redgill',3,13,'gh','salmon','#b84a42','#ffe0d8','#8a2c2a','#e83a30','gill'],
 [13759,'Nightfin Snapper',3,13,'gh','slim','#3040a8','#e8e4b8','#1e2a6c','#8a9af0','line','N'],
 [13760,'Sunscale Salmon',3,13,'gh','frill','#b8902a','#fff0a0','#e0bc4a','#8a6618','scale','D'],
-[13889,'Whitescale Salmon',4,15,'h','frill','#6aa4dc','#f8faea','#a8ccec','#4a80b8','scale']
+[13889,'Whitescale Salmon',4,15,'h','frill','#6aa4dc','#f8faea','#a8ccec','#4a80b8','scale'],
+[251524,'Whimsyfin',.5,4,ALL,'round','#e8a818','#ffe070','#8fd0ec','#a8641c','scale']
 ].map(a=>({id:a[0],lk:a[0],n:a[1],min:a[2],max:a[3],z:a[4],sh:a[5],c:a.slice(6,10),pt:a[10],dn:a[11]||'',s0:a[12]||a[3]*1.3,s1:a[13]||a[3]*2}));
 const SP=Object.fromEntries(FISH.map(f=>[f.id,f]));
 /* "Pound"-fisk og Bloated-fisk: navn og vægt fra Fish.lua, udseende efter ikonet, som ofte er en anden arts */
@@ -182,7 +183,7 @@ for(const[b,n,l]of[[6289,'Mud Snapper',{6292:10,6294:12,6295:15}],[6308,'Catfish
 for(const[i,b,n]of[[6643,6291,'Brilliant Smallfish'],[6645,6289,'Mud Snapper'],[6647,6308,'Bristle Whisker Catfish'],[8366,8365,'Mithril Head Trout'],[13881,13758,'Redgill'],[13891,13889,'Whitescale Salmon']])SP[i]={...SP[b],id:i,n:'Bloated '+n,fat:1.5,...(i===6645?{c:SNG}:{})};
 /* Vandtype: F ferskvand, S saltvand, B kan bo i begge. Skoen ud fra navn, rigtige slaegtninge og fangststeder. */
 const WN={F:'Ferskvand',S:'Saltvand'},WB={F:'ferskvand',S:'saltvand'},WT={F:'ferskvandsakvariet',S:'saltvandsakvariet'};
-{const F=[6291,6289,6317,1467,6308,21071,21153,8365,6522,13758,13759,19975],B=[13760,13889,13422,13757,6299,6360,6458];for(const i in SP){const n=SP[i].n,k=SP[i].lk;SP[i].wt=/Pound Yellowtail/.test(n)?'S':/Pound Salmon/.test(n)||B.includes(k)?'B':F.includes(k)?'F':'S'}}
+{const F=[6291,6289,6317,1467,6308,21071,21153,8365,6522,13758,13759,19975,251524],B=[13760,13889,13422,13757,6299,6360,6458];for(const i in SP){const n=SP[i].n,k=SP[i].lk;SP[i].wt=/Pound Yellowtail/.test(n)?'S':/Pound Salmon/.test(n)||B.includes(k)?'B':F.includes(k)?'F':'S'}}
 /* Dine fangster: [art, farvand, antal, rekord i lb, specimen i lb] */
 const LOG=[[4603,"Stranglethorn Vale",71,11.93,0],[6289,"Dun Morogh",13,2.47,0],[6289,"Redridge Mountains",10,2.99,0],[6291,"Dun Morogh",12,2.54,2.54],[6294,"Dun Morogh",1,12.38,0],[6303,"Darkshore",2,0.73,0],[6303,"The Barrens",6,1.41,0],[6308,"Redridge Mountains",18,6.65,0],[6308,"Stranglethorn Vale",19,6.82,0],[6358,"Darkshore",2,1.25,0],[6358,"Stranglethorn Vale",64,5.91,0],[6358,"The Barrens",3,5.14,0],[6359,"Stranglethorn Vale",59,8.92,8.92],[6361,"Darkshore",5,4.55,0],[6361,"The Barrens",4,4.53,0],[6362,"Stranglethorn Vale",143,13.5,13.5],[8365,"Stranglethorn Vale",26,8.08,0],[12238,"Darkshore",7,11.15,11.15],[13422,"Stranglethorn Vale",41,9.51,0]];
 /* Skins: r, navn, farver, mønster, effekt */
@@ -258,7 +259,8 @@ const KR={
 16969:{h:.25,t:[[0,.05],[.2,.14],[.3,.8],[.5,1],[.8,.55],[1,.16]],b:[[0,.02],[.2,.08],[.3,.75],[.5,1],[.8,.55],[1,.16]],d:[[.28,.84,.36,'sejl']],a:[[.66,.78,.12,'trekant']],tt:'segl',tl:.26,ts:2.1,e:[.27,-.3,.04,'#f0f4f4'],m:['lille',.05,.4],g:[.36],p:[.38,.35,.2],pt:'skael'},
 19975:{h:.31,t:[[0,.35],[.1,.88],[.25,1],[.65,.75],[1,.32]],b:[[0,.3],[.12,.7],[.35,.9],[.65,.7],[1,.3]],d:[[.27,.46,.18,'tak'],[.52,.86,.12,'bloed']],a:[[.56,.84,.09,'bloed']],tt:'rund',tl:.22,ts:1.15,e:[.12,-.72,.045,'#ffb060'],m:['lille',.12,.25],p:[.3,.35,.2],pt:'skunk'},
 13758:{h:.4,t:P_.slank,b:P_.slank,d:[[.27,.82,.14,'tak']],a:[[.58,.78,.12,'bloed']],tt:'gaffel',tl:.25,ts:1,e:[.15,-.3,.045,'#f8d8c8'],m:['lille',.1,.15],ck:'#ffe8e4',g:[.31,'#ff3426'],p:[.36,.3,.18],pt:'plain'},
-13759:{h:.37,t:P_.spids,b:P_.tung,d:[[.3,.84,.16,'tak']],a:[[.58,.8,.12,'bloed']],tt:'gaffel',tl:.3,ts:1.2,e:[.16,-.3,.045,'#c8d0ff'],m:['lille',.1,.25],ck:'#5a72f0',g:[.32],p:[.36,.3,.26],pt:'plain'}};
+13759:{h:.37,t:P_.spids,b:P_.tung,d:[[.3,.84,.16,'tak']],a:[[.58,.8,.12,'bloed']],tt:'gaffel',tl:.3,ts:1.2,e:[.16,-.3,.045,'#c8d0ff'],m:['lille',.1,.25],ck:'#5a72f0',g:[.32],p:[.36,.3,.26],pt:'plain'},
+251524:{h:.56,t:P_.pande,b:[[0,.4],[.12,.8],[.34,1],[.5,.92],[.72,.6],[1,.22]],d:[[.16,.84,.27,'straale']],a:[[.55,.83,.17,'straale']],tt:'vifte',tl:.33,ts:1.05,e:[.18,-.26,.105,'#e87a28'],m:['underbid',.15,.2],g:[.34],p:[.4,.28,.26],pt:'skael',wd:.22}};
 /* Laengde efter vaegt: en fisk med samme form vejer 8 gange mere, naar den er dobbelt saa lang. */
 const FL=s=>{const S=KR[s.lk],w=(s.min+s.max)/2;return Math.cbrt(w/(.0141*S.h*(S.wd||Math.min(.2,S.h*.5))))},NAT_A={scale:.55,skael:.42,engel:.42,marmor:.6,plader:.6,prikker:.75,striber:.6,led:.6};
 // Kun de tre grundarter i forsoget. Trofaeer og oppustede varianter bruger stadig KR.

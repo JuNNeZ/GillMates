@@ -1,0 +1,47 @@
+[Longjaw Mud Snapper]
+                                             kk
+                                            kkkk
+                                            kddkk           kk
+                                           kmmbbk         kkbbkk
+                                          kmmbbbkk       kbmbeikk
+                                         kmmbbbddkk     kbmmmeikdk
+                 kkkk                  kkdmmmmmmdkk   kkmbbbmemmmkk
+            kkkkkddddkkk              kddmmmmmmmddkkkkbbmmmbmmmmmdkk
+       kkkkkddbbbbbbbbddkkkkkkkkkkkkkkddmmbbbbbbbbbbbbbbbbmbbbbbbbddkk
+  kkkkdddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbllblbbllbbbdddddk
+  kkddddbbbbbbbmmmmmbbbbbbbbbbbbbmmmmmmmmmmbbmmmbbbbbllclllllmbbbbdddk
+ kdddbbbbbmmmmmmbbbmmmmmmmmmmbmmmmmmbbbbbmmmmmllmmmmmmmmlllllmbbbbdddk
+  kkddbbbmmmmmmbbbmmmmmmmmmmmmmmmmbbmmmmmmmllmmmlmmddddmmmmmmbbbdkkk
+    kkkddbbbbmmmmmmbbbmmmmmmmmlmmmmlllmmmmllllmmmdmmmmdddkdkkkkkkk
+  kkkkddkddbbbbbbbbbbmmmllllmmmmllllllllllllmlmmdmmsssppppppppppkk
+         kkkkddbbbbbbbmmmllmlllllllmmmllssllsmmddmmmssppppppssmk
+              kkkdbbbbbbbmmmmllmmmlllllsssmmdmmdmmmmsssssssmmkk
+                 kkkkddddbbmmmmlllllsslsmmmdmmmdmmmlsllllmmkk
+                      kkkdddddbbbmllllllllldmmmdmmmlmmmkkk
+                           kkkkdbbbmmllllllldmmmmmkkk
+                               kkkkddbbbbbbbbbkkkk
+                                     kkkkkkkkk
+[Zulian Mudskunk]
+                                                       kkk
+                                                      kddkk
+                                                     kddbkkk        kk
+                                                    kddombdkk      kddkkk
+                                                   kddommmbdkk    kdmmeik
+                                                  kdommmbbddkk   kdmmehikk
+                              kk                 kdommbbddddkk  kmmmeimmkk
+                         kkkkkddkkkk          kkkdommbbddddddkkkmmmmeembbk
+                    kkkkkddbbbbbbddkkkkkkkkkkkddommmmbbbbbbbbbbbbbmmmmmmmdkk
+             kkkkkkkddbbbbbbbbbbbbbbbbbbbbbbbbbdommmbbbbbbbbbbbbbbbbbbbmmmddkk
+    kkkbbbbbbddbbbbbbbbbbbbbbbbbbbbbbbbmmmmmmmmbbbbbmmmmmmmmmmmmbbbbbbbbbmmbdk
+   kkkkkdddbbbbbbbbbbbbbbbbbbbbbmmmmmmmmmmbbbbbbbbbbbmmmmmmmmmmmmmmbbbbbbbdddk
+ kkdddbbbbbbbbbbbbbbbmmmmmmmmmmmmmmmmbbbbbbbbbbbbbbbbbbbbbbbbmmmmmmmmmbbbbddk
+  kkkddbbbmmmmmmmmmmmmmmmbbmmmmmmmmmmbbbbbbbbbbbbbbbbbbbbbbbbbbbmmmmmmmbbddk
+     kkkddbbbmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmdmmmddddkkkk
+   kkbbddbbddbbbbmmmmmmlllmmmmllllmmmmllllllllllmmmmlllllllmmmmddmmmkkkkkkk
+          kkkkddddbbbbmmllllmmmmllllllmmmmlllmmmmlllmmmlllllmmddmmssppppppk
+               kkkkkddddbbbbmmlllllmmmmlllllllllllllllmmmmllmddmmssspppmkk
+                    kkkkkkddddbbbbmmmmmlllllllllllllmmmmllmmddmmssslmmkk
+                           kkkkkddddbbbbmmmmmmllllmmmmllmmddmmllllmkkk
+                                kkkkddddbbbbmmmllmmmmmmmddmmmllmkkk
+                                     kkkkkkddddbbbbbbbbmmmmmmkkk
+                                            kkkkkkkkkkkkkkkk

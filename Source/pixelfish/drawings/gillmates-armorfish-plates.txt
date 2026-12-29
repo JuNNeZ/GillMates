@@ -1,0 +1,32 @@
+[body]
+                                      kkkk
+                            kkk      koooakk
+                          kkoook    koaaaaaok
+                          kooaokkkkkoaaaoooook
+                         koaaodddddkoooddddaak
+                       kkoodddgggggddddggdddoakk
+   kk                 koodgggggllggggggglgdddddkk
+   koakk            kkddgggglllgggdggghllggggddddk
+   koaookk        kkddggglllgggggddgghhllggdgghddkk
+    koaoookk    kkddgggllgldgglggldghhhlggdgggglhddk
+    koaaoookkkkkddgggllgglgggdglhllggdgggggdglhhgdddk
+     koaaoodddgggggllggglhllggdglhhlggggghhhgggggdddk
+     koooddgggggllllggghhllggdglhlggdgghhhggggggggddk
+      kooodggggllllggdglhllggdglggdggghhlgggggghggggk
+       koadggggggggddgggllggdgggggggglhhllgdghlgggggk
+        koadglllgggggggggdggllggggdglhlllggdggbehhggk
+       koadlllhhlllllggggggglhlggdggggllgggdggbbhhgggk
+      koaodlhlhhhllhlggghhgllhlgdglhlllggdddggghllggggk
+     koaaoddhhhhhhggllllllglllgdglhhllggdlhhhhllhhhhggkk
+     koaaookkdhhhhhllhhllhhllghllhhlllhlhhhhhhhlhhhhhllgkk
+    koaookk  kdhhhhhhhhhllhllghhlhhhlhhhhhlllhlhhhhhhhllhggk
+    koookk    kkhhhhlhhhhhhhhghhhllllhhhhhhhlllhlhhhlllggkk
+   kooakk       kkhhhhhhhhhhhghhhhhhhhhhaaaoohhhhhhlllkkk
+   koakk          kkhhhhhhhhhhhhhhhhhaaoooaohhhhhhhlkk
+   kk               kkdhhhhhhhhhhhhaooooaodhhhhhkkk
+                       kkohhhhhhhhhoooaddhhhhkkk
+                         koaahhhhhooaaddhkkkk
+                          koaaohhhoookkkk
+                           koaooohkkk
+                            kooook
+                              kkk

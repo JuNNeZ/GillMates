@@ -45,7 +45,7 @@ Saltvatten
 Båda vattnen
  Akvarierna kan nu växa till storleken %s.
 Du nådde akvarienivå %d.%s
-%s är fullt. Flytta en fisk till dammen eller bygg ut akvariet i butiken.
+%s är fullt. Flytta en fisk till reserven eller bygg ut akvariet i butiken.
 %s släpptes fri. +%d artpoäng och +%d pärlor.
 %d fiskar släpptes fria. +%d artpoäng och +%d pärlor.
 Mål nått: tre fiskar från %s. Bakgrunden %s är din.
@@ -70,7 +70,7 @@ Till akvariet
 Till sött
 Till salt
 Akvariet är fullt.
-Till dammen
+Till reserven
 Tillbaka
 Nivå %d av 10
 Praktexemplar, fullvuxen
@@ -101,7 +101,7 @@ Salt
 Släpp %d dubbletter fria
 Namngivna, rekord, sällsynta och fiskar i akvarierna stannar.
 Varje fångst ger arten 1 poäng. Fiskar du släpper fria ger fler. Poängen låser upp nya utseenden.
-I dammen
+I reserven
 Nivå %d
 humör %d
 %s är fulländat. Fiskarna här gör 25%% fler pärlor.
@@ -109,7 +109,7 @@ Samla tre fiskar från samma vatten så är bakgrunden din. Lägg till två pass
 %s\nFisk: %d/%d, du har %d\nDekor: %s%s
 \nSnigeln har flyttat in
 Samla fiskarna
-%d fiskar från %s är i akvariet. Resten är i dammen.
+%d fiskar från %s är i akvariet. Resten är i reserven.
 Din bakgrund
 Kräver nivå %d
 %d pärlor
@@ -174,7 +174,7 @@ Storlek på det stora fönstret
 Storlek på det lilla fönstret
 Sniglarna städar tills vattnet är så här klart:
 Litet fönster när du fiskar
-Det stora kommer tillbaka efteråt.
+Det stora kommer tillbaka efteråt. Fältguide, album och fiskkort hålls öppna medan du läser.
 Öppna på flygturer
 Stängs igen när du landar.
 Dölj i strid
@@ -202,7 +202,7 @@ Så gör du
 Klicka i vattnet för att mata. Håll ner och dra för att skrubba glaset. Mat, rent vatten och dekorationer ger glada fiskar, och glada fiskar gör fler pärlor.
 Visa introt igen
 Nya fiskar
-Varje riktig fångst kan bli en levande fisk. Den första av varje art och dina rekord överlever alltid. Är akvariet fullt hamnar fisken i dammen.
+Varje riktig fångst kan bli en levande fisk, och ungefär var åttonde blir det. Den första av varje art och dina rekord överlever alltid. Är akvariet fullt väntar fisken i reserven tills du byter in den.
 Pärlor
 För musen över pärlorna för att samla dem. Använd dem i butiken till dekorationer, större akvarier och utrustning som långsamt lär sig sköta akvariet åt dig.
 Teman och sniglar
@@ -217,7 +217,7 @@ Pausfisk
 För långa ritter och väntan: fyll hela skärmen med fiskar och se världen bakom dem. Använd knappen eller skriv /gillmates pause. Det slutar med Escape eller i strid.
 Prova
 Vänner
-Besök en vän som också har GillMates: skriv /gillmates visit Namn
+Tryck på Besök för att se en väns akvarium. Båda behöver GillMates. Du kan också skriva /gillmates visit Namn
 %s fångster hämtades från din logg och %d fiskar flyttade in.
 %s fångster hämtade. Skriv /gillmates för att se dina %d fiskar.
 Allt är redan hämtat.
@@ -255,9 +255,9 @@ Avbryt
 Ny art i akvariet
 Oj!
 Den lever!
- · i dammen
+ · fullt, i reserven
 %s har flyttat in: %s.
-%s har flyttat in i dammen: %s.
+Akvariet är fullt. %s väntar i reserven: %s.
 Nytt utseende upplåst
 Välkommen! Ta fram spöet så flyttar din första fisk in.
 Glaset är grönt. Håll ner musknappen och skrubba.
@@ -484,7 +484,7 @@ Milstolpar
 Ta bort målfisk
 Välj som målfisk
 Tillväxtsteg
-Upplåsta skins och utseenden
+Prova dina skins och utseenden här. Det ändrar inte fiskarna i akvariet.
 Skin: %s
 Utseende: %s
 Art: %s
@@ -518,7 +518,7 @@ Klicka på en fisk för att se din fångst och var den bor.
 Totalt fångade: %s
 Levande: %s
 #504
-Sött: %d · Salt: %d · Damm: %d
+Sött: %d · Salt: %d · Reserv: %d
 Rekord: %s
 Ingen vikt sparad
 Här: %s fiskar · %s%% av loggen
@@ -723,3 +723,48 @@ Inga arter har dokumenterats här ännu.
 Dina fångster: %s
 Inga fiskevatten har dokumenterats ännu.
 Åtkomstpunkter
+Förhandsvisning av sprites · %d exempelfiskar
+Mystisk fisk
+Fisken är nyare än den här versionen av GillMates och simmar i stjärnfärger tills den får en egen teckning. Dina fångster sparas.
+Ny i WoW Forever. Platsen kommer från spelares fångster.
+ %d fiskar är nyare än din version och kan inte visas.
+Vän
+Grupp
+Gille
+%s flyttade in. %s väntar i reserven.
+Alla är mätta. Fodret är sparat till senare.
+En ny levande fisk får ett slumpat skin: %s. Ett episkt eller legendariskt kommer senast inom %d levande fiskar.
+En kort rad med artpoäng när fisken inte flyttar in.
+Svara på varje fångst
+Varje ny levande fisk får ett slumpat skin: %s. Efter 40 fiskar utan ett episkt eller legendariskt är nästa minst episkt. Fisken behåller sitt skin. Den första av varje trofé är alltid naturlig.
+Halvvuxen. Vuxen på nivå 6.
+Så växer fiskar
+Stora fiskar med vikten i namnet. De räknas inte som arter.
+Nya fiskar är unga. De är halvvuxna på nivå 3 och vuxna på nivå 6. Glada fiskar växer snabbast. Troféer och fiskar som slår ditt rekord är stora från början.
+Ingen från din vänlista, grupp eller ditt gille är online.
+Online nu
+Välj någon som är online eller skriv ett namn. Båda behöver GillMates, och listan kan inte visa vem som har det.
+Peka på nivå, pärlor, foder eller vatten för att se vad de gör och hur du får mer.
+Uppdatera
+Byt in
+Byt in i sött
+Byt in i salt
+Akvariet är fullt. Byter plats med %s.
+Siffrorna högst upp
+Troféer, %d av %d
+Skriv ett namn
+Unge. Halvvuxen på nivå 3.
+Ditt akvarium är klart. Ge dig ut och fiska så flyttar din första fångst in. Öppna det med fisken vid minikartan eller skriv /gillmates.
+ · +%d foder
+%d av %d erfarenhet till nästa nivå.\nDu får erfarenhet när du matar, skrubbar, klarar dagens uppgifter och hittar nya arter och skins. Nivåer öppnar större akvarier och fler bakgrunder.
+%s +%d · %s av %s poäng till %s
+%s +%d · alla utseenden är dina
+Ett litet fönster som fylls med turens fångster medan du fiskar
+Alger gör vattnet grönt och fiskarna mindre glada. Håll ner musknappen och dra för att skrubba.
+Klicka för att se fisken
+Varje fångst ger 1 foder, och du kan ha %d. Mätta fiskar kostar inget foder.
+Foder
+Glada fiskar gör pärlor. Dagens uppgifter och fiskar du släpper fria ger också pärlor. Använd dem i butiken.
+Titta på en väns akvarium
+Besök
+Vem vill du besöka?

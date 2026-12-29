@@ -264,7 +264,8 @@ local catalogue = {
         { name = "Valley of Honor", evidence = "reference", fish = { 6289, 6308, 6291 }, aliases = { "Pool by Lumak" } },
     },
     ["Redridge Mountains"] = {
-        { name = "", evidence = "regional", fish = { 6308, 6289 } },
+        { name = "", evidence = "regional", fish = { 6308, 6289, 251524 } },
+        { name = "Stonewatch Falls", evidence = "observed", fish = { 251524, 6308, 6289 } },
         { name = "Lake Everstill", fish = { 6308, 6289 }, coords = "22.90, 52.96" },
         access = {
             { "Redridge Mountains", "22.98, 58.44" },

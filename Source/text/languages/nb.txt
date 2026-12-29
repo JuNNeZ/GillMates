@@ -45,7 +45,7 @@ Saltvann
 Begge slags vann
  Akvariene kan nå vokse til størrelsen %s.
 Du nådde akvarienivå %d.%s
-%s er fullt. Flytt en fisk til dammen, eller utvid akvariet i butikken.
+%s er fullt. Flytt en fisk til reserven, eller utvid akvariet i butikken.
 %s ble satt fri. +%d artspoeng og +%d perler.
 %d fisker ble satt fri. +%d artspoeng og +%d perler.
 Mål nådd: tre fisker fra %s. Bakgrunnen %s er din.
@@ -70,7 +70,7 @@ Til akvariet
 Til ferskt
 Til salt
 Akvariet er fullt.
-Til dammen
+Til reserven
 Tilbake
 Nivå %d av 10
 Praktfisk, fullt utvokst
@@ -101,7 +101,7 @@ Salt
 Sett %d dubletter fri
 Navngitte, rekorder, sjeldne og fisker i akvariene blir.
 Hver fangst gir arten 1 poeng. Fisker du setter fri, gir flere. Poengene låser opp nye utseender.
-I dammen
+I reserven
 Nivå %d
 humør %d
 %s er fullført. Fiskene her lager 25%% flere perler.
@@ -109,7 +109,7 @@ Samle tre fisker fra samme farvann, så er bakgrunnen din. Sett ut to passende p
 %s\nFisk: %d/%d, du har %d\nPynt: %s%s
 \nSneglen har flyttet inn
 Samle fiskene
-%d fisker fra %s er i akvariet. Resten er i dammen.
+%d fisker fra %s er i akvariet. Resten er i reserven.
 Din bakgrunn
 Krever nivå %d
 %d perler
@@ -174,7 +174,7 @@ Størrelse på det store vinduet
 Størrelse på det lille vinduet
 Sneglene gjør rent til vannet er så klart:
 Lite vindu mens du fisker
-Det store kommer tilbake etterpå.
+Det store kommer tilbake etterpå. Feltguide, album og fiskekort holdes åpne mens du leser.
 Åpne på flyturer
 Lukkes igjen når du lander.
 Skjul i kamp
@@ -202,7 +202,7 @@ Slik gjør du
 Klikk i vannet for å mate. Hold inne og dra for å skrubbe glasset. Mat, rent vann og pynt gir glade fisker, og glade fisker lager flere perler.
 Vis introen igjen
 Nye fisker
-Hver ekte fangst kan bli en levende fisk. Den første av hver art og rekordene dine overlever alltid. Er akvariet fullt, havner fisken i dammen.
+Hver ekte fangst kan bli en levende fisk, og omtrent hver åttende blir det. Den første av hver art og rekordene dine overlever alltid. Er akvariet fullt, venter fisken i reserven til du bytter den inn.
 Perler
 Før musen over perlene for å samle dem. Bruk dem i butikken på pynt, større akvarier og utstyr som langsomt lærer å passe akvariet for deg.
 Temaer og snegler
@@ -217,7 +217,7 @@ Pausefisk
 For lange rideturer og venting: fyll hele skjermen med fisk og se verden bak dem. Bruk knappen eller skriv /gillmates pause. Det slutter med Escape eller i kamp.
 Prøv
 Venner
-Besøk en venn som også har GillMates: skriv /gillmates visit Navn
+Trykk på Besøk for å se akvariet til en venn. Begge må ha GillMates. Du kan også skrive /gillmates visit Navn
 %s fangster ble hentet fra loggen din, og %d fisker flyttet inn.
 %s fangster hentet. Skriv /gillmates for å se dine %d fisker.
 Alt er allerede hentet.
@@ -255,9 +255,9 @@ Avbryt
 Ny art i akvariet
 Oi!
 Den lever!
- · i dammen
+ · fullt, i reserven
 %s har flyttet inn: %s.
-%s har flyttet inn i dammen: %s.
+Akvariet er fullt. %s venter i reserven: %s.
 Nytt utseende låst opp
 Velkommen! Ta fram stangen, så flytter den første fisken din inn.
 Glasset er grønt. Hold museknappen inne og skrubb.
@@ -484,7 +484,7 @@ Milepæler
 Fjern målfisk
 Velg som målfisk
 Veksttrinn
-Åpnede skins og utseender
+Prøv skins og utseender her. Det endrer ikke fiskene i akvariet.
 Skin: %s
 Utseende: %s
 Art: %s
@@ -518,7 +518,7 @@ Klikk på en fisk for å se fangsten din og hvor den bor.
 Fanget i alt: %s
 Levende: %s
 #504
-Fersk: %d · Salt: %d · Dam: %d
+Fersk: %d · Salt: %d · Reserve: %d
 Rekord: %s
 Ingen vekt lagret
 Her: %s fisk · %s%% av loggen
@@ -723,3 +723,48 @@ Ingen arter er dokumentert her ennå.
 Dine fangster: %s
 Ingen fiskevann er dokumentert ennå.
 Adkomstpunkter
+Spriteforhåndsvisning · %d eksempelfisk
+Mystisk fisk
+Fisken er nyere enn denne versjonen av GillMates og svømmer i stjernefarger til den får sin egen tegning. Fangstene dine blir tatt vare på.
+Ny i WoW Forever. Stedet kommer fra spilleres fangster.
+ %d fisker er nyere enn din versjon og kan ikke vises.
+Venn
+Gruppe
+Guild
+%s flyttet inn. %s venter i reserven.
+Alle er mette. Fôret er spart til senere.
+En ny levende fisk får et tilfeldig skin: %s. Et episk eller legendarisk kommer senest om %d levende fisker.
+En kort linje med artspoeng når fisken ikke flytter inn.
+Svar på hver fangst
+Hver ny levende fisk får et tilfeldig skin: %s. Etter 40 fisker uten et episk eller legendarisk er det neste minst episk. Fisken beholder sitt skin. Det første av hvert trofé er alltid naturlig.
+Halvvoksen. Voksen på nivå 6.
+Slik vokser fisk
+Store fisker med vekten i navnet. De teller ikke som arter.
+Nye fisker er unger. De er halvvoksne på nivå 3 og voksne på nivå 6. Glade fisker vokser raskest. Trofeer og fisker som slår rekorden din, er store fra starten.
+Ingen fra vennelisten, gruppen eller guildet ditt er pålogget.
+Pålogget nå
+Velg en som er pålogget, eller skriv et navn. Begge må ha GillMates, og listen kan ikke vise hvem som har det.
+Hold musen over nivå, perler, fôr eller vann for å se hva de gjør, og hvordan du får mer.
+Oppdater
+Bytt inn
+Bytt inn i ferskt
+Bytt inn i salt
+Akvariet er fullt. Bytter plass med %s.
+Tallene øverst
+Trofeer, %d av %d
+Skriv et navn
+Unge. Halvvoksen på nivå 3.
+Akvariet ditt er klart. Dra ut og fisk, så flytter den første fangsten inn. Åpne det med fisken ved minikartet, eller skriv /gillmates.
+ · +%d fôr
+%d av %d erfaring til neste nivå.\nDu får erfaring når du mater, skrubber, fullfører dagens oppgaver og finner nye arter og skins. Nivåer åpner større akvarier og flere bakgrunner.
+%s +%d · %s av %s poeng til %s
+%s +%d · alle utseender er dine
+Et lite vindu som fylles med fangstene fra denne turen mens du fisker
+Alger gjør vannet grønt og fiskene mindre glade. Hold museknappen inne og dra for å skrubbe.
+Klikk for å se fisken
+Hver fangst gir 1 fôr, og du kan ha %d. Mette fisker koster ikke fôr.
+Fôr
+Glade fisker lager perler. Dagens oppgaver og fisker du slipper fri, gir også perler. Bruk dem i butikken.
+Se på akvariet til en venn
+Besøk
+Hvem vil du besøke?

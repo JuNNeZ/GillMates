@@ -45,7 +45,7 @@ Acqua salata
 Entrambe le acque
  Gli acquari ora possono crescere fino alla dimensione %s.
 Hai raggiunto il livello acquario %d.%s
-%s: è pieno. Sposta un pesce nello stagno o amplia l'acquario nel negozio.
+%s: è pieno. Sposta un pesce nella riserva o amplia l'acquario nel negozio.
 %s è stato liberato. +%d punti specie e +%d perle.
 %d pesci sono stati liberati. +%d punti specie e +%d perle.
 Obiettivo raggiunto: tre pesci da %s. Lo sfondo %s è tuo.
@@ -70,7 +70,7 @@ Nell'acquario
 In acqua dolce
 In acqua salata
 L'acquario è pieno.
-Nello stagno
+Nella riserva
 Indietro
 Livello %d di 10
 Esemplare, adulto
@@ -101,7 +101,7 @@ Salata
 Libera %d doppioni
 Restano quelli con un nome, i record, i rari e quelli negli acquari.
 Ogni cattura dà 1 punto alla specie. I pesci che liberi ne danno di più. I punti sbloccano nuovi aspetti.
-Nello stagno
+Nella riserva
 Livello %d
 umore %d
 %s è completo. I pesci qui fanno il 25%% di perle in più.
@@ -109,7 +109,7 @@ Riunisci tre pesci delle stesse acque e lo sfondo è tuo. Aggiungi due decorazio
 %s\nPesci: %d/%d, ne hai %d\nDecorazioni: %s%s
 \nLa lumaca è arrivata
 Riunisci i pesci
-%d pesci da %s sono nell'acquario. Gli altri sono nello stagno.
+%d pesci da %s sono nell'acquario. Gli altri sono nella riserva.
 Il tuo sfondo
 Richiede il livello %d
 %d perle
@@ -174,7 +174,7 @@ Dimensione della finestra grande
 Dimensione della finestra piccola
 Le lumache puliscono finché l'acqua è limpida così:
 Finestra piccola mentre peschi
-Quella grande torna dopo.
+Quella grande torna dopo. Guida da campo, album e schede restano aperti mentre leggi.
 Apri durante i voli
 Si richiude quando atterri.
 Nascondi in combattimento
@@ -202,7 +202,7 @@ Come si gioca
 Clicca nell'acqua per dare da mangiare. Tieni premuto e trascina per strofinare il vetro. Cibo, acqua pulita e decorazioni rendono felici i pesci, e i pesci felici fanno più perle.
 Mostra di nuovo l'introduzione
 Nuovi pesci
-Ogni cattura vera può diventare un pesce vivo. Il primo di ogni specie e i tuoi record vivono sempre. Se l'acquario è pieno, il pesce va nello stagno.
+Ogni cattura vera può diventare un pesce vivo, circa una su otto. Il primo di ogni specie e i tuoi record vivono sempre. Se l'acquario è pieno, il pesce aspetta nella riserva finché non lo scambi.
 Perle
 Passa il mouse sulle perle per raccoglierle. Spendile nel negozio in decorazioni, acquari più grandi e attrezzatura che pian piano impara a curare l'acquario per te.
 Temi e lumache
@@ -217,7 +217,7 @@ Salvaschermo
 Per lunghe cavalcate e attese: riempi lo schermo di pesci e guarda il mondo dietro di loro. Usa il pulsante o scrivi /gillmates screensaver. Finisce con Esc o in combattimento.
 Prova
 Amici
-Visita un amico che ha anche lui GillMates: scrivi /gillmates visit Nome
+Premi Visita per vedere l'acquario di un amico. Serve GillMates a entrambi. Puoi anche scrivere /gillmates visit Nome
 %s catture lette dal tuo registro e %d pesci sono arrivati.
 %s catture lette. Scrivi /gillmates per vedere i tuoi %d pesci.
 È già stato letto tutto.
@@ -255,9 +255,9 @@ Annulla
 Nuova specie nell'acquario
 Accidenti!
 È vivo!
- · nello stagno
+ · pieno, nella riserva
 %s è arrivato: %s.
-%s è arrivato nello stagno: %s.
+L'acquario è pieno. %s aspetta nella riserva: %s.
 Nuovo aspetto sbloccato
 Benvenuto! Prendi la canna e arriverà il tuo primo pesce.
 Il vetro è verde. Tieni premuto il mouse e strofina.
@@ -484,7 +484,7 @@ Traguardi
 Togli pesce cercato
 Scegli come pesce cercato
 Fase di crescita
-Livree e aspetti sbloccati
+Prova qui le tue livree e i tuoi aspetti. Non cambia i pesci nell'acquario.
 Livrea: %s
 Aspetto: %s
 Specie: %s
@@ -518,7 +518,7 @@ Clicca un pesce per vedere la tua cattura e dove vive.
 Totale pescati: %s
 Vivi: %s
 #504
-Dolce: %d · Mare: %d · Stagno: %d
+Dolce: %d · Mare: %d · Riserva: %d
 Record: %s
 Nessun peso registrato
 Qui: %s pesci · %s%% del diario
@@ -723,3 +723,48 @@ Qui non sono ancora documentate specie.
 Le tue catture: %s
 Non sono ancora documentati luoghi di pesca.
 Punti di accesso
+Anteprima degli sprite · %d pesci di esempio
+Pesce misterioso
+Questo pesce è più recente di questa versione di GillMates e nuota con colori stellati finché non avrà un disegno tutto suo. Le tue catture vengono conservate.
+Novità di WoW Forever. Il luogo proviene dalle catture dei giocatori.
+ %d pesci sono più nuovi della tua versione e non si possono mostrare.
+Amico
+Gruppo
+Gilda
+%s è entrato. %s aspetta nella riserva.
+Sono tutti sazi. Il cibo resta per dopo.
+Un nuovo pesce vivo riceve una livrea a caso: %s. Una epica o leggendaria arriva al massimo entro %d pesci vivi.
+Una breve riga con i punti specie quando il pesce non entra.
+Rispondi a ogni cattura
+Ogni nuovo pesce vivo riceve una livrea a caso: %s. Dopo 40 pesci senza una epica o leggendaria, la prossima è almeno epica. Un pesce tiene la sua livrea. Il primo di ogni trofeo è sempre naturale.
+Giovane. Adulto al livello 6.
+Come crescono i pesci
+Pesci grandi con il peso nel nome. Non contano come specie.
+I nuovi pesci sono piccoli. Sono giovani al livello 3 e adulti al livello 6. I pesci felici crescono più in fretta. I trofei e i pesci che battono il tuo record sono grandi da subito.
+Nessuno della tua lista amici, del gruppo o della gilda è online.
+Online ora
+Scegli qualcuno che è online o scrivi un nome. Serve GillMates a entrambi, e la lista non può mostrare chi lo ha.
+Punta livello, perle, cibo o acqua per vedere a cosa servono e come averne di più.
+Aggiorna
+Scambia
+Scambia in acqua dolce
+Scambia in acqua salata
+L'acquario è pieno. Prende il posto di %s.
+I numeri in alto
+Trofei, %d di %d
+Scrivi un nome
+Piccolo. Giovane al livello 3.
+Il tuo acquario è pronto. Vai a pescare e la tua prima cattura ci andrà a vivere. Aprilo con il pesce vicino alla minimappa o scrivi /gillmates.
+ · +%d cibo
+%d di %d esperienza per il prossimo livello.\nGuadagni esperienza dando da mangiare, strofinando, finendo i compiti del giorno e trovando nuove specie e livree. I livelli aprono acquari più grandi e più sfondi.
+%s +%d · %s di %s punti per %s
+%s +%d · tutti gli aspetti sono tuoi
+Una piccola finestra che si riempie con le catture di questa uscita mentre peschi
+Le alghe rendono l'acqua verde e i pesci meno felici. Tieni premuto il mouse e trascina per strofinare.
+Clicca per vedere il pesce
+Ogni cattura dà 1 cibo, e puoi averne %d. I pesci sazi non costano cibo.
+Cibo
+I pesci felici fanno perle. Anche i compiti del giorno e i pesci che liberi danno perle. Spendile nel negozio.
+Guarda l'acquario di un amico
+Visita
+Chi vuoi visitare?

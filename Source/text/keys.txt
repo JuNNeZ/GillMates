@@ -44,7 +44,7 @@ Saltwater
 Both waters
  The aquariums can now grow to size %s.
 You reached aquarium level %d.%s
-%s is full. Move a fish to the pond, or expand the aquarium in the shop.
+%s is full. Move a fish to the reserve, or expand the aquarium in the shop.
 %s was set free. +%d species points and +%d pearls.
 %d fish were set free. +%d species points and +%d pearls.
 Goal reached: three fish from %s. The background %s is yours.
@@ -68,7 +68,7 @@ To aquarium
 To fresh
 To salt
 The aquarium is full.
-To the pond
+To the reserve
 Back
 Level %d of 10
 Specimen, fully grown
@@ -98,7 +98,7 @@ Salt
 Set %d duplicates free
 Named fish, records, rare ones and those in the aquariums stay.
 Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks.
-In the pond
+In the reserve
 Level %d
 mood %d
 %s is complete. The fish here make 25%% more pearls.
@@ -106,7 +106,7 @@ Gather three fish from the same water and the background is yours. Add two match
 %s\nFish: %d/%d, you have %d\nDecor: %s%s
 \nThe snail has moved in
 Gather fish
-%d fish from %s are in the aquarium. The rest are in the pond.
+%d fish from %s are in the aquarium. The rest are in the reserve.
 Your background
 Needs level %d
 %d pearls
@@ -169,7 +169,7 @@ Size of the large window
 Size of the small window
 Snails clean until the water is this clear:
 Small window while fishing
-The large one returns afterwards.
+The large one returns afterwards. Field guide, album and fish cards stay open while you read.
 Open on flights
 Closes again when you land.
 Hide in combat
@@ -196,7 +196,7 @@ How to play
 Click the water to feed. Hold and drag to scrub the glass. Food, clean water and decorations make happy fish, and happy fish make more pearls.
 Show the intro again
 New fish
-Every real catch can become a living fish. The first of each species and your records always live. If the aquarium is full, the fish goes to the pond.
+Every real catch can become a living fish, and about one in eight does. The first of each species and your records always live. If the aquarium is full, the fish waits in the reserve until you swap it in.
 Pearls
 Move the mouse over pearls to gather them. Spend them in the shop on decorations, larger aquariums and equipment that slowly learns to look after the aquarium for you.
 Themes and snails
@@ -210,7 +210,7 @@ Screensaver
 For long rides and waiting: fill the whole screen with fish and see the world behind them. Use the button or type /gillmates screensaver. It ends with Escape or in combat.
 Try it
 Friends
-Visit a friend who also has GillMates: type /gillmates visit Name
+Press Visit to see a friend's aquarium. You both need GillMates. You can also type /gillmates visit Name
 %s catches were read from your log and %d fish moved in.
 %s catches read. Type /gillmates to see your %d fish.
 Everything has already been read.
@@ -247,9 +247,9 @@ Cancel
 New species in the aquarium
 Wow!
 It's alive!
- · in the pond
+ · full, in the reserve
 %s moved in: %s.
-%s moved in to the pond: %s.
+The aquarium is full. %s is waiting in the reserve: %s.
 New look unlocked
 Welcome! Get your rod out and your first fish moves in.
 The glass is green. Hold the mouse button and scrub.
@@ -469,7 +469,7 @@ Milestones
 Clear target fish
 Set as target fish
 Growth stage
-Unlocked skins and looks
+Try your skins and looks here. It does not change the fish in the aquarium.
 Skin: %s
 Look: %s
 Species: %s
@@ -501,7 +501,7 @@ There are no living fish yet.
 Click a fish to see your catch and where it lives.
 Total caught: %s
 Living: %s
-Fresh: %d · Salt: %d · Pond: %d
+Fresh: %d · Salt: %d · Reserve: %d
 Record: %s
 No recorded weight
 Here: %s fish · %s%% of the log
@@ -697,3 +697,48 @@ No species documented here yet.
 Your catches: %s
 No fishing waters documented yet.
 Access points
+Sprite preview · %d sample fish
+Mystery fish
+This fish is newer than this version of GillMates and swims in starry colours until it gets a drawing of its own. Your catches are kept.
+New in WoW Forever. The location comes from players' catches.
+ %d fish are newer than your version and cannot be shown.
+Friend
+Group
+Guild
+%s moved in. %s is waiting in the reserve.
+Everyone is full. The food is saved for later.
+A new living fish gets a random skin: %s. An epic or legendary one comes within %d living fish.
+A short line with species points when the fish does not move in.
+Answer every catch
+Every new living fish gets a random skin: %s. After 40 fish without an epic or legendary one, the next is at least epic. A fish keeps its skin. The first of each trophy is always natural.
+Half grown. Adult at level 6.
+How fish grow
+Large fish with their weight in the name. They do not count as species.
+New fish are young. They are half grown at level 3 and adult at level 6. Happy fish grow fastest. Trophies and fish that beat your record are large from the start.
+Nobody from your friends list, group or guild is online.
+Online now
+Pick someone who is online, or type a name. You both need GillMates, and the list cannot show who has it.
+Point at the level, pearls, food or water to see what they do and how to get more.
+Refresh
+Swap in
+Swap into fresh
+Swap into salt
+The aquarium is full. Trades places with %s.
+The numbers on top
+Trophies, %d of %d
+Type a name
+Young. Half grown at level 3.
+Your aquarium is ready. Go fishing and your first catch moves in. Open it with the fish by the minimap, or type /gillmates.
+ · +%d food
+%d of %d experience to the next level.\nYou gain experience by feeding, scrubbing, finishing daily jobs and finding new species and skins. Levels open larger aquariums and more backgrounds.
+%s +%d · %s of %s points to %s
+%s +%d · all looks are yours
+A small window that fills with the catches of this trip while you fish
+Algae turn the water green and the fish less happy. Hold the mouse button and drag to scrub.
+Click to see the fish
+Every catch gives 1 food, and you can hold %d. Full fish cost no food.
+Food
+Happy fish make pearls. Daily jobs and fish you set free give pearls too. Spend them in the shop.
+Look at a friend's aquarium
+Visit
+Who do you want to visit?

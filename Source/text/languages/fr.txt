@@ -45,7 +45,7 @@ Eau salée
 Les deux eaux
  Les aquariums peuvent maintenant atteindre la taille %s.
 Vous avez atteint le niveau d'aquarium %d.%s
-%s : c'est plein. Mettez un poisson dans l'étang ou agrandissez l'aquarium à la boutique.
+%s : c'est plein. Mettez un poisson dans la réserve ou agrandissez l'aquarium à la boutique.
 %s a été relâché. +%d points d'espèce et +%d perles.
 %d poissons ont été relâchés. +%d points d'espèce et +%d perles.
 Objectif atteint : trois poissons de %s. Le décor %s est à vous.
@@ -70,7 +70,7 @@ Dans l'aquarium
 En eau douce
 En eau salée
 L'aquarium est plein.
-Dans l'étang
+Dans la réserve
 Retour
 Niveau %d sur 10
 Spécimen, adulte
@@ -101,7 +101,7 @@ Salée
 Relâcher %d doublons
 Les poissons nommés, records, rares et ceux des aquariums restent.
 Chaque prise donne 1 point à l'espèce. Les poissons relâchés en donnent plus. Les points débloquent de nouveaux aspects.
-Dans l'étang
+Dans la réserve
 Niveau %d
 humeur %d
 %s est achevé. Les poissons y font 25%% de perles en plus.
@@ -109,7 +109,7 @@ Réunissez trois poissons des mêmes eaux et le décor est à vous. Ajoutez deux
 %s\nPoissons : %d/%d, vous en avez %d\nDécor : %s%s
 \nL'escargot s'est installé
 Réunir
-%d poissons de %s sont dans l'aquarium. Les autres sont dans l'étang.
+%d poissons de %s sont dans l'aquarium. Les autres sont dans la réserve.
 Votre décor
 Niveau %d requis
 %d perles
@@ -174,7 +174,7 @@ Taille de la grande fenêtre
 Taille de la petite fenêtre
 Les escargots nettoient jusqu'à ce que l'eau soit claire à :
 Petite fenêtre pendant la pêche
-La grande revient ensuite.
+La grande revient ensuite. Guide de terrain, album et fiches restent ouverts pendant que vous lisez.
 Ouvrir pendant les vols
 Se referme à l'atterrissage.
 Cacher en combat
@@ -202,7 +202,7 @@ Comment jouer
 Cliquez dans l'eau pour nourrir. Maintenez et glissez pour frotter la vitre. Nourriture, eau propre et décorations rendent les poissons heureux, et les poissons heureux font plus de perles.
 Revoir l'introduction
 Nouveaux poissons
-Chaque vraie prise peut devenir un poisson vivant. Le premier de chaque espèce et vos records survivent toujours. Si l'aquarium est plein, le poisson va dans l'étang.
+Chaque vraie prise peut devenir un poisson vivant, environ une sur huit. Le premier de chaque espèce et vos records survivent toujours. Si l'aquarium est plein, le poisson attend dans la réserve que vous l'échangiez.
 Perles
 Passez la souris sur les perles pour les ramasser. Dépensez-les à la boutique en décorations, aquariums plus grands et équipement qui apprend peu à peu à s'occuper de l'aquarium.
 Thèmes et escargots
@@ -217,7 +217,7 @@ La fenêtre rétrécit pendant la pêche et se cache en combat. Clic droit sur l
 Pour les longues chevauchées et l'attente : remplissez l'écran de poissons et voyez le monde derrière. Utilisez le bouton ou tapez /gillmates screensaver. Échap ou un combat y met fin.
 Essayer
 Amis
-Rendez visite à un ami qui a aussi GillMates : tapez /gillmates visit Nom
+Appuyez sur Visiter pour voir l'aquarium d'un ami. Il vous faut GillMates à tous les deux. Vous pouvez aussi taper /gillmates visit Nom
 %s prises ont été lues dans votre journal et %d poissons se sont installés.
 %s prises lues. Tapez /gillmates pour voir vos %d poissons.
 Tout a déjà été lu.
@@ -255,9 +255,9 @@ Annuler
 Nouvelle espèce dans l'aquarium
 Waouh !
 Il est vivant !
- · dans l'étang
+ · plein, dans la réserve
 %s s'est installé : %s.
-%s s'est installé dans l'étang : %s.
+L'aquarium est plein. %s attend dans la réserve : %s.
 Nouvel aspect débloqué
 Bienvenue ! Sortez votre canne et votre premier poisson s'installera.
 La vitre est verte. Maintenez le bouton et frottez.
@@ -484,7 +484,7 @@ Objectif de collection épinglé
 Retirer le poisson visé
 Choisir comme poisson visé
 Stade de croissance
-Apparences et aspects débloqués
+Essayez ici vos apparences. Cela ne change pas les poissons de l'aquarium.
 Apparence : %s
 Aspect : %s
 Espèce : %s
@@ -518,7 +518,7 @@ Cliquez sur un poisson pour voir votre prise et où il vit.
 Total pêché : %s
 Vivants : %s
 #504
-Douce : %d · Mer : %d · Étang : %d
+Douce : %d · Mer : %d · Réserve : %d
 Record : %s
 Aucun poids enregistré
 Ici : %s poissons · %s%% du journal
@@ -723,3 +723,48 @@ Aucune espèce n’est encore documentée ici.
 Vos prises : %s
 Aucun lieu de pêche n’est encore documenté.
 Points d’accès
+Aperçu des sprites · %d poissons de démonstration
+Poisson mystère
+Ce poisson est plus récent que cette version de GillMates et nage en couleurs étoilées jusqu'à ce qu'il ait son propre dessin. Vos prises sont conservées.
+Nouveau dans WoW Forever. Le lieu provient des prises des joueurs.
+ %d poissons sont plus récents que votre version et ne peuvent pas être affichés.
+Ami
+Groupe
+Guilde
+%s s'est installé. %s attend dans la réserve.
+Tout le monde a assez mangé. La nourriture est gardée pour plus tard.
+Un nouveau poisson vivant reçoit une apparence au hasard : %s. Une épique ou légendaire arrive au plus tard dans %d poissons vivants.
+Une courte ligne avec les points d'espèce quand le poisson ne s'installe pas.
+Répondre à chaque prise
+Chaque nouveau poisson vivant reçoit une apparence au hasard : %s. Après 40 poissons sans épique ni légendaire, la suivante est au moins épique. Un poisson garde son apparence. Le premier de chaque trophée est toujours naturel.
+Jeune. Adulte au niveau 6.
+Comment les poissons grandissent
+De gros poissons avec leur poids dans le nom. Ils ne comptent pas comme espèces.
+Les nouveaux poissons sont petits. Ils sont jeunes au niveau 3 et adultes au niveau 6. Les poissons heureux grandissent plus vite. Les trophées et les poissons qui battent votre record sont grands dès le début.
+Personne de votre liste d'amis, de votre groupe ou de votre guilde n'est en ligne.
+En ligne
+Choisissez quelqu'un en ligne ou tapez un nom. Il vous faut GillMates à tous les deux, et la liste ne peut pas montrer qui l'a.
+Pointez le niveau, les perles, la nourriture ou l'eau pour voir à quoi ils servent et comment en obtenir plus.
+Actualiser
+Échanger
+Échanger en eau douce
+Échanger en eau salée
+L'aquarium est plein. Prend la place de %s.
+Les chiffres en haut
+Trophées, %d sur %d
+Taper un nom
+Alevin. Jeune au niveau 3.
+Votre aquarium est prêt. Allez pêcher et votre première prise s'y installera. Ouvrez-le avec le poisson près de la minicarte ou tapez /gillmates.
+ · +%d nourriture
+%d sur %d d'expérience jusqu'au niveau suivant.\nVous gagnez de l'expérience en nourrissant, en frottant, avec les tâches du jour et en trouvant de nouvelles espèces et apparences. Les niveaux ouvrent de plus grands aquariums et plus de décors.
+%s +%d · %s sur %s points vers %s
+%s +%d · toutes les apparences sont à vous
+Une petite fenêtre qui se remplit des prises de cette sortie pendant que vous pêchez
+Les algues verdissent l'eau et rendent les poissons moins heureux. Maintenez le bouton de la souris et glissez pour frotter.
+Cliquez pour voir le poisson
+Chaque prise donne 1 nourriture, et vous pouvez en avoir %d. Les poissons rassasiés n'en coûtent pas.
+Nourriture
+Les poissons heureux font des perles. Les tâches du jour et les poissons relâchés en donnent aussi. Dépensez-les à la boutique.
+Voir l'aquarium d'un ami
+Visiter
+À qui voulez-vous rendre visite ?

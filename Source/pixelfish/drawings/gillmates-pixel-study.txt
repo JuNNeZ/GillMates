@@ -1,0 +1,56 @@
+[catfish]
+                                 kk
+                                kttkk
+                               ktttmmkk
+                              ktttmmddkk
+   kk                        ktttmmdddddk
+  ktmkk                     kttmmdddkkdddk
+   kttmkk         kk       kttmmddkkddkkkk              kkkk
+    ktttkk      kktdkk   kkttmmdddkkkddddkkkkkkkkkkkkkkkddddkk
+    kttmmmk   kkdddddkkktttmmdddkkkkdddddtttttttttttttdddddmmk
+     ktttdmkkkdddddddddddddddddkkdddddttttmmmmmmmmmmtttmmcccckk
+       kkttmddddttttttttttttttttttttmmmmmmmmmmmmmttmcccccbebcmmk
+         kttmtttttttttmmmmmmmmmmmmmmtmmtttttttmmdtmmcccccbbbcmmmk
+          ktdttttttmmmmmmmmcccccccmmttttttttmmdtmmmcccmmmmmmmmmmkk
+          ktmcccccccccccccccccmmmmmmmmccccmmcmdtmmcccccmmmmmmmmmkk     kkkk
+         ktmnnnnnnnnrrrrrrrrrrcccccmmmmccmmccmkkccpprrrrmmmccmmmcctcwwwwwwckk
+        ktmkkrrrrrrrrrrrrrrrrrrrrrrrrrrrcmmcctttppppprrrrccmmmbrkkkkk      wwk
+       kttk   kkrrrnnnrrrrrrppppppppprrcmmdttckpppppprrrrnnnnkcmkk
+      kttk      kkkkrrrnnrrrrppppppprrmdttkcppppppprrrnnnnnkkcmk
+    ktmmk           kkkknnrrrppppprrmdttkkcpppppprrrnnnkkk  kcmk
+   ktmtk                kkkkkrrrrrrmdtkknrnnrrnnnnkkkkk      kpmk
+   ktkk                      kkkddddmmnnnnnnnkkkkkk           kwk
+   kk                          kddttmkkkkkkkk                  kwk
+                                kdtmk                           wk
+                                kkmk
+                                  k
+[salmon]
+                                       kkk
+                                     kksvvkk
+                                   kkssvvfffk
+                                  kssvvfffsskk
+ kk                              ksvvvffssbbbkk
+ kfk                            ksvvffsssbbbbbkk
+ ksffkk                        ksvffsssbbbsssbkk
+ kssffskk            kkk      ksvffssbbssssbbsskk                     kkkk
+  ksbbffskkk       kksskk   kkffssbbssssbbsssssskkkkkkkkkkkkkkkkkkkkkkssbkk
+  ksfabbffskkk   kkssbbskkkkssssssssssbbssssbbssssssssssssssbbbbsssssssbbsskk
+   ksffabbffskkkkssbbbbsssssbbbbbbbbbbbsbbbbbbbsbbbbbbbbssssssssssbbbbbbbbbsskk
+    ksffabssssssssbbbbbbbbbbbbbbbqbsbbbbbbqbbbbbbbbbbbbbbbbbbbbbbbbbbboooooobssk
+     kssfbssssbsbbbbbbbbbbbbbbbqbbsbqbbbbbbbbbbqbbbbbqbbsbbbbbbbbbbbooojejsobbbsk
+      kssbssbbbbbbbbbqbbbbbbbbbbbsbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbooojjsoooaasbk
+        ksbssssbbbbbbbbbbbbbbbbbbbaaaaaaaababbbbbaabbbaaaaassbbbbbbbboooooooaaasbk
+       ksbaaabaaaaabbabbbaaaaaaaabaaaabaaaaabaaaaaaaaaaammbbaaaaabaaaaaabaaaaassbk
+      ksfbaaaaaaaaaaaaaabbbbaaaaffffaaaaaffffffabaaaafaaaffmaaaaaaaaaafffaskkksk
+     ksffbaaaffffaaabaaaafffffffffffffffffffffaaffffffffttasfffffffffffffffskffffk
+    ksffbsakkkkkffffffffffffffffffffffffiiiffffffiiiiitmaafffffffiiiifiiffkkk
+   ksffbsak     kkkkfffffffiiiifiiiiiiiiiiiiiiiiaaaaaitmaaaaaaaaaaffiiiffkk
+  ksffbsak          kkkkiiiiiiiiittiiiiittiiiiiaaaaattmaaaffaaaaffiiiikk
+  ksffsk               kkkkiiiiiitttsittttiiiiiiattttmmmaafiiiiiikkkkk
+ ksssk                    kkkkttttsffstttttiiiiiiiassmaaiiiikkkkk
+ kssk                         ktttsffsstkkkkkkkiiiassmakk
+ ksk                           kttsfssttkk     kkkkkkkkk
+ kk                             kttssttkk
+                                 ktsstkk
+                                  kttkk
+                                   kk

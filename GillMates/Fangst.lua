@@ -212,7 +212,7 @@ local function ReadWindow()
         local link = GetLootSlotLink(slot)
         if not Secret(link) and not Secret(amount) then
             local id = ItemID(link)
-            if id and ns.species[id] then sum[id] = (sum[id] or 0) + max(1, amount or 1) end
+            if ns.Fished(id) then sum[id] = (sum[id] or 0) + max(1, amount or 1) end
         end
     end
     for id, n in pairs(sum) do
@@ -261,8 +261,8 @@ local function ReadChat(text, guid, lineID)
     local link = pattern.link == 1 and a or b
     local amount = pattern.amount == 1 and a or pattern.amount == 2 and b
     local id = ItemID(link)
-    local c = id and ns.species[id] and (window and window.cast or Current())
-    if not c then return end
+    local c = window and window.cast or Current()
+    if not c or not ns.Fished(id) then return end
     if not Secret(lineID) and type(lineID) == "number" and lineID > 0 then
         c.lines = c.lines or {}
         if c.lines[lineID] then return end
@@ -277,7 +277,7 @@ end
 -- GillMates.AddCatch(itemID, amount, zone, weight). Safe to call even if we saw the same catch ourselves.
 function C.AddCatch(id, n, zone, weight)
     id, n = tonumber(id), floor(tonumber(n) or 1)
-    if not id or not ns.species[id] or not (n >= 1 and n <= 1000) or not ns.db then return false end
+    if not id or not (n >= 1 and n <= 1000) or not ns.Fished(id) or not ns.db then return false end
     if C.mode == "tfl" then return false end -- The Fishing Log already reports every catch
     weight = tonumber(weight)
     if not (weight and weight > 0 and weight < math.huge) then weight = nil end
@@ -357,7 +357,7 @@ local function ReadAll(scope)
             local mine, total = {}, 0
             local ok = pcall(r.read, function(id, zone, n, b, s)
                 id = tonumber(id)
-                if not id or not ns.species[id] or n < 1 then return end
+                if n < 1 or not ns.Fished(id) then return end
                 zone = type(zone) == "string" and zone or "?"
                 local e = mine[id]
                 if not e then e = { total = 0, rows = {} }; mine[id] = e end
@@ -458,7 +458,7 @@ function C.Start()
     if type(TFL) == "table" and type(TFL.On) == "function" and not TFL.inert then
         C.mode = "tfl"
         TFL:On("TFL_CATCH", function(_, c)
-            if type(c) ~= "table" or c.test or c.junk or not ns.species[c.itemID] then return end
+            if type(c) ~= "table" or c.test or c.junk or not ns.Fished(tonumber(c.itemID)) then return end
             Count(c.itemID, 1, c.zone, tonumber(c.weight), c.specimen and true or false)
         end)
     end

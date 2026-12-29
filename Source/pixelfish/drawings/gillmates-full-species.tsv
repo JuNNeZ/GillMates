@@ -1,0 +1,83 @@
+1467	Spotted Sunfish	1467	1467	F	stime		spots	
+4603	Spotted Yellowtail	4603	4603	S	lur		line	
+6289	Longjaw Mud Snapper	6289	6289	F	stime		spots	
+6291	Brilliant Smallfish	6291	6291	F	stime		scale	
+6292	10 Pound Mud Snapper	6289t	6289	F	lur		spots	
+6294	12 Pound Mud Snapper	6289t	6289	F	lur		spots	
+6295	15 Pound Mud Snapper	6289t	6289	F	lur		spots	
+6299	Sickly Looking Fish	6299	6299	B	bund		plain	
+6303	Slitherskin Mackerel	6303	6303	S	stime		line	
+6308	Bristle Whisker Catfish	6308	6308	F	bund		plain	
+6309	17 Pound Catfish	6308t	6308	F	bund		plain	
+6310	19 Pound Catfish	6308t	6308	F	bund		plain	
+6311	22 Pound Catfish	6308t	6308	F	bund		plain	
+6317	Loch Frenzy	6317	6317	F	stime		spots	
+6358	Oily Blackmouth	6358	6358	S	nat		scale	
+6359	Firefin Snapper	6359	6359	S	nys		koi	
+6360	Steelscale Crushfish	6360	6360	B	sten		scale	
+6361	Rainbow Fin Albacore	6361	6361	S	jag		line	
+6362	Rockscale Cod	6362	6362	S	sten		scale	
+6363	26 Pound Catfish	6308t	6308	F	bund		plain	
+6364	32 Pound Catfish	6308t	6308	F	bund		plain	
+6458	Oil Covered Fish	6458	6458	B	stime		koi	
+6522	Deviate Fish	6522	6522	F	nys		bars	
+6643	Bloated Brilliant Smallfish	6291b	6291	F	stime		scale	bloated
+6645	Bloated Mud Snapper	6289b	6289	F	stime		spots	bloated
+6647	Bloated Bristle Whisker Catfish	6308b	6308	F	bund		plain	bloated
+8365	Mithril Head Trout	8365	8365	F	top		spots	
+8366	Bloated Mithril Head Trout	8365b	8365	F	top		spots	bloated
+12238	Darkshore Grouper	12238	12238	S	revir		koi	
+13422	Stonescale Eel	13422	13422	B	hule		scale	
+13754	Glossy Mightfish	13754	13754	S	nat		koi	
+13755	Winter Squid	13755	13755	S	puls	N	line	
+13756	Summer Bass	13756	13756	S	revir	D	line	
+13757	Lightning Eel	13757	13757	B	hule	N	vein	
+13758	Redgill	13758	13758	F	top		gill	
+13759	Nightfin Snapper	13759	13759	F	nat	N	line	
+13760	Sunscale Salmon	13760	13760	B	plante	D	scale	
+13876	40 Pound Yellowtail	13758t	13758	S	top		gill	
+13877	47 Pound Yellowtail	13758t	13758	S	top		gill	
+13878	53 Pound Yellowtail	13758t	13758	S	top		gill	
+13879	59 Pound Yellowtail	13758t	13758	S	top		gill	
+13880	68 Pound Yellowtail	13758t	13758	S	top		gill	
+13881	Bloated Redgill	13758b	13758	F	top		gill	bloated
+13882	42 Pound Redgill	13758t	13758	F	top		gill	
+13883	45 Pound Redgill	13758t	13758	F	top		gill	
+13884	49 Pound Redgill	13758t	13758	F	top		gill	
+13885	34 Pound Redgill	13758t	13758	F	top		gill	
+13886	37 Pound Redgill	13758t	13758	F	top		gill	
+13887	52 Pound Redgill	13758t	13758	F	top		gill	
+13888	Darkclaw Lobster	13888	13888	S	klo		plain	
+13889	Whitescale Salmon	13889	13889	B	plante		scale	
+13890	Plated Armorfish	13890	13890	S	sten		scale	
+13891	Bloated Whitescale Salmon	13889b	13889	B	plante		scale	bloated
+13893	Large Mightfish	13893	13893	S	nat		koi	
+13901	15 Pound Salmon	8365t	8365	B	top		spots	
+13902	18 Pound Salmon	8365t	8365	B	top		spots	
+13903	22 Pound Salmon	8365t	8365	B	top		spots	
+13904	25 Pound Salmon	8365t	8365	B	top		spots	
+13905	29 Pound Salmon	8365t	8365	B	top		spots	
+13906	32 Pound Salmon	8365t	8365	B	top		spots	
+13907	7 Pound Lobster	13888t	13888	S	klo		plain	
+13908	9 Pound Lobster	13888t	13888	S	klo		plain	
+13909	12 Pound Lobster	13888t	13888	S	klo		plain	
+13910	15 Pound Lobster	13888t	13888	S	klo		plain	
+13911	19 Pound Lobster	13888t	13888	S	klo		plain	
+13912	21 Pound Lobster	13888t	13888	S	klo		plain	
+13913	22 Pound Lobster	13888t	13888	S	klo		plain	
+13914	70 Pound Mightfish	13893t	13893	S	nat		koi	
+13915	85 Pound Mightfish	13893t	13893	S	nat		koi	
+13916	92 Pound Mightfish	13893t	13893	S	nat		koi	
+16967	Feralas Ahi	16967	16967	S	nat		spots	
+16968	Sar'theris Striker	16968	16968	S	lur		bars	
+16969	Savage Coast Blue Sailfin	16969	16969	S	jag		scale	
+16970	Misty Reed Mahi Mahi	16970	16970	S	jag		line	
+19803	Brownell's Blue Striped Racer	19803	19803	S	jag		clown	
+19805	Keefer's Angelfish	19805	19805	S	ro		scale	
+19806	Dezian Queenfish	19806	19806	S	nys		clown	
+19807	Speckled Tastyfish	19807	19807	S	plante		spots	
+19808	Rockhide Strongfish	19808	19808	S	nat		koi	
+19975	Zulian Mudskunk	19975	19975	F	top		line	
+21071	Sagefish	21071	21071	F	plante		plain	
+21153	Greater Sagefish	21153	21153	F	plante		plain	
+251524	Whimsyfin	251524	251524	F	nys		scale	

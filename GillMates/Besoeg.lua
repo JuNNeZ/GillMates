@@ -73,34 +73,41 @@ function V.Pack(t)
     return pack
 end
 
--- Everything from outside is checked against what this addon knows. Returns nil if anything is off.
+-- Everything from outside is checked against what this addon knows. A fish or decoration from a newer version is left out,
+-- and anything malformed gives nil.
 function V.Unpack(text, name)
     if #text > MAX_CHUNK * MAX_CHUNKS then return end
     local guest = { name = name, fish = {}, tank = { size = 1, theme = "soe", decor = {}, pearls = {}, algae = {}, snails = {}, growth = 0 } }
     for i = 1, ns.COLS * ns.ROWS do guest.tank.algae[i] = 0 end
-    local z, extra = nil, {}
+    local z, extra, slots, seen = nil, {}, {}, 0
+    guest.hidden = 0
     for part in text:gmatch("[^;]+") do
         local p = {}
         for v in part:gmatch("[^,]+") do p[#p + 1] = v end
         if p[1] == "T" then
             local size = tonumber(p[4])
-            if z or p[2] ~= VERSION or p[3] ~= "F" and p[3] ~= "S" or not ns.SIZES[size] or not ns.themeBy[p[5]] then return end
+            if z or p[2] ~= VERSION or p[3] ~= "F" and p[3] ~= "S" or not ns.SIZES[size] or not p[5] then return end
             guest.water = p[3]
-            guest.tank.size, guest.tank.theme, z = size, p[5], ns.SIZES[size]
+            guest.tank.size, guest.tank.theme, z = size, ns.themeBy[p[5]] and p[5] or p[3] == "S" and "lag" or "soe", ns.SIZES[size]
         elseif not z then return
         elseif p[1] == "F" then
             local id, lv = tonumber(p[2]), tonumber(p[4])
-            if not ns.species[id] or not ns.skinBy[p[3]] or not lv or #guest.fish >= z.fish then return end
+            if not id or not p[3] or not lv or seen >= z.fish then return end
+            seen = seen + 1 -- names and friends count every fish, also the ones left out
+            if not ns.species[id] then guest.hidden = guest.hidden + 1
+            else
             local look, trait, size = tonumber(p[6]), tonumber(p[7]), tonumber(p[8]) -- the size and Nemo came with 0.6.3
-            guest.fish[#guest.fish + 1] = { u = -#guest.fish - 1, id = id, sk = p[3], lv = ns.Clamp(floor(lv), 1, 10), sp = p[5] == "1" or nil, look = look and ns.LOOKS[look] and look or nil, st = size and (size == 1 or size == 2 or size == 3 or size == 4) and size or nil, nemo = p[9] == "1" or nil, xp = 0, fd = 70, pa = 0, tank = "G",
+            guest.fish[#guest.fish + 1] = { u = -#guest.fish - 1, id = id, sk = ns.skinBy[p[3]] and p[3] or "nat", lv = ns.Clamp(floor(lv), 1, 10), sp = p[5] == "1" or nil, look = look and ns.LOOKS[look] and look or nil, st = size and (size == 1 or size == 2 or size == 3 or size == 4) and size or nil, nemo = p[9] == "1" or nil, xp = 0, fd = 70, pa = 0, tank = "G",
                 tr = trait and ns.TRAITS[trait] and trait or #guest.fish % #ns.TRAITS + 1 }
+            slots[seen] = guest.fish[#guest.fish]
+            end
         elseif p[1] == "D" then
             local x, y = tonumber(p[3]), tonumber(p[4])
-            if not ns.decorBy[p[2]] or not x or not y or #guest.tank.decor >= z.decor then return end
-            table.insert(guest.tank.decor, { k = p[2], x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 150, 178), f = p[5] == "1" or nil })
+            if not p[2] or not x or not y or #guest.tank.decor >= z.decor then return end
+            if ns.decorBy[p[2]] then table.insert(guest.tank.decor, { k = p[2], x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 150, 178), f = p[5] == "1" or nil }) end
         elseif p[1] == "S" then
-            if not ns.art["s_" .. (p[2] or "") .. "1"] or #guest.tank.snails > 12 then return end
-            table.insert(guest.tank.snails, { k = p[2], x = z.x + 20 + #guest.tank.snails * 23 % (z.w - 40), y = 150 - #guest.tank.snails * 9 % 60 })
+            if not p[2] or #guest.tank.snails > 12 then return end
+            if ns.art["s_" .. p[2] .. "1"] then table.insert(guest.tank.snails, { k = p[2], x = z.x + 20 + #guest.tank.snails * 23 % (z.w - 40), y = 150 - #guest.tank.snails * 9 % 60 }) end
         elseif p[1] == "L" and not guest.layout then
             guest.layout = Decode(p[2])
         elseif p[1] == "X" and not guest.exhibit then
@@ -118,11 +125,11 @@ function V.Unpack(text, name)
             end
         end
     end
-    for i, f in ipairs(guest.fish) do
+    for i, f in pairs(slots) do
         local details = extra[i]
         if details then
             f.name = details.name
-            local friend = guest.fish[details.pal]
+            local friend = slots[details.pal]
             local other = extra[details.pal]
             if friend and friend ~= f and other and other.pal == i then f.pal = friend.u end
         end
@@ -250,7 +257,50 @@ function V.OnMessage(prefix, text, _, sender)
     ns.scene.Select(nil)
     ns.scene.edit = false
     ns.Fire("size")
-    ns.Say(L("Velkommen hos %s: %d fisk og %d stykker pynt.", "Welcome to %s: %d fish and %d decorations."):format(guest.name, #guest.fish, #guest.tank.decor))
+    ns.Say(L("Velkommen hos %s: %d fisk og %d stykker pynt.", "Welcome to %s: %d fish and %d decorations."):format(guest.name, #guest.fish, #guest.tank.decor)
+        .. (guest.hidden > 0 and L(" %d fisk er nyere end din version og kan ikke vises.", " %d fish are newer than your version and cannot be shown."):format(guest.hidden) or ""))
+end
+
+---------------------------------------------------------------- who is online
+local function Safe(name) return type(name) == "string" and not (issecretvalue and issecretvalue(name)) and name ~= "" end
+-- Friends, group and guild mates that can be visited: { { name, where } ... }
+function V.Online()
+    local out, had, me = {}, {}, UnitName("player")
+    local function Add(name, where)
+        if not Safe(name) or Short(name) == me or had[Short(name)] or #out >= 60 then return end
+        had[Short(name)] = true
+        out[#out + 1] = { name, where }
+    end
+    if C_FriendList and C_FriendList.GetNumFriends and C_FriendList.GetFriendInfoByIndex then
+        for i = 1, C_FriendList.GetNumFriends() or 0 do
+            local info = C_FriendList.GetFriendInfoByIndex(i)
+            if info and info.connected then Add(info.name, L("Ven", "Friend")) end
+        end
+    end
+    if GetNumGroupMembers and GetNumGroupMembers() > 0 then
+        local raid = IsInRaid and IsInRaid()
+        for i = 1, raid and GetNumGroupMembers() or 4 do
+            local unit = (raid and "raid" or "party") .. i
+            if UnitExists(unit) and UnitIsPlayer(unit) and UnitIsConnected(unit) then
+                local name, realm = UnitName(unit)
+                if Safe(name) then Add(Safe(realm) and name .. "-" .. realm or name, L("Gruppe", "Group")) end
+            end
+        end
+    end
+    if IsInGuild and IsInGuild() and GetNumGuildMembers and GetGuildRosterInfo then
+        for i = 1, GetNumGuildMembers() do
+            local name, _, _, _, _, _, _, _, online = GetGuildRosterInfo(i)
+            if online then Add(name, L("Guild", "Guild")) end
+        end
+    end
+    return out
+end
+local rosterAt
+function V.Refresh() -- the game only has a fresh guild list when somebody asks for it
+    if rosterAt and GetTime() - rosterAt < 15 then return end
+    rosterAt = GetTime()
+    if IsInGuild and IsInGuild() and C_GuildInfo and C_GuildInfo.GuildRoster then C_GuildInfo.GuildRoster() end
+    C_Timer.After(2, function() if ns.window.IsShown() and ns.window.tab == "besoeg" then ns.Fire("page") end end)
 end
 
 function V.Start()

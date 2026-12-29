@@ -1,5 +1,48 @@
 # Changelog
 
+## 1.7.0
+
+- New fish start out young and grow up in your aquarium. Trophies and fish that beat your record are large from the start. Fish you already have do not change.
+- Every catch gets an answer, such as "Redgill +1 · 37 of 50 points to Markings". It can be turned off in Options.
+- Click the catch card to open that very fish. New players get a line of welcome in chat, and messages wait until the window is open.
+- The album and the guide explain skins: the odds, and how soon an epic or legendary one comes at the latest. Point at the level, pearls, food or water to see what they do.
+- Full fish no longer cost food.
+- The place for fish without room is now called the reserve, not the pond. When an aquarium is full, Swap in trades places with the plainest fish. Favourites and named fish are never moved out.
+- Visit has a button and a page with friends, group and guild mates who are online.
+- Fish answer when clicked, a curious one follows the mouse, some come up to look when you cast, and new fish are greeted.
+- The Field Guide, the album and fish cards stay open while you fish.
+- The album counts trophies by themselves. Yellowtail and Salmon trophies stand with their own species in Megaquarium.
+- Pearls gathered by the hermit crab count for the daily job, a double-click no longer closes the fish card, and one fish from a newer version no longer turns a whole visit away.
+
+## 1.6.0
+
+- Fish no longer just get bigger. Young fish have larger eyes and a slimmer body, and their special parts grow in later: the lobster's claws, the sailfin's sail and the long snouts.
+- Every weighed trophy has a drawing of its own at its real size instead of a stretched one, with a heavier body and smaller eyes. The heaviest of each kind, and every second one below it, also have something extra, such as a hump, longer fins or huge claws.
+- Koi, Tiger, Zebra, Leopard, cracks, scales, stars and the clown bands now follow the body of each fish. They bend with the back, leave the face free and take the light of the skin. Larger fish have more stripes and spots, not just larger ones.
+- Redgill, Bloated Redgill and Nightfin Snapper have clearly new shapes with a long spiny back fin.
+
+## 1.5.0
+
+- The hand-shaped fish now come in every colour. Copper, Koi, Tiger, Zebra, Frost, Starry Sky and all the other skins, the Markings, Jewel and Master looks, and Nemo wear the same shapes as the natural fish, at all four sizes and as weighed trophies.
+- Colour-changing skins, ghosts, blinking, mouths, side fins and folded sails work as before. JuNNeZ keeps its own drawing.
+
+## 1.4.0
+
+- Whimsyfin, the new fish in WoW Forever, has its own drawing, album page and Redridge Mountains entries in the Field Guide. Whimsyfin already in The Fishing Log or another supported log move in at the next login.
+- Fish that are newer than this version are no longer ignored. They live in the aquarium as mystery fish in starry colours, under their real name. When a later version has a drawing for them, they keep every catch, weight and record.
+
+## 1.3.0
+
+- Every species has a new hand-shaped drawing in its natural colours, with clearer differences in head, body, fins and tail. Longjaw Mud Snapper and Zulian Mudskunk are now long, low mudskippers.
+- Weighed trophies look like larger fish of the species in their name. A 68 Pound Yellowtail is a big Yellowtail, and Salmon trophies are Whitescale Salmon. Heavier trophies are longer.
+- The new fish keep their moving mouths, eyes, blinking, side fins and the folding sail, except that the fully redrawn Mud Snapper, Mudskunk, Bristle Whisker Catfish, Whitescale Salmon and Plated Armorfish only blink and swim. Other skins and looks keep their current drawings.
+- `/gillmates megasprites` shows all 41 species. The three comic-style fish from 1.2.0 are replaced by the new drawings.
+
+## 1.2.0
+
+- Megaquarium now animates the original comic-style Whitescale Salmon, Bristle Whisker Catfish and Plated Armorfish in their natural colours. Each has a separate swimming cadence, fin strokes, gill motion and a feeding pose. Alternate skins continue to use their existing sprites.
+- Open the three-species animation preview with `/gillmates megasprites`. The temporary sample fish do not count as catches, populate your collection or enter weekly snapshots.
+
 ## 1.1.9
 
 - The Field Guide now includes a fishing catalogue for outdoor waters, cities and instances, with named spots, approximate access coordinates and documented fish. Reference catches and unknown waters are labelled separately.

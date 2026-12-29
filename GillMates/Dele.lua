@@ -144,6 +144,7 @@ end
 --   head = text                              a heading
 --   text = text                              a paragraph
 --   title, color, sub, bar = { v, colour }   a row, with fish = { id, style, shadow } or art = name or bag = theme key
+--   stage = 1 or 2                           draw the fish as young as it still is
 --   buttons = { { text, click, opts } ... }  to the right (or below in a paragraph)
 --   cells = { { fish / art, tip, note, dim } ... } a grid
 --   click                                    the whole row
@@ -249,7 +250,7 @@ local function DrawPic(p, o, w, h)
     if kind == "fish" then
         local stage = o.livePreview and o.livePreview.stage
         local bounds, scale = ns.Portrait(p.fish, o.fish[1], o.fish[2], p, o.fish[3],
-            o.hero and 4 or max(1, floor(2 * ns.unit)), o.note and U(11) or 0, stage)
+            o.hero and 4 or max(1, floor(2 * ns.unit)), o.note and U(11) or 0, stage, o.stage)
         if stage then LivePortrait(p, bounds, scale, w, h) end
     elseif kind == "art" then
         ns.SetArt(p.art, o.art)

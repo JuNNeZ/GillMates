@@ -257,7 +257,7 @@ const o=cv(64,8);for(let x=0;x<64;x++){const t=Math.round(3+Math.sin(x*Math.PI/3
 const ren=k=>k==='sø'?'soe':k,themes=[];for(const k in TH){const c=bg(k,30),b=cv(512,256);for(let y=0;y<180;y++)b.d.set(c.d.subarray(y*320*4,(y+1)*320*4),y*512*4);bytes+=tga(b,`Bag_${ren(k)}.tga`,3);themes.push(k)}
 /* ---- tables ---- */
 const f3=v=>+(v/255).toFixed(3),lc=c=>`{ ${c.map(f3).join(', ')} }`,q=JSON.stringify;
-const WTF=[6291,6289,6317,1467,6308,21071,21153,8365,6522,13758,13759,19975],WTB=[13760,13889,13422,13757,6299,6360,6458];
+const WTF=[6291,6289,6317,1467,6308,21071,21153,8365,6522,13758,13759,19975,251524],WTB=[13760,13889,13422,13757,6299,6360,6458];
 const wt=s=>/Pound Yellowtail/.test(s.n)?'S':/Pound Salmon/.test(s.n)||WTB.includes(s.lk)?'B':WTF.includes(s.lk)?'F':'S';
 const sp=Object.values(SP).map(s=>`  [${s.id}] = { name = ${q(s.n)}, look = "${s.lk}${s.fat?'b':s.tr?'t':''}", min = ${s.min}, max = ${s.max}, spec = ${+(s.s0||0).toFixed(2)}, water = "${wt(s)}", way = "${P.bh(s.id)}"${s.dn?`, time = "${s.dn}"`:''}${s.pt==='plain'?', plain = true':''}${s.pt?`, own = "${s.pt}"`:''}${s.tr?', trophy = true':''}${s.fat?', bloated = true':''}, kin = ${s.lk}, colors = { ${s.c.map(c=>lc(hx(c))).join(', ')} } },`);
 const sk=Object.entries(SK).filter(([k])=>k[0]!=='_').map(([k,s],i)=>`  { key = "${k}", rank = ${s.r+1}, da = ${q(s.n)}${s.c?`, colors = { ${s.c.map(c=>lc(hx(c))).join(', ')} }`:''}${s.p?`, pattern = "${s.p}"`:''}${s.g?`, glow = ${lc(hx(s.g))}`:''}${s.a?`, fx = "${s.a}"`:''}${s.c2?`, colors2 = { ${s.c2.map(c=>lc(hx(c))).join(', ')} }`:''} },`);

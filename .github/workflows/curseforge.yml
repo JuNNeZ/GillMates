@@ -46,6 +46,9 @@ jobs:
           lua5.1 tests/catch-and-saves.lua tfl
           lua5.1 tests/catch-and-saves.lua legacy
           lua5.1 tests/mega-proportions.lua
+          lua5.1 tests/fish-shapes.lua
+          lua5.1 tests/new-fish.lua
+          lua5.1 tests/new-fish.lua tfl
           lua5.1 tests/release-smoke.lua da 1280 720
           lua5.1 tests/release-smoke.lua en 3840 2160
           lua5.1 tests/release-ui-audit.lua
@@ -55,6 +58,8 @@ jobs:
           lua5.1 tests/keyboard.lua
           lua5.1 tests/languages.lua
           lua5.1 tests/translations.lua
+          lua5.1 tests/first-steps.lua
+          lua5.1 tests/first-steps.lua da
 
       - name: Package the beta
         id: package

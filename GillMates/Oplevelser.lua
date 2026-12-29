@@ -761,7 +761,7 @@ function J.CompareRows()
 end
 
 local FILTERS = {
-    { key = "pond", label = { "I dammen", "In the pond" }, test = function(f) return not f.tank end },
+    { key = "pond", label = { "I reserven", "In the reserve" }, test = function(f) return not f.tank end },
     { key = "noted", label = { "Med note", "Has a note" }, test = function(f, s) return s.fish[f.u] ~= nil end },
     { key = "star", label = { "Favorit", "Favourite" }, test = function(f) return f.favorite end },
 }
@@ -1345,7 +1345,7 @@ do
         fish.drawX, fish.drawY = nil, nil
         fish.dir, fish.step, fish.gape, fish.gaze, fish.lid, fish.flap = 1, 1, 1, 1, 0, 2
         local style = ns.FishStyle(catch)
-        local shape = ns.Shape(style.shape or ns.species[catch.id].look, catch.stage)
+        local shape = ns.Shape(ns.Drawing(catch.id, style), catch.stage)
         local scale = max(1, min(2, floor(145 / shape.w), floor(61 / shape.h)))
         fish:Dress(catch.id, style, catch.stage, scale)
         fish.half = shape.w * scale / 2

@@ -1,0 +1,30 @@
+sunfish|Spotted sunfish|https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/spotted-sunfish/
+barracuda|Great barracuda|https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda/
+bass|Largemouth bass|https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/largemouth-bass/
+shiner|Emerald shiner|https://www.vtfishandwildlife.com/sites/fishandwildlife/files/documents/Fish/baitfish-guide-2026.pdf#page=17
+mackerel|Atlantic mackerel|https://www.fisheries.noaa.gov/species/atlantic-mackerel
+catfish|Channel catfish|https://mdc.mo.gov/discover-nature/field-guide/channel-catfish
+piranha|Piranha (visuel analog)|https://nationalzoo.si.edu/animals/red-bellied-piranha
+monkfish|Havtaske, kæbereference|https://www.fisheries.noaa.gov/species/monkfish
+snapper|Red snapper|https://www.fisheries.noaa.gov/species/red-snapper
+rockfish|Copper rockfish|https://www.dfw.state.or.us/mrp/finfish/sp/rockfish.asp
+albacore|North Atlantic albacore|https://www.fisheries.noaa.gov/species/north-atlantic-albacore-tuna
+cod|Atlantisk torsk|https://www.fisheriesireland.ie/fish-species/cod-gadus-morhua
+perch|Yellow perch|https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/yellow-perch/
+trout|Rainbow trout|https://mdc.mo.gov/discover-nature/field-guide/rainbow-trout
+grouper|Goliath grouper|https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/goliath-grouper/
+eel|American eel|https://www.fws.gov/species/american-eel-anguilla-rostrata
+squid|Longfin squid|https://www.fisheries.noaa.gov/species/longfin-squid
+bassmarine|Europæisk havbars|https://www.fao.org/fishery/en/culturedspecies/dicentrarchus_labrax
+electric|Electric eel|https://nationalzoo.si.edu/animals/electric-eel
+gray|Gray snapper|https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/gray-snapper/
+salmon|Atlantisk laks|https://www.fisheries.noaa.gov/species/atlantic-salmon/science
+lobster|American lobster|https://www.fisheries.noaa.gov/species/american-lobster
+armor|Pineapplefish, pladereference|https://australian.museum/learn/animals/fishes/pineapplefish-cleidopus-gloriamaris-de-vis-1882/
+yellowfin|Pacific yellowfin tuna|https://www.fisheries.noaa.gov/species/pacific-yellowfin-tuna
+sailfish|Sailfish|https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sailfish/
+mahi|Atlantic mahi mahi|https://www.fisheries.noaa.gov/species/atlantic-mahi-mahi
+angelfish|French angelfish|https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/french-angelfish/
+queen|Giant queenfish|https://fishesofaustralia.net.au/home/species/1660
+bowfin|Bowfin, marmorering|https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/bowfin/
+

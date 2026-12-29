@@ -50,7 +50,7 @@ local rest, hidden, flying = nil, nil, nil
 ns.On("fishing", function(on)
     rest = nil
     if on then
-        if ns.db.opts.fishing and W.IsShown() and W.mode == "big" and not W.photo and not W.immersive then W.auto = "fishing"; W.SetMode("small") end
+        if ns.db.opts.fishing and W.IsShown() and W.mode == "big" and not W.Reading() and not W.photo and not W.immersive then W.auto = "fishing"; W.SetMode("small") end
     elseif W.auto == "fishing" then rest = GetTime() + 25 end
 end)
 
@@ -138,6 +138,7 @@ local function Command(text)
     elseif word == "pause" or word == "screensaver" then W.Rest()
     elseif word == "fordybelse" or word == "immersive" then W.Immerse()
     elseif word == "mega" or word == "megaakvarium" or word == "megaquarium" then ns.mega.Toggle()
+    elseif word == "megasprites" then ns.mega.PreviewSprites()
     elseif word == "pond" or word == "livepond" or word == "dam" then ns.pond.Toggle()
     elseif (word == "prøv" or word == "try") and tonumber(more) then W.Show("big"); ns.Eggs.Try(tonumber(more))
     elseif word == "felt" or word == "field" then ns.extras.OpenZone(more ~= "" and more or nil)
@@ -180,6 +181,12 @@ function E.PLAYER_LOGIN()
     C_Timer.NewTicker(0.5, Tick)
     C_Timer.After(4, function() -- other addons have their data ready by now
         Sync()
+        local db = ns.db
+        if not db.welcomed and #db.fish == 0 and db.casts == 0 then
+            db.welcomed = 1
+            print("|cff5cbfe0GillMates|r: " .. L("Dit akvarie er klar. Tag ud at fiske, så flytter din første fangst ind. Åbn det med fisken ved minikortet, eller skriv /gillmates.",
+                "Your aquarium is ready. Go fishing and your first catch moves in. Open it with the fish by the minimap, or type /gillmates."))
+        end
         Present()
         if away > 1 and #ns.db.fish > 0 then
             local n = #ns.db.tanks.F.pearls + #ns.db.tanks.S.pearls

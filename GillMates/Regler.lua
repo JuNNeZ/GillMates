@@ -82,6 +82,9 @@ local FREE_POINTS = { 5, 10, 20, 50, 125 }  -- species points when set free
 local FREE_PEARLS = { 1, 3, 8, 25, 80 }
 ns.FREE_POINTS, ns.FREE_PEARLS = FREE_POINTS, FREE_PEARLS
 local LIVE, WEIGHTS, PITY = 0.12, { 55, 28, 12, 4.2, 0.8 }, 40
+ns.ODDS = WEIGHTS
+-- How many living fish from now an epic or legendary skin comes at the latest
+function ns.SureIn() return max(1, PITY + 1 - ns.db.dry) end
 local SNAIL_RATE = 7.5                      -- algae steps an hour and snail
 ns.THEME_FISH, ns.THEME_DECOR = 3, 2
 ns.MAX_FOOD = 200
@@ -97,11 +100,54 @@ function ns.NewDB()
     return {
         v = 1, tanks = { F = NewTank("soe"), S = NewTank("lag") }, view = "F", fish = {}, nextFish = 1,
         pearls = 40, food = 20, xp = 0, level = 1, casts = 0, dry = 0, goal = 80,
-        album = {}, skins = { nat = 1 }, free = {}, seen = {}, credit = {}, gear = {}, store = {}, souvenirs = {},
+        album = {}, skins = { nat = 1 }, free = {}, seen = {}, mystery = {}, credit = {}, gear = {}, store = {}, souvenirs = {},
         eggs = { found = {}, duck = 0, wait = { murloc = 60 * random(20, 60), duck = 60 * random(4, 15), old = 60 } },
         ownThemes = { soe = 1, lag = 1 }, themeGoals = {}, flights = 0, time = 0, recent = {}, wood = "eg", woods = { eg = 1 },
-        opts = { lang = "auto", zoom = 0, small = 2, volume = 2, fanfare = "soft", taps = true, fishing = true, flight = true, combat = true, minimap = 200, toast = true, calm = false, visits = true, button = true, panel = true, afk = false, glass = 40, weather = true },
+        opts = { lang = "auto", zoom = 0, small = 2, volume = 2, fanfare = "soft", taps = true, fishing = true, flight = true, combat = true, minimap = 200, toast = true, calm = false, visits = true, button = true, panel = true, afk = false, glass = 40, weather = true, ticker = true },
     }
+end
+
+---------------------------------------------------------------- mystery fish: caught in the game, but newer than this version
+-- They borrow a drawing in starry colours and are kept in db.mystery. A version that knows the species takes over with every catch intact.
+local NEW_ITEMS = 200000 -- every fish from before Forever has a lower number and is in ns.species already
+local FISH_ICONS = { { 133887, 133934 }, { 237300, 237327 }, { 347920, 347920 }, { 348528, 348532 }, { 349117, 349117 }, { 349503, 349504 },
+    { 350650, 350650 }, { 350867, 350870 }, { 396545, 396545 }, { 630618, 630619 }, { 630789, 630789 }, { 630935, 630935 }, { 631037, 631038 },
+    { 632355, 632356 }, { 632856, 632858 }, { 633440, 633440 }, { 645491, 645491 }, { 645525, 645525 } }
+local RECIPE = 9
+
+local function MysteryName(id)
+    local name = C_Item.GetItemNameByID(id)
+    if name then ns.db.mystery[id] = name end
+    ns.species[id].name = name or ns.db.mystery[id] or L("Mystisk fisk", "Mystery fish")
+    return name
+end
+
+local function AddMystery(id)
+    ns.species[id] = { name = ns.db.mystery[id] or L("Mystisk fisk", "Mystery fish"), look = "1467", min = 0.5, max = 4, spec = 5.2, water = "B", way = "nys", own = "star", kin = id,
+        mystery = true, colors = { { 0.22, 0.19, 0.42 }, { 0.60, 0.64, 0.90 }, { 0.38, 0.33, 0.66 }, { 0.98, 0.93, 0.66 } } }
+end
+
+-- Clams, bottles and boots come up on the same line, so only the fish icons count.
+local function IsNewFish(id)
+    if id < NEW_ITEMS or not C_Item.GetItemInfoInstant then return false end
+    local _, _, _, _, icon, class = C_Item.GetItemInfoInstant(id)
+    if type(icon) ~= "number" or class == RECIPE then return false end
+    for _, span in ipairs(FISH_ICONS) do if icon >= span[1] and icon <= span[2] then return true end end
+    return false
+end
+
+-- Asked about something that was really fished up. A new fish becomes a species on the spot.
+function ns.Fished(id)
+    if not id then return false end
+    if ns.species[id] then return true end
+    if not ns.db or not IsNewFish(id) then return false end
+    ns.db.mystery[id] = false
+    AddMystery(id)
+    if not MysteryName(id) then
+        C_Item.RequestLoadItemDataByID(id)
+        for _, wait in ipairs({ 1, 5, 20 }) do C_Timer.After(wait, function() if MysteryName(id) then ns.Fire("fish") end end) end
+    end
+    return true
 end
 
 -- Fill in what an older save lacks. Never removes anything.
@@ -118,6 +164,12 @@ function ns.Upgrade(db)
     for _, t in ipairs({ "F", "S" }) do if db.tanks and type(db.tanks[t]) ~= "table" then db.tanks[t] = nil end end
     Fill(db, fresh)
     -- What this version does not know is put aside in db.lost, never thrown away. It moves back in when a version knows it again.
+    for id in pairs(db.mystery) do
+        local s = ns.species[id]
+        if s and not s.mystery then db.mystery[id] = nil end -- this version has a drawing of its own
+    end
+    ns.db = db
+    for id in pairs(db.mystery) do AddMystery(id) end
     local lost = db.lost or {}
     lost.fish, lost.decor, lost.seen = lost.fish or {}, lost.decor or {}, lost.seen or {}
     local function Sort(list, away, known)
@@ -465,9 +517,10 @@ function ns.Style(id, skin, look)
             colors = { Mix(c[1], INK, 0.3), c[2], { 0.941, 0.737, 0.204 }, { 1, 0.886, 0.478 } } }
     else
         local k = ns.skinBy[skin] or ns.skinBy.nat
-        local pattern = k.pattern or "own"
+        local pattern = k.pattern or s.mystery and "star" or "own"
         if k.pattern == "plain" then pattern = nil end
-        st = { rank = k.rank, pattern = pattern, glow = k.glow, fx = k.fx, effect = SKIN_EFFECT[skin], colors = { unpack(k.colors or c) }, colors2 = k.colors2, natural = not k.colors, shape = k.shape }
+        st = { rank = k.rank, pattern = pattern, glow = k.glow, fx = k.fx, effect = SKIN_EFFECT[skin], colors = { unpack(k.colors or c) }, colors2 = k.colors2, natural = not k.colors,
+            shape = k.shape or k == ns.skinBy.nat and ns.looks["n" .. id] and "n" .. id or nil }
     end
     st.colors[5] = Mix(st.colors[1], INK, 0.62)
     if st.colors2 then st.colors2[5] = Mix(st.colors2[1], INK, 0.62) end
@@ -478,6 +531,8 @@ local NEMO = { rank = 3, pattern = "clown", colors = { { 0.96, 0.42, 0.08 }, { 1
 ns.NEMO = NEMO
 -- Which drawing a fish uses
 function ns.LookOf(f) return ns.Eggs and ns.Eggs.IsJuNNeZ(f) and not f.look and "junnez" or ns.species[f.id].look end
+-- The drawing it wears right now
+function ns.FormOf(f) return ns.Drawing(f.id, ns.FishStyle(f)) end
 function ns.FishStyle(f, stored)
     if not stored and ns.db and ns.db.opts.naturals then return ns.Style(f.id, "nat") end
     if ns.LookOf(f) == "junnez" then return ns.Style(f.id, "jz") end
@@ -493,6 +548,8 @@ function ns.Stage(f)
     local r = (s.trophy and (s.min + s.max) / 2 or f.w or l.weight) / l.weight
     return r > 1.31 and 4 or s.trophy and r < 0.76 and 2 or 3
 end
+
+function ns.Growing(f) local s = ns.Stage(f); return s < 3 and s or nil end -- for pictures: only the young differ
 
 ---------------------------------------------------------------- a catch becomes a fish
 -- Every catch gets one roll of the dice, decided by species, water and number. The same log always gives the same fish.
@@ -562,7 +619,11 @@ local function Roll(id, zone, w, spec, rec, quiet, gift)
     local r = plain and 1 or Rarity(rec and (spec or s.trophy), Hash(key, e[1], "r"))
     db.dry = r > 3 and 0 or db.dry + 1
     local keys = byRank[r]
-    local f = NewFish(id, gift and "jz" or plain and "nat" or keys[floor(Hash(key, e[1], "s") * #keys) + 1], rec and w or 0, rec and spec, rec and 6 or 3, zone)
+    -- A new catch starts out young and grows up here. Trophies, specimens and beaten records are big from the first day,
+    -- and so are the catches from an old log.
+    local lv = (rec or not quiet and (gift or s.trophy)) and 6 or 3
+    if not quiet and not gift and not s.trophy and not (rec and (spec or e[2] > 0)) then lv = 1 end
+    local f = NewFish(id, gift and "jz" or plain and "nat" or keys[floor(Hash(key, e[1], "s") * #keys) + 1], rec and w or 0, rec and spec, lv, zone)
     Note(f, quiet)
     return f
 end
@@ -671,12 +732,35 @@ end
 function ns.Move(f, t)
     if t and not ns.Fits(f, t) then return false end
     if t and t ~= f.tank and ns.Room(t) < 1 then
-        ns.Say(L("%s er fuldt. Flyt en fisk til dammen, eller udvid akvariet i butikken.", "%s is full. Move a fish to the pond, or expand the aquarium in the shop."):format(ns.WaterName(t)))
+        ns.Say(L("%s er fuldt. Flyt en fisk til reserven, eller udvid akvariet i butikken.", "%s is full. Move a fish to the reserve, or expand the aquarium in the shop."):format(ns.WaterName(t)))
         return false
     end
     f.tank = t
     ns.CheckThemes()
     ns.Fire("fish")
+    return true
+end
+
+-- Who gives up a place in a full aquarium: the plainest fish that has no name and is no favourite
+function ns.SwapFor(t)
+    local out
+    for _, f in ipairs(ns.InTank(t)) do
+        if not f.favorite and not f.name then
+            local a, b = ns.FishRank(f), out and ns.FishRank(out)
+            if not out or a < b or a == b and (f.w and 1 or 0) < (out.w and 1 or 0) or a == b and not f.w == not out.w and f.lv < out.lv then out = f end
+        end
+    end
+    return out
+end
+function ns.Swap(f, t)
+    if not t or f.tank == t or not ns.Fits(f, t) then return false end
+    if ns.Room(t) > 0 then return ns.Move(f, t) end
+    local out = ns.SwapFor(t)
+    if not out then return false end
+    out.tank, f.tank = nil, t
+    ns.CheckThemes()
+    ns.Fire("fish")
+    ns.Say(L("%s er flyttet ind. %s venter i reserven.", "%s moved in. %s is waiting in the reserve."):format(ns.FishName(f), ns.FishName(out)))
     return true
 end
 
@@ -1040,6 +1124,7 @@ local function Machines(t, h, fish)
             tank.crab = tank.crab - 1
             table.remove(tank.pearls, 1)
             db.pearls = db.pearls + 1
+            ns.Did("pearl", 1)
             ns.Fire("crab", t)
         end
     end

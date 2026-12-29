@@ -45,7 +45,7 @@ Salzwasser
 Beide Gewässer
  Die Aquarien können nun auf Größe %s wachsen.
 Du hast Aquariumstufe %d erreicht.%s
-%s ist voll. Setze einen Fisch in den Teich oder erweitere das Aquarium im Laden.
+%s ist voll. Setze einen Fisch in die Reserve oder erweitere das Aquarium im Laden.
 %s wurde freigelassen. +%d Artpunkte und +%d Perlen.
 %d Fische wurden freigelassen. +%d Artpunkte und +%d Perlen.
 Ziel erreicht: drei Fische aus %s. Der Hintergrund %s gehört dir.
@@ -70,7 +70,7 @@ Ins Aquarium
 Ins Süßwasser
 Ins Salzwasser
 Das Aquarium ist voll.
-In den Teich
+In die Reserve
 Zurück
 Stufe %d von 10
 Prachtexemplar, ausgewachsen
@@ -101,7 +101,7 @@ Salz
 %d doppelte freilassen
 Benannte, Rekorde, seltene und Fische in den Aquarien bleiben.
 Jeder Fang gibt der Art 1 Punkt. Freigelassene Fische geben mehr. Punkte schalten neue Aussehen frei.
-Im Teich
+In der Reserve
 Stufe %d
 Laune %d
 %s ist vollendet. Die Fische hier machen 25%% mehr Perlen.
@@ -109,7 +109,7 @@ Sammle drei Fische aus demselben Gewässer und der Hintergrund gehört dir. Stel
 %s\nFische: %d/%d, du hast %d\nDeko: %s%s
 \nDie Schnecke ist eingezogen
 Fische sammeln
-%d Fische aus %s sind im Aquarium. Der Rest ist im Teich.
+%d Fische aus %s sind im Aquarium. Der Rest ist in der Reserve.
 Dein Hintergrund
 Benötigt Stufe %d
 %d Perlen
@@ -174,7 +174,7 @@ Größe des großen Fensters
 Größe des kleinen Fensters
 Die Schnecken putzen, bis das Wasser so klar ist:
 Kleines Fenster beim Angeln
-Das große kommt danach zurück.
+Das große kommt danach zurück. Feldführer, Album und Fischkarten bleiben offen, während du liest.
 Auf Flügen öffnen
 Schließt sich, wenn du landest.
 Im Kampf verbergen
@@ -202,7 +202,7 @@ So geht's
 Klicke ins Wasser, um zu füttern. Halte und ziehe, um die Scheibe zu schrubben. Futter, sauberes Wasser und Deko machen Fische glücklich, und glückliche Fische machen mehr Perlen.
 Einführung noch einmal zeigen
 Neue Fische
-Jeder echte Fang kann zu einem lebenden Fisch werden. Der erste jeder Art und deine Rekorde überleben immer. Ist das Aquarium voll, kommt der Fisch in den Teich.
+Jeder echte Fang kann zu einem lebenden Fisch werden, etwa jeder achte wird es. Der erste jeder Art und deine Rekorde überleben immer. Ist das Aquarium voll, wartet der Fisch in der Reserve, bis du ihn eintauschst.
 Perlen
 Fahre mit der Maus über Perlen, um sie zu sammeln. Gib sie im Laden für Deko, größere Aquarien und Ausrüstung aus, die langsam lernt, das Aquarium für dich zu pflegen.
 Themen und Schnecken
@@ -217,7 +217,7 @@ Bildschirmschoner
 Für lange Ritte und Wartezeiten: Fülle den ganzen Bildschirm mit Fischen und sieh die Welt dahinter. Nutze den Knopf oder gib /gillmates screensaver ein. Es endet mit Escape oder im Kampf.
 Ausprobieren
 Freunde
-Besuche einen Freund, der auch GillMates hat: /gillmates visit Name
+Drücke auf Besuchen, um das Aquarium eines Freundes zu sehen. Ihr braucht beide GillMates. Du kannst auch /gillmates visit Name eingeben
 %s Fänge wurden aus deinem Log gelesen und %d Fische sind eingezogen.
 %s Fänge gelesen. Gib /gillmates ein, um deine %d Fische zu sehen.
 Alles wurde schon eingelesen.
@@ -255,9 +255,9 @@ Abbrechen
 Neue Art im Aquarium
 Wahnsinn!
 Er lebt!
- · im Teich
+ · voll, in der Reserve
 %s ist eingezogen: %s.
-%s ist in den Teich gezogen: %s.
+Das Aquarium ist voll. %s wartet in der Reserve: %s.
 Neues Aussehen freigeschaltet
 Willkommen! Hol die Angel raus, dann zieht dein erster Fisch ein.
 Die Scheibe ist grün. Halte die Maustaste und schrubbe.
@@ -484,7 +484,7 @@ Meilensteine
 Zielfisch entfernen
 Als Zielfisch wählen
 Wachstumsstufe
-Freigeschaltete Skins und Aussehen
+Probiere hier deine Skins und Looks aus. Die Fische im Aquarium ändern sich dadurch nicht.
 Skin: %s
 Aussehen: %s
 Art: %s
@@ -518,7 +518,7 @@ Klick einen Fisch an, um deinen Fang und seinen Lebensraum zu sehen.
 Insgesamt gefangen: %s
 Lebend: %s
 #504
-Süß: %d · Salz: %d · Teich: %d
+Süß: %d · Salz: %d · Reserve: %d
 Rekord: %s
 Kein Gewicht erfasst
 Hier: %s Fische · %s%% des Logbuchs
@@ -723,3 +723,48 @@ Hier sind noch keine Fischarten dokumentiert.
 Deine Fänge: %s
 Hier sind noch keine Angelgewässer dokumentiert.
 Zugangspunkte
+Sprite-Vorschau · %d Beispielfische
+Geheimnisvoller Fisch
+Dieser Fisch ist neuer als diese Version von GillMates und schwimmt in Sternenfarben, bis er eine eigene Zeichnung bekommt. Deine Fänge bleiben erhalten.
+Neu in WoW Forever. Der Ort stammt aus Fängen von Spielern.
+ %d Fische sind neuer als deine Version und können nicht gezeigt werden.
+Freund
+Gruppe
+Gilde
+%s ist eingezogen. %s wartet in der Reserve.
+Alle sind satt. Das Futter bleibt für später.
+Ein neuer lebender Fisch bekommt einen zufälligen Skin: %s. Ein epischer oder legendärer kommt spätestens nach %d lebenden Fischen.
+Eine kurze Zeile mit Artpunkten, wenn der Fisch nicht einzieht.
+Auf jeden Fang antworten
+Jeder neue lebende Fisch bekommt einen zufälligen Skin: %s. Nach 40 Fischen ohne epischen oder legendären ist der nächste mindestens episch. Ein Fisch behält seinen Skin. Die erste jeder Trophäe ist immer natürlich.
+Halbwüchsig. Ausgewachsen auf Stufe 6.
+So wachsen Fische
+Große Fische mit dem Gewicht im Namen. Sie zählen nicht als Arten.
+Neue Fische sind jung. Auf Stufe 3 sind sie halbwüchsig, auf Stufe 6 ausgewachsen. Glückliche Fische wachsen am schnellsten. Trophäen und Fische, die deinen Rekord brechen, sind von Anfang an groß.
+Niemand aus deiner Freundesliste, Gruppe oder Gilde ist online.
+Jetzt online
+Wähle jemanden, der online ist, oder gib einen Namen ein. Ihr braucht beide GillMates, und die Liste kann nicht zeigen, wer es hat.
+Zeige auf Stufe, Perlen, Futter oder Wasser, um zu sehen, was sie tun und wie du mehr bekommst.
+Aktualisieren
+Eintauschen
+Ins Süßwasser tauschen
+Ins Salzwasser tauschen
+Das Aquarium ist voll. Tauscht den Platz mit %s.
+Die Zahlen oben
+Trophäen, %d von %d
+Namen eingeben
+Jungfisch. Halbwüchsig auf Stufe 3.
+Dein Aquarium ist bereit. Geh angeln, und dein erster Fang zieht ein. Öffne es mit dem Fisch an der Minikarte oder gib /gillmates ein.
+ · +%d Futter
+%d von %d Erfahrung bis zur nächsten Stufe.\nDu bekommst Erfahrung durch Füttern, Schrubben, Tagesaufgaben und neue Arten und Skins. Stufen öffnen größere Aquarien und mehr Hintergründe.
+%s +%d · %s von %s Punkten bis %s
+%s +%d · alle Looks gehören dir
+Ein kleines Fenster, das sich mit den Fängen dieses Ausflugs füllt, während du angelst
+Algen machen das Wasser grün und die Fische weniger glücklich. Halte die Maustaste gedrückt und ziehe, um zu schrubben.
+Klicke, um den Fisch zu sehen
+Jeder Fang gibt 1 Futter, und du kannst %d haben. Satte Fische kosten kein Futter.
+Futter
+Glückliche Fische machen Perlen. Auch Tagesaufgaben und freigelassene Fische geben Perlen. Gib sie im Laden aus.
+Sieh dir das Aquarium eines Freundes an
+Besuchen
+Wen möchtest du besuchen?

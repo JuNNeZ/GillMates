@@ -18,9 +18,13 @@ The ZIP is created in `dist/`. The project is distributed under [All Rights Rese
 Never edit these files by hand. They are generated:
 
 - `GillMates/Media/*.tga` and `GillMates/Billeder.lua`: draw in `Source/art/index.html`, then run `node Source/art/build.js`.
+- `GillMates/Media/Nyfisk*.tga` and `GillMates/Fiskeformer.lua`: the fish in natural colours. `Farvefisk*.tga` and `Farveformer.lua` hold the same fish as layers the skins colour. Edit the drawing scripts in `Source/pixelfish/drawings`, or the growth, trophies and markings in `Source/pixelfish/grow.py`, then run `python Source/pixelfish/build.py` with Pillow, numpy and Lua 5.1 installed. It starts from the fish in `Billeder.lua`, so run it again when those change.
+- `Source/comic` holds the comic-style trial from 1.2.0. The addon no longer uses it.
 - `GillMates/Sprog.lua`: a new text needs its English line at the end of `Source/text/keys.txt` and one line at the end of every list in `Source/text/languages`. Then run `python Source/text/build.py`. `traditional.py` makes the Traditional Chinese list from the simplified one on Windows.
 
 `tests/translations.lua` fails when a text is missing in a language.
+
+Use `/gillmates megasprites` to watch one sample fish of every species in Megaquarium. The preview is separate from your collection and weekly views.
 
 ## CurseForge betas
 

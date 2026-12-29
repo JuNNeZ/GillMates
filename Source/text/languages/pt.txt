@@ -45,7 +45,7 @@ O aquário funciona até %d horas sem você
 As duas águas
  Os aquários agora podem crescer até o tamanho %s.
 Você alcançou o nível de aquário %d.%s
-%s: está cheio. Mova um peixe para o lago ou amplie o aquário na loja.
+%s: está cheio. Mova um peixe para a reserva ou amplie o aquário na loja.
 %s foi solto. +%d pontos de espécie e +%d pérolas.
 %d peixes foram soltos. +%d pontos de espécie e +%d pérolas.
 Meta alcançada: três peixes de %s. O fundo %s é seu.
@@ -70,7 +70,7 @@ Para o aquário
 Para água doce
 Para água salgada
 O aquário está cheio.
-Para o lago
+Para a reserva
 Voltar
 Nível %d de 10
 Exemplar, adulto
@@ -101,7 +101,7 @@ Salgada
 Soltar %d repetidos
 Peixes com nome, recordes, raros e os dos aquários ficam.
 Cada captura dá 1 ponto à espécie. Peixes que você solta dão mais. Os pontos liberam novos visuais.
-No lago
+Na reserva
 Nível %d
 humor %d
 %s está completo. Os peixes daqui fazem 25%% mais pérolas.
@@ -109,7 +109,7 @@ Junte três peixes das mesmas águas e o fundo é seu. Coloque dois enfeites que
 %s\nPeixes: %d/%d, você tem %d\nEnfeites: %s%s
 \nO caracol se mudou
 Juntar peixes
-%d peixes de %s estão no aquário. O resto está no lago.
+%d peixes de %s estão no aquário. O resto está na reserva.
 Seu fundo
 Requer nível %d
 %d pérolas
@@ -174,7 +174,7 @@ Tamanho da janela grande
 Tamanho da janela pequena
 Os caracóis limpam até a água ficar clara assim:
 Janela pequena ao pescar
-A grande volta depois.
+A grande volta depois. Guia de campo, álbum e fichas ficam abertos enquanto você lê.
 Abrir nos voos
 Fecha de novo quando você pousa.
 Ocultar em combate
@@ -202,7 +202,7 @@ Como jogar
 Clique na água para alimentar. Segure e arraste para esfregar o vidro. Ração, água limpa e enfeites deixam os peixes felizes, e peixes felizes fazem mais pérolas.
 Mostrar a introdução de novo
 Peixes novos
-Cada captura real pode virar um peixe vivo. O primeiro de cada espécie e seus recordes sempre vivem. Se o aquário estiver cheio, o peixe vai para o lago.
+Cada captura real pode virar um peixe vivo, cerca de uma em cada oito. O primeiro de cada espécie e seus recordes sempre vivem. Se o aquário estiver cheio, o peixe espera na reserva até você trocá-lo.
 Pérolas
 Passe o mouse sobre as pérolas para juntá-las. Gaste-as na loja em enfeites, aquários maiores e equipamento que aos poucos aprende a cuidar do aquário por você.
 Temas e caracóis
@@ -217,7 +217,7 @@ Protetor de tela
 Para longas cavalgadas e esperas: encha a tela de peixes e veja o mundo atrás deles. Use o botão ou digite /gillmates screensaver. Termina com Esc ou em combate.
 Testar
 Amigos
-Visite um amigo que também tem o GillMates: digite /gillmates visit Nome
+Clique em Visitar para ver o aquário de um amigo. Os dois precisam do GillMates. Você também pode digitar /gillmates visit Nome
 %s capturas foram lidas do seu registro e %d peixes se mudaram.
 %s capturas lidas. Digite /gillmates para ver seus %d peixes.
 Tudo já foi lido.
@@ -255,9 +255,9 @@ Cancelar
 Nova espécie no aquário
 Uau!
 Está vivo!
- · no lago
+ · cheio, na reserva
 %s se mudou: %s.
-%s se mudou para o lago: %s.
+O aquário está cheio. %s espera na reserva: %s.
 Novo visual liberado
 Bem-vindo! Pegue a vara e seu primeiro peixe se muda para cá.
 O vidro está verde. Segure o botão do mouse e esfregue.
@@ -484,7 +484,7 @@ Marcos
 Tirar peixe-alvo
 Escolher como peixe-alvo
 Fase de crescimento
-Estampas e visuais liberados
+Experimente aqui suas estampas e visuais. Isso não muda os peixes no aquário.
 Estampa: %s
 Visual: %s
 Espécie: %s
@@ -518,7 +518,7 @@ Clique em um peixe para ver sua captura e onde ele vive.
 Total pescado: %s
 Vivos: %s
 #504
-Doce: %d · Mar: %d · Lago: %d
+Doce: %d · Mar: %d · Reserva: %d
 Recorde: %s
 Sem peso registrado
 Aqui: %s peixes · %s%% do registro
@@ -723,3 +723,48 @@ Ainda não há espécies documentadas aqui.
 Suas capturas: %s
 Ainda não há locais de pesca documentados.
 Pontos de acesso
+Prévia dos sprites · %d peixes de exemplo
+Peixe misterioso
+Este peixe é mais novo que esta versão do GillMates e nada em cores estreladas até ganhar um desenho próprio. Suas capturas são mantidas.
+Novo no WoW Forever. O local vem de capturas de jogadores.
+ %d peixes são mais novos que a sua versão e não podem ser mostrados.
+Amigo
+Grupo
+Guilda
+%s entrou. %s espera na reserva.
+Todos estão cheios. A comida fica para depois.
+Um novo peixe vivo recebe uma estampa ao acaso: %s. Uma épica ou lendária vem em no máximo %d peixes vivos.
+Uma linha curta com pontos de espécie quando o peixe não entra.
+Responder a cada captura
+Cada novo peixe vivo recebe uma estampa ao acaso: %s. Depois de 40 peixes sem uma épica ou lendária, a próxima é pelo menos épica. O peixe mantém sua estampa. O primeiro de cada troféu é sempre natural.
+Jovem. Adulto no nível 6.
+Como os peixes crescem
+Peixes grandes com o peso no nome. Não contam como espécies.
+Peixes novos são filhotes. São jovens no nível 3 e adultos no nível 6. Peixes felizes crescem mais rápido. Troféus e peixes que batem seu recorde são grandes desde o início.
+Ninguém da sua lista de amigos, grupo ou guilda está online.
+Online agora
+Escolha alguém que está online ou digite um nome. Os dois precisam do GillMates, e a lista não pode mostrar quem tem.
+Aponte para nível, pérolas, comida ou água para ver o que fazem e como conseguir mais.
+Atualizar
+Trocar
+Trocar para água doce
+Trocar para água salgada
+O aquário está cheio. Troca de lugar com %s.
+Os números no topo
+Troféus, %d de %d
+Digitar um nome
+Filhote. Jovem no nível 3.
+Seu aquário está pronto. Vá pescar e sua primeira captura se muda para lá. Abra com o peixe perto do minimapa ou digite /gillmates.
+ · +%d de comida
+%d de %d de experiência para o próximo nível.\nVocê ganha experiência ao alimentar, esfregar, terminar as tarefas do dia e achar novas espécies e estampas. Os níveis abrem aquários maiores e mais fundos.
+%s +%d · %s de %s pontos para %s
+%s +%d · todos os visuais são seus
+Uma janelinha que se enche com as capturas deste passeio enquanto você pesca
+As algas deixam a água verde e os peixes menos felizes. Segure o botão do mouse e arraste para esfregar.
+Clique para ver o peixe
+Cada captura dá 1 de comida, e você pode ter %d. Peixes cheios não gastam comida.
+Comida
+Peixes felizes fazem pérolas. As tarefas do dia e os peixes que você solta também dão pérolas. Gaste-as na loja.
+Veja o aquário de um amigo
+Visitar
+Quem você quer visitar?
