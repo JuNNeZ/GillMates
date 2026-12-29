@@ -431,7 +431,7 @@ Pontos da espécie: %d de %d. Depois você ganha o visual %s.
 Clima no aquário
 Segue o clima de onde você está no jogo.
 Clima
-Chuva, neve e tempestades de areia de onde você está também aparecem no aquário. Com tempo ruim, os peixes nadam um pouco mais fundo.
+Chuva, neve e tempestades de areia de onde você está também aparecem no aquário. Alguns peixes olham para a chuva, a neve os deixa lentos e os raios os assustam.
 Se for solto, dá %d pontos de espécie e 1 pérola.
 #424
 Data não registrada
@@ -848,3 +848,46 @@ nível %d
 Livro de visitas
 Seu coração foi enviado para %s.
 Coração enviado
+Fique de olho também em:
+Comportamentos que você viu: %d de %d
+Novo comportamento visto: %s. %d de %d estão no guia.
+Pede comida
+Peixes gulosos na superfície quando têm fome
+Dá uma volta
+Peixes brincalhões
+Provoca outro peixe
+Peixes provocadores
+Encara um peixe maior
+Peixes corajosos
+Examina alguma coisa
+Peixes curiosos, caracóis e pérolas
+Se esconde
+Peixes tímidos e um lugar para se esconder
+Descansa na areia
+Peixes preguiçosos
+Dois amigos se encontram
+Peixes que moram juntos há algum tempo
+Nada em cardume
+Três peixes de cardume no mesmo aquário
+Fica na sua toca
+Enguias e algo com buracos
+Revira a areia
+Bagres e outros que vivem no fundo
+Abocanha na superfície
+Peixes que vivem perto da superfície
+Dispara para a frente
+Lulas
+Dobra a vela
+Peixes-vela em velocidade
+Dorme
+Peixes noturnos de dia e diurnos de noite
+Boceja
+Qualquer peixe, de vez em quando
+Espera o anzol
+Deixe o aquário aberto enquanto pesca
+Olha para a chuva
+Chuva ou neve onde você está
+Se assusta com um raio
+Chuva forte
+Um gigante ao longe
+Fique de olho na escuridão do fundo

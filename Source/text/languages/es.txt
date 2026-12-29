@@ -431,7 +431,7 @@ Puntos de especie: %d de %d. Después consigues el aspecto %s.
 Tiempo en el acuario
 Sigue el tiempo que hace donde estás en el juego.
 Tiempo
-La lluvia, la nieve y las tormentas de arena de donde estás también se ven en el acuario. Con mal tiempo los peces nadan algo más hondo.
+La lluvia, la nieve y las tormentas de arena de donde estás también se ven en el acuario. Algunos peces miran la lluvia, la nieve los vuelve lentos y los rayos los sobresaltan.
 Si lo liberas, da %d puntos de especie y 1 perla.
 #424
 Fecha no registrada
@@ -848,3 +848,46 @@ nivel %d
 Libro de visitas
 Tu corazón se ha enviado a %s.
 Corazón enviado
+Fíjate también en:
+Comportamientos que has visto: %d de %d
+Nuevo comportamiento visto: %s. %d de %d están en la guía.
+Pide comida
+Peces glotones en la superficie cuando tienen hambre
+Da una vuelta
+Peces juguetones
+Molesta a otro pez
+Peces traviesos
+Se enfrenta a un pez más grande
+Peces valientes
+Examina algo
+Peces curiosos, caracoles y perlas
+Se esconde
+Peces tímidos y un sitio donde esconderse
+Descansa en la arena
+Peces perezosos
+Dos amigos se encuentran
+Peces que llevan un tiempo juntos
+Nada en banco
+Tres peces de banco en un acuario
+Está en su cueva
+Anguilas y algo con huecos
+Escarba en la arena
+Peces gato y otros que viven en el fondo
+Boquea en la superficie
+Peces que viven cerca de la superficie
+Sale disparado
+Calamares
+Pliega su vela
+Peces vela a toda velocidad
+Duerme
+Peces nocturnos de día y diurnos de noche
+Bosteza
+Cualquier pez, de vez en cuando
+Espera el anzuelo
+Deja el acuario abierto mientras pescas
+Mira la lluvia
+Lluvia o nieve donde estás
+Se asusta con un rayo
+Lluvia fuerte
+Un gigante a lo lejos
+Vigila la oscuridad del fondo

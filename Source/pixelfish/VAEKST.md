@@ -50,3 +50,9 @@ Mønstre måles langs kroppen (hale til snude) og på tværs (ryg til bug), får
 - https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/1986/86128.pdf
 - https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1970/682/gehringer.pdf
 - https://www.derekyu.com/makegames/pixelart.html
+
+## Valg i 1.11.0
+- Oppustede fisk (`puff` i `FORM`) presses ud til en rund bug og ryg med små finner. Bloated Whitescale Salmon tegnes ud fra Whitescale Salmon (`SOURCE`), så man kan se, at det er samme dyr.
+- Greater Sagefish tegnes ud fra Sagefish: større, højere, drejet i farven og med lang rygfinne.
+- `SPOTTED` giver pletter til de arter, hvis navn lover det. De tælles for hver størrelse, så de også kan ses på unger.
+- `GILLED` giver Redgill sin gælle som et mærke for sig, så skins kan beholde den.

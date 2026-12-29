@@ -594,12 +594,13 @@ function P.guide()
     Part(L("Tallene øverst", "The numbers on top"), L("Hold musen over niveau, perler, foder eller vand for at se, hvad de gør, og hvordan du får mere.", "Point at the level, pearls, food or water to see what they do and how to get more."))
     Part(L("Personlighed", "Personality"), L("Hver fisk har sit eget træk, som du kan se på måden, den svømmer på. Fisk, der bor sammen, kan blive venner. Venner er gladere og følges ad. Højreklik i vandet for at banke på ruden.",
         "Every fish has a trait of its own that shows in the way it swims. Fish that live together can become friends. Friends are happier and keep each other company. Right-click the water to tap the glass."))
+    for _, row in ipairs(ns.SightRows()) do items[#items + 1] = row end
     Part(L("Perler", "Pearls"), L("Før musen hen over perlerne for at samle dem. Hver femte fangst giver også en perle, og det samme gør dagens opgaver og en voksende samling. Brug dem i butikken på pynt, større akvarier og udstyr, der langsomt lærer at passe akvariet for dig.",
         "Move the mouse over pearls to gather them. Every fifth catch brings a pearl too, and so do daily jobs and a growing collection. Spend them in the shop on decorations, larger aquariums and equipment that slowly learns to look after the aquarium for you."))
     Part(L("Temaer og snegle", "Themes and snails"), L("Saml tre fisk fra samme farvand, så får du dets baggrund. Stil to stykker passende pynt til, så flytter en snegl ind og gør ruden ren. Alliance og Horde har hver deres vej til alle temaer.",
         "Gather three fish from the same water to get its background. Add two matching decorations and a snail moves in to clean the glass. Alliance and Horde each have their own way to every theme."))
-    Part(L("Vejr", "Weather"), L("Regner, sner eller stormer det, hvor du er, kan det også ses i akvariet. Fiskene søger lidt dybere i dårligt vejr.",
-        "Rain, snow and sandstorms where you are can be seen in the aquarium too. The fish go a little deeper in bad weather."))
+    Part(L("Vejr", "Weather"), L("Regner, sner eller stormer det, hvor du er, kan det også ses i akvariet. Nogle fisk kigger op i regnen, sne gør dem langsommere, og lyn får dem til at fare sammen.",
+        "Rain, snow and sandstorms where you are can be seen in the aquarium too. Some fish look up at the rain, snow slows them down, and lightning makes them jump."))
     Part(L("Souvenirs", "Souvenirs"), L("Når du lander efter en flyvetur, kan du finde en souvenir. Albummet viser hvor.", "You may find a souvenir when you land after a flight. The album shows where."))
     Part(L("Udseender", "Looks"), L("Hver fangst giver arten 1 point. Fisk, du sætter fri, giver flere. Pointene låser op for nye udseender.", "Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks."))
     Part(L("Mens du spiller", "While you play"), L("Vinduet bliver lille, når du fisker, og skjuler sig i kamp. Højreklik på knappen ved minikortet for det lille vindue.",

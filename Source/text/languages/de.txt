@@ -431,7 +431,7 @@ Artpunkte: %d von %d. Dann bekommst du das Aussehen %s.
 Wetter im Aquarium
 Folgt dem Wetter, wo du im Spiel gerade bist.
 Wetter
-Regen, Schnee und Sandstürme an deinem Ort sind auch im Aquarium zu sehen. Bei schlechtem Wetter schwimmen die Fische etwas tiefer.
+Regen, Schnee und Sandstürme an deinem Ort sind auch im Aquarium zu sehen. Manche Fische schauen zum Regen hinauf, Schnee macht sie langsamer, und Blitze lassen sie zusammenfahren.
 Freigelassen bringt er %d Artpunkte und 1 Perle.
 #424
 Datum nicht erfasst
@@ -848,3 +848,46 @@ Stufe %d
 Gästebuch
 Dein Herz wurde an %s geschickt.
 Herz geschickt
+Achte auch auf:
+Verhalten, das du gesehen hast: %d von %d
+Neues Verhalten gesehen: %s. %d von %d stehen in der Anleitung.
+Bettelt um Futter
+Gierige Fische an der Oberfläche, wenn sie hungrig sind
+Dreht einen Looping
+Verspielte Fische
+Ärgert einen anderen Fisch
+Freche Fische
+Stellt sich einem größeren Fisch
+Mutige Fische
+Untersucht etwas
+Neugierige Fische, Schnecken und Perlen
+Versteckt sich
+Scheue Fische und ein Versteck
+Ruht auf dem Sand
+Faule Fische
+Zwei Freunde treffen sich
+Fische, die schon eine Weile zusammenleben
+Schwimmt im Schwarm
+Drei Schwarmfische in einem Aquarium
+Liegt in seiner Höhle
+Aale und etwas mit Löchern
+Wühlt im Sand
+Welse und andere, die am Boden leben
+Schnappt an der Oberfläche
+Fische, die nahe der Oberfläche leben
+Schießt vorwärts
+Kalmare
+Faltet sein Segel
+Segelfische in voller Fahrt
+Schläft
+Nachtfische am Tag und Tagfische in der Nacht
+Gähnt
+Jeder Fisch, ab und zu
+Hält Ausschau nach dem Haken
+Lass das Aquarium beim Angeln offen
+Schaut zum Regen hinauf
+Regen oder Schnee an deinem Ort
+Vom Blitz erschreckt
+Starker Regen
+Ein Riese in der Ferne
+Behalte das Dunkel im Hintergrund im Auge

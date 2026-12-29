@@ -169,7 +169,7 @@ local function Steer(f, q, dt)
             local side = f.u % 2 == 1 and 1 or -1
             q.tx, q.ty = home.x + side * max(6, hw - 6), home.y - 7
             q.hid = abs(q.x - q.tx) < 9 and abs(q.y - q.ty) < 9
-            if q.hid then q.face = side end
+            if q.hid then q.face = side; ns.Saw("cave") end
             return q.hid and 0.5 or 1.2
         end
         if sleep then Wander(f, q, go, 152, 158, 8); return 0.35 end
@@ -177,7 +177,7 @@ local function Steer(f, q, dt)
         return 1.3
     elseif way == "bund" then
         if go then q.wait, q.tx, q.ty = 4 + random() * 5, InX(q.x + (random() - 0.5) * 150, 16), 148 + random() * 9 end
-        if q.y > 140 and random() < dt * 2 then Part(q.x + q.dir * 12, q.y + 6, (random() - 0.5) * 12, -5 - random() * 6, 0.7, { 0.91, 0.85, 0.66 }) end
+        if q.y > 140 and random() < dt * 2 then Part(q.x + q.dir * 12, q.y + 6, (random() - 0.5) * 12, -5 - random() * 6, 0.7, { 0.91, 0.85, 0.66 }); ns.Saw("dig") end
         return 0.7
     elseif way == "stime" then
         local lead, n = nil, 0
@@ -192,7 +192,7 @@ local function Steer(f, q, dt)
         q.tx = InX(l.x - l.dir * row * max(17, m.half * 1.2), Side(f))
         q.ty = Clamp(l.y + (n % 2 == 0 and -1 or 1) * row * max(8, (m.up + m.down) * 0.55), Top(f), 150)
         local far = hypot(q.tx - q.x, q.ty - q.y)
-        if far < 7 then q.face = l.dir end
+        if far < 7 then q.face = l.dir; if n > 1 then ns.Saw("school") end end
         return Clamp(far / 14, 0.5, 2.4)
     elseif way == "lur" then
         if go then
@@ -224,6 +224,7 @@ local function Steer(f, q, dt)
         end
         if q.gulp and q.y < Top(f) + 4 then
             q.gulp, q.ty = false, Top(f) + 16
+            ns.Saw("gulp")
             for _ = 1, 4 do Part(q.x + q.dir * 10, view.y + 8, (random() - 0.5) * 22, -random() * 5, 0.6) end
         end
         return 1
@@ -233,7 +234,7 @@ local function Steer(f, q, dt)
     elseif way == "plante" and home then
         if go then q.wait, q.tx, q.ty = 3 + random() * 4, InX(home.x + (random() - 0.5) * 44, 16), home.y - 14 - random() * 26 end
         return 0.6
-    elseif way == "puls" then Wander(f, q, go, 30, 130); return 0.25 + 3.2 * max(0, sin(clock * 2.2 + f.u)) ^ 4
+    elseif way == "puls" then Wander(f, q, go, 30, 130); if abs(q.vx) > 14 then ns.Saw("jet") end; return 0.25 + 3.2 * max(0, sin(clock * 2.2 + f.u)) ^ 4
     elseif way == "ro" then Wander(f, q, go, 40, 110, 7); return 0.5
     elseif way == "nat" then
         if sleep then Wander(f, q, go, 128, 148, 9); return 0.3 end
@@ -327,29 +328,31 @@ local function Act(f, q, m, dt)
     if a.k == "flee" then
         q.tx, q.ty = a.x, a.y
         local there = abs(q.x - InX(a.x, Side(f))) < 9
-        if a.hide and there then q.hid = true; return 0.5 end
+        if a.hide and there then q.hid = true; ns.Saw("hide"); return 0.5 end
         return a.slow or 3
     elseif a.k == "watch" then -- the rod is out: up to the surface to see what comes
         q.tx, q.ty = a.x, Top(f) + 8 + f.u % 3 * 8
+        if abs(q.y - q.ty) < 6 then ns.Saw(a.why or "rod") end
         return 1.3
     elseif a.k == "see" then
         local p = b or o
         local x, y = a.x or p.x, a.y or p.y
         local side = q.x < x and 1 or -1
         q.tx, q.ty = x - side * (m.half + 5), y
-        if hypot(q.tx - q.x, q.ty - q.y) < 10 then q.face = side end
+        if hypot(q.tx - q.x, q.ty - q.y) < 10 then q.face = side; ns.Saw("curious") end
         return 1.6
     elseif a.k == "beg" then
         q.tx, q.ty = a.x, Top(f)
-        if q.y < Top(f) + 5 and random() < dt * 3 then Part(q.x + q.dir * m.mouth, view.y + 7, (random() - 0.5) * 18, -4, 0.5) end
+        if q.y < Top(f) + 5 and random() < dt * 3 then Part(q.x + q.dir * m.mouth, view.y + 7, (random() - 0.5) * 18, -4, 0.5); ns.Saw("beg") end
         return 1.5
     elseif a.k == "rest" then
         q.tx, q.ty = a.x, 175
         a.z = (a.z or 2) - dt
-        if a.z < 0 and abs(q.vy) < 1 then a.z = 1.8; Part(q.x + q.dir * m.mouth * 0.7, q.y - m.up, q.dir * 2, -7, 2.4, nil, "z") end
+        if a.z < 0 and abs(q.vy) < 1 then a.z = 1.8; ns.Saw("rest"); Part(q.x + q.dir * m.mouth * 0.7, q.y - m.up, q.dir * 2, -7, 2.4, nil, "z") end
         return 0.5
     elseif a.k == "loop" then
         a.a = a.a + dt * 2.7 * a.d
+        if abs(a.a) > 6 then ns.Saw("play") end
         q.tx, q.ty = a.x + sin(a.a) * 30, a.y - cos(a.a) * 26
         if random() < dt * 3 then Part(q.x - q.dir * m.half * 0.8, q.y, 0, -14, 3, nil, true) end
         return 2.9
@@ -358,7 +361,7 @@ local function Act(f, q, m, dt)
     local n = Dim(o)
     if a.k == "face" then
         q.tx, q.ty = b.x + b.dir * (n.half + m.half + 2), b.y
-        if hypot(q.tx - q.x, q.ty - q.y) < 12 then q.face = -b.dir end
+        if hypot(q.tx - q.x, q.ty - q.y) < 12 then q.face = -b.dir; ns.Saw("brave") end
         return 1.7
     elseif a.k == "pal" then
         local up = f.u < o.u and -1 or 1
@@ -366,13 +369,14 @@ local function Act(f, q, m, dt)
         local far = hypot(q.tx - q.x, q.ty - q.y)
         if far < 16 then
             q.face = b.dir
-            if not a.met and ns.Pal(f) == o then a.met, q.heart, b.heart = true, 1.6, 1.6 end
+            if not a.met and ns.Pal(f) == o then a.met, q.heart, b.heart = true, 1.6, 1.6; ns.Saw("friends") end
         end
         return Clamp(far / 12, 0.5, 2.4)
     elseif a.k == "nip" then
         q.tx, q.ty = b.x - b.dir * (n.half + m.half * 0.7), b.y
         if hypot(q.tx - q.x, q.ty - q.y) < 9 then
             for _ = 1, 4 do Part(b.x - b.dir * n.half, b.y, (random() - 0.5) * 26, -8 - random() * 10, 1.6, nil, true) end
+            ns.Saw("tease")
             if ns.Trait(o) ~= "modig" then Flee(o, b, q.x, q.y, 1.1) end
             Flee(f, q, b.x, b.y, 1.5)
         end
@@ -408,6 +412,36 @@ ns.On("fishing", function(on)
         end
     end
 end)
+-- Rain and snow bring a few up to look. Sand and mist send the shy ones to shelter and the friendly ones together.
+function S.WeatherTurn(kind)
+    if ns.guest or not water or not water:IsVisible() then return end
+    local n = 0
+    for _, f in ipairs(list) do
+        local q, trait = Body(f), ns.Trait(f)
+        if Free(f) and not q.act then
+            if kind == "rain" or kind == "snow" then
+                if n < 4 and trait ~= "sky" then n = n + 1; q.act = { k = "watch", why = "rain", t = 6 + random() * 4, x = InX(q.x + (random() - 0.5) * 60, 20) } end
+            elseif trait == "sky" or kind == "sand" and trait ~= "modig" then
+                Flee(f, q, q.x, view.y, 5)
+                q.act.slow = 1.3
+            elseif kind == "mist" then
+                local o = Other(f)
+                if o then q.act = { k = "pal", t = 8 + random() * 4, o = o } end
+            end
+        end
+    end
+end
+-- Lightning: most give a start, the shy ones are gone
+function S.Startle()
+    if ns.guest or not water or not water:IsVisible() then return end
+    for _, f in ipairs(list) do
+        local q = Body(f)
+        if Free(f) then
+            if ns.Trait(f) == "sky" then Flee(f, q, q.x, view.y, 2) elseif ns.Trait(f) ~= "modig" then q.vx, q.vy = q.vx + q.dir * 30, q.vy + 14 end
+            ns.Saw("thunder")
+        end
+    end
+end
 local function Welcome(new)
     local n, q = 0, Body(new)
     for _, f in ipairs(list) do
@@ -543,7 +577,7 @@ local function Apart(dt)
 end
 
 -- The face: breathing, looking about, yawning and eating. Returns mouth, eye, eyelid and side fin.
--- Ordinary fish rest with open eyes. The JuNNeZ fish has its own eyelid animation.
+-- A sleeping fish closes its eyes. The JuNNeZ fish also blinks.
 local FLAP = { 1, 2, 3, 4, 3, 2 }
 local function Express(f, q, m, dt)
     local a, trait, sleep = q.act, ns.Trait(f), Asleep(f)
@@ -572,7 +606,7 @@ local function Express(f, q, m, dt)
         if q.glance < 0 then q.glance, q.gaze = 0.8 + random() * 3, random() < 0.5 and 1 or random(2, 4) end
         gaze = q.gaze or 1
     end
-    local lid = 0
+    local lid = sleep and not RAM[look] and 2 or kind == "rest" and abs(q.vy) < 1.5 and 1 or 0 -- real fish have no eyelids, but nobody can see that they sleep
     if ns.LookOf(f) == "junnez" then
         lid = (sleep or trait == "doven") and 1 or 0
         q.blink = (q.blink or 1 + random() * 6) - dt
@@ -586,7 +620,7 @@ local function Express(f, q, m, dt)
     q.yawn = (q.yawn or 20 + random() * 80) - dt
     if q.yawn < 0 then
         if q.yawn < -1.1 then q.yawn = 60 + random() * 90
-        elseif not q.food and not sleep and kind ~= "flee" then gape = q.yawn < -0.2 and q.yawn > -0.9 and 4 or 2 end
+        elseif not q.food and not sleep and kind ~= "flee" then gape = q.yawn < -0.2 and q.yawn > -0.9 and 4 or 2; if gape == 4 then ns.Saw("yawn") end end
     end
     if q.chew then
         q.chew = q.chew - dt
@@ -759,6 +793,16 @@ local function Swim(f, r, dt)
     else fast = fast * (pairPace or Act(f, q, m, dt) or Steer(f, q, dt) * (PACE[ns.Trait(f)] or 1)) end
     fast = FollowPointer(f, q, m) or fast
     if claw then q.ty = 158 end
+    local asleep = not p and not RAM[Kind(f)] and Asleep(f)
+    if asleep then -- sinks to the bottom, hardly moves, and a bubble rises now and then
+        if ns.Way(f) ~= "hule" and not claw then q.ty, fast = max(q.ty, 175 - m.down - 12), fast * 0.6 end
+        q.zz = (q.zz or random() * 4) - dt
+        if q.zz < 0 then
+            q.zz = 3.5 + random() * 3
+            if not claw then Part(q.x + q.dir * m.mouth * 0.7, q.y - m.up, q.dir * 2, -7, 2.4, nil, "z") end
+            ns.Saw("sleep")
+        end
+    elseif not p then fast = fast * ns.weather.pace end
     if RAM[Kind(f)] then fast = max(fast, 0.8) end -- also in its sleep
     if S.edit then fast = fast * 0.5 end
     local low = min(162, 175 - m.down)
@@ -795,6 +839,7 @@ local function Swim(f, r, dt)
     local sy = look == "13755" and 1 - floor(max(0, sin(clock * 2.2 + f.u)) ^ 4 * 2 + 0.5) * 0.07 or 1 -- the squid squeezes its body to shoot forward
     if r.dir ~= dir or r.sx ~= sx or r.sy ~= sy then r.dir, r.sx, r.sy = dir, sx, sy; r:Layout() end
     r:Fold(not q.food and abs(q.vx) > 9 and not (q.act and q.act.k ~= "see"))
+    if r.folded then ns.Saw("sail") end
     r:Animate(floor(q.beat) % 4 + 1)
     r:Face(Express(f, q, m, dt))
     PlaceFish(f, r, q, m)
@@ -1122,10 +1167,16 @@ end
 
 ---------------------------------------------------------------- plants and decorations
 local SLICE = 3
+local pokes = setmetatable({}, { __mode = "k" }) -- decorations that were just touched, and when
+local function Poked(d, seconds) -- 1 right after the touch, then down to 0
+    local at = pokes[d]
+    return at and max(0, 1 - (clock - at) / seconds) or 0
+end
 local function UpdatePlants()
     for i = 1, slices.n or 0 do
         local t = slices[i]
-        local dx = round(sin(clock * 1.1 + t.i * 0.42 + t.p.x * 0.7) * t.i * t.i * 0.028)
+        local shaken = Poked(t.p, 1.8)
+        local dx = round(sin(clock * 1.1 + t.i * 0.42 + t.p.x * 0.7) * t.i * t.i * 0.028 + (shaken > 0 and sin(clock * 13 - t.i * 0.5) * shaken * t.i * 0.42 or 0))
         if t.dx ~= dx or t.px ~= t.p.x or t.py ~= t.p.y then
             t.dx, t.px, t.py = dx, t.p.x, t.p.y
             Put(t, t.p.x - 13 + dx, t.p.y - t.i * SLICE)
@@ -1174,11 +1225,13 @@ local function DrawDecor()
             if d.f then local a = ns.art["d_" .. d.k]; f.pic:SetTexCoord((a[1] + a[3]) / 512, a[1] / 512, a[2] / 512, (a[2] + a[4]) / 512) end
             Fit(f.pic)
             Put(f.pic, d.x - spec.w / 2, d.y - spec.h)
+            f.hop = 0
             if spec.glow then
                 S.lampN = S.lampN + 1
                 local l = lamps[S.lampN]
                 if not l then l = lay.top:CreateTexture(nil, "ARTWORK"); l:SetTexture(ns.MEDIA .. "Gloed.tga"); l:SetBlendMode("ADD"); lamps[S.lampN] = l end
                 if d.k == "lygte" then l:SetVertexColor(1, 0.76, 0.38) else l:SetVertexColor(0.6, 0.8, 1) end
+                l.d = d
                 l:SetSize(84 * S.k, 84 * S.k)
                 Put(l, d.x - 42, d.y - 27 - 42)
                 l:Show()
@@ -1196,6 +1249,9 @@ end
 local function UpdateDecor(dt)
     for i = 1, props.n or 0 do
         local f = props[i]
+        local hop = f.spec.plant and 0 or Poked(f.d, 0.45)
+        hop = hop > 0 and round(sin(hop * math.pi) * 3) or 0
+        if hop ~= (f.hop or 0) then f.hop = hop; Put(f.pic, f.d.x - f.spec.w / 2, f.d.y - f.spec.h - hop) end
         if f.spec.bubbles and random() < dt then Part(f.d.x + random(-5, 5), f.d.y - 16, 0, -20 - random() * 8, 6, nil, true) end
         if f.spec.twinkle and random() < dt * 5 then
             local c = random(3)
@@ -1209,6 +1265,30 @@ local function UpdateDecor(dt)
         end
     end
     if not S.edit or not S.chosen then S.pick:Hide() end
+end
+
+-- A touched decoration answers: plants shake, lamps flare, chests let their air out, and whoever lives there looks up
+local function Poke(index)
+    local d = ns.Tank(t0).decor[index]
+    local s = d and ns.decorBy[d.k]
+    if not s or pokes[d] and clock - pokes[d] < 0.5 then return end
+    pokes[d] = clock
+    ns.Fire("sound", "tap")
+    if s.plant then for _ = 1, 5 do Part(d.x + random(-7, 7), d.y - random(8, s.h), 0, -14 - random() * 8, 3, nil, true) end
+    else
+        for _ = 1, 6 do Part(d.x + (random() - 0.5) * s.w, d.y - 1, (random() - 0.5) * 24, -6 - random() * 8, 0.7, { 0.91, 0.85, 0.66 }) end
+        if s.bubbles then for _ = 1, 9 do Part(d.x + random(-6, 6), d.y - s.h + 2, 0, -18 - random() * 14, 5, nil, true) end end
+        if s.glow or s.twinkle then for _ = 1, 8 do Part(d.x + random(-9, 9), d.y - random(8, s.h), 0, -3, 0.8, { 1, 0.89, 0.55 }, false) end end
+    end
+    local n = 0
+    for _, f in ipairs(list) do
+        local q = Body(f)
+        if n < 3 and hypot(q.x - d.x, q.y - (d.y - s.h / 2)) < s.w / 2 + 26 and not Asleep(f) and not q.food and not q.pair and ns.Way(f) ~= "klo" then
+            n = n + 1
+            if ns.Trait(f) == "sky" then q.act = { k = "flee", t = 1.4, slow = 2, x = q.x + (q.x >= d.x and 50 or -50), y = q.y - 20 }
+            else q.act = { k = "see", t = 2.5, x = d.x, y = d.y - s.h - 6 } end
+        end
+    end
 end
 
 ---------------------------------------------------------------- light
@@ -1233,7 +1313,7 @@ local function UpdateLight(dt)
         local strength = calm and 0.082 or 0.13 + 0.057 * sin(clock * 0.5 + i * 2.1)
         r:SetVertexColor(1 - 0.35 * dark, 1 - 0.15 * dark, 0.8 + 0.2 * dark, strength * (1 - 0.6 * dark) * sun)
     end
-    for i = 1, S.lampN or 0 do lamps[i]:SetAlpha((0.14 + 0.6 * dark) * (calm and 0.62 or (0.94 + 0.06 * sin(clock * 5 + i)))) end
+    for i = 1, S.lampN or 0 do lamps[i]:SetAlpha((0.14 + 0.6 * dark) * (calm and 0.62 or (0.94 + 0.06 * sin(clock * 5 + i))) + 0.4 * Poked(lamps[i].d, 1.2)) end
     local a = floor(clock * (calm and 2 or 7)) % 128 / 128
     local w, x = camera.w / 128, (camera.x - view.x) / 128
     S.net[1]:SetTexCoord(x + a, x + a + w, 0, 1)
@@ -1272,6 +1352,7 @@ local function UpdateGiant(dt)
     f:SetPoint("CENTER", water, "TOPLEFT", round((giant.x - camera.x) * S.k), -round((giant.y - camera.y + sin(clock * 0.6) * 3) * S.k))
     if giant.dir > 0 and giant.x > view.r + f.shape.w or giant.dir < 0 and giant.x < view.x - f.shape.w then
         giant.on, giant.wait = false, 150 + random() * 300
+        ns.Saw("giant")
         f:Hide()
     end
 end
@@ -1516,7 +1597,9 @@ local function Up()
                 return
             end
         end
-        if sel and not S.selTime then S.Select(nil) else S.Feed(x); if p.on then DecorHint() end end
+        if sel and not S.selTime then S.Select(nil)
+        elseif p.on and (ns.guest or (ns.db.intro or 1) == 0) then Poke(DecorAt(x, y)); DecorHint()
+        else S.Feed(x) end
     end
 end
 

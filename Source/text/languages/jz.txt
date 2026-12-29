@@ -431,7 +431,7 @@ Artpunkts: %d av %d. So geta thu looken %s.
 Wether in akvariet
 Folga wetheren, hwar thu ar in spillen.
 Wether
-Regna, sneva eller stormsanda it, hwar thu ar, so kan thu se it in akvariet og. Fisksen swimma en lil diper in bad wether.
+Rain, snow og sandstorms hvor du er kan sees in akvaren og. Som fisks kigga op on rainen, snow maka dem slow, og lightning maka dem jumpa.
 Setta thu it fri, giva it %d artpunkts ond 1 perl.
 #424
 Dato nit gemmed
@@ -848,3 +848,46 @@ level %d
 Gæstebook
 Dit hart blev sended til %s.
 Hart sended
+Hold og øje med:
+Adfærd du hav sett: %d af %d
+Ny adfærd sett: %s. %d af %d sta in guiden.
+Tigga om mad
+Greedy fisks by surfacen nar de er hungry
+Tar et loop
+Legesyge fisks
+Drilla en anden fisk
+Drillesyge fisks
+Sta op mod en bigger fisk
+Brave fisks
+Undersøga noget
+Nysgerrige fisks, snegls og perls
+Hida sig
+Shy fisks og et sted at hida
+Hvila on sanden
+Lazy fisks
+To frends meeta
+Fisks der hav boed together en while
+Svømma in stime
+Tre stimefisks in samme akvar
+Ligga in sin hule
+Åls og noget med holes
+Roda in sanden
+Catfisks og andre der bo on bunden
+Snappa luft
+Fisks der bo near surfacen
+Skyda frem
+Squids
+Folda sit sejl
+Sejlfisks in fart
+Sova
+Natfisks om dagen og dagfisks om natten
+Gaba
+Evry fisk, now og then
+Kigga efter krogen
+Hold akvaren open mens du fiska
+Kigga op on rainen
+Rain eller snow hvor du er
+Scared af lightning
+Heavy rain
+En giant far away
+Hold øje med darken bagest

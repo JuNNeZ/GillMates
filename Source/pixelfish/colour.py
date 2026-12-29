@@ -248,6 +248,14 @@ def cells(fish, factor, weights, stage, item):
             out.append(keep(split[0][part], ~moving) if part is not None else None)
     out += [image(nearest(p, factor)) for p in fish["pecs"]]
     for number, rows in enumerate(fish["patterns"]):
+        if number == 0 and item in grow.SPOTTED:
+            spots = [grow.marking(grow.SPOTTED[item][0], pose, stage, item) for pose in poses]
+            rows = [np.maximum(nearest(r, factor), s) for r, s in zip(rows, spots)] if fish["anim"] or len(rows) > 1 else [np.maximum(nearest(rows[0], factor), spots[0])]
+            out += [keep(r, (pose[2] > 0) & (pose[0].argmax(2) != LINE)) for r, pose in zip(rows, poses)]
+            continue
+        if number == 0 and item in grow.GILLED:
+            out += [keep(grow.marking("gill", pose, stage, item), pose[0].argmax(2) != LINE) for _, pose in zip(rows, poses)]
+            continue
         if number: # all but the fish's own marking are drawn for this size and this body
             out += [image(grow.marking(MARKS[number], pose, stage, item)) for _, pose in zip(rows, poses)]
             continue

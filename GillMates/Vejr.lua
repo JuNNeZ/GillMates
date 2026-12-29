@@ -3,7 +3,7 @@
 local _, ns = ...
 local K, S = ns.scene.kit, ns.scene
 local min, max, floor, random, sin = math.min, math.max, math.floor, math.random, math.sin
-local V = { kind = "clear", power = 0, sun = 1, deep = 0 }
+local V = { kind = "clear", power = 0, sun = 1, deep = 0, pace = 1 }
 ns.weather = V
 
 local KINDS = { [0] = "clear", "rain", "snow", "sand", "mist" } -- the game's own numbers (Enum.WeatherType)
@@ -42,7 +42,8 @@ local function FromLand()
     return l[1], 0.35 + 0.65 * ns.Hash(id, slot, "styrke")
 end
 
-local goal, strength, wait = "clear", 0, 0
+local PACE = { snow = 0.65, mist = 0.8, sand = 0.85 } -- cold and thick water makes everyone slower
+local goal, strength, wait, told = "clear", 0, 0, nil
 function V.Read()
     if not ns.db.opts.weather then goal, strength = "clear", 0; return end
     if try and GetTime() < try[2] then goal, strength = try[1], 1; return end
@@ -127,6 +128,8 @@ function V.Update(dt)
     elseif V.power > strength then V.power = max(strength, V.power - dt * 0.2) end
     local p, look = V.power, LOOK[V.kind]
     local view = K.view()
+    V.pace = 1 - (1 - (PACE[V.kind] or 1)) * p
+    if p < 0.05 then told = nil elseif look and p > 0.25 and told ~= V.kind then told = V.kind; S.WeatherTurn(V.kind) end
     V.sun = look and 1 - look[5] * p or 1
     V.deep = (V.kind == "rain" or V.kind == "sand") and view.h * 0.13 * max(0, p - 0.3) / 0.7 or 0
     if look and not tint then
@@ -158,7 +161,7 @@ function V.Update(dt)
     if flash then
         if visible and not calm and V.kind == "rain" and p > 0.7 and S.glass == 1 then
             thunder = thunder - dt
-            if thunder <= 0 then thunder, glow = 25 + random() * 45, 1 end
+            if thunder <= 0 then thunder, glow = 25 + random() * 45, 1; S.Startle() end
         end
         glow = max(0, glow - dt * 1.4)
         flash:SetShown(visible and not calm and glow > 0)

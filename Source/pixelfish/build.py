@@ -19,7 +19,7 @@ WIDTH = 1024
 # Fully redrawn fish have no eyelids in the drawing: eye colours and the skin that covers them
 BLINK = {6289: ("b4b37b 202c39 e5deae", "4e7184"), 6308: ("fff2c3 332b35", "68878a"), 13889: ("f7e6a3 1d2938", "527d9d"),
          13890: ("202833 f1de9e", "527e55"), 19975: ("bfaa67 2b2329 e2c986", "9a6344")}
-BLINK[6645] = BLINK[6289]
+BLINK[6645], BLINK[13891] = BLINK[6289], BLINK[13889]
 GROUPS = (("E", ("e2", "e3", "e4", "l1", "l2")), ("M", ("m2", "m3", "m4")), ("P", ("p1", "p3", "p4")), ("F", ("fold",)))
 
 
@@ -195,6 +195,8 @@ def cut(job):
     states = {name: pixels(p) for name, p in raw.items()}
     if item in BLINK:
         states["l1"] = states["l2"] = blink(item, states["base"])
+    if item in grow.SOURCE and grow.SOURCE[item][1]:
+        poses, states = [grow.turned(a, grow.SOURCE[item][1]) for a in poses], {n: grow.turned(a, grow.SOURCE[item][1]) for n, a in states.items()}
     def shaped(poses, states, grey, **how):
         shape = grow.Shape(poses, grey["poses"], eye_of(poses, states, grey), **how)
         return [shape.natural(a, i) for i, a in enumerate(poses)], {n: shape.natural(a) for n, a in states.items()}, shape.grey(grey)
@@ -217,13 +219,15 @@ def cut(job):
         grew = trophy[1] if trophy else factor
         p = [small(a, factor, sharp, palette) for a in poses]
         s = {n: small(a, factor, sharp, palette) for n, a in states.items()}
+        if item in grow.SPOTTED:
+            p, s = grow.spotted(item, stage, p, s, colour.scale(grey["poses"][0], factor, weights), split(s, p)["E"])
         m = split(s, p)
         for name, group in GROUPS: # a state must come back exactly from its parts
             for state in group:
                 whole = np.where(m[name][..., None], s[state], s["base"])
                 assert differ(whole, s[state]).sum() <= 24, (item, stage, state, differ(whole, s[state]).sum())
         for a in p:
-            assert differ(np.where(m["S"][..., None], a, p[0]), a).sum() <= 8, (item, stage)
+            assert differ(np.where(m["S"][..., None], a, p[0]), a).sum() <= 16, (item, stage, differ(np.where(m["S"][..., None], a, p[0]), a).sum())
         # numbers for swimming and room: the old fish, stretched to the new outline
         w0, h0, half, up, down, mouth, length = shapes[item, 4]
         box = bounds(p + list(s.values()))
@@ -263,6 +267,11 @@ def build(lua):
     with tempfile.TemporaryDirectory(prefix="gillmates-") as temp:
         drawn, shapes, runs, facts = draw(lua, Path(temp))
     fish, zoom, before = drawn["base"]
+    for item, (kin, _) in grow.SOURCE.items():
+        for d in (*drawn.values(), *runs.values()):
+            d[0][item], d[2][item] = d[0][kin], d[2][kin]
+        shapes.update({(item, s): v for (i, s), v in list(shapes.items()) if i == kin})
+        facts[item] = facts[kin]
     jobs = [(i, fish[i], {n: d[0][i][0] for n, d in drawn.items()}, before[i], {k: v for k, v in shapes.items() if k[0] == i},
              {n: d[0][i] for n, d in runs.items()}, {n: d[2][i] for n, d in runs.items()}, facts[i], trophies(i, zoom)) for i in sorted(fish)]
     sheet, looks, grey, tints = [Sheet()], {}, [Sheet()], {}

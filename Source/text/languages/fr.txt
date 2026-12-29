@@ -431,7 +431,7 @@ Points d'espèce : %d sur %d. Ensuite, vous obtenez l'aspect %s.
 Météo dans l'aquarium
 Suit la météo du lieu où vous êtes dans le jeu.
 Météo
-La pluie, la neige et les tempêtes de sable du lieu où vous êtes se voient aussi dans l'aquarium. Par mauvais temps, les poissons descendent un peu.
+La pluie, la neige et les tempêtes de sable du lieu où vous êtes se voient aussi dans l'aquarium. Certains poissons regardent la pluie, la neige les ralentit et les éclairs les font sursauter.
 Relâché, il donne %d points d'espèce et 1 perle.
 #424
 Date non enregistrée
@@ -848,3 +848,46 @@ niveau %d
 Livre d'or
 Votre cœur a été envoyé à %s.
 Cœur envoyé
+À guetter aussi :
+Comportements observés : %d sur %d
+Nouveau comportement observé : %s. %d sur %d sont dans le guide.
+Réclame à manger
+Les poissons gourmands à la surface quand ils ont faim
+Fait une boucle
+Les poissons joueurs
+Taquine un autre poisson
+Les poissons taquins
+Fait face à un plus gros poisson
+Les poissons courageux
+Examine quelque chose
+Les poissons curieux, les escargots et les perles
+Se cache
+Les poissons timides et un endroit où se cacher
+Se repose sur le sable
+Les poissons paresseux
+Deux amis se retrouvent
+Les poissons qui vivent ensemble depuis un moment
+Nage en banc
+Trois poissons de banc dans un même aquarium
+Reste dans sa grotte
+Les anguilles et un décor avec des trous
+Fouille le sable
+Les poissons-chats et les autres qui vivent au fond
+Gobe à la surface
+Les poissons qui vivent près de la surface
+Se propulse en avant
+Les calmars
+Replie sa voile
+Les voiliers à pleine vitesse
+Dort
+Les poissons de nuit le jour et ceux de jour la nuit
+Bâille
+Tous les poissons, de temps en temps
+Guette l'hameçon
+Gardez l'aquarium ouvert pendant la pêche
+Regarde la pluie
+De la pluie ou de la neige là où vous êtes
+Sursaute à cause d'un éclair
+Une forte pluie
+Un géant au loin
+Surveillez l'obscurité au fond

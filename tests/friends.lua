@@ -10,6 +10,8 @@ setmetatable(ADV, { __index = function(_, code) return code >= 0x2E80 and 1 or n
 Start(true)
 local db, W, S, V, L = ns.db, ns.window, ns.scene, ns.visit, ns.L
 db.view = "F"
+db.sights = {}
+for _, s in ipairs(ns.SIGHTS) do db.sights[s[1]] = 1 end -- nothing else to say in this test
 W.Show("big")
 local sent, friend = {}, true
 C_ChatInfo = { SendAddonMessage = function(prefix, text, how, to)

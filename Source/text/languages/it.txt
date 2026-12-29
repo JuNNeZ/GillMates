@@ -431,7 +431,7 @@ Punti specie: %d di %d. Poi ottieni l'aspetto %s.
 Meteo nell'acquario
 Segue il meteo del luogo in cui ti trovi nel gioco.
 Meteo
-Pioggia, neve e tempeste di sabbia del luogo in cui ti trovi si vedono anche nell'acquario. Con il brutto tempo i pesci nuotano un po' più in basso.
+Pioggia, neve e tempeste di sabbia dove ti trovi si vedono anche nell'acquario. Alcuni pesci guardano la pioggia, la neve li rallenta e i fulmini li fanno sobbalzare.
 Se lo liberi, dà %d punti specie e 1 perla.
 #424
 Data non registrata
@@ -848,3 +848,46 @@ livello %d
 Libro degli ospiti
 Il tuo cuore è stato inviato a %s.
 Cuore inviato
+Tieni d'occhio anche:
+Comportamenti che hai visto: %d di %d
+Nuovo comportamento visto: %s. %d di %d sono nella guida.
+Chiede cibo
+Pesci golosi in superficie quando hanno fame
+Fa una giravolta
+Pesci giocosi
+Stuzzica un altro pesce
+Pesci dispettosi
+Affronta un pesce più grande
+Pesci coraggiosi
+Esamina qualcosa
+Pesci curiosi, lumache e perle
+Si nasconde
+Pesci timidi e un posto dove nascondersi
+Riposa sulla sabbia
+Pesci pigri
+Due amici si incontrano
+Pesci che vivono insieme da un po'
+Nuota in banco
+Tre pesci da banco in un acquario
+Sta nella sua tana
+Anguille e qualcosa con dei buchi
+Scava nella sabbia
+Pesci gatto e altri che vivono sul fondo
+Boccheggia in superficie
+Pesci che vivono vicino alla superficie
+Scatta in avanti
+Calamari
+Piega la vela
+Pesci vela in velocità
+Dorme
+Pesci notturni di giorno e diurni di notte
+Sbadiglia
+Qualsiasi pesce, ogni tanto
+Aspetta l'amo
+Tieni l'acquario aperto mentre peschi
+Guarda la pioggia
+Pioggia o neve dove ti trovi
+Spaventato da un fulmine
+Pioggia forte
+Un gigante in lontananza
+Tieni d'occhio il buio sul fondo

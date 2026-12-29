@@ -68,6 +68,8 @@ jobs:
           lua5.1 tests/helping-hand.lua da
           lua5.1 tests/friends.lua
           lua5.1 tests/friends.lua da
+          lua5.1 tests/alive.lua
+          lua5.1 tests/alive.lua da
 
       - name: Package the beta
         id: package

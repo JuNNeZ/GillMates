@@ -431,7 +431,7 @@ Artpoäng: %d av %d. Sedan får du utseendet %s.
 Väder i akvariet
 Följer vädret där du är i spelet.
 Väder
-Regn, snö och sandstormar där du är syns också i akvariet. Fiskarna går lite djupare i dåligt väder.
+Regn, snö och sandstormar där du är syns också i akvariet. Några fiskar tittar upp på regnet, snö gör dem långsammare och blixtar får dem att rycka till.
 Släpps den fri ger den %d artpoäng och 1 pärla.
 #424
 Datum ej sparat
@@ -848,3 +848,46 @@ nivå %d
 Gästbok
 Ditt hjärta har skickats till %s.
 Hjärta skickat
+Håll också utkik efter:
+Beteenden du har sett: %d av %d
+Nytt beteende sett: %s. %d av %d står i guiden.
+Tigger mat
+Giriga fiskar vid ytan när de är hungriga
+Gör en loop
+Lekfulla fiskar
+Retar en annan fisk
+Retsamma fiskar
+Ställer sig framför en större fisk
+Modiga fiskar
+Undersöker något
+Nyfikna fiskar, sniglar och pärlor
+Gömmer sig
+Blyga fiskar och någonstans att gömma sig
+Vilar på sanden
+Lata fiskar
+Två vänner möts
+Fiskar som har bott ihop ett tag
+Simmar i stim
+Tre stimfiskar i samma akvarium
+Ligger i sin grotta
+Ålar och något med hål i
+Bökar i sanden
+Malar och andra som lever på botten
+Snappar luft
+Fiskar som lever nära ytan
+Skjuter fart framåt
+Bläckfiskar
+Fäller ihop sitt segel
+Segelfiskar i hög fart
+Sover
+Nattfiskar på dagen och dagfiskar på natten
+Gäspar
+Alla fiskar, då och då
+Spanar efter kroken
+Ha akvariet öppet medan du fiskar
+Tittar upp på regnet
+Regn eller snö där du är
+Rycker till av en blixt
+Kraftigt regn
+En jätte i fjärran
+Håll ett öga på mörkret längst bak

@@ -38,7 +38,22 @@ FORM = {
     13758: (dict(depth=1.16, hump=0.2, tail=0.72, snout=0.78), (0.13, 0.76, 0.17, 0.35)),
     13881: (dict(depth=1.12, hump=0.12, belly=0.12, tail=0.7, snout=0.78), (0.13, 0.76, 0.15, 0.35)),
     13759: (dict(depth=0.94, head=1.28, tail=1.05, trunk=0.98, snout=1.2, eye=1.2), (0.16, 0.74, 0.25, 0.85)),
+    # Bloated fish are blown up like a balloon: the belly and back are pushed out to a round shape, with small fins and a small tail.
+    # puff: how far the belly and the back reach from the middle, as shares of the length
+    6643: (dict(puff=(0.34, 0.25), tail=0.8, fin=0.85), None), 6645: (dict(puff=(0.27, 0.15), fin=0.8), None),
+    6647: (dict(puff=(0.35, 0.24), tail=0.85, fin=0.8), None), 8366: (dict(puff=(0.36, 0.27), tail=0.75, fin=0.8), None),
+    13891: (dict(puff=(0.30, 0.20), tail=0.95, fin=0.85), None),
+    # Greater Sagefish: the same animal as Sagefish, larger and deeper, with a tall crest all along the back
+    21153: (dict(depth=1.3, size=1.22, hump=0.1, belly=0.1), (0.16, 0.86, 0.2, 0.72)),
 }
+FORM[13881][0].update(puff=(0.52, 0.44), fin=0.85)
+
+# Fish drawn from the drawing of their kin, so it shows that they are the same animal. The second number turns the colours (degrees).
+SOURCE = {13891: (13889, 0), 21153: (21071, -48)}
+# Redgill is painted with its red gill. Skins need it as a marking of its own.
+GILLED = (13758, 13881)
+# Spots and speckles that the name promises: marking, colour and how strongly it covers the skin
+SPOTTED = {4603: ("spots", (214, 168, 30), 0.8), 1467: ("freckle", (24, 44, 60), 0.75), 19807: ("speckle", (250, 226, 160), 0.85)}
 
 
 def geometry(pose):
@@ -92,7 +107,7 @@ def finer(paint):
 class Shape:
     """One new shape for a fish: tables from new pixels to old ones."""
 
-    def __init__(self, naturals, poses, spot, size=1, head=1, trunk=1, tail=1, depth=1, fin=1, back=1, claw=1, eye=1, snout=1, hump=0, belly=0, spine=None):
+    def __init__(self, naturals, poses, spot, size=1, head=1, trunk=1, tail=1, depth=1, fin=1, back=1, claw=1, eye=1, snout=1, hump=0, belly=0, puff=None, spine=None):
         grow, eye = eye, spot
         x0, x1, top, low = geometry(poses[0])
         h, w = eye.shape
@@ -118,8 +133,13 @@ class Shape:
         deep = np.where(u > 1, (1 + (depth - 1)) * size if depth < 1 else size, deep)
         over = (middle - T) * deep * np.where(inside, 1 + hump * np.exp(-((u - 0.72) / 0.13) ** 2), 1)
         under = (B - middle) * deep * np.where(inside, 1 + belly * np.exp(-((u - 0.5) / 0.2) ** 2), 1)
+        if puff:
+            arc = length * size * np.sqrt(np.clip(1 - ((u - 0.52) / 0.44) ** 2, 0, None))
+            under, over = np.maximum(under, puff[0] * arc), np.maximum(over, puff[1] * arc)
         base = np.median(middle)
         reach = max(fin, back, claw, depth, 1) * (1 + abs(hump) * 0.6) * size
+        if puff:
+            reach = max(reach, 1.2 * (puff[0] + puff[1]) * length * size / h + 0.6)
         H = int(np.ceil(h * reach)) + 12
         axis = H / 2 + (middle - base) * size
         dy = np.arange(H)[:, None] + 0.5 - axis
@@ -286,6 +306,14 @@ def marking(kind, pose, stage, item):
                 wide = min(0.29 * length / (n + 1), 1.5 * here / rows) * (1 - 0.35 * abs(line + 0.2))
                 on |= ((u - a) * length) ** 2 + ((v - line) * half) ** 2 < max(wide * 0.8, 0.72) ** 2
         on &= u < 0.82
+    elif kind in ("speckle", "freckle"): # small and scattered, never touching. Freckles are larger and fewer
+        size = 2 if kind == "freckle" and stage > 2 else 1
+        for _ in range(int((0.2 if size == 1 else 0.09) * body.sum())):
+            a, b = rng.uniform(0.04, 0.8), rng.uniform(-0.95, 0.75)
+            x = min(w - 1, int(x0 + a * length))
+            y = min(h - 1, int((T + B)[x] / 2 + b * half[x]))
+            if not on[max(0, y - 1):y + size + 1, max(0, x - 1):x + size + 1].any():
+                on[y:y + size, x:x + size] = True
     elif kind == "scale": # rows that follow the back, the same number of scales all through life where there is room for it
         step = max(4, 5 * length / 90)
         row = np.floor((gy - T) / (step * 0.5)).astype(int)
@@ -294,6 +322,8 @@ def marking(kind, pose, stage, item):
     elif kind == "vein": # cracks across the body, a little wider apart on large fish
         step = 4.5 * max(1, length / 90) ** 0.5
         on = (np.abs(np.sin(np.pi * u * length / step + 1.6 * np.sin(v * 2.6 * max(1, deepest / 9) + item))) < 0.27) & (u < 0.88)
+    elif kind == "gill": # one curved cover behind the head
+        on = (np.abs(u - 0.6 + 0.07 * v * (0.4 - v)) < max(0.022, 0.8 / length)) & (np.abs(v) < 0.68)
     elif kind == "clown": # three bands, always in the same places: behind the head, the middle and the root of the tail
         near = [np.abs(u - 0.75 + 0.05 * (1 - v * v)) - 0.045, np.abs(u - 0.45 + 0.036 * np.abs(v) * np.sign(v)) - 0.055 - 0.03 * np.abs(v), np.abs(u - 0.08) - 0.04]
         on = np.min(near, 0) < 0
@@ -306,3 +336,30 @@ def marking(kind, pose, stage, item):
     light = np.minimum(gain.sum(2) * (1 if kind != "star" else 1.15), 255)
     light[on] = np.maximum(light[on], 70)
     return np.dstack([light, light, light, np.full((h, w), 0.88 * 255)]) * on[..., None]
+
+
+def turned(image, degrees):
+    """The same drawing with its colours turned around the colour wheel. White and grey stay as they are."""
+    a = np.radians(degrees)
+    c, s = np.cos(a), np.sin(a)
+    r, g, b = 0.299, 0.587, 0.114
+    m = np.array([[r + (1 - r) * c + 0.168 * s, g * (1 - c) + 0.330 * s, b * (1 - c) - 0.497 * s],
+                  [r * (1 - c) - 0.328 * s, g + (1 - g) * c + 0.035 * s, b * (1 - c) + 0.292 * s],
+                  [r * (1 - c) + 1.250 * s, g * (1 - c) - 1.050 * s, b + (1 - b) * c - 0.203 * s]])
+    out = image.copy()
+    out[..., :3] = (image[..., :3] @ m.T).round().clip(0, 255)
+    return out
+
+
+def spotted(item, stage, poses, states, pose, eye):
+    """Paints the promised spots on the natural drawing at the size it is shown."""
+    kind, colour, cover = SPOTTED[item]
+    on = marking(kind, pose, stage, item)[..., 3] > 0
+    for a in states.values(): # never on the eye, the mouth or a fin that moves
+        on &= ~(a != states["base"]).any(2)
+    on &= ~eye & (states["base"][..., 3] > 0)
+    def paint(a):
+        out = a.copy()
+        out[on, :3] = (a[on, :3] * (1 - cover) + np.array(colour) * cover * (0.55 + 0.45 * a[on, :3].mean(1, keepdims=True) / 160)).clip(0, 255).round()
+        return out
+    return [paint(a) for a in poses], {n: paint(a) for n, a in states.items()}

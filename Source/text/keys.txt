@@ -419,7 +419,7 @@ Species points: %d of %d. Then you get the look %s.
 Weather in the aquarium
 Follows the weather where you are in the game.
 Weather
-Rain, snow and sandstorms where you are can be seen in the aquarium too. The fish go a little deeper in bad weather.
+Rain, snow and sandstorms where you are can be seen in the aquarium too. Some fish look up at the rain, snow slows them down, and lightning makes them jump.
 Set free, it gives %d species points and 1 pearl.
 Date not recorded
 Unknown species
@@ -822,3 +822,46 @@ level %d
 Guest book
 Your heart was sent to %s.
 Heart sent
+Also look out for:
+Behaviour you have seen: %d of %d
+New behaviour seen: %s. %d of %d are in the guide.
+Begging for food
+Greedy fish at the surface when they are hungry
+Looping
+Playful fish
+Teasing another fish
+Teasing fish
+Facing a larger fish
+Brave fish
+Looking into something
+Curious fish, snails and pearls
+Hiding
+Shy fish and somewhere to hide
+Resting on the sand
+Lazy fish
+Two friends meeting
+Fish that have lived together for a while
+Swimming in a school
+Three schooling fish in one aquarium
+Lying in its cave
+Eels and something with holes
+Digging in the sand
+Catfish and others that live on the bottom
+Gulping at the surface
+Fish that live near the surface
+Jetting forward
+Squid
+Folding its sail
+Sailfin at speed
+Sleeping
+Night fish by day and day fish by night
+Yawning
+Any fish, now and then
+Watching for the hook
+Keep the aquarium open while you fish
+Looking up at the rain
+Rain or snow where you are
+Startled by lightning
+Heavy rain
+A giant in the distance
+Keep an eye on the dark at the back

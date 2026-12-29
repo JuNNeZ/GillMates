@@ -70,8 +70,9 @@ end
 ---------------------------------------------------------------- the frame
 local LAYERS = { -- part, colour (index in the style), layer, sublevel
     { "tail", 3, "BORDER", 1 }, { "tline", 5, "BORDER", 2 }, { "fin", 3, "ARTWORK", 0 }, { "line", 5, "ARTWORK", 1 }, { "back", 1, "ARTWORK", 2 },
-    { "belly", 2, "ARTWORK", 3 }, { "pattern", 4, "ARTWORK", 4 }, { "nat", nil, "ARTWORK", 5 }, { "det", nil, "ARTWORK", 6 }, { "pec", 3, "OVERLAY", 3 },
+    { "belly", 2, "ARTWORK", 3 }, { "pattern", 4, "ARTWORK", 5 }, { "nat", nil, "ARTWORK", 6 }, { "det", nil, "ARTWORK", 7 }, { "pec", 3, "OVERLAY", 3 },
     { "mouths", nil, "OVERLAY", 0 }, { "eyes", nil, "OVERLAY", 1 }, { "lids", 1, "OVERLAY", 2 },
+    { "own", 6, "ARTWORK", 4 }, -- what the kind is known by, still there under the pattern of a skin
 }
 local WATER, WHITE = { 0.10, 0.36, 0.38 }, { 1, 1, 1 }
 
@@ -89,6 +90,7 @@ end
 
 local function Cells(f, part)
     local s = f.shape
+    if part == "own" then return f.style.keep and s.pattern[0] end
     if part ~= "pattern" then return s[part] end
     local p = f.style.pattern
     return p and s.pattern[ns.PATTERNS[p] or 0]
@@ -138,7 +140,7 @@ end
 function Fish:Animate(step)
     if step == self.step then return end
     self.step = step
-    if self.shape.anim then for i = 3, 10 do Lay(self, i) end else Lay(self, 1); Lay(self, 2) end
+    if self.shape.anim then for i = 3, 10 do Lay(self, i) end; Lay(self, 14) else Lay(self, 1); Lay(self, 2) end
 end
 
 local function Blend(a, b, t) return a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t end
@@ -153,8 +155,8 @@ function Fish:Colour(cycle)
             t:SetVertexColor(Blend(WHITE, WATER, d))
             t:SetAlpha(1)
         elseif l[2] then
-            local c = st.colors[l[2]]
-            if cycle and st.colors2 then c = { Blend(c, st.colors2[l[2]], cycle) } end
+            local c = st.colors[l[2]] or st.colors[4]
+            if cycle and st.colors2 then c = { Blend(c, st.colors2[l[2]] or st.colors2[4], cycle) } end
             t:SetVertexColor(Blend(c, WATER, d))
         else
             t:SetVertexColor(1, 1, 1)

@@ -431,7 +431,7 @@ Artspoeng: %d av %d. Da får du utseendet %s.
 Vær i akvariet
 Følger været der du er i spillet.
 Vær
-Regn, snø og sandstorm der du er, kan også ses i akvariet. Fiskene går litt dypere i dårlig vær.
+Regn, snø og sandstorm der du er, vises også i akvariet. Noen fisk ser opp på regnet, snø gjør dem tregere, og lyn får dem til å skvette.
 Settes den fri, gir den %d artspoeng og 1 perle.
 #424
 Dato ikke lagret
@@ -848,3 +848,46 @@ nivå %d
 Gjestebok
 Hjertet ditt er sendt til %s.
 Hjerte sendt
+Se også etter:
+Atferd du har sett: %d av %d
+Ny atferd sett: %s. %d av %d står i guiden.
+Tigger mat
+Grådige fisk ved overflaten når de er sultne
+Slår en loop
+Lekne fisk
+Erter en annen fisk
+Ertelystne fisk
+Stiller seg opp mot en større fisk
+Modige fisk
+Undersøker noe
+Nysgjerrige fisk, snegler og perler
+Gjemmer seg
+Sky fisk og et sted å gjemme seg
+Hviler på bunnen
+Late fisk
+To venner møtes
+Fisk som har bodd sammen en stund
+Svømmer i stim
+Tre stimfisk i samme akvarium
+Ligger i hulen sin
+Ål og noe med hull i
+Roter i sanden
+Maller og andre som lever på bunnen
+Snapper luft
+Fisk som lever nær overflaten
+Skyter fremover
+Blekksprut
+Folder seilet sitt
+Seilfisk i fart
+Sover
+Nattfisk om dagen og dagfisk om natten
+Gjesper
+Alle fisk, en gang iblant
+Ser etter kroken
+Ha akvariet åpent mens du fisker
+Ser opp på regnet
+Regn eller snø der du er
+Skvetter av lynet
+Kraftig regn
+En kjempe i det fjerne
+Hold øye med mørket bakerst

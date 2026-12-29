@@ -375,6 +375,7 @@ end
 
 local function DropFood(x, y)
     food = { x = x, y = y, age = 0, suspended = true }
+    splash, nextSplash = { x = x, untilTime = clock + 2.2 }, clock + 9 -- the food breaks the surface
     for i, p in ipairs(pellets) do
         p.x = ns.Clamp(x + (i - 4.5) * 13, 4, width - 4)
         p.y = ns.Clamp(y + (i % 3 - 1) * 14, 4, bottom - (i > 5 and 24 or 4))
@@ -668,7 +669,7 @@ local function DrawLightAndSplash()
             if not closest or q.y < closest.y then closest = q end
         end
         if closest then splash = { x = closest.x, untilTime = clock + 2.2 } end
-        nextSplash = clock + 22 + floor(clock) % 12
+        nextSplash = clock + (lightEffects and 20 or 9) + floor(clock) % 6
     end
     for i, p in ipairs(ripples) do
         local age = splash and 2.2 - (splash.untilTime - clock) - (i - 1) * 0.28
@@ -680,7 +681,7 @@ local function DrawLightAndSplash()
             p:SetAlpha((1 - age / 1.6) * 0.72)
             PlacePellet(p)
         end
-        p:SetShown(show)
+        p:SetShown(show and true or false)
     end
 end
 

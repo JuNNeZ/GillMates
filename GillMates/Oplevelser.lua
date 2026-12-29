@@ -1330,6 +1330,35 @@ do
         return ns.Named(ns.decorBy[reward])
     end
 
+    -- Rings on the surface: where a new fish comes in, and now and then above the one that swims highest
+    local rings, nextRing, ringTime = {}, 3, 0
+    local function Ring(x)
+        for _, ring in ipairs(rings) do if not ring.age then ring.x, ring.age = x, 0 return end end
+    end
+    local function DrawRings(dt)
+        ringTime = ringTime + dt
+        if ringTime >= nextRing then
+            local top
+            for _, fish in ipairs(swimmers) do if fish.catch and fish.drawX and fish.age > ARRIVAL and (not top or fish.drawY < top.drawY) then top = fish end end
+            if top then Ring(top.drawX) end
+            nextRing = ringTime + (ns.db.opts.calm and 9 or 4) + math.random() * 3
+        end
+        for _, ring in ipairs(rings) do
+            if ring.age then
+                ring.age = ring.age + dt
+                if ring.age >= 1.5 then ring.age = nil; ring:Hide()
+                else
+                    local size = 2 + floor(ring.age * 12)
+                    ring:SetSize(size * 3, max(2, floor(size * 0.6)))
+                    ring:ClearAllPoints()
+                    ring:SetPoint("CENTER", frame.water, "TOPLEFT", ring.x, -7)
+                    ring:SetAlpha((1 - ring.age / 1.5) * 0.75)
+                    ring:Show()
+                end
+            end
+        end
+    end
+
     local function Pose(fish)
         local age = fish.age
         if age < 0 then return end
@@ -1361,8 +1390,13 @@ do
         local dt = min(pending, 0.1)
         pending = 0
         for _, fish in ipairs(swimmers) do
-            if fish.catch then fish.age = fish.age + dt; Pose(fish) end
+            if fish.catch then
+                if fish.age < 0 and fish.age + dt >= 0 then Ring(24) end
+                fish.age = fish.age + dt
+                Pose(fish)
+            end
         end
+        DrawRings(dt)
     end
 
     local function Attach(fish, catch, delay)
@@ -1520,6 +1554,7 @@ do
         frame.rewardArt = ns.Art(water, "d_lygte", "ARTWORK")
         frame.rewardArt:SetPoint("BOTTOMLEFT", 105, 12)
 
+        for i = 1, 4 do rings[i] = ns.Art(water, "vejr_ring", "OVERLAY"); rings[i]:Hide() end
         frame.count = ns.Text(frame, 14, C.gold, nil, true)
         frame.count:SetPoint("TOPLEFT", 10, -(HEIGHT + 42))
         frame.location = ns.Text(frame, 12, C.soft, nil, true)

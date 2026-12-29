@@ -395,3 +395,57 @@ function A.SpeciesRows(id)
     for _, row in ipairs(A.CatchRows(id)) do rows[#rows + 1] = row end
     return rows
 end
+
+---------------------------------------------------------------- behaviour
+-- What you have seen in your own aquariums. A list to look for, with a hint for what is still missing. It gives nothing but the pleasure.
+-- key, name, how to see it
+local SIGHTS = {
+    { "beg", title = { "Tigger mad", "Begging for food" }, label = { "Grådige fisk ved overfladen, når de er sultne", "Greedy fish at the surface when they are hungry" } },
+    { "play", title = { "Slår et loop", "Looping" }, label = { "Legesyge fisk", "Playful fish" } },
+    { "tease", title = { "Driller en anden", "Teasing another fish" }, label = { "Drillesyge fisk", "Teasing fish" } },
+    { "brave", title = { "Stiller sig op foran en større fisk", "Facing a larger fish" }, label = { "Modige fisk", "Brave fish" } },
+    { "curious", title = { "Undersøger noget", "Looking into something" }, label = { "Nysgerrige fisk, snegle og perler", "Curious fish, snails and pearls" } },
+    { "hide", title = { "Gemmer sig", "Hiding" }, label = { "Sky fisk og et sted at gemme sig", "Shy fish and somewhere to hide" } },
+    { "rest", title = { "Hviler på bunden", "Resting on the sand" }, label = { "Dovne fisk", "Lazy fish" } },
+    { "friends", title = { "To venner mødes", "Two friends meeting" }, label = { "Fisk, der har boet længe sammen", "Fish that have lived together for a while" } },
+    { "school", title = { "Svømmer i stime", "Swimming in a school" }, label = { "Tre stimefisk i samme akvarie", "Three schooling fish in one aquarium" } },
+    { "cave", title = { "Ligger i sin hule", "Lying in its cave" }, label = { "Ål og et sted med huller", "Eels and something with holes" } },
+    { "dig", title = { "Roder i sandet", "Digging in the sand" }, label = { "Maller og andre bundfisk", "Catfish and others that live on the bottom" } },
+    { "gulp", title = { "Snapper luft", "Gulping at the surface" }, label = { "Fisk, der lever øverst", "Fish that live near the surface" } },
+    { "jet", title = { "Skyder frem som en raket", "Jetting forward" }, label = { "Blæksprutter", "Squid" } },
+    { "sail", title = { "Folder sit sejl", "Folding its sail" }, label = { "Sejlfisk i fart", "Sailfin at speed" } },
+    { "sleep", title = { "Sover", "Sleeping" }, label = { "Natfisk om dagen og dagfisk om natten", "Night fish by day and day fish by night" } },
+    { "yawn", title = { "Gaber", "Yawning" }, label = { "Alle fisk, en gang imellem", "Any fish, now and then" } },
+    { "rod", title = { "Kigger efter krogen", "Watching for the hook" }, label = { "Hav akvariet åbent, mens du fisker", "Keep the aquarium open while you fish" } },
+    { "rain", title = { "Kigger op i regnen", "Looking up at the rain" }, label = { "Regn eller sne, hvor du er", "Rain or snow where you are" } },
+    { "thunder", title = { "Farer sammen, når det lyner", "Startled by lightning" }, label = { "Kraftigt regnvejr", "Heavy rain" } },
+    { "giant", title = { "En kæmpe i det fjerne", "A giant in the distance" }, label = { "Hold øje med mørket bagest", "Keep an eye on the dark at the back" } },
+}
+ns.SIGHTS = SIGHTS
+local by = {}
+for _, s in ipairs(SIGHTS) do by[s[1]] = s end
+
+function ns.Saw(key)
+    local db = ns.db
+    local seen = db.sights
+    if seen and seen[key] or ns.guest or not by[key] or ns.window.photo or (db.intro or 1) ~= 0 then return end
+    if not seen then seen = {}; db.sights = seen end
+    seen[key] = GetServerTime()
+    ns.Say(L("Ny adfærd set: %s. %d af %d står i guiden.", "New behaviour seen: %s. %d of %d are in the guide."):format(L(unpack(by[key].title)), ns.SightCount(), #SIGHTS))
+    ns.Fire("page")
+end
+function ns.SightCount()
+    local n = 0
+    for key in pairs(ns.db.sights or {}) do if by[key] then n = n + 1 end end
+    return n
+end
+function ns.SightRows()
+    local seen, had, missing = ns.db.sights or {}, {}, {}
+    for _, s in ipairs(SIGHTS) do
+        if seen[s[1]] then had[#had + 1] = L(unpack(s.title)) else missing[#missing + 1] = L(unpack(s.label)) end
+    end
+    local rows = { { head = L("Adfærd, du har set: %d af %d", "Behaviour you have seen: %d of %d"):format(#had, #SIGHTS) } }
+    if #had > 0 then rows[#rows + 1] = { text = table.concat(had, "\n"), color = ns.COLOR.text } end
+    if #missing > 0 then rows[#rows + 1] = { text = L("Hold også øje med:", "Also look out for:") .. "\n" .. table.concat(missing, "\n") } end
+    return rows
+end

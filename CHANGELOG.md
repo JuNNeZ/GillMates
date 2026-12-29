@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.11.0
+
+- Bloated fish look bloated: a round belly, small fins, and the same animal as their kin. Bloated Whitescale Salmon is drawn anew.
+- Spotted Sunfish, Spotted Yellowtail and Speckled Tastyfish have the spots their names promise. Greater Sagefish has a new shape with a tall crest.
+- Fish that are known by their marking keep it in every skin, such as the bands of Dezian Queenfish and the red gills of Redgill.
+- Click a decoration and it answers. Plants shake, lamps flare and chests let out bubbles. This costs no food.
+- Sleeping fish close their eyes and sink to the bottom.
+- The guide lists 20 kinds of behaviour to look for in your aquariums.
+- Weather matters more: some fish look up at the rain, snow slows everyone down, and lightning makes them jump.
+- Rings on the surface in Live Pond and Megaquarium.
+
 ## 1.10.0
 
 - Send a heart and write a greeting when you visit a friend. Your own guests, hearts and greetings are listed under Visit.

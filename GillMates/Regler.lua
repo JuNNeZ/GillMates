@@ -537,6 +537,10 @@ end
 
 -- Colours, pattern and effects of a fish: { back, belly, fin, mark }, always with a line colour in [5]
 local styles = {}
+-- Kinds that are known by their marking keep it in every skin: bands, red gills, lightning, and spots where the name says so
+local KEEP = { clown = true, gill = true, vein = true, bars = true }
+local GILL = { 0.91, 0.18, 0.15 } -- red in every skin
+local NAMED = { [1467] = true, [4603] = true, [19807] = true }
 local SKIN_EFFECT = { fel = "fel", fro = "frost", ark = "arcane", mag = "ember",
     aze = "azerite", spo = "mist", gul = "gold", stj = "star" }
 
@@ -566,6 +570,9 @@ function ns.Style(id, skin, look)
     end
     st.colors[5] = Mix(st.colors[1], INK, 0.62)
     if st.colors2 then st.colors2[5] = Mix(st.colors2[1], INK, 0.62) end
+    st.keep = not st.natural and not st.shape and st.pattern ~= "own" and st.pattern ~= s.own and (KEEP[s.own] or NAMED[id]) or nil
+    st.colors[6] = s.own == "clown" and Mix(st.colors[2], WHITE, 0.45) or s.name:find("Redgill", 1, true) and GILL or st.colors[3]
+    if st.colors2 then st.colors2[6] = s.own == "clown" and Mix(st.colors2[2], WHITE, 0.45) or s.name:find("Redgill", 1, true) and GILL or st.colors2[3] end
     styles[key] = st
     return st
 end
