@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.1
+
+- Favourites can no longer be set free. Remove the favourite first.
+- Named fish also show their species, and rarity is written in words as well as shown with a colour.
+- Live Pond hides in combat like the aquarium, comes back afterwards and closes with Escape.
+- The fishing passport now gives a fitting decoration in every zone. Zones without a background of their own always gave a stone arch. Decorations you already own are no longer dark in the album.
+- With natural colours only, a fish card still shows the fish in its skin or look, and says why the aquarium does not.
+- Megaquarium keeps one view for each week, instead of one for each day. A click in the water gives the keyboard back to the game after a search.
+- The window can always be reached with the mouse, and it follows along when you change the resolution. The pixels are sharpest after `/reload`.
+- The box for naming a fish closes when you pick another fish.
+
 ## 1.7.0
 
 - New fish start out young and grow up in your aquarium. Trophies and fish that beat your record are large from the start. Fish you already have do not change.

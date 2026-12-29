@@ -24,10 +24,18 @@ local function BigZoom()
     return max(2, min(ns.MaxZoom(), floor(physH * 0.52 / 180)))
 end
 
+-- The top bar moves the window, so a good piece of it always stays on the screen
+local function Reach(l, t)
+    local w = W.headWide or U(520)
+    local keep = min(U(120), w)
+    return round(ns.Clamp(l, keep - w, physW - keep)), round(ns.Clamp(t, U(36), physH))
+end
+
 -- Edges on whole screen pixels keep the pixels square
 local function Snap()
     local l, t = win:GetLeft(), win:GetTop()
     if not l then return end
+    l, t = Reach(l, t)
     win:ClearAllPoints()
     win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", round(l), round(t))
     ns.db.opts[W.mode == "small" and "smallAt" or "bigAt"] = { round(l), round(t) }
@@ -38,7 +46,7 @@ local function PlaceSaved()
     local w, h = win:GetSize()
     win:ClearAllPoints()
     if at then
-        win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", ns.Clamp(at[1], 40 - w, physW - 40), ns.Clamp(at[2], 40, physH))
+        win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", Reach(at[1], at[2]))
     elseif W.mode == "small" then
         win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", U(40), round(physH * 0.62))
     else
@@ -371,6 +379,7 @@ function W.Layout()
     if show then height = max(height, U(560)) end
     if bare then height, left, hh, edge = wh, ww, 0, 0 end
     under = height - hh - wh - edge * 2
+    W.headWide = left
     win:SetSize(left + (show and U(PANEL) or 0), height)
 
     head:ClearAllPoints(); head:SetPoint("TOPLEFT"); head:SetSize(left, max(1, hh))
@@ -696,6 +705,7 @@ local function Ask(question, value, letters, done)
     naming:Show()
     naming.edit:SetFocus()
 end
+ns.On("select", function(_, time) if naming and not time then naming:Hide() end end) -- the box belongs to the fish it was opened for
 ns.On("rename", function(f)
     Ask(L("Hvad skal fisken hedde?", "What is this fish called?"), f.name or "", 24, function(name)
         f.name = name ~= "" and name ~= ns.species[f.id].name and name or nil
@@ -772,7 +782,7 @@ local function NextToast()
     ns.Portrait(toast.fish, f.id, style, toast.pic, nil, nil, nil, nil, f.u and ns.Growing(f) or nil)
     toast.top:SetText(e.top or f.newSpecies and ns.species[f.id].mystery and L("Mystisk fisk", "Mystery fish") or f.newSpecies and L("Ny art i akvariet", "New species in the aquarium") or r > 3 and L("Hold da op!", "Wow!") or L("Den er levende!", "It's alive!"))
     toast.name:SetText(ns.FishName(f)); toast.name:SetTextColor(c[2], c[3], c[4])
-    toast.sub:SetText(e.sub or ns.SkinName(f.sk) .. (f.w and " · " .. ns.Weight(f.w) or "") .. (f.tank and "" or L(" · fuldt, i reserven", " · full, in the reserve")))
+    toast.sub:SetText(e.sub or ns.SkinName(f.sk) .. (r > 1 and " · " .. ns.RarityName(r) or "") .. (f.w and " · " .. ns.Weight(f.w) or "") .. (f.tank and "" or L(" · fuldt, i reserven", " · full, in the reserve")))
     toast.life = r > 3 and 8 or 5
     toast.left = toast.life
     toast:Show()
@@ -967,6 +977,24 @@ end
 function W.Start()
     physW, physH = GetPhysicalScreenSize()
     ns.unit = max(1, physH / 1080)
+    W.screen = physW .. "x" .. physH
+end
+
+-- A new resolution while playing: everything that is built keeps its measures, and the scale fits them to the new screen.
+function W.NewScreen()
+    if not W.screen then return end
+    local w, h = GetPhysicalScreenSize()
+    if W.screen == w .. "x" .. h or w < 1 or h < 1 then return end
+    W.screen = w .. "x" .. h
+    local fit = ns.unit / max(1, h / 1080)
+    physW, physH = w * fit, h * fit
+    for _, f in pairs({ win or false, toast or false, ticker or false }) do if f then f:SetScale(768 / physH) end end
+    if not win or not win:IsShown() then return end
+    if W.resting then W.Rest(false) end
+    if W.photoOptions then EndPhoto(true) end
+    if W.immersive then W.Immerse(false) end
+    W.Layout()
+    PlaceSaved()
 end
 
 -- Someone is reading: the field guide and the other pages for the trip, the album, the guide or a fish card

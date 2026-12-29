@@ -46,7 +46,7 @@ local function Present()
 end
 
 ---------------------------------------------------------------- fishing, flying and fighting
-local rest, hidden, flying = nil, nil, nil
+local rest, hidden, pond, flying = nil, nil, nil, nil
 ns.On("fishing", function(on)
     rest = nil
     if on then
@@ -205,11 +205,16 @@ function E.PLAYER_REGEN_DISABLED()
     ns.mega.Close(false)
     if W.resting then W.Rest(false) end
     if W.immersive then W.Immerse(false) end
-    if ns.db and ns.db.opts.combat and W.IsShown() then hidden = true; W.Hide() end
+    if not (ns.db and ns.db.opts.combat) then return end
+    if ns.pond.IsShown() then pond = true; ns.pond.Close() end
+    if W.IsShown() then hidden = true; W.Hide() end
 end
 function E.PLAYER_REGEN_ENABLED()
     if hidden then hidden = nil; W.Show() end
+    if pond then pond = nil; if not ns.pond.IsShown() then ns.pond.Toggle() end end
 end
+function E.DISPLAY_SIZE_CHANGED() if ns.db then W.NewScreen() end end
+E.UI_SCALE_CHANGED = E.DISPLAY_SIZE_CHANGED
 function E.CHAT_MSG_ADDON(...) if ns.db then ns.visit.OnMessage(...) end end
 function E.PLAYER_LOGOUT() if ns.db then ns.db.time = GetServerTime() end end
 

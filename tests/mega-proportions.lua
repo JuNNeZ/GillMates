@@ -290,16 +290,18 @@ local function AdvanceDay(day)
     date = { year = 2027, month = 1, day = day, hour = 8 }
     for _ = 1, 25 do tank.scr.OnUpdate(tank, 0.1) end
 end
+AdvanceDay(1)
 AdvanceDay(2)
+assert(#db.megaWeek == 1 and db.megaWeek[1].day == 20270102, "one week has more than one view")
 local older = assert(db.megaWeek[1])
 assert(older.count == 500 and #older.fish == 350 and older.stats[6308].shown == 5)
 local observed = 6289
 ns.Catch(observed, 2, "Loch Modan", 3)
 ns.Catch(6309, 3, "Loch Modan", 4)
 ns.mega.Refresh()
-AdvanceDay(3)
+AdvanceDay(4) -- a Monday
 assert(#db.megaWeek == 2 and older.stats[6308].caught == 10)
-assert(db.megaWeek[1].stats[6308].caught == 13)
+assert(db.megaWeek[1].stats[6308].caught == 13 and db.megaWeek[2] == older)
 local function OpenWeekComparison()
     if not controls:IsShown() then Press("Visning og ugeblik") end
     Press("Sammenlign ugeblik")
@@ -326,6 +328,7 @@ assert(not FindRow(comparison, ns.species[6308].name).sub:find("Ny rekord", 1, t
 print("OK: weekly comparison uses exact full-tank counts and dated catch totals, with a legacy sample fallback.")
 
 ns.mega.Close(false)
+date.day = 3
 local calendar = db.fieldBook.calendar
 assert(calendar.days[20270102][6308]["Loch Modan"].n == 3)
 assert(calendar.days[20270102][6308]["Loch Modan"].hours[2] == 3)

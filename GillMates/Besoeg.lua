@@ -184,7 +184,7 @@ function V.Rows()
         local f = fish
         local open = function() ns.scene.Select(f.u) end
         items[#items + 1] = { title = ns.FishName(f), fish = { f.id, ns.FishStyle(f) },
-            sub = L("%s · niveau %d", "%s · level %d"):format(ns.SkinName(f.sk), f.lv), click = open,
+            sub = (ns.Species(f) and ns.Species(f) .. " · " or "") .. L("%s · niveau %d", "%s · level %d"):format(ns.SkinName(f.sk), f.lv), click = open,
             buttons = { { L("Se fisk", "View fish"), open } } }
     end
     return items

@@ -768,3 +768,7 @@ Glückliche Fische machen Perlen. Auch Tagesaufgaben und freigelassene Fische ge
 Sieh dir das Aquarium eines Freundes an
 Besuchen
 Wen möchtest du besuchen?
+„Nur Naturfarben“ ist an, daher zeigt das Aquarium keine Skins und Looks.
+Skins zeigen
+Favoriten können nicht freigelassen werden. Entferne zuerst den Favoriten.
+%s liegt im Lager im Laden.

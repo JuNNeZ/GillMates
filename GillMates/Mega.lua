@@ -977,6 +977,7 @@ local function HighlightSpecies(matches)
 end
 
 local function OpenSpecies(entry)
+    frame.search:ClearFocus()
     selected = entry
     panel:Show()
     Details()
@@ -1133,6 +1134,13 @@ local function CompareWeeks(newer, older)
     return rows
 end
 
+-- Weeks since a Monday long ago
+local function WeekOf(day)
+    local y, m, d = floor(day / 10000), floor(day / 100) % 100, day % 100
+    if m < 3 then y, m = y - 1, m + 12 end
+    return floor((365 * y + floor(y / 4) - floor(y / 100) + floor(y / 400) + floor((153 * m - 457) / 5) + d - 307) / 7)
+end
+
 local function CaptureView()
     if snapshot or spritePreview or clock < 2 or #individuals == 0 then return end
     local d = ns.Today()
@@ -1141,6 +1149,8 @@ local function CaptureView()
     currentDay = day
     local list = Snapshots()
     if list[1] and list[1].day == day then return end
+    -- One view for each week. The view of this week follows along until the week is over.
+    if list[1] and WeekOf(list[1].day) == WeekOf(day) then table.remove(list, 1) end
     local state = { day = day, time = Now(), dark = dark, count = #individuals, positions = {},
         trim = settings.trim, wipe = settings.wipe, fish = {}, stats = CaptureSpecies() }
     for i, x in pairs(decorPositions) do state.positions[i] = x end
@@ -1287,6 +1297,7 @@ local function SelectAt(x, y)
 end
 
 local function ClickTank()
+    frame.search:ClearFocus() -- the keys go back to the game
     local x, y = WaterCursor()
     if not x then return end
     if placing then

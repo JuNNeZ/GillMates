@@ -38,7 +38,8 @@ local function ZoneData(place)
         local base = FishID(id)
         if base then
             for where, data in pairs(entries) do
-                if J.Zone(where) == place and data[1] > 0 then
+                local there = J.Zone(where)
+                if there and catalogue.Zone(there) == place and data[1] > 0 then
                     local e = result[base] or { n = 0, best = 0 }
                     e.n, e.best = e.n + data[1], math.max(e.best, data[2] or 0)
                     result[base] = e
@@ -396,7 +397,7 @@ local function Prize(place)
             for _, key in ipairs(th.decor or {}) do if ns.decorBy[key] then return key end end
         end
     end
-    return "sten"
+    return ns.pond.Reward(place) or "sten" -- places without a theme give what their Live Pond gives
 end
 
 function J.Claim(place)
@@ -406,7 +407,9 @@ function J.Claim(place)
     local key = Prize(place)
     p.claimed = true
     s.passes[place] = p
-    ns.db.store[key] = (ns.db.store[key] or 0) + 1
+    ns.GiveDecor(key)
+    ns.Say(L("%s ligger på lageret i butikken.", "%s is in storage in the shop."):format(ns.Named(ns.decorBy[key])))
+    ns.Fire("decor")
     Again()
     return true
 end
@@ -1255,6 +1258,8 @@ do
         if SCENES[water] then return water end
     end
 
+    function Pond.Reward(place) local key = SceneKey(place); return key and SCENES[key].reward end
+
     local function CatchLocation(zone)
         local place = NamedPlace(J.Zone(zone))
         if not place then return end
@@ -1299,7 +1304,7 @@ do
         if SpeciesCount(progress.species) < (scene.goal or GOAL) then return end
         progress.unlocked = true
         local reward = scene.reward
-        ns.db.store[reward] = (ns.db.store[reward] or 0) + 1
+        ns.GiveDecor(reward)
         return ns.Named(ns.decorBy[reward])
     end
 
@@ -1502,8 +1507,11 @@ do
         frame.reward = ns.Text(frame, 12, C.text, nil, true)
         frame.reward:SetPoint("BOTTOMLEFT", 10, 7)
         frame:SetScript("OnUpdate", Update)
+        tinsert(UISpecialFrames, "GillMatesLivePond")
     end
 
+    function Pond.IsShown() return frame and frame:IsShown() end
+    function Pond.Close() if frame then frame:Hide() end end
     function Pond.Toggle()
         if not frame then Build() end
         if frame:IsShown() then frame:Hide(); return end

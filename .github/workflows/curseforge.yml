@@ -60,6 +60,8 @@ jobs:
           lua5.1 tests/translations.lua
           lua5.1 tests/first-steps.lua
           lua5.1 tests/first-steps.lua da
+          lua5.1 tests/fixes.lua
+          lua5.1 tests/fixes.lua da
 
       - name: Package the beta
         id: package

@@ -11,11 +11,10 @@ ns.TABS = { { "fisk", "Fisk", "Fish" }, { "tema", "Tema", "Themes" }, { "butik",
 local function Rank(r) local c = ns.RANKS[r]; return { c[2], c[3], c[4] } end
 local function Again() ns.Fire("page") end
 
-local RARITY = { "Almindelig", "Usædvanlig", "Sjælden", "Episk", "Legendarisk" }
 -- "Common 55%, Uncommon 28% ..." straight from the odds the dice use
 function ns.OddsText()
     local out, da = {}, ns.Lang() == "da"
-    for i, w in ipairs(ns.ODDS) do out[i] = L(RARITY[i], ns.RANKS[i][1]) .. " " .. (da and tostring(w):gsub("%.", ",") .. "%" or w .. "%") end
+    for i, w in ipairs(ns.ODDS) do out[i] = ns.RarityName(i) .. " " .. (da and tostring(w):gsub("%.", ",") .. "%" or w .. "%") end
     return table.concat(out, ", ")
 end
 
@@ -50,8 +49,8 @@ function ns.Card(f)
     local mood, way = ns.Mood(f, clean), ns.WAYS[ns.Way(f)]
     local items = {
         { text = "", buttons = { { L("Tilbage", "Back"), function() ns.scene.Select(nil) end } } },
-        { hero = true, fish = { f.id, ns.FishStyle(f) }, stage = ns.Growing(f), title = ns.FishName(f), color = Rank(r),
-            sub = ("%s · %s%s"):format(Skin(f), L(({ "Almindelig", "Usædvanlig", "Sjælden", "Episk", "Legendarisk" })[r], ns.RANKS[r][1]), f.name and " · " .. s.name or "") },
+        { hero = true, fish = { f.id, ns.FishStyle(f, true) }, stage = ns.Growing(f), title = ns.FishName(f), color = Rank(r),
+            sub = ("%s · %s%s"):format(Skin(f), ns.RarityName(r), f.name and " · " .. s.name or "") },
         { title = L("Niveau %d af 10", "Level %d of 10"):format(f.lv), sub = f.sp and L("Specimen, fuldt udvokset", "Specimen, fully grown") or ({ L("Unge. Bliver halvvoksen på niveau 3.", "Young. Half grown at level 3."), L("Halvvoksen. Bliver voksen på niveau 6.", "Half grown. Adult at level 6."), L("Voksen", "Adult") })[f.lv < 3 and 1 or f.lv < 6 and 2 or 3], bar = { f.lv > 9 and 1 or f.xp / (10 * f.lv), C.gold } },
         { title = L("Mæthed %d %%", "Fullness %d%%"):format(f.fd), bar = { f.fd / 100, f.fd < 38 and C.bad or C.good } },
         { title = L("Humør %d %%", "Mood %d%%"):format(mood), sub = L("Glade fisk vokser hurtigere og laver flere perler.", "Happy fish grow faster and make more pearls."), bar = { mood / 100, { 0.95, 0.55, 0.65 } } },
@@ -68,6 +67,10 @@ function ns.Card(f)
     if way[3] then
         local met = ns.WishMet(f)
         facts[#facts + 1] = met and L("Ønsket er opfyldt: %s.", "Wish granted: %s."):format(L(way[3], way[4])) or L("Ønsker sig %s.", "Wishes for %s."):format(L(way[3], way[4]))
+    end
+    if ns.db.opts.naturals and (f.look or f.sk ~= "nat") then
+        table.insert(items, 3, { text = L("Kun naturfarver er slået til, så akvariet viser ikke skins og udseender.", "Natural colours only is on, so the aquarium does not show skins and looks."),
+            buttons = { { L("Vis skins", "Show skins"), function() ns.db.opts.naturals = nil; ns.Fire("fish"); Again() end } } })
     end
     items[#items + 1] = { text = table.concat(facts, "\n"), color = C.text }
     if A then for _, row in ipairs(A.FishJournal(f)) do items[#items + 1] = row end end
@@ -90,7 +93,8 @@ function ns.Card(f)
             ns.Fire("fish")
         end }
     end
-    act[#act + 1] = sure == f.u and { L("Sikker? Sæt fri", "Sure? Set free"), function()
+    act[#act + 1] = f.favorite and { L("Sæt fri", "Set free"), function() end, { off = true, tip = L("Favoritter kan ikke sættes fri. Fjern favorit først.", "Favourites cannot be set free. Remove favourite first.") } }
+        or sure == f.u and { L("Sikker? Sæt fri", "Sure? Set free"), function()
         sure = nil
         ns.scene.Select(nil)
         ns.SetFree({ f })
@@ -170,7 +174,9 @@ function P.fisk()
                 local f = e.f
                 local sub = { L("Niveau %d", "Level %d"):format(f.lv) }
                 if f.tank then sub[#sub + 1] = L("humør %d", "mood %d"):format(ns.Mood(f, clean[f.tank])) end
-                local first = { Skin(f) }
+                local first = { ns.Species(f), Skin(f) }
+                if not first[1] then first = { Skin(f) } end
+                if ns.FishRank(f) > 1 then first[#first + 1] = ns.RarityName(ns.FishRank(f)) end
                 if f.w then first[#first + 1] = ns.Weight(f.w) end
                 if f.sp then first[#first + 1] = "specimen" end
                 local go = {}
@@ -317,14 +323,15 @@ function P.album()
     for _, s in ipairs(ns.skins) do if db.skins[s.key] or not s.secret then kinds = kinds + 1
         local has = db.skins[s.key]
         if has then nskin = nskin + 1 end
-        skins[#skins + 1] = { fish = { sample, ns.Style(sample, s.key), not has and { 0.02, 0.09, 0.12 } or nil }, tip = has and ns.SkinName(s.key) or L("Ikke fundet endnu", "Not found yet"), tip2 = L(({ "Almindelig", "Usædvanlig", "Sjælden", "Episk", "Legendarisk" })[s.rank], ns.RANKS[s.rank][1]) }
+        skins[#skins + 1] = { fish = { sample, ns.Style(sample, s.key), not has and { 0.02, 0.09, 0.12 } or nil }, tip = has and ns.SkinName(s.key) or L("Ikke fundet endnu", "Not found yet"), tip2 = ns.RarityName(s.rank) }
     end end
     local sou, nsou = {}, 0
     for _, d in ipairs(ns.decor) do
         if d.souvenir then
             local has = db.souvenirs[d.key]
             if has then nsou = nsou + 1 end
-            sou[#sou + 1] = { art = "d_" .. d.key, dim = not has, tip = has and ns.Named(d) or L("Ikke fundet endnu", "Not found yet"), tip2 = L("Land med griffen i %s", "Land on a flight in %s"):format(ns.Places(d.souvenir, true)) }
+            local mine = has or ns.OwnsDecor(d.key) -- from the passport or Live Pond
+            sou[#sou + 1] = { art = "d_" .. d.key, dim = not mine, tip = mine and ns.Named(d) or L("Ikke fundet endnu", "Not found yet"), tip2 = L("Land med griffen i %s", "Land on a flight in %s"):format(ns.Places(d.souvenir, true)) }
         end
     end
     items[1] = { text = L("%d af %d arter, %d af %d skins og %d levende fisk af %s fangster.", "%d of %d species, %d of %d skins and %d living fish from %s catches."):format(#known, #known + #hidden, nskin, kinds, live, ns.Num(db.casts)), color = C.text }
@@ -351,10 +358,13 @@ function P.album()
         local a, r, p, g = db.album[id], ns.LookRank(id), ns.Points(id), ns.Goals(id)
         local best = ns.Best(id)
         local cols = {}
-        for i = 1, 5 do local c = ns.RANKS[i]; cols[i] = ("|cff%02x%02x%02x%d|r"):format(c[2] * 255, c[3] * 255, c[4] * 255, a[i]) end
+        for i = 1, 5 do
+            local c = ns.RANKS[i]
+            if a[i] > 0 then cols[#cols + 1] = ("|cff%02x%02x%02x%s %d|r"):format(c[2] * 255, c[3] * 255, c[4] * 255, ns.RarityName(i), a[i]) end
+        end
         local goal = g[r + 1]
         items[#items + 1] = { fish = { id, ns.Style(id, "nat", r > 0 and r or nil) }, title = ns.species[id].name, color = r > 2 and C.gold or nil,
-            sub = L("%s fanget%s · levende: %s\n%s", "%s caught%s · living: %s\n%s"):format(ns.Num(ns.Caught(id)), best > 0 and L(", rekord ", ", record ") .. ns.Weight(best) or "", table.concat(cols, " "),
+            sub = L("%s fanget%s · levende: %s\n%s", "%s caught%s · living: %s\n%s"):format(ns.Num(ns.Caught(id)), best > 0 and L(", rekord ", ", record ") .. ns.Weight(best) or "", cols[1] and table.concat(cols, ", ") or "0",
                 goal and L("%d af %d point til %s", "%d of %d points to %s"):format(p, goal, L(ns.LOOKS[r + 1][1], ns.LOOKS[r + 1][2])) or L("Alle tre udseender er dine", "All three looks are yours")),
             bar = { goal and p / goal or 1, r > 2 and C.gold or C.water }, click = A and function() A.Open(id) end }
     end
@@ -410,7 +420,7 @@ function P.log()
     if #db.recent == 0 then items[#items + 1] = { text = L("Ingen nye fangster endnu.", "No new catches yet.") } end
     for _, c in ipairs(db.recent) do
         items[#items + 1] = { fish = { c.id, ns.Style(c.id, c.sk or "nat") }, title = ns.species[c.id].name .. (c.n > 1 and " ×" .. c.n or ""), color = c.sk and Rank(ns.skinBy[c.sk].rank) or nil,
-            sub = (c.z ~= "?" and c.z or "") .. (c.w and " · " .. ns.Weight(c.w) or "") .. (c.sp and " · specimen" or "") .. (c.sk and L("\nLevende: ", "\nAlive: ") .. ns.SkinName(c.sk) or "") }
+            sub = (c.z ~= "?" and c.z or "") .. (c.w and " · " .. ns.Weight(c.w) or "") .. (c.sp and " · specimen" or "") .. (c.sk and L("\nLevende: ", "\nAlive: ") .. ns.SkinName(c.sk) .. (ns.skinBy[c.sk].rank > 1 and " · " .. ns.RarityName(ns.skinBy[c.sk].rank) or "") or "") }
     end
     items[#items + 1] = { head = L("Fiskeaddons", "Fishing addons") }
     items[#items + 1] = { text = ns.catch.mode == "tfl" and L("The Fishing Log melder dine fangster med deres rigtige vægt.", "The Fishing Log reports your catches with their real weight.")

@@ -768,3 +768,7 @@ Peixes felizes fazem pérolas. As tarefas do dia e os peixes que você solta tam
 Veja o aquário de um amigo
 Visitar
 Quem você quer visitar?
+"Só cores naturais" está ligado, por isso o aquário não mostra estampas nem visuais.
+Mostrar estampas
+Favoritos não podem ser soltos. Tire primeiro dos favoritos.
+%s está no depósito da loja.

@@ -768,3 +768,7 @@ Les poissons heureux font des perles. Les tâches du jour et les poissons relâc
 Voir l'aquarium d'un ami
 Visiter
 À qui voulez-vous rendre visite ?
+« Couleurs naturelles » est activé : l'aquarium ne montre ni apparences ni aspects.
+Montrer les apparences
+Un favori ne peut pas être relâché. Retirez-le d'abord des favoris.
+%s est en réserve dans la boutique.

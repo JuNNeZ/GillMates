@@ -768,3 +768,7 @@ I pesci felici fanno perle. Anche i compiti del giorno e i pesci che liberi dann
 Guarda l'acquario di un amico
 Visita
 Chi vuoi visitare?
+«Solo colori naturali» è attivo, quindi l'acquario non mostra livree e aspetti.
+Mostra livree
+I preferiti non si possono liberare. Togli prima il preferito.
+%s è nel deposito del negozio.

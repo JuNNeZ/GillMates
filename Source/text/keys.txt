@@ -742,3 +742,7 @@ Happy fish make pearls. Daily jobs and fish you set free give pearls too. Spend 
 Look at a friend's aquarium
 Visit
 Who do you want to visit?
+Natural colours only is on, so the aquarium does not show skins and looks.
+Show skins
+Favourites cannot be set free. Remove favourite first.
+%s is in storage in the shop.

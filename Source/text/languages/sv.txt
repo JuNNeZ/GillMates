@@ -768,3 +768,7 @@ Glada fiskar gör pärlor. Dagens uppgifter och fiskar du släpper fria ger ocks
 Titta på en väns akvarium
 Besök
 Vem vill du besöka?
+Bara naturliga färger är på, så akvariet visar inte skins och utseenden.
+Visa skins
+Favoriter kan inte släppas fria. Ta bort favoriten först.
+%s ligger i lagret i butiken.

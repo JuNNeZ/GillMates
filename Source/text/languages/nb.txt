@@ -768,3 +768,7 @@ Glade fisker lager perler. Dagens oppgaver og fisker du slipper fri, gir også p
 Se på akvariet til en venn
 Besøk
 Hvem vil du besøke?
+Bare naturlige farger er på, så akvariet viser ikke skins og utseender.
+Vis skins
+Favoritter kan ikke settes fri. Fjern favoritt først.
+%s ligger på lageret i butikken.

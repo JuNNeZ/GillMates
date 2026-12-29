@@ -1574,7 +1574,7 @@ local function UpdateLabel()
     if S.label.u ~= f.u then
         S.label.u = f.u
         local _, trait = ns.Trait(f)
-        S.label.text:SetText(ns.FishName(f) .. "|cffa9c4cc · " .. L(trait[2], trait[3]) .. "|r")
+        S.label.text:SetText(ns.FishName(f) .. "|cffa9c4cc · " .. (ns.Species(f) and ns.Species(f) .. " · " or "") .. L(trait[2], trait[3]) .. "|r")
         S.label.text:SetTextColor(c[2], c[3], c[4])
     end
     local w = S.label.text:GetStringWidth() + 12

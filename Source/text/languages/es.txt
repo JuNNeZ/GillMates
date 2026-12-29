@@ -768,3 +768,7 @@ Los peces felices hacen perlas. Las tareas diarias y los peces que liberas tambi
 Mira el acuario de un amigo
 Visitar
 ¿A quién quieres visitar?
+«Solo colores naturales» está activado, así que el acuario no muestra diseños ni aspectos.
+Mostrar diseños
+Los favoritos no se pueden liberar. Quita primero el favorito.
+%s está en el almacén de la tienda.

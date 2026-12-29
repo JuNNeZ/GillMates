@@ -203,6 +203,14 @@ function ns.Upgrade(db)
     return db
 end
 
+-- Something for the storage. Souvenirs only count as found in the album after a landing.
+function ns.GiveDecor(key, n) ns.db.store[key] = (ns.db.store[key] or 0) + (n or 1) end
+function ns.OwnsDecor(key)
+    if (ns.db.store[key] or 0) > 0 then return true end
+    for _, t in ipairs({ "F", "S" }) do for _, d in ipairs(ns.db.tanks[t].decor) do if d.k == key then return true end end end
+    return false
+end
+
 ---------------------------------------------------------------- small helpers
 -- ns.guest is a friend's aquarium on a visit: { name, tank, fish }. It has the key "G" and is never saved.
 function ns.View() return ns.guest and "G" or ns.db.view end
@@ -259,6 +267,8 @@ function ns.FishBy(u)
 end
 
 function ns.FishName(f) return f.name or ns.species[f.id].name end
+-- The species as well, when the fish has a name of its own
+function ns.Species(f) return f.name and f.name ~= ns.species[f.id].name and ns.species[f.id].name or nil end
 function ns.SkinName(key)
     local s = ns.skinBy[key]
     return s and L(s.da, ns.SKIN_EN[key]) or key
@@ -540,6 +550,8 @@ function ns.FishStyle(f, stored)
     return ns.Style(f.id, f.sk, f.look)
 end
 function ns.FishRank(f) return ns.skinBy[f.sk].rank end
+local RARITY = { "Almindelig", "Usædvanlig", "Sjælden", "Episk", "Legendarisk" }
+function ns.RarityName(r) return L(RARITY[r], ns.RANKS[r][1]) end
 -- Sizes 1-4 are 66, 83, 100 and 120 percent. Fish grow with their level, and a grown fish follows its own weight.
 function ns.Stage(f)
     if f.st then return f.st elseif f.sp then return 4 elseif f.lv < 3 then return 1 elseif f.lv < 6 then return 2 end
@@ -783,8 +795,10 @@ function ns.Duplicates()
     return out
 end
 
-function ns.SetFree(list)
-    local db, gone, points, pearls, before = ns.db, {}, 0, 0, {}
+function ns.SetFree(wanted)
+    local db, gone, points, pearls, before, list = ns.db, {}, 0, 0, {}, {}
+    for _, f in ipairs(wanted) do if not f.favorite then list[#list + 1] = f end end -- a favourite is never set free
+    if #list == 0 then return end
     for _, f in ipairs(list) do before[f.id] = before[f.id] or ns.LookRank(f.id) end
     for _, f in ipairs(list) do
         local r = ns.FishRank(f)
@@ -1040,7 +1054,8 @@ function ns.Landed(zone)
     for _, d in ipairs(ns.decor) do if d.souvenir == water then found = d end end
     if found and not db.souvenirs[found.key] and (random() < 0.5 or db.flights >= 2) then
         db.flights = 0
-        db.souvenirs[found.key], db.store[found.key] = 1, (db.store[found.key] or 0) + 1
+        db.souvenirs[found.key] = 1
+        ns.GiveDecor(found.key)
         ns.Gain(20)
         ns.Say(L("Du fandt en souvenir i %s: %s. Den ligger på lageret i butikken.", "You found a souvenir in %s: %s. It is in storage in the shop."):format(zone, ns.Named(found)))
         ns.Fire("sound", "goal")
