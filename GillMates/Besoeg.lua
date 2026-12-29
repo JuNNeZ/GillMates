@@ -127,7 +127,7 @@ function V.Unpack(text, name)
         elseif p[1] == "D" then
             local x, y = tonumber(p[3]), tonumber(p[4])
             if not p[2] or not x or not y or #guest.tank.decor >= z.decor then return end
-            if ns.decorBy[p[2]] then table.insert(guest.tank.decor, { k = p[2], x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 150, 178), f = p[5] == "1" or nil }) end
+            if ns.decorBy[p[2]] then table.insert(guest.tank.decor, { k = p[2], x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 130, 178), f = p[5] == "1" or nil }) end
         elseif p[1] == "S" then
             if not p[2] or #guest.tank.snails > 12 then return end
             if ns.art["s_" .. p[2] .. "1"] then table.insert(guest.tank.snails, { k = p[2], x = z.x + 20 + #guest.tank.snails * 23 % (z.w - 40), y = 150 - #guest.tank.snails * 9 % 60 }) end

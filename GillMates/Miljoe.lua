@@ -7,9 +7,14 @@ ns.art.d_kompas = { 81, 160, 22, 22 }
 ns.art.d_flaskeskib = { 104, 160, 9, 14 }
 ns.art.d_drivtoemmer = { 114, 160, 26, 10 }
 ns.art.skal = { 141, 160, 8, 6 }
-ns.art.krus = { 150, 160, 9, 3 }
-ns.art.slange = { 160, 160, 8, 3 }
-ns.art.spor = { 169, 160, 2, 2 }
+ns.art.d_slange = { 150, 160, 72, 5 }
+ns.art.krus = { 223, 160, 9, 3 }
+ns.art.spor = { 233, 160, 2, 2 }
+-- Decorations that belong to the sand and the current
+table.insert(ns.decor, { key = "drivtoemmer", da = "Drivtømmer", price = 12, level = 1, w = 26, h = 10 })
+table.insert(ns.decor, { key = "flaskeskib", da = "Flaskeskib", price = 35, level = 3, w = 9, h = 14 })
+table.insert(ns.decor, { key = "slange", da = "Bobleslange", price = 28, level = 2, w = 72, h = 5 })
+table.insert(ns.decor, { key = "kompas", da = "Tidevandskompas", price = 0, level = 1, w = 22, h = 22, glow = true, souvenir = "-", rare = true })
 -- The sand of every water: its line from left to right, how strong the current is, how easily it clouds, and three colours
 ns.beds = {
   lag = { flow = 1, silt = 0.78, line = { 0, 139, 37, 150, 86, 160, 139, 164, 196, 155, 249, 153, 319, 140 }, sand = { { 0.651, 0.522, 0.380 }, { 0.486, 0.396, 0.310 }, { 0.769, 0.643, 0.471 } } },

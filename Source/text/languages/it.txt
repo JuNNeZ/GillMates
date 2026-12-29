@@ -237,7 +237,7 @@ Raccogli %d perle
 Nessuna perla
 Oppure passaci sopra il mouse
 Disponi
-Trascina le decorazioni al loro posto. Cliccane una per girarla o metterla via.
+Trascina le decorazioni al loro posto, o trascina nella sabbia per modellarla. Clicca una decorazione per girarla o metterla via.
 Foto
 Scatta un'immagine senza pulsanti
 Pesci su tutto lo schermo con il mondo dietro. Il mouse passa attraverso. Chiudi con Esc.
@@ -891,3 +891,29 @@ Spaventato da un fulmine
 Pioggia forte
 Un gigante in lontananza
 Tieni d'occhio il buio sul fondo
+Nave in bottiglia
+Tubo delle bolle
+Bussola delle maree
+Una decorazione si rialza
+Rovescia una lanterna e aspetta un po'
+La bottiglia lascia uscire l'aria
+Una nave in bottiglia nell'acqua
+Il forziere si apre
+Un forziere che sta dritto
+Costruisce un nido nella sabbia
+Pesci di fondo e un tratto di sabbia libero
+Qualcosa di nascosto nella sabbia
+Scava nella sabbia mentre arredi
+La corrente cambia
+Clicca il filtro
+Può cadere
+Si rialza
+Sta ferma
+Scegli se può cadere, si rialza o sta ferma
+Spiana la sabbia
+La sabbia riprende la sua prima forma
+Un ritrovamento rarissimo: la Bussola delle maree! È nel magazzino del negozio.
+C'era una perla nel forziere.
+Hai trovato una perla nella sabbia.
+Hai trovato una conchiglia con un po' di cibo. +3 cibo.
+Giri la corrente. Piante, cibo e sabbia la seguono.

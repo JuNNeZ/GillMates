@@ -237,7 +237,7 @@ Ramasser %d perles
 Pas de perles
 Ou passez la souris dessus
 Arranger
-Faites glisser les décorations. Cliquez sur l'une d'elles pour la retourner ou la ranger.
+Faites glisser les décorations, ou faites glisser dans le sable pour le modeler. Cliquez sur une décoration pour la retourner ou la ranger.
 Photo
 Prendre une image sans boutons
 Des poissons sur tout l'écran avec le monde derrière. La souris passe au travers. Fermez avec Échap.
@@ -891,3 +891,29 @@ Sursaute à cause d'un éclair
 Une forte pluie
 Un géant au loin
 Surveillez l'obscurité au fond
+Bateau en bouteille
+Tuyau à bulles
+Boussole des marées
+Une décoration se redresse
+Renversez une lanterne et attendez un peu
+La bouteille laisse sortir son air
+Un bateau en bouteille dans l'eau
+Le coffre au trésor s'ouvre
+Un coffre au trésor bien droit
+Construit un nid dans le sable
+Des poissons de fond et un coin de sable libre
+Quelque chose de caché dans le sable
+Creusez dans le sable en décorant
+Le courant tourne
+Cliquez sur le filtre
+Peut basculer
+Se redresse
+Tient bon
+Choisissez si elle peut basculer, se redresse ou tient bon
+Lisser le sable
+Le sable retrouve sa forme d'origine
+Une trouvaille très rare : la Boussole des marées ! Elle est en réserve à la boutique.
+Il y avait une perle dans le coffre.
+Vous avez trouvé une perle dans le sable.
+Vous avez trouvé un coquillage avec un peu de nourriture. +3 de nourriture.
+Vous tournez le courant. Les plantes, la nourriture et le sable le suivent.

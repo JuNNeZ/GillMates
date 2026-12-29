@@ -282,6 +282,7 @@ ns.SKIN_EN = { nat = "Natural", kob = "Copper", mos = "Moss", kor = "Coral", sky
 ns.EN = { tang = "Seagrass", rod = "Red weed", sten = "Stone arch", koral = "Coral", kiste = "Treasure chest", anker = "Anchor", murloc = "Murloc statue",
     lygte = "Deep sea lantern", kranie = "Dragon skull", vrag = "Shipwreck", slot = "Sunken castle", jul = "Winter Veil tree", s_a = "Signpost", s_b = "Cactus",
     s_c = "Dwarven mug", s_d = "Raptor nest", s_e = "Kodo ribs", s_f = "Jungle palm", s_g = "Ogre totem", s_h = "Icicles", s_i = "Moon lantern", s_j = "Swamp mushrooms",
+    drivtoemmer = "Driftwood", flaskeskib = "Ship in a bottle", slange = "Bubble hose", kompas = "Tidal Compass",
     soe = "Forest lake", lag = "Lagoon", vin = "Ice water", sump = "Mangrove", lava = "Volcanic deep", t_f = "Jungle ruins", t_i = "Moonlit coast", t_b = "The oasis",
     t_k = "Under the ice", t_l = "Lakeshire bridge", t_a = "The moat", t_c = "The dam", t_d = "Reed marsh", t_e = "Kodo graveyard", t_g = "Rainforest",
     t_h = "Crystal cave", t_j = "The sunken temple", t_m = "The great roots", t_n = "The lighthouse", t_o = "Pirate cove", t_p = "The haunted lake" }

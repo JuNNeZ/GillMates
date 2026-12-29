@@ -420,6 +420,12 @@ local SIGHTS = {
     { "rain", title = { "Kigger op i regnen", "Looking up at the rain" }, label = { "Regn eller sne, hvor du er", "Rain or snow where you are" } },
     { "thunder", title = { "Farer sammen, når det lyner", "Startled by lightning" }, label = { "Kraftigt regnvejr", "Heavy rain" } },
     { "giant", title = { "En kæmpe i det fjerne", "A giant in the distance" }, label = { "Hold øje med mørket bagest", "Keep an eye on the dark at the back" } },
+    { "nest", title = { "Bygger rede i sandet", "Building a nest in the sand" }, label = { "Bundfisk og et åbent stykke sand", "Fish on the bottom and an open patch of sand" } },
+    { "chest", title = { "Skattekisten åbner", "The treasure chest opens" }, label = { "En skattekiste, der står op", "A treasure chest that stands upright" } },
+    { "find", title = { "Noget skjult i sandet", "Something hidden in the sand" }, label = { "Grav i sandet, når du flytter pynt", "Dig in the sand while you arrange" } },
+    { "current", title = { "Strømmen vender", "The current turns" }, label = { "Klik på filteret", "Click the filter" } },
+    { "rise", title = { "Pynt rejser sig igen", "A decoration rises again" }, label = { "Vælt en lygte, og vent lidt", "Tip over a lantern and wait a little" } },
+    { "bottle", title = { "Flasken lukker luft ud", "The bottle lets its air out" }, label = { "Et flaskeskib i vandet", "A ship in a bottle in the water" } },
 }
 ns.SIGHTS = SIGHTS
 local by = {}

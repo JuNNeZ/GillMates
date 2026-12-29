@@ -248,6 +248,11 @@ local function DrawTools()
         if d then
             Add("flip", L("Vend", "Flip"), function() d.f = not d.f or nil; local c = S.chosen; ns.Fire("decor"); S.chosen = c; DrawTools() end)
             Add("store", L("Læg på lager", "Put in storage"), function() ns.StoreDecor(db.view, S.chosen); S.chosen = nil; DrawTools() end)
+            if not ns.decorBy[d.k].plant then
+                Add("stand", ns.sand.StandName(d), function() ns.sand.SetStand(d); DrawTools() end, { tip = L("Skift, om pynten kan vælte, rejser sig igen eller står fast", "Choose whether it can tip over, rises again or stands firm") })
+            end
+        elseif ns.sand.Shaped() then
+            Add("smooth", L("Glat sandet ud", "Smooth the sand"), function() ns.sand.Smooth(); DrawTools() end, { tip = L("Sandet får sin første form igen", "The sand gets its first shape back") })
         end
     else
         Add("feed", L("Fodr", "Feed"), function() S.Feed() end, { tip = L("Eller klik i vandet", "Or click the water") })
@@ -262,7 +267,7 @@ local function DrawTools()
             local nextPlace = RouteStop()
             if nextPlace then Add("routeDone", L("Stop besøgt", "Stop visited"), function() ns.extras.MarkStop(nextPlace) end) end
         else
-            Add("edit", L("Flyt pynt", "Arrange"), function() S.edit = true; S.Select(nil); ns.Say(L("Træk pynten på plads. Klik på et stykke for at vende det eller lægge det væk.", "Drag decorations into place. Click one to flip it or put it away.")); DrawTools() end)
+            Add("edit", L("Flyt pynt", "Arrange"), function() S.edit = true; S.Select(nil); ns.Say(L("Træk pynten på plads, eller træk i sandet for at forme det. Klik på et stykke pynt for at vende det eller lægge det væk.", "Drag decorations into place, or drag in the sand to shape it. Click a decoration to flip it or put it away.")); DrawTools() end)
             Add("photo", L("Foto", "Photo"), function() W.Photo() end, { tip = L("Tag et billede uden knapper", "Take a picture without buttons") })
             Add("visit", L("Besøg", "Visit"), function() W.OpenTab("besoeg") end, { tip = L("Kig på en vens akvarie", "Look at a friend's aquarium") })
             Add("immerse", L("Fordybelse", "Immersive"), function() W.Immerse(true) end, { tip = L("Kun akvariet. Klik på en fisk for at hilse, eller i vandet for at fodre. Luk med Escape.", "Just the aquarium. Click a fish to greet it or the water to feed. Exit with Escape.") })

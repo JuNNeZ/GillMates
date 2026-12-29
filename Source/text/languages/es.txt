@@ -237,7 +237,7 @@ Recoger %d perlas
 Sin perlas
 O pasa el ratón por encima
 Colocar adornos
-Arrastra los adornos a su sitio. Haz clic en uno para girarlo o guardarlo.
+Arrastra los adornos a su sitio, o arrastra por la arena para darle forma. Haz clic en un adorno para girarlo o guardarlo.
 Foto
 Hacer una imagen sin botones
 Peces por toda la pantalla con el mundo detrás. El ratón pasa a través. Cierra con Escape.
@@ -891,3 +891,29 @@ Se asusta con un rayo
 Lluvia fuerte
 Un gigante a lo lejos
 Vigila la oscuridad del fondo
+Barco en una botella
+Manguera de burbujas
+Brújula de las mareas
+Un adorno se levanta de nuevo
+Vuelca un farol y espera un poco
+La botella suelta su aire
+Un barco en una botella en el agua
+El cofre del tesoro se abre
+Un cofre del tesoro que esté derecho
+Construye un nido en la arena
+Peces de fondo y un trozo de arena libre
+Algo escondido en la arena
+Cava en la arena mientras decoras
+La corriente cambia
+Haz clic en el filtro
+Puede volcar
+Se levanta solo
+Se queda firme
+Elige si puede volcar, se levanta solo o se queda firme
+Alisar la arena
+La arena recupera su primera forma
+Un hallazgo muy raro: ¡la Brújula de las mareas! Está en el almacén de la tienda.
+Había una perla en el cofre.
+Has encontrado una perla en la arena.
+Has encontrado una concha con algo de comida. +3 de comida.
+Giras la corriente. Las plantas, la comida y la arena la siguen.

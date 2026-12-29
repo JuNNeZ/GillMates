@@ -237,7 +237,7 @@ Samla %d pärlor
 Inga pärlor
 Eller för musen över dem
 Flytta om
-Dra dekorationerna på plats. Klicka på en för att vända den eller lägga undan den.
+Dra dekorationerna på plats, eller dra i sanden för att forma den. Klicka på en dekoration för att vända den eller lägga undan den.
 Foto
 Ta en bild utan knappar
 Fiskar över hela skärmen med världen bakom. Musen går rakt igenom. Stäng med Escape.
@@ -891,3 +891,29 @@ Rycker till av en blixt
 Kraftigt regn
 En jätte i fjärran
 Håll ett öga på mörkret längst bak
+Flaskskepp
+Bubbelslang
+Tidvattenkompass
+En dekoration reser sig igen
+Vält en lykta och vänta lite
+Flaskan släpper ut luften
+Ett flaskskepp i vattnet
+Skattkistan öppnas
+En skattkista som står rakt
+Bygger bo i sanden
+Bottenfiskar och en öppen bit sand
+Något gömt i sanden
+Gräv i sanden medan du möblerar
+Strömmen vänder
+Klicka på filtret
+Kan välta
+Reser sig igen
+Står fast
+Välj om den kan välta, reser sig igen eller står fast
+Släta ut sanden
+Sanden får tillbaka sin första form
+Ett mycket sällsynt fynd: Tidvattenkompassen! Den ligger i förrådet i butiken.
+Det låg en pärla i kistan.
+Du hittade en pärla i sanden.
+Du hittade ett skal med lite foder i. +3 foder.
+Du vänder strömmen. Växter, foder och sand följer med.

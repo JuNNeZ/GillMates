@@ -95,6 +95,14 @@ def painted(rows, ink):
     return im
 
 
+def hose():
+    ink = dict(k="213c45", h="b8c5a1", m="71978a", b="4d6e68")
+    bit, out = painted(HOSE, ink), Image.new("RGBA", (72, 5))
+    for i in range(9):
+        out.alpha_composite(bit, (i * 8, 1 if i % 4 in (1, 2) else 2))
+    return out
+
+
 def lines(w, h, *spots):
     im = Image.new("RGBA", (w, h))
     for x, y, v, a in spots:
@@ -106,13 +114,17 @@ NEW = {
     "d_kompas": painted(KOMPAS, dict(k="25262f", y="c69a4c", h="f0d489", b="80592f", d="9c7238", t="2f6a6b", a="7fd3c2", w="fff6d6",
                                      r="d8584a", q="d9cfa9", o="8f2f33", s="78838a", g="5f7a4b")),
     "skal": painted(SHELL, dict(k="4d3f3f", h="ecdcb8", m="cfae8c", b="a57f6b")),
-    "slange": painted(HOSE, dict(k="213c45", h="b8c5a1", m="71978a", b="4d6e68")),
     "spor": lines(2, 2, (0, 0, 40, 255), (1, 0, 40, 200), (0, 1, 235, 150), (1, 1, 235, 210)),
     "krus": lines(9, 3, *[(x, 1 if x < 3 else 0 if x < 6 else 1, 70, 150) for x in range(9)], *[(x, 2 if x < 3 else 1 if x < 6 else 2, 255, 130) for x in range(9)]),
+    "d_slange": hose(),
     "d_drivtoemmer": picture("d_drivtoemmer").crop(picture("d_drivtoemmer").getbbox()),
     "d_flaskeskib": picture("d_flaskeskib").crop(picture("d_flaskeskib").getbbox()),
     "kiste1": lid(3), "kiste2": lid(5), "kiste3": lid(7),
 }
+
+
+EXTRA = [("drivtoemmer", "Drivtømmer", 12, 1, ""), ("flaskeskib", "Flaskeskib", 35, 3, ""), ("slange", "Bobleslange", 28, 2, ""),
+         ("kompas", "Tidevandskompas", 0, 1, ', glow = true, souvenir = "-", rare = true')]
 
 
 def main():
@@ -137,6 +149,10 @@ def main():
     tga(ADDON / "Media/Ting.tga", sheet)
 
     beds = json.loads((HERE / "sand.json").read_text(encoding="utf-8"))
+    out.append("-- Decorations that belong to the sand and the current")
+    for name, da, price, level, more in EXTRA:
+        w, h = NEW["d_" + name].size
+        out.append(f'table.insert(ns.decor, {{ key = "{name}", da = "{da}", price = {price}, level = {level}, w = {w}, h = {h}{more} }})')
     out.append("-- The sand of every water: its line from left to right, how strong the current is, how easily it clouds, and three colours")
     out.append("ns.beds = {")
     for theme, bed in beds.items():

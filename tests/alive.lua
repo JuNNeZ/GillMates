@@ -60,7 +60,8 @@ for _, d in ipairs(ns.decor) do
     ns.Fire("decor"); Tick(3)
     for _, f in ipairs(db.fish) do if f.tank == "F" then local q = kit.Body(f); q.x, q.y, q.act = view.x + 12, view.y + 30, nil end end
     local food, before = db.food, fired
-    Click(160, 172 - math.floor(d.h / 2)); Tick(8)
+    local at = ns.sand.Pose(tank.decor[1]) -- wood floats
+    Click(at.x, at.y - math.floor(d.h / 2)); Tick(8)
     assert(fired == before + 1 and db.food == food, d.key .. " does not answer")
     Tick(60)
 end
@@ -111,7 +112,7 @@ assert(#ns.SightRows() == 3)
 for _, s in ipairs(ns.SIGHTS) do ns.Saw(s[1]) end
 assert(ns.SightCount() == #ns.SIGHTS and #ns.SightRows() == 2)
 -- and every one of them can really happen
-local source = io.open("GillMates/Scene.lua"):read("*a")
+local source = io.open("GillMates/Scene.lua"):read("*a") .. io.open("GillMates/Sand.lua"):read("*a")
 for _, s in ipairs(ns.SIGHTS) do assert(source:find('"' .. s[1] .. '"', 1, true), s[1] .. " is never seen") end
 for _, code in ipairs({ "da", "en", "cn", "de", "es", "fr", "it", "jz", "ko", "nb", "pt", "ru", "sv", "tw" }) do db.opts.lang = code; W.OpenTab("guide"); Tick(2) end
 db.opts.lang = LANG

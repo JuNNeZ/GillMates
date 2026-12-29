@@ -29,7 +29,7 @@ local function CopyDecor(decor, limit)
         if type(d) ~= "table" or not ns.decorBy[d.k] then return end
         local x, y = tonumber(d.x), tonumber(d.y)
         if not x or not y or x ~= x or y ~= y then return end
-        out[i] = { k = d.k, x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 150, 178), f = d.f and true or nil }
+        out[i] = { k = d.k, x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 130, 178), f = d.f and true or nil, o = (d.o == "f" or d.o == "r" or d.o == "l") and d.o or nil }
     end
     return out
 end

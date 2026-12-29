@@ -237,7 +237,7 @@ Oder klicke ins Wasser
 Keine Perlen
 Oder fahre mit der Maus darüber
 Einrichten
-Ziehe die Dekorationen an ihren Platz. Klicke eine an, um sie umzudrehen oder wegzulegen.
+Ziehe die Dekorationen an ihren Platz, oder ziehe im Sand, um ihn zu formen. Klicke eine Dekoration an, um sie umzudrehen oder wegzulegen.
 Foto
 Ein Bild ohne Knöpfe machen
 Fische über den ganzen Bildschirm mit der Welt dahinter. Die Maus geht einfach hindurch. Mit Escape schließen.
@@ -891,3 +891,29 @@ Vom Blitz erschreckt
 Starker Regen
 Ein Riese in der Ferne
 Behalte das Dunkel im Hintergrund im Auge
+Buddelschiff
+Blasenschlauch
+Gezeitenkompass
+Eine Dekoration richtet sich wieder auf
+Wirf eine Laterne um und warte ein wenig
+Die Flasche lässt ihre Luft heraus
+Ein Buddelschiff im Wasser
+Die Schatztruhe öffnet sich
+Eine Schatztruhe, die aufrecht steht
+Baut ein Nest im Sand
+Bodenfische und eine freie Sandfläche
+Etwas im Sand Verborgenes
+Grabe im Sand, während du dekorierst
+Die Strömung dreht sich
+Klicke den Filter an
+Kann umkippen
+Richtet sich auf
+Steht fest
+Wähle, ob es umkippen kann, sich wieder aufrichtet oder fest steht
+Sand glätten
+Der Sand bekommt seine erste Form zurück
+Ein sehr seltener Fund: der Gezeitenkompass! Er liegt im Lager im Laden.
+In der Truhe lag eine Perle.
+Du hast eine Perle im Sand gefunden.
+Du hast eine Muschel mit etwas Futter gefunden. +3 Futter.
+Du drehst die Strömung. Pflanzen, Futter und Sand folgen ihr.

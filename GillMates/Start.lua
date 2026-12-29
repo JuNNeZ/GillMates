@@ -269,7 +269,7 @@ end
 function E.DISPLAY_SIZE_CHANGED() if ns.db then W.NewScreen() end end
 E.UI_SCALE_CHANGED = E.DISPLAY_SIZE_CHANGED
 function E.CHAT_MSG_ADDON(...) if ns.db then ns.visit.OnMessage(...) end end
-function E.PLAYER_LOGOUT() if ns.db then ns.db.time = GetServerTime() end end
+function E.PLAYER_LOGOUT() if ns.db then ns.sand.Sleep(); ns.db.time = GetServerTime() end end
 
 for name in pairs(E) do f:RegisterEvent(name) end
 f:SetScript("OnEvent", function(_, event, ...) E[event](...) end)

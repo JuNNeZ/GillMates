@@ -398,7 +398,7 @@ function P.album()
     end end
     local sou, nsou = {}, 0
     for _, d in ipairs(ns.decor) do
-        if d.souvenir then
+        if d.souvenir and not d.rare then
             local has = db.souvenirs[d.key]
             if has then nsou = nsou + 1 end
             local mine = has or ns.OwnsDecor(d.key) -- from the passport or Live Pond

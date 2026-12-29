@@ -237,7 +237,7 @@ Juntar %d pérolas
 Sem pérolas
 Ou passe o mouse sobre elas
 Arrumar
-Arraste os enfeites para o lugar. Clique em um para virá-lo ou guardá-lo.
+Arraste os enfeites para o lugar, ou arraste na areia para moldá-la. Clique em um enfeite para virá-lo ou guardá-lo.
 Foto
 Tirar uma imagem sem botões
 Peixes na tela toda com o mundo atrás. O mouse passa direto. Feche com Esc.
@@ -891,3 +891,29 @@ Se assusta com um raio
 Chuva forte
 Um gigante ao longe
 Fique de olho na escuridão do fundo
+Navio na garrafa
+Mangueira de bolhas
+Bússola das marés
+Um enfeite se levanta de novo
+Derrube uma lanterna e espere um pouco
+A garrafa solta o ar
+Um navio na garrafa dentro da água
+O baú do tesouro se abre
+Um baú do tesouro em pé
+Constrói um ninho na areia
+Peixes de fundo e um trecho de areia livre
+Algo escondido na areia
+Cave na areia enquanto arruma
+A corrente vira
+Clique no filtro
+Pode tombar
+Levanta de novo
+Fica firme
+Escolha se pode tombar, levanta de novo ou fica firme
+Alisar a areia
+A areia volta à primeira forma
+Um achado muito raro: a Bússola das marés! Está no depósito da loja.
+Havia uma pérola no baú.
+Você achou uma pérola na areia.
+Você achou uma concha com um pouco de comida. +3 de comida.
+Você vira a corrente. Plantas, comida e areia vão com ela.

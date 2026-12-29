@@ -23,6 +23,7 @@ Fangst.lua
 Fisk.lua
 AlbumPlus.lua
 Scene.lua
+Sand.lua
 Dele.lua
 Sider.lua
 Fiskevande.lua

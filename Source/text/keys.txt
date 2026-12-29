@@ -230,7 +230,7 @@ Gather %d pearls
 No pearls
 Or move the mouse over them
 Arrange
-Drag decorations into place. Click one to flip it or put it away.
+Drag decorations into place, or drag in the sand to shape it. Click a decoration to flip it or put it away.
 Photo
 Take a picture without buttons
 Fish across the whole screen with the world behind them. The mouse goes straight through. Close with Escape.
@@ -865,3 +865,29 @@ Startled by lightning
 Heavy rain
 A giant in the distance
 Keep an eye on the dark at the back
+Ship in a bottle
+Bubble hose
+Tidal Compass
+A decoration rises again
+Tip over a lantern and wait a little
+The bottle lets its air out
+A ship in a bottle in the water
+The treasure chest opens
+A treasure chest that stands upright
+Building a nest in the sand
+Fish on the bottom and an open patch of sand
+Something hidden in the sand
+Dig in the sand while you arrange
+The current turns
+Click the filter
+Can tip over
+Rises again
+Stands firm
+Choose whether it can tip over, rises again or stands firm
+Smooth the sand
+The sand gets its first shape back
+A very rare find: the Tidal Compass! It is in storage in the shop.
+There was a pearl in the chest.
+You found a pearl in the sand.
+You found a shell with some food in it. +3 food.
+You turn the current. Plants, food and sand follow it.

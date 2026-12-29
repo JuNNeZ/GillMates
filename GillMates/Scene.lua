@@ -155,6 +155,21 @@ local function Asleep(f)
     return (way == "nat" or way == "hule" or s.time == "N") and not night or s.time == "D" and night
 end
 
+-- A nest: four sweeps of the belly, one place at a time
+local function Nest(q, dt)
+    local plan = q.nest
+    local step = plan[plan.i or 1]
+    plan.t = (plan.t or 0) + dt
+    q.tx, q.ty = step.x, 158
+    if plan.t > 0.22 and abs(q.x - step.x) < 7 and q.y > 138 or plan.t > 6 then
+        if not step.new then ns.sand.Sweep(plan[plan.i - 1], step) end
+        plan.i, plan.t = (plan.i or 1) + 1, 0
+        q.face = step.dir
+        if not plan[plan.i] then q.nest, q.wait = nil, 1; ns.Saw("nest") end
+    end
+    return 0.8
+end
+
 local NEEDS = { hule = true, sten = true, plante = true, revir = true }
 -- Chooses a goal and returns the speed compared with normal
 local function Steer(f, q, dt)
@@ -163,6 +178,7 @@ local function Steer(f, q, dt)
     local home = spots and #spots > 0 and spots[f.u % #spots + 1]
     local d = home and ns.decorBy[home.k]
     local hw, hh = d and d.w / 2 or 0, d and d.h or 0
+    home = home and ns.sand.Pose(home)
     local sleep = Asleep(f)
     if way == "hule" then
         if sleep and home then
@@ -176,8 +192,16 @@ local function Steer(f, q, dt)
         Wander(f, q, go, 100, 154)
         return 1.3
     elseif way == "bund" then
-        if go then q.wait, q.tx, q.ty = 4 + random() * 5, InX(q.x + (random() - 0.5) * 150, 16), 148 + random() * 9 end
-        if q.y > 140 and random() < dt * 2 then Part(q.x + q.dir * 12, q.y + 6, (random() - 0.5) * 12, -5 - random() * 6, 0.7, { 0.91, 0.85, 0.66 }); ns.Saw("dig") end
+        if q.nest and not sleep then return Nest(q, dt) end
+        if go then
+            q.nest = not sleep and not S.edit and ns.sand.NestPlan(q.x) or nil
+            q.wait, q.tx, q.ty = 4 + random() * 5, InX(ns.sand.Channel(q.x + (random() - 0.5) * 60, 130), 16), 148 + random() * 9
+        end
+        if q.y > 140 and random() < dt * 2 then
+            Part(q.x + q.dir * 12, q.y + 6, (random() - 0.5) * 12, -5 - random() * 6, 0.7, { 0.91, 0.85, 0.66 })
+            if not S.edit and random() < 0.12 then ns.sand.Forage(q.x + q.dir * 12, 0.45) end
+            ns.Saw("dig")
+        end
         return 0.7
     elseif way == "stime" then
         local lead, n = nil, 0
@@ -191,6 +215,10 @@ local function Steer(f, q, dt)
         local l, row, m = Body(lead), floor((n + 1) / 2), Dim(lead)
         q.tx = InX(l.x - l.dir * row * max(17, m.half * 1.2), Side(f))
         q.ty = Clamp(l.y + (n % 2 == 0 and -1 or 1) * row * max(8, (m.up + m.down) * 0.55), Top(f), 150)
+        for _, tall in ipairs(S.tall) do -- the school parts around something large: some over, some past
+            local p, spec = ns.sand.Pose(tall), ns.decorBy[tall.k]
+            if n % 2 == 0 and abs(q.x - p.x) < spec.w / 2 + 16 and q.ty > p.y - spec.h - 10 then q.ty = max(Top(f), p.y - spec.h - 12) end
+        end
         local far = hypot(q.tx - q.x, q.ty - q.y)
         if far < 7 then q.face = l.dir; if n > 1 then ns.Saw("school") end end
         return Clamp(far / 14, 0.5, 2.4)
@@ -262,6 +290,11 @@ local GRAB = { graadig = -60, sky = 25, doven = 15 } -- who gets the next pellet
 local function Flee(f, q, x, y, t) -- away from a point, the shy ones behind something if there is anything
     local spots = S.spots.hule and #S.spots.hule > 0 and S.spots.hule or S.spots.plante
     local spot = ns.Trait(f) == "sky" and spots and spots[f.u % max(1, #spots) + 1]
+    if spot then spot = ns.sand.Pose(spot)
+    elseif ns.Trait(f) == "sky" then -- a bank of sand will do
+        local bx, by = ns.sand.Shelter(q.x)
+        if bx then spot = { x = bx, y = by + 12 } end
+    end
     q.act = { k = "flee", t = t or 1.6, x = spot and spot.x or q.x + (q.x >= x and 1 or -1) * view.w * 0.4, y = spot and spot.y - 12 or q.y + (q.y >= y and 24 or -24) }
     if spot then q.act.t, q.act.hide = 4 + random() * 3, true end
     if not spot and (q.act.x < view.x or q.act.x > view.r) then q.act.x = q.x - (q.x >= x and 1 or -1) * view.w * 0.3 end
@@ -283,6 +316,10 @@ local function Begin(f, q)
     if pal and pal.tank == f.tank and not Asleep(pal) and random() < (trait == "selskabelig" and 0.7 or 0.4) then return { k = "pal", t = 7 + random() * 5, o = pal } end
     if trait == "nysgerrig" then
         local tank = ns.Tank(t0)
+        if S.hose and random() < 0.5 then
+            local p = ns.sand.Pose(S.hose)
+            return { k = "see", t = 5 + random() * 4, x = InX(p.x + random(-30, 30), 20), y = p.y - 24 - random() * 20 }
+        end
         local n = #tank.snails > 0 and tank.snails[random(#tank.snails)] or #tank.pearls > 0 and tank.pearls[random(#tank.pearls)]
         if mouse and mouse.idle < 6 then n = mouse end
         if n then return { k = "see", t = 5 + random() * 3, o = n } end
@@ -312,6 +349,13 @@ local function Act(f, q, m, dt)
     if not ns.window.immersive and trait == "sky" and mouse and mouse.idle < 0.1 and (mouse.speed or 0) > 90 and not (a and a.k == "flee") and not Asleep(f) and hypot(mouse.x - q.x, mouse.y - q.y) < m.half + 30 then
         Flee(f, q, mouse.x, mouse.y)
         a = q.act
+    end
+    if not a and trait == "sky" and S.hose and not Asleep(f) then -- bubbles are too much for the shy
+        local p = ns.sand.Pose(S.hose)
+        if abs(q.x - p.x) < 42 then
+            q.act = { k = "flee", slow = 1.2, t = 4, x = InX(p.x + (q.x >= p.x and 80 or -80), 16), y = q.y }
+            a = q.act
+        end
     end
     if not a then
         q.mind = (q.mind or 3 + random() * 14) - dt
@@ -544,7 +588,10 @@ end
 local function UpdateFood(dt)
     for _, p in ipairs(pellets) do
         if p.live then
-            p.age, p.y = p.age + dt, min(168, p.y + dt * 11)
+            local u, v = ns.sand.Current(p.x, p.y)
+            local ground = 168 + Clamp(ns.sand.Shift(p.x), -30, 8)
+            if p.y < ground - 1 then p.x = InX(p.x + u * dt * 0.8, 14) end
+            p.age, p.y = p.age + dt, Clamp(p.y + dt * (11 + v * 0.4), view.y + 6, ground)
             if p.age > 25 then p.live = false; p:Hide() else Put(p, p.x + sin(p.age * 2), p.y) end
         end
     end
@@ -670,7 +717,7 @@ local function StartPair(f, g, a, b)
     local home, best
     if not RAM[Kind(f)] and not RAM[Kind(g)] then
         for _, d in ipairs(S.spots.hule or {}) do
-            local score = abs(d.x - x) + (d.k == "sten" and 0 or 28)
+            local score = abs(ns.sand.Pose(d).x - x) + (d.k == "sten" and 0 or 28)
             if not best or score < best then home, best = d, score end
         end
     end
@@ -678,8 +725,9 @@ local function StartPair(f, g, a, b)
     local pair = { a = f, b = g, ax = a, bx = b, dir = dir, offset = offset, top = top, low = low,
         x = InX(x + dir * 58, room), y = Clamp(y - 12, top, low), untilAt = clock + 13 }
     if home and best < view.w * 0.55 then
-        pair.restX = InX(home.x, room)
-        pair.restY = Clamp(home.y - ns.decorBy[home.k].h - max(ma.down, mb.down) + 2, top, low)
+        local at = ns.sand.Pose(home)
+        pair.restX = InX(at.x, room)
+        pair.restY = Clamp(at.y - ns.decorBy[home.k].h - max(ma.down, mb.down) + 2, top, low)
         pair.x = InX((x + pair.restX) / 2 + dir * 30, room)
         pair.y = Clamp((y + pair.restY) / 2 - 12, top, low)
         pair.restAt, pair.untilAt = clock + 6, clock + 19
@@ -792,7 +840,8 @@ local function Swim(f, r, dt)
         end
     else fast = fast * (pairPace or Act(f, q, m, dt) or Steer(f, q, dt) * (PACE[ns.Trait(f)] or 1)) end
     fast = FollowPointer(f, q, m) or fast
-    if claw then q.ty = 158 end
+    if claw then q.ty = 158 + (q.lift or 0) end
+    q.lift = (q.lift or 0) + (Clamp(ns.sand.Shift(q.x), -30, 6) - (q.lift or 0)) * min(1, dt * 3) -- the ground follows the sand
     local asleep = not p and not RAM[Kind(f)] and Asleep(f)
     if asleep then -- sinks to the bottom, hardly moves, and a bubble rises now and then
         if ns.Way(f) ~= "hule" and not claw then q.ty, fast = max(q.ty, 175 - m.down - 12), fast * 0.6 end
@@ -805,7 +854,7 @@ local function Swim(f, r, dt)
     elseif not p then fast = fast * ns.weather.pace end
     if RAM[Kind(f)] then fast = max(fast, 0.8) end -- also in its sleep
     if S.edit then fast = fast * 0.5 end
-    local low = min(162, 175 - m.down)
+    local low = max(Top(f) + 4, min(162, 175 - m.down) + q.lift)
     q.tx, q.ty = InX(q.tx, Side(f)), Clamp(q.ty, min(low, Top(f) + (q.food and 0 or ns.weather.deep)), low)
     local look = Kind(f)
     if RAM[look] and not q.food and hypot(q.tx - q.x, q.ty - q.y) < 12 then -- must keep going to breathe
@@ -847,11 +896,16 @@ local function Swim(f, r, dt)
     if r.now ~= level then r.now = level; r:SetFrameLevel(water:GetFrameLevel() + level) end
 
     -- shadow on the sand
+    if (claw or ns.Way(f) == "bund") and abs(q.vx) > 3 and q.y > low - 8 then -- tracks
+        local px, y = q.x - q.dir * m.half * 0.5, max(168 + q.lift, ns.sand.Floor(q.x) + 4)
+        if q.trackX and abs(px - q.trackX) > 3 then ns.sand.Trace(q.trackX, q.trackY, px, y, 0.45, "fish"); q.trackX = nil end
+        if not q.trackX then q.trackX, q.trackY = px, y end
+    else q.trackX = nil end
     local near = Clamp(1 - (168 - q.y) / 150, 0, 1)
     local w = max(3, round(m.half * 1.7 * sx * (0.6 + 0.4 * near)))
     r.ground:SetSize(w * S.k, r.ground.h * S.k)
     r.ground:SetAlpha(0.25 + 0.6 * near)
-    Put(r.ground, q.x - w / 2, 165)
+    Put(r.ground, q.x - w / 2, 165 + q.lift)
 
     -- skins that shine
     local st = r.style
@@ -936,16 +990,18 @@ local function UpdatePearls(dt)
         local t = pearls[i]
         if not t then t = ns.Art(lay.pearls, "perle", "ARTWORK"); t.star = ns.Art(lay.pearls, "blink", "ARTWORK", 1); pearls[i] = t end
         if p.y < p.g then p.y = min(p.g, p.y + dt * 22) end
+        local ground = Clamp(p.g + ns.sand.Shift(p.x), 130, 177)
+        local py = p.y >= p.g and ground or min(p.y, ground)
         Fit(t)
-        Put(t, p.x - 2, p.y - 2)
+        Put(t, p.x - 2, py - 2)
         t:Show()
         local on = floor(clock * 2 + p.x) % 5 == 0
-        if on then Fit(t.star); Put(t.star, p.x - 1, p.y - 5) end
+        if on then Fit(t.star); Put(t.star, p.x - 1, py - 5) end
         t.star:SetShown(on)
         -- the cursor picks pearls up by itself
-        if mouse and not S.edit and abs(mouse.x - p.x) < 9 and abs(mouse.y - p.y) < 9 and mouse.idle < 1 then
+        if mouse and not S.edit and abs(mouse.x - p.x) < 9 and abs(mouse.y - py) < 9 and mouse.idle < 1 then
             ns.TakePearl(t0, i)
-            for _ = 1, 4 do Part(p.x, p.y, (random() - 0.5) * 20, -14 - random() * 12, 0.8, { 1, 0.94, 0.98 }) end
+            for _ = 1, 4 do Part(p.x, py, (random() - 0.5) * 20, -14 - random() * 12, 0.8, { 1, 0.94, 0.98 }) end
             ns.Fire("sound", "pearl")
             ns.Fire("stats")
             break
@@ -1147,7 +1203,7 @@ local function UpdateGear(dt)
         local t = ns.SetArt(gear.krebs, go and clock * 5 % 2 < 1 and "u_krebs2" or "u_krebs1")
         if crab.dir < 0 then local a = ns.art[t.art]; t:SetTexCoord((a[1] + a[3]) / 512, a[1] / 512, a[2] / 512, (a[2] + a[4]) / 512) end
         Fit(t)
-        Put(t, crab.x - t.w / 2, 165)
+        Put(t, crab.x - t.w / 2, 165 + Clamp(ns.sand.Shift(crab.x), -30, 4))
         t:Show()
     end
     l = ns.GearLevel("magnet")
@@ -1175,17 +1231,54 @@ end
 local function UpdatePlants()
     for i = 1, slices.n or 0 do
         local t = slices[i]
-        local shaken = Poked(t.p, 1.8)
-        local dx = round(sin(clock * 1.1 + t.i * 0.42 + t.p.x * 0.7) * t.i * t.i * 0.028 + (shaken > 0 and sin(clock * 13 - t.i * 0.5) * shaken * t.i * 0.42 or 0))
-        if t.dx ~= dx or t.px ~= t.p.x or t.py ~= t.p.y then
-            t.dx, t.px, t.py = dx, t.p.x, t.p.y
-            Put(t, t.p.x - 13 + dx, t.p.y - t.i * SLICE)
+        local shaken, p = Poked(t.p, 1.8), ns.sand.Pose(t.p)
+        if t.i == 1 then
+            local loose = ns.sand.Loose(t.p)
+            p.bend = Clamp((ns.sand.Current(p.x, p.y - 16)) / 20, -1.3, 1.3)
+            p.sway = loose > 0 and sin(clock * 1.7) * loose * 3 + p.bend * loose * 4 or 0
         end
+        local x, y = round(p.x + p.sway), round(p.y)
+        local dx = round(sin(clock * 1.1 + t.i * 0.42 + t.p.x * 0.7) * t.i * t.i * 0.028 + p.bend * t.i * t.i * 0.075 + (shaken > 0 and sin(clock * 13 - t.i * 0.5) * shaken * t.i * 0.42 or 0))
+        if t.dx ~= dx or t.px ~= x or t.py ~= y then
+            t.dx, t.px, t.py = dx, x, y
+            Put(t, x - 13 + dx, y - t.i * SLICE)
+        end
+    end
+end
+
+-- Puts one decoration where the sand says it is. A tilted one is turned by moving its four corners, in steps of 7.5 degrees.
+local function Place(f, hop, frame)
+    local d, s, p = f.d, f.spec, ns.sand.Pose(f.d)
+    local a = round(p.a / (pi / 24)) * pi / 24
+    local x, y = round(p.x), round(p.y) - (hop or 0)
+    if f.px == x and f.py == y and f.pa == a and f.frame == (frame or 0) and f.pk == S.k then return end
+    f.px, f.py, f.pa, f.frame, f.pk = x, y, a, frame or 0, S.k
+    local width = f.shadowWidth
+    Put(f.shadow, x - width / 2, min(178, round(p.y)) - 2)
+    f.shadow:SetShown(p.y > ns.sand.Floor(x) - 6)
+    if s.plant then return end
+    local key = f.frame > 0 and "kiste" .. f.frame or "d_" .. d.k
+    ns.SetArt(f.pic, key)
+    local art = ns.art[key]
+    if d.f then f.pic:SetTexCoord((art[1] + art[3]) / 512, art[1] / 512, art[2] / 512, (art[2] + art[4]) / 512) end
+    Fit(f.pic)
+    local w, h = art[3], art[4]
+    local c, n = cos(a), sin(a)
+    local tall = a == 0 and h or s.h * abs(c) + s.w * abs(n)
+    Put(f.pic, x - w / 2, y - tall / 2 - h / 2)
+    for i = 1, 4 do -- top left, bottom left, top right, bottom right
+        local cx, cy = (i > 2 and w or -w) / 2, (i % 2 == 1 and h or -h) / 2
+        f.pic:SetVertexOffset(i, a == 0 and 0 or (cx * c + cy * n - cx) * S.k, a == 0 and 0 or (cy * c - cx * n - cy) * S.k)
+    end
+    if f.lamp then
+        local lx, ly = 0, 27 - tall / 2
+        Put(f.lamp, x + lx * c + ly * n - 42, y - tall / 2 - ly * c - 42)
     end
 end
 
 local function DrawDecor()
     local tank = ns.Tank(t0)
+    ns.sand.Decor()
     local order = {}
     for i, d in ipairs(tank.decor) do order[i] = { d, i } end
     table.sort(order, function(a, b) if a[1].y ~= b[1].y then return a[1].y < b[1].y end return a[2] < b[2] end)
@@ -1200,10 +1293,10 @@ local function DrawDecor()
         end)
         local shadowWidth = max(8, round(spec.w * (spec.plant and 0.64 or 0.92)))
         Fit(f.shadow, shadowWidth, 4)
-        Put(f.shadow, d.x - shadowWidth / 2, d.y - 2)
+        f.shadowWidth = shadowWidth
         f.shadow:SetAlpha(spec.plant and 0.36 or 0.56)
         f:SetFrameLevel(water:GetFrameLevel() + (d.y >= 168 and 46 or 10) + rank)
-        f.d, f.i, f.spec = d, e[2], spec
+        f.d, f.i, f.spec, f.lamp, f.px = d, e[2], spec, nil, nil
         f:SetAllPoints(water)
         f:Show()
         f.pic:SetShown(not spec.plant)
@@ -1221,28 +1314,30 @@ local function DrawDecor()
                 t:Show()
             end
         else
-            ns.SetArt(f.pic, "d_" .. d.k)
-            if d.f then local a = ns.art["d_" .. d.k]; f.pic:SetTexCoord((a[1] + a[3]) / 512, a[1] / 512, a[2] / 512, (a[2] + a[4]) / 512) end
-            Fit(f.pic)
-            Put(f.pic, d.x - spec.w / 2, d.y - spec.h)
-            f.hop = 0
             if spec.glow then
                 S.lampN = S.lampN + 1
                 local l = lamps[S.lampN]
                 if not l then l = lay.top:CreateTexture(nil, "ARTWORK"); l:SetTexture(ns.MEDIA .. "Gloed.tga"); l:SetBlendMode("ADD"); lamps[S.lampN] = l end
-                if d.k == "lygte" then l:SetVertexColor(1, 0.76, 0.38) else l:SetVertexColor(0.6, 0.8, 1) end
+                if d.k == "lygte" then l:SetVertexColor(1, 0.76, 0.38) elseif d.k == "kompas" then l:SetVertexColor(0.35, 1, 0.85) else l:SetVertexColor(0.6, 0.8, 1) end
                 l.d = d
                 l:SetSize(84 * S.k, 84 * S.k)
-                Put(l, d.x - 42, d.y - 27 - 42)
                 l:Show()
+                f.lamp = l
             end
         end
+        Place(f)
     end
     for i = props.n + 1, #props do props[i]:Hide(); props[i].d = nil end
     for i = slices.n + 1, #slices do slices[i]:Hide() end
     for i = S.lampN + 1, #lamps do lamps[i]:Hide() end
     S.spots = {}
     for way in pairs(NEEDS) do S.spots[way] = ns.Spots(way, t0) end
+    S.hose, S.tall = nil, {}
+    for _, d in ipairs(tank.decor) do
+        local s = ns.decorBy[d.k]
+        if d.k == "slange" then S.hose = d end
+        if not s.plant and s.h > 26 and s.w > 24 then S.tall[#S.tall + 1] = d end
+    end
     S.pick:SetShown(false)
 end
 
@@ -1251,17 +1346,24 @@ local function UpdateDecor(dt)
         local f = props[i]
         local hop = f.spec.plant and 0 or Poked(f.d, 0.45)
         hop = hop > 0 and round(sin(hop * math.pi) * 3) or 0
-        if hop ~= (f.hop or 0) then f.hop = hop; Put(f.pic, f.d.x - f.spec.w / 2, f.d.y - f.spec.h - hop) end
-        if f.spec.bubbles and random() < dt then Part(f.d.x + random(-5, 5), f.d.y - 16, 0, -20 - random() * 8, 6, nil, true) end
+        local p = ns.sand.Pose(f.d)
+        Place(f, hop, f.d.k == "kiste" and ns.sand.Chest(f.d, dt) or nil)
+        if f.d.k == "slange" then
+            if random() < dt * 9 then
+                local u = ns.sand.Current(p.x, p.y - 20)
+                Part(p.x + (random() - 0.5) * f.spec.w * 0.9, p.y - 4, u * 0.3, -20 - random() * 10, 6, nil, true)
+            end
+        elseif f.spec.bubbles and random() < dt * 0.6 then Part(p.x + random(-5, 5), p.y - 16, 0, -20 - random() * 8, 6, nil, true) end
         if f.spec.twinkle and random() < dt * 5 then
             local c = random(3)
-            Part(f.d.x + random(-9, 9), f.d.y - random(8, 30), 0, 0, 0.7, c == 1 and { 1, 0.35, 0.35 } or c == 2 and { 1, 0.89, 0.35 } or { 0.42, 0.78, 1 }, false)
+            Part(p.x + random(-9, 9), p.y - random(8, 30), 0, 0, 0.7, c == 1 and { 1, 0.35, 0.35 } or c == 2 and { 1, 0.89, 0.35 } or { 0.42, 0.78, 1 }, false)
         end
         if S.edit and f.i == S.chosen then
-            local s, p = f.spec, S.pick
-            p:SetSize((s.w + 4) * S.k, (s.h + 4) * S.k)
-            Put(p, f.d.x - s.w / 2 - 2, f.d.y - s.h - 2)
-            p:Show()
+            local w, h = ns.sand.Extent(f.d, p)
+            w, h = w / 0.88 + 4, h / 0.94 + 4
+            S.pick:SetSize(w * S.k, h * S.k)
+            Put(S.pick, p.x - w / 2, p.y - h + 2)
+            S.pick:Show()
         end
     end
     if not S.edit or not S.chosen then S.pick:Hide() end
@@ -1274,6 +1376,8 @@ local function Poke(index)
     if not s or pokes[d] and clock - pokes[d] < 0.5 then return end
     pokes[d] = clock
     ns.Fire("sound", "tap")
+    if d.k == "kiste" then ns.sand.Open(d) elseif d.k == "kompas" then ns.sand.TurnFlow() end
+    d = ns.sand.Pose(d)
     if s.plant then for _ = 1, 5 do Part(d.x + random(-7, 7), d.y - random(8, s.h), 0, -14 - random() * 8, 3, nil, true) end
     else
         for _ = 1, 6 do Part(d.x + (random() - 0.5) * s.w, d.y - 1, (random() - 0.5) * 24, -6 - random() * 8, 0.7, { 0.91, 0.85, 0.66 }) end
@@ -1455,6 +1559,7 @@ function S.Draw()
     water:SetSize(camera.w * k, camera.h * k)
     S.back:SetTexture(ns.MEDIA .. "Bag_" .. ns.Tank(t0).theme .. ".tga", "CLAMP", "CLAMP", "NEAREST")
     S.back:SetAlpha(S.glass)
+    ns.sand.Redraw()
     lay.algae:SetShown(S.glass == 1)
     S.back:SetTexCoord(camera.x / 512, camera.r / 512, camera.y / 256, (camera.y + camera.h) / 256)
     for i = 1, 2 do S.net[i]:SetSize(camera.w * k, 32 * k); Put(S.net[i], camera.x, 148) end
@@ -1504,6 +1609,7 @@ function S.Draw()
     crab.x = InX(crab.x, 12)
     if giant.on then giant.on, giant.wait = false, 60; giant.f:Hide() end
     ns.Eggs.Clear()
+    ns.sand.Layout()
     DrawDecor()
     DrawFish()
     UpdateAlgae()
@@ -1545,7 +1651,10 @@ local function DecorAt(x, y)
     local best, by
     for i, d in ipairs(ns.Tank(t0).decor) do
         local s = ns.decorBy[d.k]
-        if abs(x - d.x) < s.w / 2 + 2 and y < d.y + 3 and y > d.y - s.h - 3 and (not by or d.y > by) then best, by = i, d.y end
+        local p = ns.sand.Pose(d)
+        local w, h = s.w, s.h
+        if p.a ~= 0 then w, h = ns.sand.Extent(d, p) end
+        if abs(x - p.x) < w / 2 + 2 and y < p.y + 3 and y > p.y - h - 3 and (not by or d.y > by) then best, by = i, d.y end
     end
     return best
 end
@@ -1564,7 +1673,7 @@ local function Down()
     if S.edit then
         S.chosen = DecorAt(x, y)
         local d = S.chosen and ns.Tank(t0).decor[S.chosen]
-        if d then press.dx, press.dy = x - d.x, y - d.y end
+        press.d = d
         ns.Fire("chosen", d)
     end
 end
@@ -1574,10 +1683,12 @@ local function Up()
     local x, y = Point()
     local p = press
     press = nil
+    if p.held then ns.sand.Drop(p.held) end
     if S.edit then if p.moved then DrawDecor(); ns.CheckThemes(); ns.Fire("stats") end return end
     if p.moved then ns.Fire("stats"); if p.on and not p.wiped then DecorHint() end return end
     if S.pickedAt and clock - S.pickedAt < 0.4 then return end -- the second half of a double-click
     if ns.Eggs.Click(x, y) then return end
+    if not ns.guest and ns.sand.Take(x, y) then return end
     local f = FishAt(x, y)
     if f then
         if ns.window.immersive then
@@ -1589,6 +1700,7 @@ local function Up()
             S.pickedAt = not again and clock or nil
         end
     else
+        if not ns.guest and (ns.db.intro or 1) == 0 and ns.sand.OnFilter(x, y) then ns.sand.TurnFlow(); return end
         for _, n in ipairs(ns.Tank(t0).snails) do
             if hypot(n.x - x, n.y - y) < 11 then
                 Boop(n)
@@ -1633,18 +1745,16 @@ local function UpdateMouse(dt)
         if not press.moved and hypot(x - press.x, y - press.y) > 3 then press.moved = true end
         if press.moved then
             if S.edit then
-                local d = S.chosen and ns.Tank(t0).decor[S.chosen]
-                if d and press.dx then
-                    local nx, ny = floor(InX(x - press.dx, 6)), floor(Clamp(y - press.dy, 152, 177))
-                    if nx ~= d.x or ny ~= d.y then
-                        d.x, d.y = nx, ny
-                        for i = 1, props.n or 0 do
-                            local f = props[i]
-                            if f.d == d and not f.spec.plant then Put(f.pic, d.x - f.spec.w / 2, d.y - f.spec.h) end
-                        end
-                    end
+                local d = press.d
+                if d then
+                    if not press.held then press.held = d; ns.sand.Hold(d, press.x, press.y) end
+                    ns.sand.Drag(d, x, y)
+                elseif press.lx and (x ~= press.lx or y ~= press.ly) then -- empty sand: the hand shapes it
+                    ns.sand.Shape(press.lx, press.ly, x, y, min(1.6, 0.5 + hypot(x - press.lx, y - press.ly) * 0.12))
+                    ns.sand.Trace(press.lx, press.ly, x, y, 0.9, "drag")
                 end
             else
+                if press.lx then ns.sand.Trace(press.lx, press.ly, x, y, 0.8, "drag") end
                 Fit(S.sponge)
                 Put(S.sponge, x - 9, y - 6)
                 WipeSlime(x, y, 14)
@@ -1654,6 +1764,7 @@ local function UpdateMouse(dt)
                     UpdateAlgae()
                 end
             end
+            press.lx, press.ly = x, y
         end
     end
     S.sponge:SetShown(press and press.moved and not S.edit and true or false)
@@ -1705,6 +1816,7 @@ local function Update(_, elapsed)
     ChoosePairs()
     for i, f in ipairs(list) do Swim(f, shown[i], dt) end
     Apart(dt)
+    ns.sand.Update(dt, mouse, press)
     UpdatePlants()
     UpdateDecor(dt)
     UpdateFood(dt)
@@ -1731,7 +1843,7 @@ function S.Create(parent, font)
     water:SetScript("OnMouseUp", function(_, b) if not PhotoOptions() and b == "LeftButton" then Up() end end)
     water:EnableMouseWheel(true)
     water:SetScript("OnMouseWheel", function(_, d) ns.window.Zoom(d) end)
-    water:SetScript("OnHide", function() press, mouse = nil, nil end)
+    water:SetScript("OnHide", function() if press and press.held then ns.sand.Drop(press.held) end; press, mouse = nil, nil; ns.sand.Sleep() end)
     water:SetScript("OnUpdate", Update)
     S.back = ns.Tex(water, "Bag_soe.tga", "BACKGROUND", 0)
     S.back:SetAllPoints()

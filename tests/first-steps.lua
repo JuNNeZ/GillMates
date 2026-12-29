@@ -80,6 +80,8 @@ GillMates.AddCatch(trophy, 1, "Darkshore")
 assert(ns.Stage(db.fish[#db.fish]) >= 3, "a trophy should be large")
 
 -- Messages wait while the window is closed
+for _, s in ipairs(ns.SIGHTS) do ns.Saw(s[1]) end
+db.chest = { day = date("%Y%m%d"), rolls = 60, pearls = 3 } -- a chest may say something too
 W.Show("big"); Tick(1500) -- hear what is already waiting
 W.Hide()
 ns.Say("one thing"); ns.Say("another thing")

@@ -237,7 +237,7 @@ Samle %d perler
 Ingen perler
 Eller før musen over dem
 Flytt pynt
-Dra pynten på plass. Klikk på en for å snu den eller legge den bort.
+Dra pynten på plass, eller dra i sanden for å forme den. Klikk på et stykke pynt for å snu det eller legge det bort.
 Foto
 Ta et bilde uten knapper
 Fisker over hele skjermen med verden bak. Musen går rett gjennom. Lukk med Escape.
@@ -891,3 +891,29 @@ Skvetter av lynet
 Kraftig regn
 En kjempe i det fjerne
 Hold øye med mørket bakerst
+Flaskeskip
+Bobleslange
+Tidevannskompass
+Pynt reiser seg igjen
+Velt en lykt, og vent litt
+Flasken slipper ut luften
+Et flaskeskip i vannet
+Skattekisten åpner seg
+En skattekiste som står rett
+Bygger rede i sanden
+Bunnfisk og et åpent stykke sand
+Noe gjemt i sanden
+Grav i sanden mens du flytter pynt
+Strømmen snur
+Klikk på filteret
+Kan velte
+Reiser seg igjen
+Står fast
+Velg om pynten kan velte, reiser seg igjen eller står fast
+Glatt ut sanden
+Sanden får sin første form igjen
+Et svært sjeldent funn: Tidevannskompasset! Det ligger på lageret i butikken.
+Det lå en perle i kisten.
+Du fant en perle i sanden.
+Du fant et skjell med litt fôr i. +3 fôr.
+Du snur strømmen. Planter, fôr og sand følger med.

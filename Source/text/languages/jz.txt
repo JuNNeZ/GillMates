@@ -237,7 +237,7 @@ Saml %d perls
 Nen perls
 Eller for musen over dem
 Flit pynt
-Drag pynten on plads. Klik on en for at venda it eller lega it weg.
+Drag pynten on plads, eller drag in sanden for at forma it. Klik on en pynt for at venda it eller lega it weg.
 Foto
 Tak en bild udan knops
 Fisks over de hel skermen mid verlden bak dem. Musen ga lik igenom. Luk mid Escape.
@@ -891,3 +891,29 @@ Scared af lightning
 Heavy rain
 En giant far away
 Hold øje med darken bagest
+Skip in en flask
+Bubbelslang
+Tidewater-kompass
+En pynt rejsa sik igen
+Welt en lygt ond wenta en smul
+Flasken lukka luften ut
+En skip in en flask in watren
+Skattkisten opna
+En skattkist, thet standa up
+Bygga en rede in sanden
+Bundfisk ond en fri plet sand
+Nogt gemt in sanden
+Grav in sanden, hwen thu flytta pynt
+Strömmen wenda
+Klik on filtren
+Kan welta
+Rejsa sik igen
+Standa fast
+Welja, om it kan welta, rejsa sik igen eller standa fast
+Glatta sanden
+Sanden fanga sin firste form igen
+En mega sjelden find: Tidewater-kompassen! It ligga on lageren in kobhusen.
+Ther lag en perl in kisten.
+Thu finded en perl in sanden.
+Thu finded en skal med en smul foder. +3 foder.
+Thu wenda strömmen. Planter, foder ond sand folga med.
