@@ -10,7 +10,7 @@ ns.window = W
 local win, water, rim, head, tools, panel, list, cabinet, toast, naming
 local physW, physH = 1920, 1080
 local message, messageAt = nil, 0
-local photoTools, photoMatte, photoButtons
+local photoTools, photoMatte, photoButtons, photoText
 local targetText, immersiveMatte
 
 ---------------------------------------------------------------- sizes
@@ -238,6 +238,9 @@ local function DrawTools()
     for _, b in pairs(TOOLS) do b:Hide() end
     if ns.guest then
         Add("feed", L("Giv en godbid", "Give a treat"), function() S.Feed() end)
+        local old = not ns.guest.hearts and L("Din ven har en ældre version af GillMates.", "Your friend has an older version of GillMates.") or nil
+        Add("heart", ns.guest.liked and L("Hjerte sendt", "Heart sent") or L("Send et hjerte", "Send a heart"), ns.visit.Heart, { off = old ~= nil or ns.guest.liked == true, tip = old })
+        Add("book", L("Skriv en hilsen", "Write a greeting"), ns.visit.Write, { off = old ~= nil, tip = old or L("Den kommer i din vens gæstebog.", "It goes in your friend's guest book.") })
         Add("home", L("Gå hjem", "Go home"), function() ns.guest = nil; ns.Fire("size") end, { lit = true })
     elseif S.edit then
         local d = S.chosen and ns.Tank().decor[S.chosen]
@@ -511,6 +514,8 @@ local function EndPhoto(restore)
     W.photo, W.photoOptions, W.photoView = nil, nil, nil
     if photoTools then photoTools:Hide() end
     if photoMatte then photoMatte:Hide() end
+    if photoText then photoText:Hide() end
+    if ns.extras then ns.extras.HideEditor() end
     win:SetFrameStrata("MEDIUM")
     water:EnableMouse(true)
     if restore and win:IsShown() then W.Layout(); PlaceSaved() end
@@ -543,6 +548,37 @@ local function PhotoView(options)
         end
     end
     return { x = x, y = y, r = x + width, w = width, h = height }
+end
+
+-- A line of the player's own at the bottom of the picture
+local function DrawPhotoText()
+    local options = W.photoOptions
+    if not options or not options.text then if photoText then photoText:Hide() end return end
+    if not photoText then
+        photoText = CreateFrame("Frame", nil, water)
+        photoText:SetFrameLevel(water:GetFrameLevel() + 95)
+        photoText.back = photoText:CreateTexture(nil, "BACKGROUND")
+        photoText.back:SetAllPoints()
+        photoText.back:SetColorTexture(0.02, 0.09, 0.11, 0.72)
+        photoText.text = ns.Text(photoText, 20, C.gold)
+        photoText.text:SetPoint("CENTER")
+    end
+    local width = W.photoView.w * S.k
+    photoText.text:SetWidth(width - U(24)); photoText.text:SetText(options.text)
+    photoText:ClearAllPoints(); photoText:SetPoint("BOTTOM", water, "BOTTOM", 0, U(10))
+    photoText:SetSize(min(width - U(8), ceil(photoText.text:GetStringWidth()) + U(24)), ceil(photoText.text:GetStringHeight()) + U(12))
+    photoText:Show()
+end
+function W.PhotoText()
+    local options = W.photoOptions
+    if not options or options.taking then return end
+    local f = options.mode == "fish" and PhotoFish(options)
+    local value = options.text or f and ns.FishName(f) .. (f.w and " · " .. ns.Weight(f.w) or "") or ""
+    ns.extras.EditText(L("Tekst på billedet", "Caption on the picture"), value, 60, function(text)
+        if W.photoOptions ~= options then return end
+        options.text = text
+        DrawPhotoText()
+    end, "TOOLTIP")
 end
 
 local function DrawPhotoTools()
@@ -584,6 +620,7 @@ local function DrawPhotoTools()
     Add("bubbles", L("Bobler", "Bubbles"), function() Toggle("bubbles") end, { lit = options.bubbles })
     Add("particles", L("Effekter", "Effects"), function() Toggle("particles") end, { lit = options.particles })
     Add("weather", L("Vejr", "Weather"), function() Toggle("weather") end, { lit = options.weather })
+    Add("text", L("Tekst", "Caption"), W.PhotoText, { lit = options.text ~= nil })
     Add("capture", L("Tag foto", "Take photo"), W.TakePhoto, { lit = true })
     Add("close", L("Luk", "Close"), function() EndPhoto(true) end)
     local width = min(physW - U(24), U(560))
@@ -601,6 +638,7 @@ function W.PhotoReframe()
     win:ClearAllPoints()
     win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", round((physW - w) / 2), round((physH + h) / 2 + U(27)))
     if S.RefreshPhoto then S.RefreshPhoto() end
+    DrawPhotoText()
     DrawPhotoTools()
 end
 
@@ -609,6 +647,7 @@ function W.TakePhoto()
     if not options or options.taking then return end
     if not Screenshot then ns.Say(L("WoW kan ikke tage et skærmbillede her.", "WoW cannot take a screenshot here.")); return end
     options.taking = true
+    ns.extras.HideEditor()
     photoTools:Hide()
     ns.Tip()
     C_Timer.After(0.25, function()

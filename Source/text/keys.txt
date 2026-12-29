@@ -789,3 +789,36 @@ Click to open it
 Open or close the aquarium
 Open or close Live Pond
 species points %d/%d
+%s wrote in your guest book.
+Caption on the picture
+Writes about the fish in chat. You send it yourself with Enter.
+%d species you are missing:
+It goes in your friend's guest book.
+You just visited %s. Wait a moment and knock again.
+Caption
+Send a heart
+At a friend's you can send a heart, write a greeting and see which species each of you is missing. Your own guests are listed under Visit. You both need version 1.10 or newer.
+Show in chat
+%d species only you have:
+Your friend has an older version of GillMates.
+The connection to %s was lost. Try again.
+%s only lets in friends, guild mates and the group.
+%s has turned visits off.
+%s gave your aquarium a heart.
+Write in the guest book
+gave a heart
+Your aquarium has %d hearts.
+Your aquarium has 1 heart.
+No guests yet. When a friend visits you, it shows here.
+The fish here
+This aquarium has %d hearts.
+This aquarium has 1 heart.
+Your greeting was sent to %s.
+Your collections
+Write a greeting
+caught in %s
+You have %d species and %d skins. %s has %d species and %d skins. You both have %d of the species.
+level %d
+Guest book
+Your heart was sent to %s.
+Heart sent

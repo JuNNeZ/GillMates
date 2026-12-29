@@ -66,6 +66,8 @@ jobs:
           lua5.1 tests/rewards.lua da
           lua5.1 tests/helping-hand.lua
           lua5.1 tests/helping-hand.lua da
+          lua5.1 tests/friends.lua
+          lua5.1 tests/friends.lua da
 
       - name: Package the beta
         id: package

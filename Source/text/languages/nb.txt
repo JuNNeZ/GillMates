@@ -815,3 +815,36 @@ Klikk for å åpne det
 Åpne eller lukk akvariet
 Åpne eller lukk Live Pond
 artspoeng %d/%d
+%s har skrevet i gjesteboken din.
+Tekst på bildet
+Skriver om fisken i chatten. Du sender det selv med Enter.
+%d arter du mangler:
+Den havner i gjesteboken til vennen din.
+Du var nettopp hos %s. Vent et øyeblikk og bank på igjen.
+Tekst
+Send et hjerte
+Hos en venn kan du sende et hjerte, skrive en hilsen og se hvilke arter hver av dere mangler. Dine egne gjester står under Besøk. Begge må ha versjon 1.10 eller nyere.
+Vis i chat
+%d arter bare du har:
+Vennen din har en eldre versjon av GillMates.
+Forbindelsen til %s ble brutt. Prøv igjen.
+%s slipper bare inn venner, guildet og gruppen.
+%s har slått av besøk.
+%s ga akvariet ditt et hjerte.
+Skriv i gjesteboken
+ga et hjerte
+Akvariet ditt har fått %d hjerter.
+Akvariet ditt har fått 1 hjerte.
+Ingen gjester ennå. Når en venn besøker deg, står det her.
+Fiskene her
+Dette akvariet har fått %d hjerter.
+Dette akvariet har fått 1 hjerte.
+Hilsenen din er sendt til %s.
+Samlingene deres
+Skriv en hilsen
+fanget i %s
+Du har %d arter og %d skins. %s har %d arter og %d skins. %d av artene har dere begge.
+nivå %d
+Gjestebok
+Hjertet ditt er sendt til %s.
+Hjerte sendt

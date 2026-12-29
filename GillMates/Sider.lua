@@ -42,6 +42,22 @@ local function MoveButtons(f, rooms) -- rooms: free places and who would give wa
 end
 
 ---------------------------------------------------------------- one fish
+-- A line about a fish, put in the chat box for the player to send
+function ns.ChatText(f)
+    local s, r = ns.species[f.id], ns.FishRank(f)
+    local facts = { f.name and s.name, Skin(f) .. (r > 1 and " (" .. ns.RarityName(r) .. ")" or ""), L("niveau %d", "level %d"):format(f.lv), f.w and ns.Weight(f.w), f.z and f.z ~= "?" and L("fanget i %s", "caught in %s"):format(f.z) }
+    local text = {}
+    for i = 1, 5 do if facts[i] then text[#text + 1] = facts[i] end end
+    local line = ("GillMates: %s · %s"):format(ns.FishName(f), table.concat(text, " · ")):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[|%c]", "")
+    return line
+end
+function ns.ShowInChat(f)
+    local open = ChatFrameUtil and ChatFrameUtil.OpenChat or ChatFrame_OpenChat
+    if not open then return false end
+    local text = ns.ChatText(f)
+    open(text)
+    return true
+end
 -- What the mood is made of, and the one thing that would help the most
 local function MoodText(f)
     if not f.tank then return L("I reserven hviler fisken. Den vokser og laver perler, når den bor i et akvarie.", "In the reserve the fish rests. It grows and makes pearls when it lives in an aquarium.") end
@@ -132,6 +148,7 @@ function ns.Card(f)
         Again()
     end, { lit = f.favorite } }
     if A then act[#act + 1] = { L("Se art i album", "View species in album"), function() A.Open(f.id) end } end
+    act[#act + 1] = { L("Vis i chat", "Show in chat"), function() ns.ShowInChat(f) end, { tip = L("Skriver om fisken i chatten. Du sender selv med Enter.", "Writes about the fish in chat. You send it yourself with Enter.") } }
     table.insert(act, 1, { L("Giv navn", "Name it"), function() ns.Fire("rename", f) end })
     local rank = ns.LookRank(f.id)
     if rank > 0 then
@@ -464,6 +481,7 @@ function P.besoeg()
         local name = e[1]
         items[#items + 1] = { title = name, sub = e[2], buttons = { { L("Besøg", "Visit"), function() ns.visit.Ask(name) end } } }
     end
+    for _, row in ipairs(ns.visit.BookRows()) do items[#items + 1] = row end
     return items
 end
 
@@ -589,6 +607,8 @@ function P.guide()
     Part(L("Pausefisk", "Screensaver"), L("Lange rideture og ventetid: fyld hele skærmen med fisk, og se verden bagved. Brug knappen eller skriv /gillmates pause. Det slutter med Escape eller i kamp.",
         "For long rides and waiting: fill the whole screen with fish and see the world behind them. Use the button or type /gillmates screensaver. It ends with Escape or in combat."),
         { { L("Prøv", "Try it"), function() ns.window.Rest(true) end } })
+    Part(L("Gæstebog", "Guest book"), L("Hos en ven kan du sende et hjerte, skrive en hilsen og se, hvilke arter I hver især mangler. Dine egne gæster står under Besøg. Begge skal have version 1.10 eller nyere.",
+        "At a friend's you can send a heart, write a greeting and see which species each of you is missing. Your own guests are listed under Visit. You both need version 1.10 or newer."))
     Part(L("Venner", "Friends"), L("Tryk på Besøg for at se en vens akvarie. I skal begge have GillMates. Du kan også skrive /gillmates besøg Navn", "Press Visit to see a friend's aquarium. You both need GillMates. You can also type /gillmates visit Name"),
         { { L("Besøg", "Visit"), function() ns.window.OpenTab("besoeg") end } })
     return items

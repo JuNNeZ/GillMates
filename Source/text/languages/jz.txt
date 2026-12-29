@@ -815,3 +815,36 @@ Klik for at åbna it
 Åbna eller lukka akvarsen
 Åbna eller lukka Live Pond
 artpunkts %d/%d
+%s hav skrived in din gæstebook.
+Text på billeden
+Skriva om fisken in chatten. Du senda it self med Enter.
+%d arts du missa:
+It ga in din frends gæstebook.
+Du var lige hos %s. Wait en moment og bank på agen.
+Text
+Send et hart
+Hos en frend kan du senda et hart, skriva en hilsen og se hvilk arts evry af jer missa. Din egne gæster sta under Visit. I begge needa version 1.10 eller nyer.
+Visa in chatten
+%d arts only du hav:
+Din frend hav en older version af GillMates.
+Forbindelsen til %s blev lost. Try agen.
+%s only letta frends, gilden og gruppen in.
+%s hav slukked for visits.
+%s gav din akvar et hart.
+Skriv in gæstebooken
+gav et hart
+Din akvar hav %d harts.
+Din akvar hav 1 hart.
+Ingen gæster yet. Nar en frend visita dig, sta it her.
+Fisksen her
+Dis akvar hav %d harts.
+Dis akvar hav 1 hart.
+Din hilsen blev sended til %s.
+Jeres samlings
+Skriv en hilsen
+fanged in %s
+Du hav %d arts og %d skins. %s hav %d arts og %d skins. %d arts hav I begge.
+level %d
+Gæstebook
+Dit hart blev sended til %s.
+Hart sended

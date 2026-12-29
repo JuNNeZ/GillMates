@@ -815,3 +815,36 @@ Klicka för att öppna det
 Öppna eller stäng akvariet
 Öppna eller stäng Live Pond
 artpoäng %d/%d
+%s har skrivit i din gästbok.
+Text på bilden
+Skriver om fisken i chatten. Du skickar det själv med Enter.
+%d arter du saknar:
+Den hamnar i din väns gästbok.
+Du var nyss hos %s. Vänta en stund och knacka på igen.
+Text
+Skicka ett hjärta
+Hos en vän kan du skicka ett hjärta, skriva en hälsning och se vilka arter var och en av er saknar. Dina egna gäster står under Besök. Båda behöver version 1.10 eller nyare.
+Visa i chatten
+%d arter bara du har:
+Din vän har en äldre version av GillMates.
+Anslutningen till %s bröts. Försök igen.
+%s släpper bara in vänner, guildet och gruppen.
+%s har stängt av besök.
+%s gav ditt akvarium ett hjärta.
+Skriv i gästboken
+gav ett hjärta
+Ditt akvarium har fått %d hjärtan.
+Ditt akvarium har fått 1 hjärta.
+Inga gäster ännu. När en vän besöker dig står det här.
+Fiskarna här
+Det här akvariet har fått %d hjärtan.
+Det här akvariet har fått 1 hjärta.
+Din hälsning har skickats till %s.
+Era samlingar
+Skriv en hälsning
+fångad i %s
+Du har %d arter och %d skins. %s har %d arter och %d skins. %d av arterna har ni båda.
+nivå %d
+Gästbok
+Ditt hjärta har skickats till %s.
+Hjärta skickat

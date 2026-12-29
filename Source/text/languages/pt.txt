@@ -815,3 +815,36 @@ Clique para abrir
 Abrir ou fechar o aquário
 Abrir ou fechar o Live Pond
 pontos da espécie %d/%d
+%s escreveu no seu livro de visitas.
+Texto na foto
+Escreve sobre o peixe no chat. Você mesmo envia com Enter.
+%d espécies que faltam para você:
+Ela vai para o livro de visitas do seu amigo.
+Você acabou de visitar %s. Espere um momento e bata de novo.
+Texto
+Enviar um coração
+Na casa de um amigo você pode enviar um coração, escrever uma mensagem e ver quais espécies faltam para cada um. Suas próprias visitas aparecem em Visitar. Os dois precisam da versão 1.10 ou mais nova.
+Mostrar no chat
+%d espécies que só você tem:
+Seu amigo tem uma versão mais antiga do GillMates.
+A conexão com %s caiu. Tente de novo.
+%s só deixa entrar amigos, guilda e grupo.
+%s desativou as visitas.
+%s deu um coração ao seu aquário.
+Escrever no livro de visitas
+deu um coração
+Seu aquário tem %d corações.
+Seu aquário tem 1 coração.
+Nenhuma visita ainda. Quando um amigo visitar você, aparece aqui.
+Os peixes daqui
+Este aquário tem %d corações.
+Este aquário tem 1 coração.
+Sua mensagem foi enviada para %s.
+As coleções de vocês
+Escrever uma mensagem
+pescado em %s
+Você tem %d espécies e %d estampas. %s tem %d espécies e %d estampas. Vocês têm %d espécies em comum.
+nível %d
+Livro de visitas
+Seu coração foi enviado para %s.
+Coração enviado

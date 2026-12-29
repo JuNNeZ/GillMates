@@ -130,10 +130,13 @@ function A.Where(id)
     end
     return out
 end
-function A.WhereText(id)
+function A.WhereHint(id)
     local places = A.Where(id)
-    local text = L("Ikke fanget endnu", "Not caught yet")
-    return #places > 0 and text .. "\n" .. L("Prøv: %s", "Try: %s"):format(table.concat(places, ", ")) or text
+    return #places > 0 and L("Prøv: %s", "Try: %s"):format(table.concat(places, ", ")) or nil
+end
+function A.WhereText(id)
+    local hint = A.WhereHint(id)
+    return L("Ikke fanget endnu", "Not caught yet") .. (hint and "\n" .. hint or "")
 end
 
 local function MapButton(zone)

@@ -815,3 +815,36 @@ Clicca per aprirlo
 Apri o chiudi l'acquario
 Apri o chiudi Live Pond
 punti specie %d/%d
+%s ha scritto nel tuo libro degli ospiti.
+Testo sulla foto
+Scrive del pesce in chat. Lo invii tu con Invio.
+%d specie che ti mancano:
+Finirà nel libro degli ospiti del tuo amico.
+Hai appena visitato %s. Aspetta un momento e bussa di nuovo.
+Testo
+Invia un cuore
+Da un amico puoi inviare un cuore, scrivere un saluto e vedere quali specie mancano a ciascuno. I tuoi ospiti sono elencati in Visita. Serve a entrambi la versione 1.10 o successiva.
+Mostra in chat
+%d specie che hai solo tu:
+Il tuo amico ha una versione più vecchia di GillMates.
+La connessione con %s si è interrotta. Riprova.
+%s fa entrare solo amici, gilda e gruppo.
+%s ha disattivato le visite.
+%s ha dato un cuore al tuo acquario.
+Scrivi nel libro degli ospiti
+ha dato un cuore
+Il tuo acquario ha %d cuori.
+Il tuo acquario ha 1 cuore.
+Ancora nessun ospite. Quando un amico ti visita, compare qui.
+I pesci di qui
+Questo acquario ha %d cuori.
+Questo acquario ha 1 cuore.
+Il tuo saluto è stato inviato a %s.
+Le vostre collezioni
+Scrivi un saluto
+pescato in %s
+Hai %d specie e %d livree. %s ha %d specie e %d livree. Avete %d specie in comune.
+livello %d
+Libro degli ospiti
+Il tuo cuore è stato inviato a %s.
+Cuore inviato

@@ -815,3 +815,36 @@ Cliquez pour l'ouvrir
 Ouvrir ou fermer l'aquarium
 Ouvrir ou fermer Live Pond
 points d'espèce %d/%d
+%s a écrit dans votre livre d'or.
+Texte sur la photo
+Écrit au sujet du poisson dans le chat. Vous l'envoyez vous-même avec Entrée.
+%d espèces qui vous manquent :
+Il ira dans le livre d'or de votre ami.
+Vous venez de rendre visite à %s. Attendez un instant et frappez de nouveau.
+Texte
+Envoyer un cœur
+Chez un ami, vous pouvez envoyer un cœur, écrire un mot et voir quelles espèces manquent à chacun. Vos propres invités sont listés sous Visiter. Il vous faut à tous deux la version 1.10 ou plus récente.
+Montrer dans le chat
+%d espèces que vous seul avez :
+Votre ami a une version plus ancienne de GillMates.
+La connexion avec %s a été perdue. Réessayez.
+%s ne laisse entrer que ses amis, sa guilde et son groupe.
+%s a désactivé les visites.
+%s a donné un cœur à votre aquarium.
+Écrire dans le livre d'or
+a donné un cœur
+Votre aquarium a %d cœurs.
+Votre aquarium a 1 cœur.
+Pas encore d'invités. Quand un ami vous rend visite, cela s'affiche ici.
+Les poissons d'ici
+Cet aquarium a %d cœurs.
+Cet aquarium a 1 cœur.
+Votre mot a été envoyé à %s.
+Vos collections
+Écrire un mot
+pêché : %s
+Vous avez %d espèces et %d apparences. %s a %d espèces et %d apparences. Vous avez %d espèces en commun.
+niveau %d
+Livre d'or
+Votre cœur a été envoyé à %s.
+Cœur envoyé

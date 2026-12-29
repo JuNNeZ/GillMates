@@ -815,3 +815,36 @@ Haz clic para abrirlo
 Abrir o cerrar el acuario
 Abrir o cerrar Live Pond
 puntos de especie %d/%d
+%s ha escrito en tu libro de visitas.
+Texto en la foto
+Escribe sobre el pez en el chat. Tú lo envías con Intro.
+%d especies que te faltan:
+Aparecerá en el libro de visitas de tu amigo.
+Acabas de visitar a %s. Espera un momento y vuelve a llamar.
+Texto
+Enviar un corazón
+En casa de un amigo puedes enviar un corazón, escribir un saludo y ver qué especies os faltan a cada uno. Tus visitas aparecen en Visitar. Los dos necesitáis la versión 1.10 o posterior.
+Mostrar en el chat
+%d especies que solo tienes tú:
+Tu amigo tiene una versión anterior de GillMates.
+Se perdió la conexión con %s. Inténtalo de nuevo.
+%s solo deja entrar a amigos, hermandad y grupo.
+%s ha desactivado las visitas.
+%s ha dado un corazón a tu acuario.
+Escribir en el libro de visitas
+dio un corazón
+Tu acuario tiene %d corazones.
+Tu acuario tiene 1 corazón.
+Aún no hay visitas. Cuando un amigo te visite, aparecerá aquí.
+Los peces de aquí
+Este acuario tiene %d corazones.
+Este acuario tiene 1 corazón.
+Tu saludo se ha enviado a %s.
+Vuestras colecciones
+Escribir un saludo
+pescado en %s
+Tienes %d especies y %d diseños. %s tiene %d especies y %d diseños. Coincidís en %d especies.
+nivel %d
+Libro de visitas
+Tu corazón se ha enviado a %s.
+Corazón enviado

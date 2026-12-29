@@ -152,7 +152,7 @@ end)
 
 local function Add(rows, row) rows[#rows + 1] = row end
 
-local function EditText(title, value, limit, save)
+local function EditText(title, value, limit, save, strata)
     if not editor then
         local p = CreateFrame("Frame", nil, UIParent)
         editor = p
@@ -179,6 +179,7 @@ local function EditText(title, value, limit, save)
         p.edit:SetScript("OnEnterPressed", function() p.ok.click() end)
         p:SetScript("OnHide", function() p.edit:ClearFocus() end)
     end
+    editor:SetFrameStrata(strata or "DIALOG")
     editor.label:SetText(title)
     editor.edit:SetMaxLetters(limit)
     editor.edit:SetText(value or "")
@@ -192,6 +193,7 @@ local function EditText(title, value, limit, save)
     editor:Show()
     editor.edit:SetFocus()
 end
+J.EditText = EditText
 
 function J.HideEditor() if editor then editor:Hide() end end
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.0
+
+- Send a heart and write a greeting when you visit a friend. Your own guests, hearts and greetings are listed under Visit.
+- Compare collections: a visit shows which species you are missing and which only you have. Your friends see the same about you when they visit.
+- When a visit is refused, you are told why.
+- Show a fish in chat from its card. You send the line yourself.
+- Write a caption on a photo before you take it.
+- Hearts, greetings, comparison and reasons need 1.10 at both ends. Visits still work with older versions.
+
 ## 1.9.0
 
 - The tour also shows how to tap the glass, gives you your first plant, and tells you where to find the tour again.

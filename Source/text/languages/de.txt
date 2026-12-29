@@ -815,3 +815,36 @@ Klicke, um es zu öffnen
 Aquarium öffnen oder schließen
 Live Pond öffnen oder schließen
 Artpunkte %d/%d
+%s hat in dein Gästebuch geschrieben.
+Text auf dem Bild
+Schreibt etwas über den Fisch in den Chat. Du schickst es selbst mit Enter ab.
+%d Arten, die dir fehlen:
+Er kommt ins Gästebuch deines Freundes.
+Du warst gerade bei %s. Warte einen Moment und klopfe noch einmal.
+Text
+Herz schicken
+Bei einem Freund kannst du ein Herz schicken, einen Gruß schreiben und sehen, welche Arten euch jeweils fehlen. Deine eigenen Gäste stehen unter Besuchen. Ihr braucht beide Version 1.10 oder neuer.
+Im Chat zeigen
+%d Arten, die nur du hast:
+Dein Freund hat eine ältere Version von GillMates.
+Die Verbindung zu %s ist abgebrochen. Versuche es noch einmal.
+%s lässt nur Freunde, Gildenmitglieder und die Gruppe herein.
+%s hat Besuche ausgeschaltet.
+%s hat deinem Aquarium ein Herz geschenkt.
+Ins Gästebuch schreiben
+hat ein Herz geschenkt
+Dein Aquarium hat %d Herzen.
+Dein Aquarium hat 1 Herz.
+Noch keine Gäste. Wenn dich ein Freund besucht, steht es hier.
+Die Fische hier
+Dieses Aquarium hat %d Herzen.
+Dieses Aquarium hat 1 Herz.
+Dein Gruß wurde an %s geschickt.
+Eure Sammlungen
+Gruß schreiben
+gefangen in %s
+Du hast %d Arten und %d Skins. %s hat %d Arten und %d Skins. %d der Arten habt ihr beide.
+Stufe %d
+Gästebuch
+Dein Herz wurde an %s geschickt.
+Herz geschickt
