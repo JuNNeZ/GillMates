@@ -70,6 +70,14 @@ local rest, hidden, pond, flying = nil, nil, nil, nil
 ns.On("fishing", function(on)
     rest = nil
     if on then
+        -- The first time a line goes in: there is a small window made for this
+        if not ns.db.pondOffer and not W.photo and not W.immersive and not W.resting then
+            ns.db.pondOffer = 1
+            if not ns.pond.IsShown() then
+                ns.Toast({ f = { id = 6303, sk = "nat" }, top = L("Et tip til fisketuren", "A tip for the trip"), name = "Live Pond", life = 12, sub = L("Dagens fangster samler sig her", "Today's catches gather here"),
+                    hint = L("Klik for at åbne det", "Click to open it"), click = function() if not ns.pond.IsShown() then ns.pond.Toggle() end end })
+            end
+        end
         if ns.db.opts.fishing and W.IsShown() and W.mode == "big" and not W.Reading() and not W.photo and not W.immersive then W.auto = "fishing"; W.SetMode("small") end
     elseif W.auto == "fishing" then rest = GetTime() + 25 end
 end)
@@ -144,6 +152,25 @@ ns.On("minimap", MiniButton)
 
 ---------------------------------------------------------------- commands
 function GillMates_Toggle() if ns.db then W.Toggle() end end
+function GillMates_Pond() if ns.db then ns.pond.Toggle() end end
+-- What the two keys in Bindings.xml are called in the game options
+local function KeyNames()
+    BINDING_HEADER_GILLMATES = "GillMates"
+    BINDING_NAME_GILLMATES_TOGGLE = L("Åbn eller luk akvariet", "Open or close the aquarium")
+    BINDING_NAME_GILLMATES_POND = L("Åbn eller luk Live Pond", "Open or close Live Pond")
+end
+
+---------------------------------------------------------------- a line on the fish in your bags
+local function BagText(tip, data)
+    if not ns.db or not ns.db.opts.tooltip or tip ~= GameTooltip and tip ~= ItemRefTooltip then return end
+    local id = data and data.id
+    if issecretvalue and issecretvalue(id) or type(id) ~= "number" or not ns.species[id] then return end
+    local n = ns.Caught(id)
+    if n == 0 then tip:AddLine("GillMates: " .. L("Ikke fanget endnu", "Not caught yet"), 0.36, 0.80, 0.88) return end
+    local goal, p = ns.Goals(id)[ns.LookRank(id) + 1], ns.Points(id)
+    tip:AddLine("GillMates: " .. L("%s fanget", "%s caught"):format(ns.Num(n)) .. " · " ..
+        (goal and L("artspoint %d/%d", "species points %d/%d"):format(p, goal) or L("Alle tre udseender er dine", "All three looks are yours")), 0.36, 0.80, 0.88)
+end
 
 local function Command(text)
     local word, more = (text or ""):match("^%s*(%S*)%s*(.-)%s*$")
@@ -161,7 +188,7 @@ local function Command(text)
     elseif word == "megasprites" then ns.mega.PreviewSprites()
     elseif word == "pond" or word == "livepond" or word == "dam" then ns.pond.Toggle()
     elseif (word == "prøv" or word == "try") and tonumber(more) then W.Show("big"); ns.Eggs.Try(tonumber(more))
-    elseif word == "felt" or word == "field" then ns.extras.OpenZone(more ~= "" and more or nil)
+    elseif word == "felt" or word == "field" then if more ~= "" then ns.extras.OpenZone(more) else W.OpenTab("felt") end
     elseif word == "tur" or word == "trip" then W.OpenTab("tur")
     elseif word == "guide" then W.Show("big"); ns.db.opts.panel = true; ns.scene.Select(nil); W.tab = "guide"; ns.Fire("size")
     else
@@ -188,6 +215,8 @@ function E.PLAYER_LOGIN()
     SLASH_GILLMATES1, SLASH_GILLMATES2, SLASH_GILLMATES3, SLASH_GILLMATES4 = "/gillmates", "/gill", "/akvariet", "/aquarium"
     SlashCmdList.GILLMATES = Command
     MiniButton()
+    KeyNames()
+    if TooltipDataProcessor and Enum and Enum.TooltipDataType then TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, BagText) end
     if ns.ClientLang() ~= "en" then -- the game knows what the fish are called in its own language
         for id in pairs(ns.species) do C_Item.RequestLoadItemDataByID(id) end
         local function Names()
@@ -224,6 +253,7 @@ function E.PLAYER_FLAGS_CHANGED(unit)
     elseif not afk and W.resting and W.resting.why == "afk" then W.Rest(false) end
 end
 function E.PLAYER_REGEN_DISABLED()
+    W.DropKeys()
     ns.mega.Close(false)
     if W.resting then W.Rest(false) end
     if W.immersive then W.Immerse(false) end
@@ -232,6 +262,7 @@ function E.PLAYER_REGEN_DISABLED()
     if W.IsShown() then hidden = true; W.Hide() end
 end
 function E.PLAYER_REGEN_ENABLED()
+    W.Keys()
     if hidden then hidden = nil; W.Show() end
     if pond then pond = nil; if not ns.pond.IsShown() then ns.pond.Toggle() end end
 end

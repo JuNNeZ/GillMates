@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.0
+
+- The tour also shows how to tap the glass, gives you your first plant, and tells you where to find the tour again.
+- Fish come first on the Fish page. A fish card explains the mood, says what helps the most, and tells when the next level comes.
+- When a fish has a wish, its card shows the decorations that grant it.
+- Escape goes one step back inside the window before it closes it. In combat every key belongs to the game.
+- The field guide opens where you stand. Missing species in the album say where to look.
+- Live Pond is offered the first time you cast a line.
+- Fish in your bags have a line with catches and species points. It can be turned off in Options.
+- The small window shows how full and how happy your fish are.
+- Scroll the mouse wheel over the water to change the size, and choose keys for the aquarium and Live Pond under Keybindings.
+- Trying to drag a decoration tells you about the Arrange button.
+
 ## 1.8.0
 
 - Every fifth catch brings a pearl, and a growing collection of species and skins gives pearls along the way. What you have already collected counts.

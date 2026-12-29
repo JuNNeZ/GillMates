@@ -30,7 +30,7 @@ Alger gjør glasset grønt. Hold museknappen inne og dra for å skrubbe dem bort
 #30
 Glade fisker lager perler. Før musen over perlen på bunnen for å ta den.
 Klikk på en fisk for å se hvordan den har det.
-Nå er du klar. Dra ut og fisk, så flytter flere inn. Hele guiden ligger under ?
+Da er du klar. Dra og fisk, så flytter flere inn. Hele guiden ligger under ?, og der kan du også se introen igjen.
 Ferdig
 Neste
 Hopp over
@@ -789,3 +789,29 @@ Ny rekord!
 Velg den neste i albumet.
 Velkommen! For de gamle fangstene dine får du %d perler. Bruk dem i butikken.
 Perler på bunnen: %d. Dagens oppgaver: %s.
+Høyreklikk i vannet for å banke på ruten. Hver fisk svarer på sin egen måte.
+Her er en plante til deg. Pynt gjør fiskene gladere, og det finnes mer i butikken.
+Sett opp planten
+Vil du flytte pynten? Trykk på Flytt pynt, og dra den dit den skal stå.
+I reserven hviler fisken. Den vokser og lager perler når den bor i et akvarium.
+Mat %d/50 · vann %d/30 · pynt %d/20
+ · venn og tid på døgnet +%d
+Å mate den hjelper mest.
+Å skrubbe ruten hjelper mest.
+Mer pynt hjelper mest.
+Å oppfylle ønsket hjelper mest.
+Neste nivå om under en time.
+Neste nivå om cirka %d timer med det humøret den har nå.
+Klikk for å sette den opp.
+En av disse oppfyller ønsket. Klikk for å gå til butikken.
+Prøv: %s
+Tekst på fisk i sekkene
+Viser fangster og artspoeng når du peker på en fisk.
+Snarveier
+Rull musehjulet over vannet for å endre størrelsen. Escape går ett skritt tilbake. I spillets innstillinger under hurtigtaster kan du velge en tast som åpner akvariet.
+Et tips til fisketuren
+Dagens fangster samler seg her
+Klikk for å åpne det
+Åpne eller lukk akvariet
+Åpne eller lukk Live Pond
+artspoeng %d/%d

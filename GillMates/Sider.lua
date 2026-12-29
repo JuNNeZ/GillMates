@@ -42,6 +42,25 @@ local function MoveButtons(f, rooms) -- rooms: free places and who would give wa
 end
 
 ---------------------------------------------------------------- one fish
+-- What the mood is made of, and the one thing that would help the most
+local function MoodText(f)
+    if not f.tank then return L("I reserven hviler fisken. Den vokser og laver perler, når den bor i et akvarie.", "In the reserve the fish rests. It grows and makes pearls when it lives in an aquarium.") end
+    local have, most = ns.MoodParts(f)
+    local text = L("Mad %d/50 · vand %d/30 · pynt %d/20", "Food %d/50 · water %d/30 · decorations %d/20"):format(have[1], have[2], have[3])
+    if have[4] > 0 then text = text .. L(" · ven og tid på dagen +%d", " · friend and time of day +%d"):format(have[4]) end
+    local worst, gap = nil, 6
+    for i = 1, 3 do if most[i] - have[i] > gap then worst, gap = i, most[i] - have[i] end end
+    local help = ({ L("Fodr den, så stiger humøret mest.", "Feeding it helps the most."), L("Skrub ruden, så stiger humøret mest.", "Scrubbing the glass helps the most."),
+        L("Mere pynt hjælper mest.", "More decorations help the most.") })[worst]
+    if worst == 3 and ns.WishMet(f) == false then help = L("At opfylde ønsket hjælper mest.", "Granting its wish helps the most.") end
+    return text .. "\n" .. (help or L("Glade fisk vokser hurtigere og laver flere perler.", "Happy fish grow faster and make more pearls."))
+end
+local function GrowText(f)
+    local h = ns.HoursToLevel(f)
+    if not h then return "" end
+    if h < 1 then return "\n" .. L("Næste niveau om under en time.", "Next level in less than an hour.") end
+    return "\n" .. L("Næste niveau om cirka %d timer med det humør, den har nu.", "Next level in about %d hours in its present mood."):format(math.floor(h + 0.5))
+end
 local sure, dressing, trying -- dressing: the skins are on show for this fish, trying: one of them
 function ns.Card(f)
     local s, r = ns.species[f.id], ns.FishRank(f)
@@ -51,9 +70,9 @@ function ns.Card(f)
         { text = "", buttons = { { L("Tilbage", "Back"), function() ns.scene.Select(nil) end } } },
         { hero = true, fish = { f.id, trying and dressing == f.u and ns.Style(f.id, trying) or ns.FishStyle(f, true) }, stage = ns.Growing(f), title = ns.FishName(f), color = Rank(r),
             sub = ("%s · %s%s"):format(Skin(f), ns.RarityName(r), f.name and " · " .. s.name or "") },
-        { title = L("Niveau %d af 10", "Level %d of 10"):format(f.lv), sub = f.sp and L("Specimen, fuldt udvokset", "Specimen, fully grown") or ({ L("Unge. Bliver halvvoksen på niveau 3.", "Young. Half grown at level 3."), L("Halvvoksen. Bliver voksen på niveau 6.", "Half grown. Adult at level 6."), L("Voksen", "Adult") })[f.lv < 3 and 1 or f.lv < 6 and 2 or 3], bar = { f.lv > 9 and 1 or f.xp / (10 * f.lv), C.gold } },
+        { title = L("Niveau %d af 10", "Level %d of 10"):format(f.lv), sub = (f.sp and L("Specimen, fuldt udvokset", "Specimen, fully grown") or ({ L("Unge. Bliver halvvoksen på niveau 3.", "Young. Half grown at level 3."), L("Halvvoksen. Bliver voksen på niveau 6.", "Half grown. Adult at level 6."), L("Voksen", "Adult") })[f.lv < 3 and 1 or f.lv < 6 and 2 or 3]) .. GrowText(f), bar = { f.lv > 9 and 1 or f.xp / (10 * f.lv), C.gold } },
         { title = L("Mæthed %d %%", "Fullness %d%%"):format(f.fd), bar = { f.fd / 100, f.fd < 38 and C.bad or C.good } },
-        { title = L("Humør %d %%", "Mood %d%%"):format(mood), sub = L("Glade fisk vokser hurtigere og laver flere perler.", "Happy fish grow faster and make more pearls."), bar = { mood / 100, { 0.95, 0.55, 0.65 } } },
+        { title = L("Humør %d %%", "Mood %d%%"):format(mood), sub = MoodText(f), bar = { mood / 100, { 0.95, 0.55, 0.65 } } },
     }
     local facts = {}
     if f.w then facts[#facts + 1] = L("Vægt: %s", "Weight: %s"):format(ns.Weight(f.w)) end
@@ -90,6 +109,19 @@ function ns.Card(f)
         end
     end
     items[#items + 1] = { text = table.concat(facts, "\n"), color = C.text }
+    local wish = f.tank and ns.WishMet(f) == false and ns.WishDecor(f)
+    if wish and #wish > 0 then
+        local cells, db = {}, ns.db
+        for _, d in ipairs(wish) do
+            local n = db.store[d.key] or 0
+            cells[#cells + 1] = { art = d.plant and "p_" .. d.key .. "Lav" or "d_" .. d.key, tip = ns.Named(d),
+                tip2 = n > 0 and L("%d på lager", "%d in storage"):format(n) .. ". " .. L("Klik for at stille den op.", "Click to place it.")
+                    or db.level < d.level and L("Kræver niveau %d", "Needs level %d"):format(d.level) or L("%s perler", "%s pearls"):format(ns.Num(d.price)),
+                click = function() if (db.store[d.key] or 0) > 0 then ns.PlaceDecor(d.key, f.tank); Again() else ns.window.OpenTab("butik") end end }
+        end
+        items[#items + 1] = { text = L("En af disse opfylder ønsket. Klik for at gå til butikken.", "Any of these grants the wish. Click to go to the shop."), color = C.gold }
+        items[#items + 1] = { cells = cells }
+    end
     if A then for _, row in ipairs(A.FishJournal(f)) do items[#items + 1] = row end end
     if ns.extras then items[#items + 1] = ns.extras.FishRow(f) end
     local act = MoveButtons(f)
@@ -145,23 +177,6 @@ function P.fisk()
     end
     items[1] = { text = L("Hver fangst giver arten 1 point. Fisk, du sætter fri, giver flere. Pointene låser op for nye udseender.",
         "Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks."), buttons = buttons }
-    if ns.extras then items[#items + 1] = ns.extras.Navigation() end
-    if A then for _, row in ipairs(A.GoalRows()) do items[#items + 1] = row end end
-    local goal, look = ns.NextGoals()
-    if goal or look then items[#items + 1] = { head = L("Næste mål", "Next goals") } end
-    if goal then
-        local th, count = goal.theme, nil
-        if goal.step == "decor" then
-            count = L("Passende pynt: %d af %d. Så flytter en snegl ind.", "Matching decorations: %d of %d. Then a snail moves in."):format(goal.have, goal.need)
-        elseif goal.step == "gather" then count = L("Du har fiskene. Tryk på Saml fiskene under Temaer.", "You have the fish. Press Gather fish under Themes.")
-        else count = L("Fisk fra %s: %d af %d. Så er baggrunden din.", "Fish from %s: %d of %d. Then the background is yours."):format(ns.Places(th.zone), goal.have, goal.need) end
-        items[#items + 1] = { bag = th.key, title = ns.Named(th), sub = count, bar = { min(1, goal.have / goal.need), C.gold }, click = function() ns.scene.Select(nil); db.view = goal.tank; ns.window.tab = "tema"; ns.Fire("size") end }
-    end
-    if look then
-        local l = ns.LOOKS[look.look]
-        items[#items + 1] = { fish = { look.id, ns.Style(look.id, "nat", look.look) }, title = ns.species[look.id].name,
-            sub = L("Artspoint: %d af %d. Så får du udseendet %s.", "Species points: %d of %d. Then you get the look %s."):format(look.have, look.need, L(l[1], l[2])), bar = { look.have / look.need, C.gold } }
-    end
     local clean = { F = ns.WaterClean("F"), S = ns.WaterClean("S") }
     local rooms = { F = ns.Room("F"), S = ns.Room("S"), swap = { F = ns.SwapFor("F"), S = ns.SwapFor("S") } }
     local groups = { F = {}, S = {}, pond = {} }
@@ -177,8 +192,29 @@ function P.fisk()
             end
         end
     end
+    -- The fish that live here come first, then the goals, and the reserve last because it can be long
+    local function Goals()
+        if ns.extras then items[#items + 1] = ns.extras.Navigation() end
+        if A then for _, row in ipairs(A.GoalRows()) do items[#items + 1] = row end end
+        local goal, look = ns.NextGoals()
+        if goal or look then items[#items + 1] = { head = L("Næste mål", "Next goals") } end
+        if goal then
+            local th, count = goal.theme, nil
+            if goal.step == "decor" then
+                count = L("Passende pynt: %d af %d. Så flytter en snegl ind.", "Matching decorations: %d of %d. Then a snail moves in."):format(goal.have, goal.need)
+            elseif goal.step == "gather" then count = L("Du har fiskene. Tryk på Saml fiskene under Temaer.", "You have the fish. Press Gather fish under Themes.")
+            else count = L("Fisk fra %s: %d af %d. Så er baggrunden din.", "Fish from %s: %d of %d. Then the background is yours."):format(ns.Places(th.zone), goal.have, goal.need) end
+            items[#items + 1] = { bag = th.key, title = ns.Named(th), sub = count, bar = { min(1, goal.have / goal.need), C.gold }, click = function() ns.scene.Select(nil); db.view = goal.tank; ns.window.tab = "tema"; ns.Fire("size") end }
+        end
+        if look then
+            local l = ns.LOOKS[look.look]
+            items[#items + 1] = { fish = { look.id, ns.Style(look.id, "nat", look.look) }, title = ns.species[look.id].name,
+                sub = L("Artspoint: %d af %d. Så får du udseendet %s.", "Species points: %d of %d. Then you get the look %s."):format(look.have, look.need, L(l[1], l[2])), bar = { look.have / look.need, C.gold } }
+        end
+    end
     for _, g in ipairs({ "F", "S", "pond" }) do
         local list = groups[g]
+        if g == "pond" then Goals() end
         if #list > 0 then
             table.sort(list, function(a, b)
                 if g == "pond" and a.f.favorite ~= b.f.favorite then return a.f.favorite and true or false end
@@ -396,7 +432,7 @@ function P.album()
     local function Missing(list)
         local cells = {}
         for _, id in ipairs(list) do cells[#cells + 1] = { fish = { id, ns.Style(id, "nat"), { 0.02, 0.09, 0.12 } }, tip = ns.species[id].name,
-            tip2 = L("Ikke fanget endnu", "Not caught yet"), click = A and function() A.Open(id) end } end
+            tip2 = A and A.WhereText(id) or L("Ikke fanget endnu", "Not caught yet"), click = A and function() A.Open(id) end } end
         items[#items + 1] = { cells = cells }
     end
     if #known > 0 then items[#items + 1] = { head = L("Dine arter", "Your species") } end
@@ -494,6 +530,7 @@ function P.valg()
     items[#items + 1] = { text = L("Så tydeligt er vandet i pausefisk:", "How solid the water is in the screensaver:"), color = C.text, buttons = glass }
     Switch("toast", L("Vis fangster", "Show catches"), L("Et lille kort, når en levende fisk flytter ind.", "A small card when a living fish moves in."))
     Switch("ticker", L("Svar på hver fangst", "Answer every catch"), L("En kort linje med artspoint, når fisken ikke flytter ind.", "A short line with species points when the fish does not move in."))
+    Switch("tooltip", L("Tekst på fisk i posen", "Text on fish in your bags"), L("Viser fangster og artspoint, når du holder musen over en fisk.", "Shows catches and species points when you point at a fish."))
     Switch("daily", L("Daglig linje i chatten", "Daily line in chat"), L("Dagens opgaver og perlerne på bunden, første gang du logger ind.", "The daily jobs and the pearls on the sand, the first time you log in."))
     Switch("calm", L("Rolig visning", "Calm viewing"), L("Dæmper lys og lyn og viser færre partikler og almindelige fangstkort.", "Dims light and lightning and shows fewer particles and common catch cards."))
     local loud, fan = {}, {}
@@ -534,6 +571,8 @@ function P.guide()
         "Every new living fish gets a random skin: %s. After 40 fish without an epic or legendary one, the next is at least epic. A fish keeps its skin. The first of each trophy is always natural."):format(ns.OddsText()))
     Part(L("Sådan vokser fisk", "How fish grow"), L("Nye fisk er unger. De bliver halvvoksne på niveau 3 og voksne på niveau 6. Glade fisk vokser hurtigst. Trofæer og fisk, der slår din rekord, er store fra starten.",
         "New fish are young. They are half grown at level 3 and adult at level 6. Happy fish grow fastest. Trophies and fish that beat your record are large from the start."))
+    Part(L("Genveje", "Shortcuts"), L("Rul med musehjulet over vandet for at ændre størrelsen. Escape går ét skridt tilbage. Du kan vælge en tast til at åbne akvariet i spillets indstillinger under Taster.",
+        "Scroll the mouse wheel over the water to change the size. Escape goes one step back. You can choose a key that opens the aquarium in the game options under Keybindings."))
     Part(L("Tallene øverst", "The numbers on top"), L("Hold musen over niveau, perler, foder eller vand for at se, hvad de gør, og hvordan du får mere.", "Point at the level, pearls, food or water to see what they do and how to get more."))
     Part(L("Personlighed", "Personality"), L("Hver fisk har sit eget træk, som du kan se på måden, den svømmer på. Fisk, der bor sammen, kan blive venner. Venner er gladere og følges ad. Højreklik i vandet for at banke på ruden.",
         "Every fish has a trait of its own that shows in the way it swims. Fish that live together can become friends. Friends are happier and keep each other company. Right-click the water to tap the glass."))

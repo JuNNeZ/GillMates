@@ -113,6 +113,29 @@ function A.ZoneHints(zone)
     return result
 end
 
+-- Up to three waters where a species is known to live: the leads above first, then the field guide
+function A.Where(id)
+    local out, had = {}, {}
+    local function Add(zone) if #out < 3 and zone and not had[zone] then had[zone] = true; out[#out + 1] = zone end end
+    local sp = ns.species[id]
+    local hints = FISH_WATERS[id] or sp and FISH_WATERS[sp.kin]
+    for c in (hints or ""):gmatch(".") do Add(WATERS[c]) end
+    local places = {}
+    for place, sites in pairs(ns.fishingWaters or {}) do if type(sites) == "table" then places[#places + 1] = place end end
+    table.sort(places)
+    for _, place in ipairs(places) do
+        for _, site in ipairs(ns.fishingWaters[place]) do
+            for _, fish in ipairs(site.fish or {}) do if fish == id or sp and fish == sp.kin then Add(place) end end
+        end
+    end
+    return out
+end
+function A.WhereText(id)
+    local places = A.Where(id)
+    local text = L("Ikke fanget endnu", "Not caught yet")
+    return #places > 0 and text .. "\n" .. L("Prøv: %s", "Try: %s"):format(table.concat(places, ", ")) or text
+end
+
 local function MapButton(zone)
     local _, id = ns.Zone(zone)
     local open = OpenWorldMap or C_Map and C_Map.OpenWorldMap

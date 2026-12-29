@@ -103,7 +103,7 @@ function ns.NewDB()
         album = {}, skins = { nat = 1 }, free = {}, seen = {}, mystery = {}, credit = {}, gear = {}, store = {}, souvenirs = {},
         eggs = { found = {}, duck = 0, wait = { murloc = 60 * random(20, 60), duck = 60 * random(4, 15), old = 60 } },
         ownThemes = { soe = 1, lag = 1 }, prizes = { species = 0, skins = 0 }, themeGoals = {}, flights = 0, time = 0, recent = {}, wood = "eg", woods = { eg = 1 },
-        opts = { lang = "auto", zoom = 0, small = 2, volume = 2, fanfare = "soft", taps = true, fishing = true, flight = true, combat = true, minimap = 200, toast = true, daily = true, calm = false, visits = true, button = true, panel = true, afk = false, glass = 40, weather = true, ticker = true },
+        opts = { lang = "auto", zoom = 0, small = 2, volume = 2, fanfare = "soft", taps = true, fishing = true, flight = true, combat = true, minimap = 200, toast = true, daily = true, tooltip = true, calm = false, visits = true, button = true, panel = true, afk = false, glass = 40, weather = true, ticker = true },
     }
 end
 
@@ -453,6 +453,37 @@ function ns.IsNight()
     if ns.nightTest ~= nil then return ns.nightTest end
     local h = GetGameTime and GetGameTime() or 12
     return h >= 20 or h < 6
+end
+
+-- The decorations that grant the wish of a fish, those you own first and then the cheapest. nil: decorations do not help.
+function ns.WishDecor(f)
+    local way = ns.Way(f)
+    if not ns.WAYS[way][3] or way == "stime" then return nil end
+    local out, set = {}, way == "plante" and PLANT or HIDE
+    for _, d in ipairs(ns.decor) do
+        if (way == "revir" or set[d.key]) and (not d.souvenir or (ns.db.store[d.key] or 0) > 0) then out[#out + 1] = d end
+    end
+    table.sort(out, function(a, b)
+        local x, y = (ns.db.store[a.key] or 0) > 0, (ns.db.store[b.key] or 0) > 0
+        if x ~= y then return x end
+        if (a.price or 0) ~= (b.price or 0) then return (a.price or 0) < (b.price or 0) end
+        return a.key < b.key
+    end)
+    for i = #out, 6, -1 do out[i] = nil end
+    return out
+end
+
+-- Where the mood comes from: { food, water, home, company and hour }, and the most each can give
+function ns.MoodParts(f)
+    local wish, n = ns.WishMet(f), min(6, #ns.Tank(f.tank).decor) / 6
+    local pal, time = ns.Pal(f), ns.species[f.id].time
+    return { floor(f.fd * 0.5 + 0.5), floor(ns.WaterClean(f.tank) * 0.3 + 0.5), floor((wish == nil and n * 20 or n * 10 + (wish and 10 or 0)) + 0.5),
+        (pal and pal.tank == f.tank and 5 or 0) + (time and (time == "N") == ns.IsNight() and 10 or 0) }, { 50, 30, 20 }
+end
+-- Hours until the next level at the present mood
+function ns.HoursToLevel(f)
+    if not f.tank or f.lv > 9 then return end
+    return max(0, 10 * f.lv - f.xp) / (12 * max(1, ns.Mood(f)) / 100)
 end
 
 function ns.Mood(f, clean)

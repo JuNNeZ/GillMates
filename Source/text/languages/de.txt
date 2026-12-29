@@ -30,7 +30,7 @@ Algen färben die Scheibe grün. Halte die Maustaste und ziehe, um sie abzuschru
 #30
 Glückliche Fische machen Perlen. Fahre mit der Maus über die Perle im Sand, um sie zu nehmen.
 Klicke auf einen Fisch, um zu sehen, wie es ihm geht.
-Du bist bereit. Geh angeln, dann ziehen mehr ein. Die ganze Anleitung findest du unter ?
+Du bist bereit. Geh angeln, dann ziehen weitere ein. Der ganze Leitfaden steht unter ?, dort kannst du auch diese Einführung noch einmal ansehen.
 Fertig
 Weiter
 Überspringen
@@ -789,3 +789,29 @@ Neuer Rekord!
 Wähle den nächsten im Album.
 Willkommen! Für deine alten Fänge bekommst du %d Perlen. Gib sie im Laden aus.
 Perlen auf dem Grund: %d. Tagesaufgaben: %s.
+Rechtsklicke ins Wasser, um an die Scheibe zu klopfen. Jeder Fisch antwortet auf seine Art.
+Hier ist eine Pflanze für dich. Dekoration macht die Fische glücklicher, und im Laden gibt es mehr davon.
+Pflanze aufstellen
+Möchtest du Dekoration verschieben? Drücke auf Einrichten und zieh sie an ihren Platz.
+In der Reserve ruht der Fisch. Er wächst und macht Perlen, wenn er in einem Aquarium lebt.
+Futter %d/50 · Wasser %d/30 · Dekoration %d/20
+ · Freund und Tageszeit +%d
+Füttern hilft am meisten.
+Die Scheibe zu schrubben hilft am meisten.
+Mehr Dekoration hilft am meisten.
+Seinen Wunsch zu erfüllen hilft am meisten.
+Nächste Stufe in weniger als einer Stunde.
+Nächste Stufe in etwa %d Stunden bei der jetzigen Laune.
+Klicke, um es aufzustellen.
+Jedes davon erfüllt den Wunsch. Klicke, um zum Laden zu gehen.
+Versuche: %s
+Text auf Fischen in deinen Taschen
+Zeigt Fänge und Artpunkte, wenn du auf einen Fisch zeigst.
+Kurzbefehle
+Dreh das Mausrad über dem Wasser, um die Größe zu ändern. Escape geht einen Schritt zurück. In den Spieloptionen unter Tastaturbelegung kannst du eine Taste wählen, die das Aquarium öffnet.
+Ein Tipp zum Angeln
+Hier sammeln sich die Fänge von heute
+Klicke, um es zu öffnen
+Aquarium öffnen oder schließen
+Live Pond öffnen oder schließen
+Artpunkte %d/%d

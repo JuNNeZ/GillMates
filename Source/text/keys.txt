@@ -29,7 +29,7 @@ Click the water to feed the fish.
 Algae turn the glass green. Hold the mouse button and drag to scrub them off.
 Happy fish make pearls. Move the mouse over the pearl on the sand to take it.
 Click a fish to see how it is doing.
-You are ready. Go fishing and more will move in. The full guide is under ?
+You are ready. Go fishing and more will move in. The full guide is under ?, and you can see this intro again there.
 Done
 Next
 Skip
@@ -763,3 +763,29 @@ New record!
 Choose the next one in the album.
 Welcome! Your old catches give you %d pearls. Spend them in the shop.
 Pearls on the sand: %d. Daily jobs: %s.
+Right-click the water to tap the glass. Every fish answers in its own way.
+Here is a plant for you. Decorations make the fish happier, and there are more in the shop.
+Place the plant
+Want to move decorations? Press Arrange and drag them to where they should stand.
+In the reserve the fish rests. It grows and makes pearls when it lives in an aquarium.
+Food %d/50 · water %d/30 · decorations %d/20
+ · friend and time of day +%d
+Feeding it helps the most.
+Scrubbing the glass helps the most.
+More decorations help the most.
+Granting its wish helps the most.
+Next level in less than an hour.
+Next level in about %d hours in its present mood.
+Click to place it.
+Any of these grants the wish. Click to go to the shop.
+Try: %s
+Text on fish in your bags
+Shows catches and species points when you point at a fish.
+Shortcuts
+Scroll the mouse wheel over the water to change the size. Escape goes one step back. You can choose a key that opens the aquarium in the game options under Keybindings.
+A tip for the trip
+Today's catches gather here
+Click to open it
+Open or close the aquarium
+Open or close Live Pond
+species points %d/%d

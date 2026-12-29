@@ -1,0 +1,8 @@
+<Bindings>
+	<Binding name="GILLMATES_TOGGLE" category="BINDING_HEADER_GILLMATES">
+		GillMates_Toggle()
+	</Binding>
+	<Binding name="GILLMATES_POND" category="BINDING_HEADER_GILLMATES">
+		GillMates_Pond()
+	</Binding>
+</Bindings>

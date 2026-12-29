@@ -30,7 +30,7 @@ Les algues verdissent la vitre. Maintenez le bouton et faites glisser pour les f
 #30
 Les poissons heureux font des perles. Passez la souris sur la perle dans le sable pour la prendre.
 Cliquez sur un poisson pour voir comment il va.
-Vous êtes prêt. Allez pêcher et d'autres viendront. Le guide complet se trouve sous ?
+Vous êtes prêt. Allez pêcher et d'autres arriveront. Le guide complet est sous ?, et vous pouvez y revoir cette introduction.
 Terminé
 Suivant
 Passer
@@ -789,3 +789,29 @@ Nouveau record !
 Choisissez le suivant dans l'album.
 Bienvenue ! Vos anciennes prises vous donnent %d perles. Dépensez-les à la boutique.
 Perles au fond : %d. Tâches du jour : %s.
+Faites un clic droit dans l'eau pour taper sur la vitre. Chaque poisson répond à sa façon.
+Voici une plante pour vous. Les décorations rendent les poissons plus heureux, et la boutique en a d'autres.
+Placer la plante
+Envie de déplacer les décorations ? Cliquez sur Arranger et faites-les glisser à leur place.
+Dans la réserve, le poisson se repose. Il grandit et fait des perles quand il vit dans un aquarium.
+Nourriture %d/50 · eau %d/30 · décorations %d/20
+ · ami et moment de la journée +%d
+Le nourrir aide le plus.
+Frotter la vitre aide le plus.
+Ajouter des décorations aide le plus.
+Exaucer son souhait aide le plus.
+Niveau suivant dans moins d'une heure.
+Niveau suivant dans environ %d heures avec son humeur actuelle.
+Cliquez pour le placer.
+Chacun de ces objets exauce le souhait. Cliquez pour aller à la boutique.
+Essayez : %s
+Texte sur les poissons dans vos sacs
+Affiche les prises et les points d'espèce quand vous pointez un poisson.
+Raccourcis
+Tournez la molette au-dessus de l'eau pour changer la taille. Échap revient d'un pas. Dans les options du jeu, sous Raccourcis clavier, vous pouvez choisir une touche qui ouvre l'aquarium.
+Un conseil pour la pêche
+Les prises du jour se retrouvent ici
+Cliquez pour l'ouvrir
+Ouvrir ou fermer l'aquarium
+Ouvrir ou fermer Live Pond
+points d'espèce %d/%d

@@ -112,6 +112,16 @@ end
 
 ---------------------------------------------------------------- header
 local TOOLS = {}
+-- How the fish in the small window are doing, on average. nil without fish or on a visit
+local function Care()
+    local fish, food, mood = ns.guest and {} or ns.InTank(ns.db.view), 0, 0
+    if #fish == 0 then return end
+    local clean = ns.WaterClean(ns.db.view)
+    for _, f in ipairs(fish) do food, mood = food + f.fd, mood + ns.Mood(f, clean) end
+    food, mood = round(food / #fish), round(mood / #fish)
+    return L("Mæthed %d %%", "Fullness %d%%"):format(food) .. " · " .. L("Humør %d %%", "Mood %d%%"):format(mood), min(food, mood)
+end
+
 local function Stats()
     local db = ns.db
     local t = ns.View()
@@ -123,6 +133,11 @@ local function Stats()
     head.clean:SetText(L("Vand %d %%", "Water %d%%"):format(clean))
     local c = clean < 55 and C.bad or clean < 80 and C.gold or C.good
     head.clean:SetTextColor(c[1], c[2], c[3])
+    if W.mode == "small" then
+        local text, worst = Care()
+        cabinet.care:SetText(text or "")
+        cabinet.care:SetTextColor(unpack(worst and (worst < 38 and C.bad or worst < 60 and C.gold) or C.soft))
+    end
 end
 
 -- When the tank is small the cabinet has room for a plate with the jobs of the day
@@ -253,6 +268,7 @@ local function DrawTools()
             Add("panel", db.opts.panel and L("Skjul panel", "Hide panel") or L("Vis panel", "Show panel"), function() db.opts.panel = not db.opts.panel; W.Layout() end)
         end
     end
+    W.Keys()
     W.toolHigh = ns.Flow(list, tools, 0, 0, W.toolWide or 500, U(small and 22 or 26), U(5))
     return W.toolHigh
 end
@@ -289,13 +305,41 @@ local function Say(text)
 end
 ns.On("say", Say)
 
+---------------------------------------------------------------- one step back
+-- Escape first leaves what was opened inside the window: arranging, a fish card, a species, a visit. Then it closes the window.
+local function Step()
+    if not W.IsShown() or W.photo or W.resting then return end
+    if S.edit then return function() S.edit, S.chosen = false, nil; W.Layout() end end
+    if W.mode == "big" and ns.db.opts.panel then
+        if W.card then return function() S.Select(nil) end end
+        if not ns.guest then
+            if ns.extras.CanGoBack() then return ns.extras.Back end
+            if W.tab == "album" and (ns.albumPlus.selected or ns.albumPlus.suggest) then return ns.albumPlus.Close end
+        end
+    end
+    if ns.guest then return function() ns.guest = nil; ns.Fire("size") end end
+end
+function W.Keys()
+    if not win or W.immersive then W.catching = nil return end -- the immersive view looks after Escape itself
+    local on = not InCombatLockdown() and Step() ~= nil
+    if on == (W.catching == true) then return end
+    W.catching = on
+    ns.CatchEscape(win, on and function()
+        local back = Step()
+        if back then back() end
+        W.Keys()
+    end)
+end
+-- In a fight an addon may not decide which keys go on to the game, so it lets go of them all before it begins.
+function W.DropKeys() if win and W.catching then W.catching = nil; ns.CatchEscape(win) end end
+
 ---------------------------------------------------------------- panel
 local function DrawPage(keep)
     if not panel or not panel:IsShown() then return end
     for _, t in ipairs(ns.TABS) do
         local b = panel.tabs[t[1]]
         b:SetShown(not ns.guest)
-        b.want = b.Set(L(t[2], t[3]), function() S.Select(nil); W.tab = t[1]; DrawPage() end, { lit = W.tab == t[1] and not W.card })
+        b.want = b.Set(L(t[2], t[3]), function() S.Select(nil); W.tab = t[1]; ns.Fire("tab", t[1]); DrawPage() end, { lit = W.tab == t[1] and not W.card })
     end
     local wide = 0
     for _, t in ipairs(ns.TABS) do wide = wide + panel.tabs[t[1]].want end
@@ -319,12 +363,14 @@ local function DrawPage(keep)
     end
     list.Set(rows, keep and W.shownPage == key)
     W.shownPage = key
+    W.Keys()
 end
 
 function W.OpenTab(key)
     if ns.guest or W.photo or W.immersive or not ns.pages[key] then return false end
     S.Select(nil)
     W.tab, W.card = key, nil
+    ns.Fire("tab", key)
     ns.db.opts.panel = true
     W.Show("big")
     DrawPage()
@@ -373,8 +419,9 @@ function W.Layout()
     local th = DrawTools()
     local hh = U(small and 26 or 36)
     cabinet.say:SetShown(not small)
+    cabinet.care:SetShown(small and Care() ~= nil)
     Strip()
-    local under = th + U(small and 12 or 60) + (FishingTarget() and U(66) or 0) + (PinnedZone() and U(22) or 0)
+    local under = th + U(small and (Care() and 28 or 12) or 60) + (FishingTarget() and U(66) or 0) + (PinnedZone() and U(22) or 0)
     local height = hh + wh + edge * 2 + under
     if show then height = max(height, U(560)) end
     if bare then height, left, hh, edge = wh, ww, 0, 0 end
@@ -408,6 +455,7 @@ function W.Layout()
         tools:ClearAllPoints(); tools:SetPoint("TOPLEFT", cabinet, "TOPLEFT", U(8), -U(small and 7 or 11)); tools:SetSize(W.toolWide, th)
         cabinet.say:ClearAllPoints(); cabinet.say:SetPoint("TOPLEFT", cabinet, "TOPLEFT", U(10), -(U(17) + th)); cabinet.say:SetWidth(left - U(20))
     end
+    if small then cabinet.care:ClearAllPoints(); cabinet.care:SetPoint("TOPLEFT", cabinet, "TOPLEFT", U(10), -(U(9) + th)) end
     if show then
         panel:ClearAllPoints(); panel:SetPoint("TOPLEFT", left, 0); panel:SetSize(U(PANEL), height)
         local top = U(ns.guest and 10 or 46)
@@ -428,6 +476,24 @@ function W.Layout()
     if ns.Intro then ns.Intro.Draw() end
     Stats()
     DrawPage(true)
+end
+
+-- The mouse wheel over the water
+function W.Zoom(d)
+    if not win or W.photo or W.photoOptions or W.immersive or W.resting then return end
+    local o = ns.db.opts
+    if W.mode == "small" then
+        local to = ns.Clamp(o.small + d, 1, 4)
+        if to == o.small then return end
+        o.small = to
+    else
+        local now = BigZoom()
+        local to = ns.Clamp(now + d, 2, ns.MaxZoom())
+        if to == now then return end
+        o.zoom = to
+    end
+    W.Layout()
+    PlaceSaved()
 end
 
 function W.SetMode(mode)
@@ -756,6 +822,7 @@ local function NextToast()
         toast:SetScript("OnClick", function()
             local f = toast.about
             toast.left = 0
+            if toast.action then toast.action() return end
             if f.u then W.OpenFish(f) elseif ns.albumPlus and not W.photo and not W.immersive then ns.guest = nil; ns.albumPlus.Open(f.id) else W.Show() end
         end)
         toast:SetScript("OnUpdate", function(_, dt)
@@ -769,8 +836,8 @@ local function NextToast()
     local style = ns.FishStyle(f)
     local minW, minH = ns.PortraitMinimum(f.id, style)
     local picW, picH = max(U(92), minW), max(U(54), minH)
-    local hint = f.u and #ns.db.fish <= 3 -- until the first few have shown that the card can be clicked
-    toast.about = f
+    local hint = e.hint or f.u and #ns.db.fish <= 3 -- until the first few have shown that the card can be clicked
+    toast.about, toast.action = f, e.click
     local h, textX = max(U(hint and 92 or 74), picH + U(20)), picW + U(20)
     toast:SetSize(textX + U(208), h)
     toast.pic:SetSize(picW, picH)
@@ -778,12 +845,15 @@ local function NextToast()
         text:ClearAllPoints()
         text:SetPoint("TOPLEFT", textX, -floor((h - U(hint and 92 or 74)) / 2) - U(({ 11, 27, 47, 66 })[i]))
     end
-    toast.hint:SetText(hint and L("Klik for at se fisken", "Click to see the fish") or "")
+    toast.hint:SetText(e.hint or hint and L("Klik for at se fisken", "Click to see the fish") or "")
     ns.Portrait(toast.fish, f.id, style, toast.pic, nil, nil, nil, nil, f.u and ns.Growing(f) or nil)
     toast.top:SetText(e.top or f.newSpecies and ns.species[f.id].mystery and L("Mystisk fisk", "Mystery fish") or f.newSpecies and L("Ny art i akvariet", "New species in the aquarium") or r > 3 and L("Hold da op!", "Wow!") or L("Den er levende!", "It's alive!"))
-    toast.name:SetText(ns.FishName(f)); toast.name:SetTextColor(c[2], c[3], c[4])
+    toast.name:SetText(e.name or ns.FishName(f)); toast.name:SetTextColor(c[2], c[3], c[4])
     toast.sub:SetText(e.sub or ns.SkinName(ns.Worn(f)) .. (r > 1 and " · " .. ns.RarityName(r) or "") .. (f.w and " · " .. ns.Weight(f.w) or "") .. (f.tank and "" or L(" · fuldt, i reserven", " · full, in the reserve")))
-    toast.life = r > 3 and 8 or 5
+    local wide = U(200)
+    for _, text in ipairs({ toast.top, toast.sub, toast.hint }) do wide = max(wide, ceil(text:GetStringWidth())) end
+    toast:SetSize(textX + wide + U(8), h)
+    toast.life = e.life or r > 3 and 8 or 5
     toast.left = toast.life
     toast:Show()
 end
@@ -934,6 +1004,7 @@ local function Build()
     Drag(cabinet)
     cabinet.say = ns.Text(cabinet, 13, { 1, 0.95, 0.84 })
     cabinet.say:SetSpacing(2)
+    cabinet.care = ns.Text(cabinet, 12)
     tools = CreateFrame("Frame", nil, win)
     tools:SetFrameLevel(cabinet:GetFrameLevel() + 2)
 
@@ -987,6 +1058,7 @@ local function Build()
         S.edit = false
         if W.resting then Rested() elseif W.photoOptions then EndPhoto(false) elseif W.immersive then EndImmersive(false) end
         if naming then naming:Hide() end
+        W.DropKeys()
     end)
     tinsert(UISpecialFrames, "GillMatesWindow")
 end

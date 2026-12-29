@@ -3,7 +3,7 @@ local _, ns = ...
 local L, C, U, W, S = ns.L, ns.COLOR, ns.U, ns.window, ns.scene
 local I = {}
 ns.Intro = I
-local box
+local box, planted
 
 local STEPS = {
     { text = function() return L("Velkommen! Her bor de fisk, du selv har fanget i spillet.", "Welcome! This is where the fish you caught in the game live.") end },
@@ -13,10 +13,18 @@ local STEPS = {
     { kind = "pearl", text = function() return L("Glade fisk laver perler. Før musen hen over perlen på bunden for at tage den.", "Happy fish make pearls. Move the mouse over the pearl on the sand to take it.") end,
         ready = function(t) local p, z = ns.Tank(t).pearls, ns.Size(t); if #p == 0 then p[1] = { x = z.x + math.floor(z.w / 2), y = 120, g = 165 } end end },
     { kind = "look", fish = true, text = function() return L("Klik på en fisk for at se, hvordan den har det.", "Click a fish to see how it is doing.") end },
-    { text = function() return L("Så er du klar. Tag ud at fiske, så flytter der flere ind. Hele guiden ligger under ?", "You are ready. Go fishing and more will move in. The full guide is under ?") end },
+    { kind = "tap", fish = true, text = function() return L("Højreklik i vandet for at banke på ruden. Hver fisk svarer på sin egen måde.", "Right-click the water to tap the glass. Every fish answers in its own way.") end },
+    { kind = "plant", text = function() return L("Du har fået en plante. Pynt gør fiskene gladere, og der er mere i butikken.", "Here is a plant for you. Decorations make the fish happier, and there are more in the shop.") end,
+        fits = function(t) return #ns.Tank(t).decor < ns.Size(t).decor and (not ns.db.plantGift or (ns.db.store.tang or 0) > 0) end,
+        ready = function(t)
+            if not ns.db.plantGift then ns.db.plantGift = 1; ns.GiveDecor("tang") end
+            planted = #ns.Tank(t).decor
+        end,
+        act = { function() return L("Stil planten op", "Place the plant") end, function() ns.PlaceDecor("tang", ns.db.view) end } },
+    { text = function() return L("Så er du klar. Tag ud at fiske, så flytter der flere ind. Hele guiden ligger under ?, og der kan du også se introen igen.", "You are ready. Go fishing and more will move in. The full guide is under ?, and you can see this intro again there.") end },
 }
 
-local function Fits(s) return not s.fish or #ns.InTank(ns.db.view) > 0 end
+local function Fits(s) return (not s.fish or #ns.InTank(ns.db.view) > 0) and (not s.fits or s.fits(ns.db.view)) end
 
 local function ShowPopulatedTank()
     local db = ns.db
@@ -56,7 +64,7 @@ function I.Draw()
         box.box = ns.Box(box, C.deep, C.gold, C.woodDark)
         box.text, box.at = ns.Text(box, 14), ns.Text(box, 12, C.soft)
         box.text:SetSpacing(2)
-        box.next, box.skip = ns.Button(box), ns.Button(box)
+        box.next, box.skip, box.act = ns.Button(box), ns.Button(box), ns.Button(box)
     end
     local w = math.min(ns.Size(ns.View()).w * S.k - U(20), U(440))
     box.text:SetWidth(w - U(24)); box.text:SetText(s.text())
@@ -69,6 +77,12 @@ function I.Draw()
     box.next:ClearAllPoints(); box.next:SetSize(a, U(24)); box.next:SetPoint("TOPRIGHT", -U(12), -(h + U(18)))
     box.skip:ClearAllPoints(); box.skip:SetSize(b, U(24)); box.skip:SetPoint("RIGHT", box.next, "LEFT", -U(6), 0)
     box.skip:SetShown(n < #STEPS)
+    box.act:SetShown(s.act ~= nil)
+    box.at:SetShown(s.act == nil)
+    if s.act then
+        local c = box.act.Set(s.act[1](), s.act[2], { lit = true })
+        box.act:ClearAllPoints(); box.act:SetSize(c, U(24)); box.act:SetPoint("TOPLEFT", U(12), -(h + U(18)))
+    end
     box:Show()
 end
 
@@ -77,4 +91,8 @@ ns.On("catch", function() if ns.db.intro ~= 0 and #ns.db.fish > 0 and not (box a
 ns.On("did", function(kind)
     local n = ns.db.intro or 1
     if STEPS[n] and STEPS[n].kind == kind and box and box:IsShown() then ns.Fire("sound", "goal"); Go(n + 1) end
+end)
+ns.On("decor", function()
+    local s = STEPS[ns.db.intro or 1]
+    if s and s.kind == "plant" and box and box:IsShown() and #ns.Tank().decor > (planted or 99) then ns.Fire("sound", "goal"); Go(ns.db.intro + 1) end
 end)

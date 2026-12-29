@@ -435,6 +435,7 @@ function S.Tap(x, y)
     local wild = S.taps > 5
     for i = 1, 10 do local v = i * 0.628; Part(x, y, cos(v) * 26, sin(v) * 26, 0.45, { 0.9, 1, 1 }) end
     ns.Fire("sound", "tap")
+    if not ns.guest then ns.Did("tap", 1) end
     if S.taps == 6 then ns.Say(L("Rolig nu, du gør fiskene bange.", "Easy now, you are scaring the fish.")) end
     for _, f in ipairs(list) do
         local q, a = Body(f), ANSWER[ns.Trait(f)]
@@ -1468,9 +1469,17 @@ local function DecorAt(x, y)
     return best
 end
 
+-- Someone tries to move a decoration without the Arrange button: say where it is, a few times at most
+local function DecorHint()
+    local db = ns.db
+    if ns.guest or ns.window.immersive or (db.decorHints or 0) >= 4 or S.hintAt and clock - S.hintAt < 60 then return end
+    S.hintAt, db.decorHints = clock, (db.decorHints or 0) + 1
+    ns.Say(L("Vil du flytte pynten? Tryk på Flyt pynt, og træk den derhen, hvor den skal stå.", "Want to move decorations? Press Arrange and drag them to where they should stand."))
+end
+
 local function Down()
     local x, y = Point()
-    press = { x = x, y = y }
+    press = { x = x, y = y, on = not S.edit and DecorAt(x, y) ~= nil }
     if S.edit then
         S.chosen = DecorAt(x, y)
         local d = S.chosen and ns.Tank(t0).decor[S.chosen]
@@ -1485,7 +1494,7 @@ local function Up()
     local p = press
     press = nil
     if S.edit then if p.moved then DrawDecor(); ns.CheckThemes(); ns.Fire("stats") end return end
-    if p.moved then ns.Fire("stats"); return end
+    if p.moved then ns.Fire("stats"); if p.on and not p.wiped then DecorHint() end return end
     if S.pickedAt and clock - S.pickedAt < 0.4 then return end -- the second half of a double-click
     if ns.Eggs.Click(x, y) then return end
     local f = FishAt(x, y)
@@ -1507,7 +1516,7 @@ local function Up()
                 return
             end
         end
-        if sel and not S.selTime then S.Select(nil) else S.Feed(x) end
+        if sel and not S.selTime then S.Select(nil) else S.Feed(x); if p.on then DecorHint() end end
     end
 end
 
@@ -1557,6 +1566,7 @@ local function UpdateMouse(dt)
                 Put(S.sponge, x - 9, y - 6)
                 WipeSlime(x, y, 14)
                 if not ns.guest and ns.Wipe(t0, x, y, 17) > 0 then
+                    press.wiped = true
                     for _ = 1, 3 do Part(x, y, (random() - 0.5) * 34, -14, 0.7, { 0.92, 1, 1 }) end
                     UpdateAlgae()
                 end
@@ -1636,6 +1646,8 @@ function S.Create(parent, font)
     water:RegisterForClicks("LeftButtonUp")
     water:SetScript("OnMouseDown", function(_, b) if PhotoOptions() then return end; if b == "LeftButton" then Down() elseif b == "RightButton" and not S.edit then S.Tap(Point()) end end)
     water:SetScript("OnMouseUp", function(_, b) if not PhotoOptions() and b == "LeftButton" then Up() end end)
+    water:EnableMouseWheel(true)
+    water:SetScript("OnMouseWheel", function(_, d) ns.window.Zoom(d) end)
     water:SetScript("OnHide", function() press, mouse = nil, nil end)
     water:SetScript("OnUpdate", Update)
     S.back = ns.Tex(water, "Bag_soe.tga", "BACKGROUND", 0)

@@ -30,7 +30,7 @@ Alger gör glaset grönt. Håll ner musknappen och dra för att skrubba bort dem
 #30
 Glada fiskar gör pärlor. För musen över pärlan på sanden för att ta den.
 Klicka på en fisk för att se hur den mår.
-Nu är du redo. Ge dig ut och fiska så flyttar fler in. Hela guiden finns under ?
+Nu är du redo. Ge dig ut och fiska så flyttar fler in. Hela guiden finns under ?, och där kan du också se introt igen.
 Klar
 Nästa
 Hoppa över
@@ -789,3 +789,29 @@ Nytt rekord!
 Välj nästa i albumet.
 Välkommen! För dina gamla fångster får du %d pärlor. Använd dem i butiken.
 Pärlor på bottnen: %d. Dagens uppgifter: %s.
+Högerklicka i vattnet för att knacka på glaset. Varje fisk svarar på sitt eget sätt.
+Här är en växt till dig. Dekorationer gör fiskarna gladare, och det finns fler i butiken.
+Ställ upp växten
+Vill du flytta dekorationer? Tryck på Flytta om och dra dem dit de ska stå.
+I reserven vilar fisken. Den växer och gör pärlor när den bor i ett akvarium.
+Mat %d/50 · vatten %d/30 · dekorationer %d/20
+ · vän och tid på dygnet +%d
+Att mata den hjälper mest.
+Att skrubba glaset hjälper mest.
+Fler dekorationer hjälper mest.
+Att uppfylla dess önskan hjälper mest.
+Nästa nivå om mindre än en timme.
+Nästa nivå om ungefär %d timmar med det humör den har nu.
+Klicka för att ställa upp den.
+Någon av dessa uppfyller önskan. Klicka för att gå till butiken.
+Prova: %s
+Text på fiskar i väskorna
+Visar fångster och artpoäng när du pekar på en fisk.
+Genvägar
+Rulla mushjulet över vattnet för att ändra storleken. Escape går ett steg tillbaka. I spelets inställningar under kortkommandon kan du välja en tangent som öppnar akvariet.
+Ett tips för fisketuren
+Dagens fångster samlas här
+Klicka för att öppna det
+Öppna eller stäng akvariet
+Öppna eller stäng Live Pond
+artpoäng %d/%d

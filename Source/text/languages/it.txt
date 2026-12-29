@@ -30,7 +30,7 @@ Le alghe rendono verde il vetro. Tieni premuto il mouse e trascina per strofinar
 #30
 I pesci felici fanno perle. Passa il mouse sulla perla nella sabbia per prenderla.
 Clicca su un pesce per vedere come sta.
-Sei pronto. Vai a pescare e ne arriveranno altri. La guida completa è sotto ?
+È tutto pronto. Vai a pescare e ne arriveranno altri. La guida completa è sotto ?, e lì puoi rivedere questa introduzione.
 Fatto
 Avanti
 Salta
@@ -789,3 +789,29 @@ Nuovo record!
 Scegli il prossimo nell'album.
 Ti diamo il benvenuto! Le tue vecchie catture ti danno %d perle. Spendile nel negozio.
 Perle sul fondo: %d. Compiti del giorno: %s.
+Clic destro nell'acqua per bussare sul vetro. Ogni pesce risponde a modo suo.
+Ecco una pianta per te. Le decorazioni rendono i pesci più felici, e nel negozio ce ne sono altre.
+Metti la pianta
+Vuoi spostare le decorazioni? Premi Disponi e trascinale al loro posto.
+Nella riserva il pesce riposa. Cresce e fa perle quando vive in un acquario.
+Cibo %d/50 · acqua %d/30 · decorazioni %d/20
+ · amico e ora del giorno +%d
+Dargli da mangiare aiuta di più.
+Pulire il vetro aiuta di più.
+Altre decorazioni aiutano di più.
+Esaudire il suo desiderio aiuta di più.
+Prossimo livello tra meno di un'ora.
+Prossimo livello tra circa %d ore con l'umore attuale.
+Clicca per metterlo.
+Uno qualsiasi di questi esaudisce il desiderio. Clicca per andare al negozio.
+Prova: %s
+Testo sui pesci nelle borse
+Mostra catture e punti specie quando indichi un pesce.
+Scorciatoie
+Gira la rotellina del mouse sull'acqua per cambiare la dimensione. Esc torna indietro di un passo. Nelle opzioni del gioco, in Assegnazione tasti, puoi scegliere un tasto che apre l'acquario.
+Un consiglio per la pesca
+Le catture di oggi si ritrovano qui
+Clicca per aprirlo
+Apri o chiudi l'acquario
+Apri o chiudi Live Pond
+punti specie %d/%d

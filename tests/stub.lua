@@ -77,7 +77,7 @@ function R:RegisterEvent(e) self.ev[e] = true end function R:RegisterUnitEvent(e
 function R:GetFrameLevel() return self._lv end
 function R:SetFrameLevel(l) assert(l >= 0 and l < 10000); local d = l - self._lv; local function Move(o) o._lv = o._lv + d; for _, c in ipairs(o.kids) do if c._kind == "frame" then Move(c) end end end Move(self) end
 function R:SetIgnoreParentScale() end function R:SetScale(s) end function R:SetFrameStrata(s) self.strata = s end function R:SetToplevel() end function R:SetMovable() end
-function R:EnableMouse(b) self.mouse = b end function R:EnableMouseWheel() end function R:SetClampedToScreen() end function R:RegisterForDrag() end function R:RegisterForClicks() end function R:StartMoving() end function R:StopMovingOrSizing() end
+function R:EnableMouse(b) self.mouse = b end function R:EnableMouseWheel() end function R:EnableKeyboard(on) self.keyboard = on end function R:SetPropagateKeyboardInput(on) self.propagate = on end function R:SetClampedToScreen() end function R:RegisterForDrag() end function R:RegisterForClicks() end function R:StartMoving() end function R:StopMovingOrSizing() end
 function R:SetParent(p) if self.parent == p then return end for i, c in ipairs(self.parent.kids) do if c == self then table.remove(self.parent.kids, i) break end end self.parent = p; table.insert(p.kids, self) end
 function R:SetClipsChildren(b) self.clip = b end function R:GetEffectiveScale() return 1 end
 function R:SetAutoFocus() end function R:SetMaxLetters() end function R:SetFocus() end function R:ClearFocus() end

@@ -30,7 +30,7 @@ As algas deixam o vidro verde. Segure o botão do mouse e arraste para esfregá-
 #30
 Peixes felizes fazem pérolas. Passe o mouse sobre a pérola na areia para pegá-la.
 Clique em um peixe para ver como ele está.
-Tudo pronto. Vá pescar e outros virão. O guia completo está em ?
+Tudo pronto. Vá pescar e mais peixes vão chegar. O guia completo está em ?, e lá você também pode rever esta introdução.
 Pronto
 Próximo
 Pular
@@ -789,3 +789,29 @@ Novo recorde!
 Escolha o próximo no álbum.
 Boas-vindas! Suas capturas antigas rendem %d pérolas. Gaste-as na loja.
 Pérolas no fundo: %d. Tarefas diárias: %s.
+Clique com o botão direito na água para bater no vidro. Cada peixe responde do seu jeito.
+Aqui está uma planta para você. A decoração deixa os peixes mais felizes, e há mais na loja.
+Colocar a planta
+Quer mover a decoração? Clique em Arrumar e arraste-a até o lugar certo.
+Na reserva o peixe descansa. Ele cresce e faz pérolas quando vive em um aquário.
+Comida %d/50 · água %d/30 · decoração %d/20
+ · amigo e hora do dia +%d
+Alimentar ajuda mais.
+Esfregar o vidro ajuda mais.
+Mais decoração ajuda mais.
+Realizar o desejo ajuda mais.
+Próximo nível em menos de uma hora.
+Próximo nível em cerca de %d horas com o humor atual.
+Clique para colocar.
+Qualquer um destes realiza o desejo. Clique para ir à loja.
+Tente: %s
+Texto nos peixes das bolsas
+Mostra capturas e pontos da espécie ao apontar para um peixe.
+Atalhos
+Gire a roda do mouse sobre a água para mudar o tamanho. Escape volta um passo. Nas opções do jogo, em Atalhos de teclado, você pode escolher uma tecla que abre o aquário.
+Uma dica para a pescaria
+As capturas de hoje se reúnem aqui
+Clique para abrir
+Abrir ou fechar o aquário
+Abrir ou fechar o Live Pond
+pontos da espécie %d/%d

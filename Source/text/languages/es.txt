@@ -30,7 +30,7 @@ Las algas ponen verde el cristal. Mantén pulsado el ratón y arrastra para frot
 #30
 Los peces felices hacen perlas. Pasa el ratón sobre la perla de la arena para cogerla.
 Haz clic en un pez para ver cómo está.
-Ya estás listo. Sal a pescar y llegarán más. La guía completa está en ?
+Todo listo. Sal a pescar y llegarán más. La guía completa está en ?, y allí también puedes volver a ver esta introducción.
 Listo
 Siguiente
 Omitir
@@ -789,3 +789,29 @@ Las tareas diarias y las perlas del fondo, la primera vez que entras cada día.
 Elige el siguiente en el álbum.
 ¡Te damos la bienvenida! Tus capturas antiguas te dan %d perlas. Gástalas en la tienda.
 Perlas en el fondo: %d. Tareas diarias: %s.
+Haz clic derecho en el agua para dar un golpecito en el cristal. Cada pez responde a su manera.
+Aquí tienes una planta. La decoración alegra a los peces, y hay más en la tienda.
+Colocar la planta
+¿Quieres mover la decoración? Pulsa Colocar adornos y arrástrala a su sitio.
+En la reserva el pez descansa. Crece y hace perlas cuando vive en un acuario.
+Comida %d/50 · agua %d/30 · decoración %d/20
+ · amigo y hora del día +%d
+Darle de comer es lo que más ayuda.
+Limpiar el cristal es lo que más ayuda.
+Más decoración es lo que más ayuda.
+Cumplir su deseo es lo que más ayuda.
+Siguiente nivel en menos de una hora.
+Siguiente nivel en unas %d horas con su ánimo actual.
+Haz clic para colocarlo.
+Cualquiera de estos cumple el deseo. Haz clic para ir a la tienda.
+Prueba: %s
+Texto en los peces de tus bolsas
+Muestra capturas y puntos de especie al señalar un pez.
+Atajos
+Gira la rueda del ratón sobre el agua para cambiar el tamaño. Escape retrocede un paso. En las opciones del juego, en Atajos de teclado, puedes elegir una tecla que abra el acuario.
+Un consejo para la pesca
+Aquí se reúnen las capturas de hoy
+Haz clic para abrirlo
+Abrir o cerrar el acuario
+Abrir o cerrar Live Pond
+puntos de especie %d/%d

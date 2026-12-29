@@ -130,12 +130,25 @@ function J.Pinned() return State().pinned end
 
 local function Again() ns.Fire("page") end
 
+-- Without a place: the list of all of them
+local asked
 function J.OpenZone(place)
     zone = J.Zone(place)
     if zone then zone = catalogue.Zone(zone) end
     selectedWater = nil
-    return ns.window.OpenTab("felt")
+    asked = true
+    local ok = ns.window.OpenTab("felt")
+    asked = nil
+    return ok
 end
+-- Opened from its tab or button the field guide shows where you stand, if anything is known about the place
+ns.On("tab", function(key)
+    if key ~= "felt" or asked then return end
+    local place = J.Zone(GetRealZoneText())
+    place = place and catalogue.Zone(place)
+    selectedWater = nil
+    zone = place and (waters[place] or type(catalogue[place]) == "table" or State().waterCatches and State().waterCatches[place] or next(ZoneData(place))) and place or nil
+end)
 
 local function Add(rows, row) rows[#rows + 1] = row end
 
@@ -472,8 +485,10 @@ local function AddWaterList(rows, place, player)
         local entry = player[key]
         local text = entry and L("Dine fangster: %s", "Your catches: %s"):format(ns.Num(entry.total)) or source
         Add(rows, { title = title, sub = coords and (text and text .. " · " or "") .. coords or text, click = function()
-            selectedWater = key
-            return ns.window.OpenTab("felt")
+            selectedWater, asked = key, true
+            local ok = ns.window.OpenTab("felt")
+            asked = nil
+            return ok
         end })
         shown[key] = true
     end
@@ -738,6 +753,11 @@ local function ShowComparison(a, b)
 end
 
 function J.CloseComparison() if comparison then comparison:Hide() end end
+-- One step back for Escape
+function J.CanGoBack() return comparison and comparison:IsShown() or ns.window.tab == "felt" and selectedWater ~= nil end
+function J.Back()
+    if comparison and comparison:IsShown() then comparison:Hide() else selectedWater = nil; Again() end
+end
 
 function J.CompareRows()
     local rows = { { head = L("Sammenlign fisk", "Compare fish") } }

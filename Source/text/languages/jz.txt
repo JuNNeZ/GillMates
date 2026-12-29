@@ -30,7 +30,7 @@ Algs maka glasen gron. Hold musknopen ond drag for at skrubba dem av.
 Glad fisks maka perls. For musen over perlen on sanden for at taka it.
 #31
 Klik on en fisk for at se, hoe it hav it.
-Thu ar klar. Tak ud at fiska, so flita mor ind. De hel guiden ligga under ?
+Du ar redy. Go fisk, so flitta mor in. Hele guiden ligga under ?, og dar kan du og se introen agen.
 Klar
 Nekst
 Spring over
@@ -789,3 +789,29 @@ Ny rekord!
 Vælga den næxte in albummen.
 Welkommen! Din gamle catches giva dig %d perls. Bruka dem in shoppen.
 Perls på bunden: %d. Daglys jobs: %s.
+Hojreklik in watren for at banka på glasen. Evry fisk svara på sin egen måde.
+Her ar en plant til dig. Pynt gora fisksen gladder, og der ar mor in shoppen.
+Stil planten op
+Vil du flitta pynten? Tryk på Flit pynt, og drag den hen hvor den skal sta.
+In reserven slapper fisken af. Den groa og maka perls, nar den bo in en akvar.
+Fodder %d/50 · water %d/30 · pynt %d/20
+ · ven og tid på dagen +%d
+Fodder hjalpa mest.
+Skrub af glasen hjalpa mest.
+Mor pynt hjalpa mest.
+At giva den sin wisk hjalpa mest.
+Næxte level om under en time.
+Næxte level om circa %d timer med den humor den hav nu.
+Klik for at stilla den op.
+En af disse giva den sin wisk. Klik for at go til shoppen.
+Try: %s
+Text på fisks in posen
+Visa fangsts og artpunkts, nar du holda musen ower en fisk.
+Genways
+Rul med musehjulen ower watren for at changa storrelsen. Escape go en step tilbag. Du kan vælga en key der åbna akvarsen in gamets options under Keybindings.
+En tip til fisketuren
+Dagens fangsts samla sig her
+Klik for at åbna it
+Åbna eller lukka akvarsen
+Åbna eller lukka Live Pond
+artpunkts %d/%d

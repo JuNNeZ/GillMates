@@ -26,7 +26,7 @@ def build(output, build_id, release_candidate=None):
         if release_candidate < 1:
             raise SystemExit("The release candidate number must be positive.")
         version_label = f"{version}-rc.{release_candidate}"
-    files = {path.name: path.read_bytes() for path in (ADDON / "LICENSE.txt",)}
+    files = {path.name: path.read_bytes() for path in (ADDON / "LICENSE.txt", ADDON / "Bindings.xml")}
     for line in toc.splitlines():
         if line.strip() and not line.startswith("#"):
             filename = line.strip()
