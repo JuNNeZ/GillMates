@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0
+
+- New backgrounds in all 21 waters, with more depth and hand-placed details along the bottom. Every zone has its own landmark.
+- New decorations, plants and equipment in the same style as the fish.
+- Raptor Nest, Kodo Ribs and Murloc Statue are drawn anew so they look like their names.
+
 ## 1.11.0
 
 - Bloated fish look bloated: a round belly, small fins, and the same animal as their kin. Bloated Whitescale Salmon is drawn anew.

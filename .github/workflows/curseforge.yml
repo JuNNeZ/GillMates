@@ -70,6 +70,7 @@ jobs:
           lua5.1 tests/friends.lua da
           lua5.1 tests/alive.lua
           lua5.1 tests/alive.lua da
+          lua5.1 tests/surroundings.lua
 
       - name: Package the beta
         id: package

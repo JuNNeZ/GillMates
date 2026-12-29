@@ -1,3 +1,4 @@
+// Run Source/miljoe/build.py afterwards: it puts the hand-placed backgrounds and decorations on top.
 // Builds every picture and Billeder.lua for the addon from the prototype. Run: node Source/art/build.js
 const fs=require('fs'),path=require('path'),src=fs.readFileSync(path.join(__dirname,'index.html'),'utf8').split('\n');
 const OUT=path.join(__dirname,'../../GillMates/'),M=OUT+'Media/';
