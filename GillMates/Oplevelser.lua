@@ -1458,7 +1458,7 @@ do
         local s = frame.water:GetEffectiveScale()
         local x, y = cx / s - frame.water:GetLeft(), frame.water:GetTop() - cy / s
         for _, fish in ipairs(swimmers) do
-            if fish.catch and fish:IsShown() and fish.drawX and abs(x - fish.drawX) < fish.half + 4 and abs(y - fish.drawY) < 18 then return fish end
+            if fish.catch and fish:IsShown() and fish.drawX and math.abs(x - fish.drawX) < fish.half + 4 and math.abs(y - fish.drawY) < 18 then return fish end
         end
     end
     local function Living(catch) return catch.u and ns.FishBy(catch.u) end
