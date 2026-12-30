@@ -804,9 +804,12 @@ end
 
 local function PlaceFish(f, r, q, m)
     local bob = ns.Eggs.disco and sin(clock * 9 + f.u) * 3 or sin(clock * 1.3 + f.u) * 1.2
+    local x = round((q.x - camera.x - m.w * r.sx / 2) * S.k)
+    local y = -round((q.y - camera.y + bob - m.h * r.sy / 2) * S.k)
+    if r.anchorX == x and r.anchorY == y then return end
+    r.anchorX, r.anchorY = x, y
     r:ClearAllPoints()
-    r:SetPoint("TOPLEFT", water, "TOPLEFT", round((q.x - camera.x - m.w * r.sx / 2) * S.k),
-        -round((q.y - camera.y + bob - m.h * r.sy / 2) * S.k))
+    r:SetPoint("TOPLEFT", water, "TOPLEFT", x, y)
 end
 
 -- A direct, gentle response to the pointer. In the ordinary window only one curious fish follows, so the others stay easy to click.
@@ -928,8 +931,6 @@ local function Swim(f, r, dt)
     -- skins that shine
     local st = r.style
     if st.glow then
-        r.halo:ClearAllPoints()
-        r.halo:SetPoint("CENTER", r, "CENTER")
         local effect = FX[st.effect] or FX.jewel
         local quiet = Calm()
         r.halo:SetAlpha((0.16 + 0.24 * dark) * effect.halo * (quiet and 0.52 or (0.87 + 0.13 * sin(clock * effect.pulse + f.u))))
@@ -1294,9 +1295,9 @@ local function Place(f, hop, frame)
     end
 end
 
-local function DrawDecor()
+local function DrawDecor(wakeSupported)
     local tank = ns.Tank(t0)
-    ns.sand.Decor()
+    ns.sand.Decor(wakeSupported)
     local order = {}
     for i, d in ipairs(tank.decor) do order[i] = { d, i } end
     table.sort(order, function(a, b) if a[1].y ~= b[1].y then return a[1].y < b[1].y end return a[2] < b[2] end)
@@ -1501,6 +1502,7 @@ local function DrawFish()
             r.halo = lay.ground:CreateTexture(nil, "ARTWORK", nil, 2)
             r.halo:SetTexture(ns.MEDIA .. "Gloed.tga")
             r.halo:SetBlendMode("ADD")
+            r.halo:SetPoint("CENTER", r, "CENTER")
             r.sign = ns.Art(lay.signs, "pil", "ARTWORK")
             r:HookScript("OnHide", function() r.ground:Hide(); r.halo:Hide(); r.sign:Hide(); end)
             return r
@@ -1538,7 +1540,11 @@ function S.RefreshPhoto()
     local options = PhotoOptions()
     if not PhotoPaused() then
         if photoFishDirty then photoFishDirty = nil; DrawFish() end
-        if photoDecorDirty then photoDecorDirty = nil; DrawDecor() end
+        if photoDecorDirty then
+            local wakeSupported = photoDecorDirty == "supports"
+            photoDecorDirty = nil
+            DrawDecor(wakeSupported)
+        end
     end
     for _, p in ipairs(parts) do p:SetShown(p.life > 0 and ShowParticle(p.bubble)) end
     for _, r in ipairs(shown) do
@@ -1928,9 +1934,14 @@ ns.On("grown", function(f)
     ns.Say(L("%s er vokset!", "%s has grown!"):format(ns.FishName(f)))
 end)
 ns.On("friends", function(f, g) if water and f.tank == t0 then Body(f).act, Body(g).act = { k = "pal", t = 9, o = g }, nil end end)
-ns.On("decor", function()
+ns.On("decor", function(wakeSupported)
     if not water then return end
-    if PhotoPaused() then photoDecorDirty = true else S.chosen = nil; DrawDecor() end
+    if PhotoPaused() then
+        photoDecorDirty = wakeSupported and "supports" or photoDecorDirty or true
+    else
+        S.chosen = nil
+        DrawDecor(wakeSupported)
+    end
 end)
 ns.On("size", function() S.Draw() end)
 -- Snails that can be seen eat when they get there

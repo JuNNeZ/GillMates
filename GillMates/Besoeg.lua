@@ -286,12 +286,6 @@ end
 
 ---------------------------------------------------------------- who may look
 local function Short(name) return Ambiguate and Ambiguate(name, "none") or name end
--- Lower case also for the letters outside a-z that names use: Ø, É, Я
-local function Fold(name)
-    return (name:lower():gsub("\195([\128-\158])", function(c) return "\195" .. string.char(c:byte() + 32) end)
-        :gsub("\208([\144-\159])", function(c) return "\208" .. string.char(c:byte() + 32) end)
-        :gsub("\208([\160-\175])", function(c) return "\209" .. string.char(c:byte() - 32) end))
-end
 local function Known(name)
     local short = Short(name)
     if C_FriendList and C_FriendList.GetFriendInfo and C_FriendList.GetFriendInfo(short) then return true end
@@ -431,7 +425,7 @@ function V.OnMessage(prefix, text, _, sender)
         return
     end
     if text == "HEART" or text:sub(1, 5) == "BOOK," then FromGuest(text, sender) return end
-    if not asked or Fold(Short(sender)) ~= Fold(Short(asked.name)) then return end
+    if not asked or ns.FoldName(Short(sender)) ~= ns.FoldName(Short(asked.name)) then return end
     local no = REASON[text:match("^NO,(%l+)$") or ""]
     if no then
         local name = asked.name

@@ -7,12 +7,15 @@ local M = {}
 ns.copy = M
 local MARK, DEEP, KEEP = "GM1", 24, 14 * 86400
 
+local function Finite(n) return type(n) == "number" and n == n and n > -math.huge and n < math.huge end
+local function Integer(n, low, high) return Finite(n) and n == floor(n) and n >= low and n <= high end
+
 ---------------------------------------------------------------- tables to text and back
 local function Write(v, out, depth)
     local t = type(v)
     if t == "number" then
-        if v ~= v or v == math.huge or v == -math.huge then v = 0 end
-        out[#out + 1] = v == floor(v) and math.abs(v) < 1e15 and ("n%d;"):format(v) or ("n%.17g;"):format(v)
+        assert(Finite(v))
+        out[#out + 1] = ("n%.17g;"):format(v)
     elseif t == "string" then out[#out + 1] = "s" .. #v .. ":" .. v
     elseif t == "boolean" then out[#out + 1] = v and "y" or "x"
     elseif t == "table" then
@@ -20,7 +23,10 @@ local function Write(v, out, depth)
         out[#out + 1] = "{"
         for k, item in pairs(v) do
             local a, b = type(k), type(item)
-            if (a == "number" or a == "string") and (b == "number" or b == "string" or b == "boolean" or b == "table") then Write(k, out, depth + 1); Write(item, out, depth + 1) end
+            if (depth > 0 or k ~= "before") and (a == "number" or a == "string") and (b == "number" or b == "string" or b == "boolean" or b == "table") then
+                Write(k, out, depth + 1)
+                Write(item, out, depth + 1)
+            end
         end
         out[#out + 1] = "}"
     end
@@ -29,7 +35,9 @@ local function Read(text, at, depth)
     local c = text:sub(at, at)
     if c == "n" then
         local stop = assert(text:find(";", at, true))
-        return assert(tonumber(text:sub(at + 1, stop - 1))), stop + 1
+        local n = tonumber(text:sub(at + 1, stop - 1))
+        assert(Finite(n))
+        return n, stop + 1
     elseif c == "s" then
         local _, stop, n = text:find("^(%d+):", at + 1)
         n = assert(tonumber(n))
@@ -43,7 +51,7 @@ local function Read(text, at, depth)
     while text:sub(at, at) ~= "}" do
         local k, v
         k, at = Read(text, at, depth + 1)
-        assert(type(k) == "number" and k == k or type(k) == "string")
+        assert((type(k) == "number" or type(k) == "string") and out[k] == nil)
         v, at = Read(text, at, depth + 1)
         out[k] = v
     end
@@ -55,14 +63,15 @@ local function Sum(text)
     return ("%04x%04x"):format(b, a)
 end
 
-function M.Can() return C_EncodingUtil ~= nil and C_EncodingUtil.CompressString ~= nil and C_EncodingUtil.EncodeBase64 ~= nil end
+function M.Can()
+    return C_EncodingUtil and type(C_EncodingUtil.CompressString) == "function" and type(C_EncodingUtil.EncodeBase64) == "function"
+        and type(C_EncodingUtil.DecodeBase64) == "function" and type(C_EncodingUtil.DecompressString) == "function"
+end
 function M.Text()
+    if not M.Can() then return end
     ns.sand.Keep()
-    local before, out = ns.db.before, {}
-    ns.db.before = nil
-    local ok = pcall(Write, ns.db, out, 0)
-    ns.db.before = before
-    if not ok then return end
+    local out = {}
+    if not pcall(Write, ns.db, out, 0) then return end
     local fine, text = pcall(function() return C_EncodingUtil.EncodeBase64(C_EncodingUtil.CompressString(table.concat(out))) end)
     if not fine or type(text) ~= "string" then return end
     text = MARK .. ":" .. Sum(text) .. ":" .. text
@@ -70,47 +79,187 @@ function M.Text()
 end
 
 ---------------------------------------------------------------- is it a collection?
+local function MatchesDefaults(record, defaults)
+    if type(record) ~= "table" then return false end
+    for key, example in pairs(defaults) do
+        local value = record[key]
+        if value ~= nil and (type(value) ~= type(example) or type(example) == "number" and not Finite(value)) then return false end
+    end
+    return true
+end
+local function Numbers(record, keys, optional)
+    if type(record) ~= "table" then return false end
+    for _, key in ipairs(keys) do
+        if not (optional and record[key] == nil) and not Finite(record[key]) then return false end
+    end
+    return true
+end
+local function Array(list, check)
+    if type(list) ~= "table" then return false end
+    local size, count = #list, 0
+    for k, item in pairs(list) do
+        if not Integer(k, 1, size) or not check(item) then return false end
+        count = count + 1
+    end
+    return count == size
+end
+local function CounterMap(list, keyType)
+    if type(list) ~= "table" then return false end
+    for k, n in pairs(list) do
+        if type(k) ~= keyType or not Finite(n) or n < 0 then return false end
+    end
+    return true
+end
+
+local function CatchLog(seen)
+    if type(seen) ~= "table" then return false end
+    for id, waters in pairs(seen) do
+        if not Integer(id, 1, math.huge) or type(waters) ~= "table" then return false end
+        for water, record in pairs(waters) do
+            if type(water) ~= "string" or not Numbers(record, { 1, 2 }) or record[1] < 0 or record[2] < 0 then return false end
+        end
+    end
+    return true
+end
+local function FishID(f)
+    return type(f) == "table" and Integer(f.id, 1, math.huge) and Integer(f.u, 1, math.huge)
+end
+local function Fish(f)
+    return FishID(f) and Integer(f.lv, 1, 10) and Numbers(f, { "xp", "fd", "pa" })
+        and Numbers(f, { "w", "pal", "st", "tr" }, true) and (f.tr == nil or ns.TRAITS[f.tr] ~= nil)
+        and (f.tank == nil or f.tank == "F" or f.tank == "S")
+        and type(f.sk) == "string" and (f.name == nil or type(f.name) == "string")
+        and (f.z == nil or type(f.z) == "string") and (f.note == nil or type(f.note) == "string")
+end
+local function Decoration(d)
+    -- Upgrade fills missing positions and sets aside unknown decoration keys.
+    return type(d) == "table" and type(d.k) == "string" and Numbers(d, { "r" }, true)
+        and (d.o == nil or d.o == "f" or d.o == "r" or d.o == "l")
+end
+local function Jobs(jobs)
+    if type(jobs) ~= "table" or type(jobs.day) ~= "string" then return false end
+    for i = 1, 3 do
+        local job = jobs[i]
+        if not Numbers(job, { "j", "n" }) then return false end
+        local definition = ns.JOBS[job.j]
+        if not definition or job.k ~= definition[1] or job.n < 0 then return false end
+    end
+    return jobs.kinds == nil or type(jobs.kinds) == "table"
+end
+local function Tank(tank, defaults)
+    if not MatchesDefaults(tank, defaults) or type(tank.algae) ~= "table" or type(tank.theme) ~= "string"
+        or not Finite(tank.size) or not Finite(tank.growth) or tank.growth < 0 or tank.growth >= 1
+        or not Numbers(tank, { "band", "crab", "eat", "scrape", "turn" }, true) then return false end
+    for i = 1, ns.COLS * ns.ROWS do if not Finite(tank.algae[i]) then return false end end
+    if not Array(tank.algae, Finite) or #tank.algae ~= ns.COLS * ns.ROWS or not Array(tank.decor, Decoration)
+        or not Array(tank.pearls, function(pearl) return Numbers(pearl, { "x", "y", "g" }) end)
+        or not Array(tank.snails, function(snail)
+            return type(snail) == "table" and type(snail.k) == "string"
+                and Numbers(snail, { "x", "y" }) and Numbers(snail, { "tx", "ty", "eat" }, true)
+        end) then return false end
+    local finds = tank.finds
+    if finds == nil then return true end
+    if type(finds) ~= "table" or type(finds.day) ~= "string" then return false end
+    for i = 1, 3 do
+        local find = finds[i]
+        if type(find) ~= "table" or not Integer(find.x, 0, 319) or not Finite(find.deep)
+            or (find.k ~= "skal" and find.k ~= "perle") then return false end
+    end
+    return finds[4] == nil
+end
+local function Options(opts, defaults)
+    return MatchesDefaults(opts, defaults)
+        and (opts.small == nil or Integer(opts.small, 1, 4))
+        and (opts.bigAt == nil or Numbers(opts.bigAt, { 1, 2 }))
+        and (opts.smallAt == nil or Numbers(opts.smallAt, { 1, 2 }))
+end
+local function Journal(book)
+    return type(book) == "table" and type(book.passes) == "table" and type(book.fish) == "table" and type(book.places) == "table"
+        and type(book.exhibit) == "table" and type(book.exhibit.fish) == "table"
+end
+local function AlbumDetails(album)
+    if type(album) ~= "table" or type(album.catches) ~= "table" or type(album.milestones) ~= "table" then return false end
+    for _, record in pairs(album.catches) do
+        if type(record) ~= "table" or not CounterMap(record.zones, "string") then return false end
+    end
+    return true
+end
 local function Sound(db)
     if type(db) ~= "table" then return false end
-    for _, key in ipairs({ "fish", "tanks", "album", "seen", "casts", "pearls", "level" }) do if db[key] == nil then return false end end
-    for k, v in pairs(ns.NewDB()) do if db[k] ~= nil and type(db[k]) ~= type(v) then return false end end -- what is missing gets filled in
-    for _, t in ipairs({ "F", "S" }) do
-        local tank = db.tanks[t]
-        if type(tank) ~= "table" then return false end
-        for k, v in pairs(ns.NewDB().tanks[t]) do if type(tank[k]) ~= type(v) then return false end end
-        for i = 1, ns.COLS * ns.ROWS do if type(tank.algae[i]) ~= "number" then return false end end
-        for _, list in ipairs({ "decor", "pearls", "snails" }) do for _, d in pairs(tank[list]) do if type(d) ~= "table" then return false end end end
+    local defaults = ns.NewDB()
+    if not MatchesDefaults(db, defaults) or not Numbers(db, { "casts", "pearls", "level" })
+        or not Integer(db.level, 1, math.huge) or type(db.tanks) ~= "table"
+        or (db.view ~= nil and db.view ~= "F" and db.view ~= "S")
+        or (db.opts ~= nil and not Options(db.opts, defaults.opts))
+        or not Array(db.fish, Fish) or not CatchLog(db.seen)
+        or not Tank(db.tanks.F, defaults.tanks.F) or not Tank(db.tanks.S, defaults.tanks.S)
+        or not (db.jobs == nil or Jobs(db.jobs)) then return false end
+    if db.recent and not Array(db.recent, function(item)
+        return Numbers(item, { "id", "n" }) and Numbers(item, { "w" }, true) and type(item.z) == "string"
+    end) then return false end
+    if type(db.album) ~= "table" then return false end
+    for id, ranks in pairs(db.album) do
+        if not Integer(id, 1, math.huge) or not Numbers(ranks, { 1, 2, 3, 4, 5 }) then return false end
     end
-    for k, f in pairs(db.fish) do
-        if type(k) ~= "number" or type(f) ~= "table" then return false end
-        for _, key in ipairs({ "u", "id", "lv", "xp", "fd" }) do if type(f[key]) ~= "number" then return false end end
-        if type(f.sk) ~= "string" or f.name ~= nil and type(f.name) ~= "string" then return false end
+    for _, key in ipairs({ "free", "store", "shells", "themeGoals", "prizes", "sights" }) do
+        if db[key] ~= nil and not CounterMap(db[key], key == "free" and "number" or "string") then return false end
+    end
+    if db.prizes and not Numbers(db.prizes, { "species", "skins" }) then return false end
+    if db.albumPlus ~= nil and not AlbumDetails(db.albumPlus) then return false end
+    if db.fieldBook ~= nil and not Journal(db.fieldBook) then return false end
+    if db.guests ~= nil and not Array(db.guests, function(guest)
+        return Numbers(guest, { "d" }) and type(guest.n) == "string" and (guest.t == nil or type(guest.t) == "string")
+    end) then return false end
+    for key, level in pairs(db.gear or {}) do
+        if type(key) ~= "string" or not Integer(level, 0, ns.gear[key] and #ns.gear[key].price or math.huge) then return false end
+    end
+    for id, name in pairs(db.mystery or {}) do
+        if not Integer(id, 1, math.huge) or (name ~= false and type(name) ~= "string") then return false end
+    end
+    if db.eggs and (type(db.eggs.found) ~= "table" or not Numbers(db.eggs, { "duck" })
+        or not Numbers(db.eggs.wait, { "murloc", "duck", "old" })) then return false end
+    if db.month and (not Numbers(db.month, { "n" }) or type(db.month.key) ~= "string" or type(db.month.k) ~= "string") then return false end
+    local lost = db.lost
+    if lost ~= nil then
+        if type(lost) ~= "table" or lost.seen and not CatchLog(lost.seen) then return false end
+        if lost.fish and not Array(lost.fish, function(f)
+            if not FishID(f) then return false end
+            return not (ns.species[f.id] or (db.mystery or {})[f.id] ~= nil) or Fish(f)
+        end) then return false end
+        if lost.decor and (type(lost.decor) ~= "table" or lost.decor.F and not Array(lost.decor.F, Decoration)
+            or lost.decor.S and not Array(lost.decor.S, Decoration)) then return false end
     end
     return true
 end
 function M.Load(text)
-    local sum, body = text:gsub("%s", ""):match("^" .. MARK .. ":(%x+):(.+)$")
+    if type(text) ~= "string" or not M.Can() then return end
+    local sum, body = text:gsub("%s", ""):match("^" .. MARK .. ":(%x%x%x%x%x%x%x%x):(.+)$")
     if not sum or Sum(body) ~= sum then return end
     local ok, db = pcall(function()
         local raw = C_EncodingUtil.DecompressString(C_EncodingUtil.DecodeBase64(body))
         local out, at = Read(raw, 1, 0)
-        assert(at == #raw + 1)
-        return out
+        if at == #raw + 1 and Sound(out) then return out end
     end)
-    if ok and Sound(db) then return db end
+    if ok then return db end
 end
 
--- Puts another collection in place of this one, which can be taken back
+-- Puts another collection in place of this one, which can be taken back.
 function M.Replace(db)
     local old, now = ns.db, GetServerTime()
+    if db == old or not Sound(db) then return false end
     old.before, old.time = nil, now
     db.before, db.time = { db = old, at = now }, now
     GillMatesDB = db
     ReloadUI()
+    return true
 end
 function M.Tidy()
     local b = ns.db.before
-    if b and (type(b) ~= "table" or type(b.db) ~= "table" or type(b.at) ~= "number" or GetServerTime() - b.at > KEEP) then ns.db.before = nil end
+    if type(b) == "table" and type(b.db) == "table" and Finite(b.at) then
+        local age = GetServerTime() - b.at
+        if age >= 0 and age <= KEEP then return b end
+    end
+    ns.db.before = nil
 end
 
 ---------------------------------------------------------------- the box with the text
@@ -174,12 +323,16 @@ function M.Rows()
         end },
         { L("Brug en kopi", "Use a copy"), Paste },
     }
-    if ns.db.before then
+    local before = M.Tidy()
+    if before then
         buttons[3] = { sure and L("Sikker? Hent den gamle", "Sure? Bring back the old one") or L("Fortryd kopien", "Undo the copy"), function()
+            if M.Tidy() ~= before then sure = nil; ns.Fire("page") return end
             if not sure then sure = true; ns.Fire("page") return end
             sure = nil
-            M.Replace(ns.db.before.db)
+            M.Replace(before.db)
         end, { lit = sure } }
+    else
+        sure = nil
     end
     return { { text = L("Kopi af din samling, til en anden computer eller konto.", "A copy of your collection, for another computer or account."), color = C.text, buttons = buttons } }
 end

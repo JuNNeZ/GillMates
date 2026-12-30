@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.15.1
+
+- Undo no longer duplicates a decoration when you have moved pieces between the two aquariums. If a piece it needs stands in the other aquarium, Undo waits until the piece is back in storage.
+- A damaged copy of a collection is refused before it replaces anything, instead of causing errors afterwards. Very large numbers survive the copy.
+- Undo the copy disappears after two weeks, also while the game is open.
+- Decorations that rest on others keep their height in saved layouts and when friends visit.
+- Search finds names in upper and lower case with letters such as Ø and É. Show all stays available while a search is active.
+- The aquarium moves its fish and glows with fewer screen updates.
+
 ## 1.15.0
 
 - Undo while you arrange: up to 20 steps back for decorations, sand and storage.

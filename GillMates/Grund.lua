@@ -2,7 +2,7 @@
 local _, ns = ...
 
 ns.MEDIA = "Interface\\AddOns\\GillMates\\Media\\"
-ns.VERSION = "1.15.0"
+ns.VERSION = "1.15.1"
 
 ---------------------------------------------------------------- languages
 -- Danish and English stand side by side in the code: ns.L("dansk", "english").
@@ -36,6 +36,16 @@ end
 function ns.Font()
     local l = ns.Lang()
     return l ~= ns.ClientLang() and FONTS[l] or STANDARD_TEXT_FONT
+end
+
+-- Lower case also for the letters outside a-z that names use: Ø, É, Я.
+function ns.FoldName(name)
+    return (name:lower():gsub("Œ", "œ"):gsub("Ÿ", "ÿ"):gsub("Ё", "ё"):gsub("\195([\128-\158])", function(c)
+        local b = c:byte()
+        return "\195" .. string.char(b == 151 and b or b + 32)
+    end)
+        :gsub("\208([\144-\159])", function(c) return "\208" .. string.char(c:byte() + 32) end)
+        :gsub("\208([\160-\175])", function(c) return "\209" .. string.char(c:byte() - 32) end))
 end
 
 ---------------------------------------------------------------- events

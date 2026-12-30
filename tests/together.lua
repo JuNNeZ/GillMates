@@ -40,6 +40,30 @@ for _ = 1, 30 do G.Remember() end assert(G.Steps() == 20)
 while G.Steps() > 0 do G.Undo() end
 Tick(60); S.edit = false
 
+local salt = ns.Tank("S")
+local existingStones = db.store.sten
+db.store.sten = 1
+G.Remember()
+tank.decor[1].f = true
+db.view = "S"; ns.Fire("size")
+assert(ns.PlaceDecor("sten", "S") and not db.store.sten)
+db.view = "F"; ns.Fire("size")
+assert(G.Undo() and not tank.decor[1].f and not db.store.sten and salt.decor[#salt.decor].k == "sten",
+    "undoing a flip leaves the other tank's stone in place")
+
+G.Remember()
+ns.StoreDecor("F", 1)
+db.view = "S"; ns.Fire("size")
+assert(ns.PlaceDecor("sten", "S") and not db.store.sten)
+db.view = "F"; ns.Fire("size")
+assert(G.Steps() == 0 and not G.Undo() and #tank.decor == 3 and not db.store.sten,
+    "undo waits while the required stone is in the other tank")
+ns.StoreDecor("S", #salt.decor)
+assert(G.Undo() and tank.decor[1].k == "sten" and not db.store.sten,
+    "undo works once the required stone is back in storage")
+ns.StoreDecor("S", #salt.decor)
+db.store.sten = existingStones
+
 ---------------------------------------------------------------- layouts and visits keep the sand
 Dig(120); G.Keep()
 tank.decor[1].a, tank.decor[1].up, tank.decor[1].o = -5, 4, "f"
@@ -59,12 +83,14 @@ for _, bad in ipairs({ "W", "W,abc", "W," .. ("z"):rep(80), "W," .. ("%"):rep(80
 end
 ns.guest = guest; db.view = "F"; ns.Fire("size"); Tick(60)
 assert(G.Shaped() and not (function() G.Remember(); return G.Steps() > 0 end)(), "a guest changes nothing")
+assert(g.up == 4 and g.a == -5, "the visit keeps the decoration's support and tilt")
 ns.guest = nil; ns.Fire("size"); Tick(5)
 assert(tank.bed == bed, "a visit leaves the sand at home alone")
 S.edit = true; G.Smooth(); S.edit = false; assert(tank.bed == nil)
 assert(M.Rename("F", 1, "Havehaven") and M.Name(db.layouts.F.slots[1], 1):find("Havehaven", 1, true) == 1)
 assert(M.Apply("F", 1) and tank.bed == bed and tank.flow == 3 and tank.decor[1].a == -5)
 Tick(30); G.Keep(); assert(tank.bed ~= nil, "the sand stays after it was put in")
+assert(tank.decor[1].up == 4 and tank.decor[1].a == -5, "the layout keeps the decoration's support and tilt")
 db.layouts.F.slots[1].bed = nil -- saved by an older version
 local now = tank.bed; assert(M.Apply("F", 1) and tank.bed == now)
 W.OpenTab("butik"); Tick(3)
@@ -91,7 +117,7 @@ db.shells = { kam = 2 }; W.OpenTab("album"); Tick(3)
 local dig, kinds
 for i, j in ipairs(ns.JOBS) do if j[1] == "dig" then dig = i elseif j[1] == "kinds" then kinds = i end end
 local today = ns.Jobs()
-today[1], today[2], today[3], today.bonus, today.kinds = { k = "dig", j = dig, n = 0 }, { k = "kinds", j = kinds, n = 0 }, { k = "tap", j = 1, n = 0 }, nil, nil
+today[1], today[2], today[3], today.bonus, today.kinds = { k = "dig", j = dig, n = 0 }, { k = "kinds", j = kinds, n = 0 }, { k = "catch", j = 1, n = 0 }, nil, nil
 ns.Did("dig", 1); assert(today[1].n == 1 and not today[1].done); ns.Did("dig", 1); assert(today[1].done)
 for _ = 1, 3 do ns.Catch(6291, 1, "Elwynn Forest", 0.3) end
 assert(today[2].n == 1, "the same species counts once")
@@ -112,7 +138,11 @@ end
 local ask = W.Ask
 local function Search(text) W.Ask = function(_, _, _, done) done(text) end; Row(ns.pages.fisk(), L("Søg", "Search"))
     local _, b = Row(ns.pages.fisk(), L("Søg", "Search")); b[2](); W.Ask = ask; Tick(2) end
-Search("lle"); assert(#Titles() == 1 and Titles()[1] == "Bølle")
+Search("BØLLE"); assert(#Titles() == 1 and Titles()[1] == "Bølle")
+local removed = {}
+while #db.fish > 8 do removed[#removed + 1] = table.remove(db.fish) end
+assert(Row(ns.pages.fisk(), L("Vis alle", "Show all")), "a search can be cleared after the collection shrinks")
+for i = #removed, 1, -1 do db.fish[#db.fish + 1] = removed[i] end
 local _, back = Row(ns.pages.fisk(), L("Vis alle", "Show all")); back[2]()
 Search("zzz"); assert(#Titles() == 0); _, back = Row(ns.pages.fisk(), L("Vis alle", "Show all")); back[2](); assert(#Titles() == all)
 _, back = Row(ns.pages.fisk(), L("Søg", "Search")); back[2](); Tick(2); W.OpenTab("log"); Tick(2)
@@ -120,6 +150,7 @@ _, back = Row(ns.pages.fisk(), L("Søg", "Search")); back[2](); Tick(2); W.OpenT
 ---------------------------------------------------------------- a copy
 local K = ns.copy
 db.time = GetServerTime()
+db.auditLargeNumber = 2500000000
 local text = assert(K.Text())
 local again = assert(K.Load(text))
 local function Same(a, b, path)
@@ -129,6 +160,7 @@ local function Same(a, b, path)
     for k in pairs(b) do assert(a[k] ~= nil, path .. "." .. tostring(k)) end
 end
 Same(db, again, "db")
+assert(again.auditLargeNumber == 2500000000)
 assert(K.Load("  " .. text:sub(1, 200) .. "\n" .. text:sub(201) .. " "), "line breaks do not matter")
 for _, bad in ipairs({ "", "GM1", "GM1::", text:sub(1, -3), text:gsub("7", "8", 1), "hello", (text:gsub("^GM1", "GM9")) }) do assert(not K.Load(bad)) end
 local function Forge(data) -- a text that is whole, but does not hold a collection
@@ -137,15 +169,46 @@ local function Forge(data) -- a text that is whole, but does not hold a collecti
     return ("GM1:%04x%04x:%s"):format(b, a, body)
 end
 for _, bad in ipairs({ "{}", "{", "n1;", "{s4:fishn1;}", "s99:a", ("{n1;"):rep(200), "{{}n1;}", "}", "q" }) do assert(not K.Load(Forge(bad)), bad) end
+local raw = C_EncodingUtil.DecompressString(C_EncodingUtil.DecodeBase64(text:match("^GM1:%x+:(.+)$")))
+local corrupt, changes = raw:gsub("s1:jn%d+;", "s1:jn0;", 1)
+assert(changes == 1 and K.Load(Forge(corrupt)) == nil, "a complete copy with an invalid daily job is rejected")
+assert(K.Load(Forge("{s1:kn1;s1:kn2;}")) == nil, "duplicate keys are rejected")
+for i = 1, 160 do
+    local at = math.floor(#text * i / 161) + 1
+    local changed = text:sub(at, at) == "a" and "b" or "a"
+    assert(not K.Load(text:sub(1, at - 1) .. changed .. text:sub(at + 1)), "changed copy text is rejected")
+end
 db.before = nil; RELOADED = nil
-K.Replace(again)
+local oldJob = again.jobs[2]
+again.jobs[2] = nil
+assert(not K.Replace(again) and not RELOADED and GillMatesDB == db and db.before == nil)
+again.jobs[2] = oldJob
+local substituted = {
+    { key = "prizes", value = {} },
+    { key = "fieldBook", value = {} },
+    { key = "albumPlus", value = { catches = { [6291] = { zones = 42 } }, milestones = {} } },
+    { key = "lost", value = { fish = { { u = 99, id = 6291 } } } },
+}
+for _, sample in ipairs(substituted) do
+    local previous = again[sample.key]
+    again[sample.key] = sample.value
+    assert(not K.Replace(again) and not RELOADED and GillMatesDB == db, sample.key)
+    again[sample.key] = previous
+end
+assert(K.Replace(again))
 assert(RELOADED and GillMatesDB == again and again.before.db == db and db.before == nil)
 ns.db = ns.Upgrade(GillMatesDB); K.Tidy(); assert(ns.db.before and #ns.db.fish == 14)
 assert(not K.Text():find("before", 1, true) and ns.db.before, "the old one is not copied along")
 W.OpenTab("valg"); Tick(2)
 local _, old = Row(ns.pages.valg(), L("Fortryd kopien", "Undo the copy")); old[2](); _, old = Row(ns.pages.valg(), L("Sikker? Hent den gamle", "Sure? Bring back the old one")); old[2]()
 assert(GillMatesDB == db and db.before.db == again)
-ns.db = db; db.before.at = 0; K.Tidy(); assert(db.before == nil, "gone after two weeks")
+ns.db = db
+local _, expired = Row(ns.pages.valg(), L("Fortryd kopien", "Undo the copy"))
+db.before.at = GetServerTime() - 14 * 86400 - 1
+RELOADED = nil
+expired[2]()
+assert(not RELOADED and db.before == nil and not Row(ns.pages.valg(), L("Fortryd kopien", "Undo the copy")),
+    "an open menu cannot restore a copy after it expires")
 for _, word in ipairs({ L("Lav en kopi", "Make a copy"), L("Brug en kopi", "Use a copy") }) do local _, b = Row(ns.pages.valg(), word); b[2](); Tick(2) end
 K.Hide()
 local util = C_EncodingUtil; C_EncodingUtil = nil; assert(#K.Rows() == 0); C_EncodingUtil = util

@@ -69,33 +69,52 @@ function G.Shaped() return tank ~= nil and tank.bed ~= nil end
 -- Before every change the decorations, the storage and the sand are remembered. It only lasts until the game closes.
 local STEPS = 20
 local steps = {}
-local function Pieces() -- everything owned, wherever it stands. Something bought or found since makes the old steps useless.
-    local n = {}
-    for k, v in pairs(ns.db.store) do n[k] = v end
-    for _, t in ipairs({ "F", "S" }) do for _, d in ipairs(ns.db.tanks[t].decor) do n[d.k] = (n[d.k] or 0) + 1 end end
-    return n
-end
 local function Copy(from) local to = {}; for k, v in pairs(from) do to[k] = v end return to end
+local function AddDecor(stock, decor)
+    for _, d in ipairs(decor) do stock[d.k] = (stock[d.k] or 0) + 1 end
+end
+local function Pieces() -- a purchase or find makes the old steps unusable
+    local owned = Copy(ns.db.store)
+    AddDecor(owned, ns.db.tanks.F.decor)
+    AddDecor(owned, ns.db.tanks.S.decor)
+    return owned
+end
+local function SamePieces(a, b)
+    for k, v in pairs(a) do if b[k] ~= v then return false end end
+    for k, v in pairs(b) do if a[k] ~= v then return false end end
+    return true
+end
 function G.Remember()
     if not Mine() or not tank or not base[0] then return end
+    local last, owned = steps[#steps], Pieces()
+    if last and not SamePieces(last.all, owned) then steps = {} end
     Save()
-    local step = { tank = tank, theme = theme, bed = tank.bed, decor = {}, store = Copy(ns.db.store), all = Pieces() }
+    local step = { tank = tank, theme = theme, bed = tank.bed, decor = {}, all = owned }
     for i, d in ipairs(tank.decor) do step.decor[i] = Copy(d) end
     steps[#steps + 1] = step
     if #steps > STEPS then table.remove(steps, 1) end
 end
-local function Usable(step)
-    if not step or not Mine() or step.tank ~= tank or step.theme ~= theme then return false end
-    local now = Pieces()
-    for k, v in pairs(now) do if step.all[k] ~= v then return false end end
-    for k, v in pairs(step.all) do if now[k] ~= v then return false end end
-    return true
+local function RestoredStock(step)
+    if not step or not Mine() or step.tank ~= tank or step.theme ~= theme then return end
+    if not SamePieces(step.all, Pieces()) then return end
+
+    -- Trade only the decorations in this tank with today's shared stock.
+    local stock = Copy(ns.db.store)
+    AddDecor(stock, tank.decor)
+    for _, d in ipairs(step.decor) do
+        local remaining = (stock[d.k] or 0) - 1
+        if remaining < 0 then return end
+        stock[d.k] = remaining > 0 and remaining or nil
+    end
+    return stock
 end
-function G.Steps() return Usable(steps[#steps]) and #steps or 0 end
+function G.Steps() return RestoredStock(steps[#steps]) and #steps or 0 end
 function G.Undo()
-    local step = table.remove(steps)
-    if not Usable(step) then steps = {}; return false end
-    tank.decor, tank.bed, ns.db.store = step.decor, step.bed, step.store
+    local step = steps[#steps]
+    local stock = RestoredStock(step)
+    if not stock then return false end
+    table.remove(steps)
+    tank.decor, tank.bed, ns.db.store = step.decor, step.bed, stock
     tank = nil
     G.Layout()
     ns.CheckThemes()
@@ -414,6 +433,7 @@ local function Wake(d)
 end
 function G.WakeAll() if tank then for _, d in ipairs(tank.decor) do Wake(d) end end end
 function G.WakeMoved() -- the sand under it is not where it was
+    if not Mine() then return end
     for _, d in ipairs(tank.decor) do
         local p, s = pose[d], ns.decorBy[d.k]
         if p and s and not s.plant and not p.awake and not p.held then
@@ -637,7 +657,7 @@ function G.Drop(d)
         moving = true
     end
     WakeNear(p.x, 70)
-    G.Decor()
+    G.Decor(true)
 end
 function G.SetStand(d)
     local now = G.Stand(d)
@@ -654,7 +674,7 @@ local ROOT = 20
 local rooting
 function G.Loose(d) return d.r and Clamp(1 - (GetServerTime() - d.r) / ROOT, 0, 1) or 0 end
 -- After every change of the decorations: roots hold the sand, and wood goes up
-function G.Decor()
+function G.Decor(wakeSupported)
     if not tank then return end
     for x in pairs(hold) do hold[x] = nil end
     rooting = nil
@@ -667,7 +687,7 @@ function G.Decor()
             local p = Pose(d)
             p.y = kit.view().y + 24
             p.awake, moving = true, true
-        elseif d.up then Wake(d) end -- what it leaned on may be gone
+        elseif wakeSupported and Mine() and d.up then Wake(d) end -- what it leaned on may be gone
     end
     fieldDirty = true
 end
@@ -879,7 +899,7 @@ function G.Layout() -- after a new aquarium, water, size or background
         Load()
         heading, fieldDirty = ANGLES[tank.flow or 1] or 0, true
         ClearMarks()
-        awake = false
+        awake, moving = false, false
         for _, d in ipairs(tank.decor) do pose[d] = nil end
     end
     dirty = true

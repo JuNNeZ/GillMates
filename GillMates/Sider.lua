@@ -174,17 +174,17 @@ ns.On("select", function() sure, dressing, trying = nil, nil, nil end)
 
 ---------------------------------------------------------------- fish
 local kind, sureAll = "all", nil
-local sorting, wanted = "rank", nil -- how the list is ordered, and what was typed under Search
+local sorting, wanted, needle = "rank", nil, nil -- the display text and its folded comparison form
 local SORTS = {
     { "rank", "Sjældenhed", "Rarity" }, { "name", "Navn", "Name" }, { "new", "Nyeste", "Newest" }, { "level", "Niveau", "Level" }, { "mood", "Humør", "Mood" },
 }
 L("Sjældenhed", "Rarity"); L("Nyeste", "Newest"); L("Niveau", "Level"); L("Humør", "Mood")
 local function Matches(f)
-    if not wanted then return true end
-    for _, text in ipairs({ ns.FishName(f), ns.species[f.id].name, Skin(f), ns.RarityName(ns.FishRank(f)) }) do
-        if text:lower():find(wanted:lower(), 1, true) then return true end
-    end
-    return false
+    if not needle then return true end
+    return f.name and ns.FoldName(f.name):find(needle, 1, true)
+        or ns.FoldName(ns.species[f.id].name):find(needle, 1, true)
+        or ns.FoldName(Skin(f)):find(needle, 1, true)
+        or ns.FoldName(ns.RarityName(ns.FishRank(f))):find(needle, 1, true)
 end
 local function LearnToFish()
     return L("Ny med fiskestang? Lær fiskeri hos en fiskelærer, og køb en stang hos en forhandler af fiskegrej. Vagterne i de store byer viser vej.",
@@ -197,6 +197,7 @@ function P.fisk()
     undo = undo > 0 and { text = undo == 1 and L("1 fisk er sat fri.", "1 fish was set free.") or L("%d fisk er sat fri.", "%d fish were set free."):format(undo), color = C.text,
         buttons = { { L("Fortryd", "Undo"), function() ns.UndoFree(); Again() end, { lit = true, tip = L("Du kan fortryde i fem minutter. Det koster de %d perler, du fik.", "You can undo for five minutes. It costs the %d pearls you got."):format(cost) } } } } or nil
     if #db.fish == 0 then
+        wanted, needle = nil, nil
         items[1] = { text = L("Her er tomt endnu. Fang en fisk i spillet, så flytter den ind. Den første af hver art lever altid.",
             "Nothing here yet. Catch a fish in the game and it moves in. The first of every species always lives."), color = C.text }
         items[2] = { text = LearnToFish() }
@@ -216,10 +217,14 @@ function P.fisk()
     end
     items[1] = { text = L("Hver fangst giver arten 1 point. Fisk, du sætter fri, giver flere. Pointene låser op for nye udseender.",
         "Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks."), buttons = buttons }
-    if #db.fish > 8 then
+    if #db.fish > 8 or wanted then
         local find = { { wanted and L("Vis alle", "Show all") or L("Søg", "Search"), function()
-            if wanted then wanted = nil; Again() return end
-            ns.window.Ask(L("Skriv et navn, en art eller et skin", "Type a name, a species or a skin"), "", 40, function(text) wanted = text ~= "" and text or nil; Again() end, L("Søg", "Search"))
+            if wanted then wanted, needle = nil, nil; Again() return end
+            ns.window.Ask(L("Skriv et navn, en art eller et skin", "Type a name, a species or a skin"), "", 40, function(text)
+                wanted = text ~= "" and text or nil
+                needle = wanted and ns.FoldName(wanted)
+                Again()
+            end, L("Søg", "Search"))
         end, { lit = wanted ~= nil } } }
         for _, o in ipairs(SORTS) do find[#find + 1] = { L(o[2], o[3]), function() sorting = o[1]; Again() end, { lit = sorting == o[1] } } end
         items[2] = { text = wanted and L("Viser fisk med: %s", "Showing fish with: %s"):format(wanted) or L("Find og sortér dine fisk", "Find and sort your fish"), color = C.text, buttons = find }

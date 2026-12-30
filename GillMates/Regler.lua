@@ -1109,7 +1109,7 @@ function ns.PlaceDecor(key, t)
     table.insert(tank.decor, { k = key, x = random(z.x + 30, z.r - 30), y = random(158, 173) })
     ns.CheckThemes()
     ns.Fire("sound", "place")
-    ns.Fire("decor")
+    ns.Fire("decor", true)
     return #tank.decor
 end
 
@@ -1118,7 +1118,7 @@ function ns.StoreDecor(t, i)
     local d = table.remove(tank.decor, i)
     if not d then return end
     db.store[d.k] = (db.store[d.k] or 0) + 1
-    ns.Fire("decor")
+    ns.Fire("decor", true)
 end
 
 function ns.UseTheme(key, t)
