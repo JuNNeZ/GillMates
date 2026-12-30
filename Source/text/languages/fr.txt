@@ -499,7 +499,7 @@ Enregistrer l'actuel
 #484
 Masquer noms et amis
 Partager noms et amis
-Enregistre le thème et les décorations avec leur place et leur sens. Regardez un aperçu avant d'utiliser un aménagement.
+Enregistre le thème, le sable et les décorations tels qu'ils sont. Regarde un aperçu avant d'utiliser un aménagement.
 %d décorations
 Partagé avec les visiteurs
 Il faut des décorations libres, un thème débloqué ou un aquarium plus grand.
@@ -915,7 +915,7 @@ Le sable retrouve sa forme d'origine
 Une trouvaille très rare : la Boussole des marées ! Elle est en réserve à la boutique.
 Il y avait une perle dans le coffre.
 Vous avez trouvé une perle dans le sable.
-Vous avez trouvé un coquillage avec un peu de nourriture. +3 de nourriture.
+Tu as trouvé un coquillage : %s. +3 nourriture.
 Vous tournez le courant. Les plantes, la nourriture et le sable le suivent.
 Annuler
 1 poisson a été relâché.
@@ -934,3 +934,45 @@ Très grand
 Recharger
 Le jeu recharge ses fenêtres. Cela prend un instant.
 Texte et boutons. Le changement arrive quand le jeu se recharge.
+Comment s'appelle cet aménagement ?
+Colle ici le texte de ta copie.
+Lire la copie
+Ce texte est illisible. Est-il complet ?
+La copie contient %d poissons et %s prises. Elle remplace tout ce que tu as ici. Tu peux annuler pendant deux semaines.
+Remplacer ma collection
+Faire une copie
+Appuie sur Ctrl+C et garde le texte dans un document. Ne le partage pas : il contient des noms de ton livre d'or.
+La copie n'a pas pu être faite.
+Utiliser une copie
+Sûr ? Reprendre l'ancienne
+Annuler la copie
+Une copie de ta collection, pour un autre ordinateur ou un autre compte.
+Coque
+Moule bleue
+Coquille Saint-Jacques
+Turritelle
+Coquille d'huître
+Dollar des sables
+Conque
+Nautile
+Nouveau coquillage pour la collection : %s. %d sur %d. +3 nourriture.
+Tu as trouvé tous les coquillages ! +%d perles.
+Rareté
+Récents
+Niveau
+Humeur
+Tout afficher
+Chercher
+Écris un nom, une espèce ou une apparence
+Poissons avec : %s
+Cherche et trie tes poissons
+Aucun poisson ne correspond.
+Trouvés : %d
+Coquillages, %d sur %d
+La collection est complète.
+Ils sont dans le sable, de nouveaux chaque jour. Appuie sur Arranger, déterre-les, puis clique dessus. La collection complète donne %d perles.
+Sable et décorations
+Appuie sur Arranger. Glisse dans le sable pour le modeler et fais glisser les décorations à leur place. Les plus lourdes s'enfoncent, et certaines peuvent basculer. Annuler revient d'un pas en arrière. Clique sur le filtre pour tourner le courant. Sous « Thèmes », tu peux enregistrer jusqu'à six aménagements.
+Un pas en arrière : décorations, sable et réserve
+Déterre %d objets du sable
+Pêche %d espèces différentes

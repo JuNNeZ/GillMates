@@ -5,7 +5,7 @@
 ## Author: JuNNeZ
 ## Category-enUS: Professions
 ## X-License: All Rights Reserved
-## Version: 1.14.0
+## Version: 1.15.0
 ## SavedVariables: GillMatesDB
 ## OptionalDeps: TheFishingLog, OneCast, SBF, FishingBuddy, BetterFishing, Angleur, AnglerAtlas, ForeverFishing, FishFry, FishMate
 ## IconTexture: Interface\AddOns\GillMates\Media\Ikon.tga
@@ -34,4 +34,5 @@ Intro.lua
 Hemmelig.lua
 Vejr.lua
 Besoeg.lua
+Kopi.lua
 Start.lua

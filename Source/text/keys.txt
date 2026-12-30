@@ -483,7 +483,7 @@ Saved layouts
 Save current
 Hide names and friends
 Share names and friends
-Save the theme and decorations with their positions and flips. Preview a layout before using it.
+Save the theme, the sand and the decorations as they are now. Preview a layout before using it.
 %d decorations
 Shared with guests
 Requires available decorations, an unlocked theme or a larger tank.
@@ -889,7 +889,7 @@ The sand gets its first shape back
 A very rare find: the Tidal Compass! It is in storage in the shop.
 There was a pearl in the chest.
 You found a pearl in the sand.
-You found a shell with some food in it. +3 food.
+You found a shell: %s. +3 food.
 You turn the current. Plants, food and sand follow it.
 Undo
 1 fish was set free.
@@ -908,3 +908,45 @@ Largest
 Reload now
 The game reloads its windows. It takes a moment.
 Text and buttons. The change comes when the game reloads.
+What is this layout called?
+Paste the text of your copy here.
+Read the copy
+This text cannot be read. Is all of it there?
+The copy holds %d fish and %s catches. It replaces everything you have here. You can undo for two weeks.
+Replace my collection
+Make a copy
+Press Ctrl+C and keep the text in a document. Do not share it: it holds names from your guest book.
+The copy could not be made.
+Use a copy
+Sure? Bring back the old one
+Undo the copy
+A copy of your collection, for another computer or account.
+Cockle
+Blue mussel
+Scallop
+Tower shell
+Oyster shell
+Sand dollar
+Conch
+Nautilus
+New shell for the collection: %s. %d of %d. +3 food.
+You have found every shell! +%d pearls.
+Rarity
+Newest
+Level
+Mood
+Show all
+Search
+Type a name, a species or a skin
+Showing fish with: %s
+Find and sort your fish
+No fish match.
+Found: %d
+Shells, %d of %d
+The collection is complete.
+They lie in the sand, new ones every day. Press Arrange, dig them out and click them afterwards. The whole collection gives %d pearls.
+Sand and decorations
+Press Arrange. Drag in the sand to shape it, and drag decorations into place. Heavy ones sink in, and some can tip over. Undo goes one step back. Click the filter to turn the current. Under Themes you can save up to six layouts.
+One step back: decorations, sand and storage
+Dig %d things out of the sand
+Catch %d different species

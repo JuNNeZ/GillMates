@@ -6,10 +6,17 @@ ns.art.kiste3 = { 54, 160, 26, 28 }
 ns.art.d_kompas = { 81, 160, 22, 22 }
 ns.art.d_flaskeskib = { 104, 160, 9, 14 }
 ns.art.d_drivtoemmer = { 114, 160, 26, 10 }
-ns.art.skal = { 141, 160, 8, 6 }
-ns.art.d_slange = { 150, 160, 72, 5 }
-ns.art.krus = { 223, 160, 9, 3 }
-ns.art.spor = { 233, 160, 2, 2 }
+ns.art.skal_nautil = { 141, 160, 11, 9 }
+ns.art.skal_dollar = { 153, 160, 9, 8 }
+ns.art.skal_kam = { 163, 160, 9, 8 }
+ns.art.skal_konk = { 173, 160, 11, 8 }
+ns.art.skal_blaa = { 185, 160, 10, 7 }
+ns.art.skal_oesters = { 196, 160, 9, 7 }
+ns.art.skal_taarn = { 206, 160, 11, 7 }
+ns.art.skal_hjerte = { 218, 160, 8, 6 }
+ns.art.d_slange = { 227, 160, 72, 5 }
+ns.art.krus = { 300, 160, 9, 3 }
+ns.art.spor = { 310, 160, 2, 2 }
 -- Decorations that belong to the sand and the current
 table.insert(ns.decor, { key = "drivtoemmer", da = "Drivtømmer", price = 12, level = 1, w = 26, h = 10 })
 table.insert(ns.decor, { key = "flaskeskib", da = "Flaskeskib", price = 35, level = 3, w = 9, h = 14 })

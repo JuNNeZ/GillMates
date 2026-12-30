@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.15.0
+
+- Undo while you arrange: up to 20 steps back for decorations, sand and storage.
+- Saved layouts keep the shape of the sand, the lean of every decoration and the current. There is room for six, and you can name them.
+- Visitors see your sand and the way your decorations stand. You both need this version.
+- The shells in the sand are a collection: eight kinds, some of them rare, shown in the album. The whole collection gives 100 pearls.
+- Search your fish and sort them by rarity, name, newest, level or mood.
+- Two new daily jobs: dig things out of the sand, and catch different species.
+- Make a copy of your collection as text under Options, for another computer or account. The one it replaces can be brought back for two weeks.
+- The guide explains the sand, the decorations and the current.
+- The aquarium uses less power, and a damaged save file is repaired more carefully.
+
 ## 1.14.0
 
 - Undo for five minutes after you set fish free. It costs the pearls you got.

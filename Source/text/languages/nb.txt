@@ -499,7 +499,7 @@ Lagre nåværende
 #484
 Skjul navn og venner
 Del navn og venner
-Lagrer tema og pynt med plass og retning. Se en forhåndsvisning før du bruker en innredning.
+Lagre temaet, sanden og pynten slik det står nå. Se en forhåndsvisning før du bruker en innredning.
 %d pyntegjenstander
 Delt med gjester
 Krever ledig pynt, et åpnet tema eller et større akvarium.
@@ -915,7 +915,7 @@ Sanden får sin første form igjen
 Et svært sjeldent funn: Tidevannskompasset! Det ligger på lageret i butikken.
 Det lå en perle i kisten.
 Du fant en perle i sanden.
-Du fant et skjell med litt fôr i. +3 fôr.
+Du fant et skjell: %s. +3 fôr.
 Du snur strømmen. Planter, fôr og sand følger med.
 Angre
 1 fisk er satt fri.
@@ -934,3 +934,45 @@ Størst
 Last inn på nytt
 Spillet laster vinduene sine på nytt. Det tar et øyeblikk.
 Tekst og knapper. Endringen kommer når spillet lastes inn på nytt.
+Hva skal innredningen hete?
+Lim inn teksten fra kopien din her.
+Les kopien
+Teksten kan ikke leses. Er alt med?
+Kopien har %d fisk og %s fangster. Den erstatter alt du har her. Du kan angre i to uker.
+Erstatt samlingen min
+Lag en kopi
+Trykk Ctrl+C og ta vare på teksten i et dokument. Ikke del den: den inneholder navn fra gjesteboken din.
+Kopien kunne ikke lages.
+Bruk en kopi
+Sikker? Hent den gamle
+Angre kopien
+En kopi av samlingen din, til en annen datamaskin eller konto.
+Hjerteskjell
+Blåskjell
+Kamskjell
+Tårnsnegl
+Østersskall
+Sanddollar
+Konkylie
+Nautilus
+Nytt skjell til samlingen: %s. %d av %d. +3 fôr.
+Du har funnet alle skjellene! +%d perler.
+Sjeldenhet
+Nyeste
+Nivå
+Humør
+Vis alle
+Søk
+Skriv et navn, en art eller et skin
+Viser fisk med: %s
+Finn og sorter fiskene dine
+Ingen fisk passer.
+Funnet: %d
+Skjell, %d av %d
+Samlingen er komplett.
+De ligger i sanden, nye hver dag. Trykk på Flytt pynt, grav dem fram og klikk på dem etterpå. Hele samlingen gir %d perler.
+Sand og pynt
+Trykk på Flytt pynt. Dra i sanden for å forme den, og dra pynten på plass. Tung pynt synker ned, og noe kan velte. Angre går ett skritt tilbake. Klikk på filteret for å snu strømmen. Under Temaer kan du lagre opptil seks innredninger.
+Ett skritt tilbake: pynt, sand og lager
+Grav %d ting fram fra sanden
+Fang %d forskjellige arter

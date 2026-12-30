@@ -78,6 +78,62 @@ khmhmhmk
 kmbmbmbk
 .kkbbkk.
 """
+SHELLS = {
+    "blaa": (""".......kk.
+....kkkhbk
+..kkmmmmbk
+.kmhhmmbk.
+kmhhmmbbk.
+kbmmbbkk..
+.kkkkk....""", dict(k="1b2338", h="8fa9d0", m="4a6297", b="2f3f6b")),
+    "kam": (""".kkkkkkk.
+khmhmhmhk
+kmhmhmhmk
+khmbmbmhk
+.kmhmhmk.
+..kbmbk..
+.kkhmbkk.
+..kkkkk..""", dict(k="5a2f33", h="ffd9c4", m="e88f7d", b="b9575a")),
+    "taarn": (""".........kk
+......kkkhk
+...kkkhmbk.
+kkkhmbkmbk.
+khbkhmkbbk.
+kmbkkbbkk..
+.kkk.kk....""", dict(k="4a3527", h="f3dcae", m="c9995c", b="916238")),
+    "oesters": ("""..kkkkk..
+.khhmmbk.
+khwwhmmbk
+kmwwwhmbk
+kbmhhmmk.
+.kbbbkk..
+..kkk....""", dict(k="3c4246", h="c9cfc8", w="f7f0ec", m="98a19c", b="6d7673")),
+    "dollar": ("""..kkkkk..
+.khhwhhk.
+khwhhhwhk
+khhwhwhhk
+kmhhwhhmk
+khmwhwmhk
+.kmmhmmk.
+..kkkkk..""", dict(k="6a5a4c", h="f1e6cf", w="b79f82", m="d8c6a6")),
+    "konk": ("""....kk.....
+..kkhhkk...
+kkhmhmmhkk.
+khmmmhmmmhk
+.kmpppppmbk
+..kwppppbk.
+...kkwpbk..
+.....kkk...""", dict(k="5b3a3a", h="fff0d8", m="eebf92", p="f08f93", w="ffc6bd", b="c26a6a")),
+    "nautil": ("""...kkkkk...
+..khrhrhhk.
+.khrhhhrhhk
+khrhkkhhrhk
+khhkmbkhhrk
+khrkbkkhrhk
+.khhhhhrhk.
+.kkhrhhhkk.
+..kkkkkk...""", dict(k="4b332c", h="fbeeda", r="cf7a45", m="e9c79a", b="9c6a48")),
+}
 HOSE = """
 ..khhk..
 .khmmbk.
@@ -113,7 +169,8 @@ def lines(w, h, *spots):
 NEW = {
     "d_kompas": painted(KOMPAS, dict(k="25262f", y="c69a4c", h="f0d489", b="80592f", d="9c7238", t="2f6a6b", a="7fd3c2", w="fff6d6",
                                      r="d8584a", q="d9cfa9", o="8f2f33", s="78838a", g="5f7a4b")),
-    "skal": painted(SHELL, dict(k="4d3f3f", h="ecdcb8", m="cfae8c", b="a57f6b")),
+    "skal_hjerte": painted(SHELL, dict(k="4d3f3f", h="ecdcb8", m="cfae8c", b="a57f6b")),
+    **{"skal_" + n: painted(rows, ink) for n, (rows, ink) in SHELLS.items()},
     "spor": lines(2, 2, (0, 0, 40, 255), (1, 0, 40, 200), (0, 1, 235, 150), (1, 1, 235, 210)),
     "krus": lines(9, 3, *[(x, 1 if x < 3 else 0 if x < 6 else 1, 70, 150) for x in range(9)], *[(x, 2 if x < 3 else 1 if x < 6 else 2, 255, 130) for x in range(9)]),
     "d_slange": hose(),

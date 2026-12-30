@@ -28,8 +28,11 @@ local sel, hoverFish
 local function Put(t, x, y)
     if t.sceneX == nil then positioned[t] = true end
     t.sceneX, t.sceneY = x, y
+    x, y = round(x - camera.x) * S.k, -round(y - camera.y) * S.k
+    if t.putX == x and t.putY == y then return end -- still on the same pixel
+    t.putX, t.putY = x, y
     t:ClearAllPoints()
-    t:SetPoint("TOPLEFT", water, "TOPLEFT", round(x - camera.x) * S.k, -round(y - camera.y) * S.k)
+    t:SetPoint("TOPLEFT", water, "TOPLEFT", x, y)
 end
 local function Calm() return ns.db.opts.calm end
 local function PhotoOptions() return ns.window and ns.window.photoOptions end
@@ -610,24 +613,28 @@ end
 
 ---------------------------------------------------------------- swimming
 -- Two fish in the same place glide apart, mostly up and down. One that is eating keeps its course.
+local bodies, sizes = {}, {}
 local function Apart(dt)
+    local n = 0
     for i = 1, #list do
-        local fa = list[i]
-        local a, wa = Body(fa), ns.Way(fa)
-        if not a.hid and wa ~= "klo" then
-            local A = Dim(fa)
-            for j = i + 1, #list do
-                local fb = list[j]
-                local b = Body(fb)
-                if not b.hid and ns.Way(fb) ~= "klo" then
-                    local B = Dim(fb)
-                    local dx, dy = a.x - b.x, a.y + (A.down - A.up) / 2 - b.y - (B.down - B.up) / 2
-                    local ox, oy = (A.half + B.half) * 0.9 - abs(dx), (A.up + A.down + B.up + B.down) * 0.42 - abs(dy)
-                    if ox > 0 and oy > 0 then
-                        local sy, sx = (dy >= 0 and 1 or -1) * min(16, 4 + oy) * dt, (dx >= 0 and 1 or -1) * min(10, 2 + ox * 0.3) * dt
-                        local ka, kb = a.food and 0.25 or 1, b.food and 0.25 or 1
-                        a.x, a.y, b.x, b.y = a.x + sx * ka, a.y + sy * ka, b.x - sx * kb, b.y - sy * kb
-                    end
+        local f = list[i]
+        local q = Body(f)
+        if not q.hid and ns.Way(f) ~= "klo" then n = n + 1; bodies[n], sizes[n] = q, Dim(f) end
+    end
+    for i = n + 1, #bodies do bodies[i], sizes[i] = nil, nil end
+    for i = 1, n do
+        local a, A = bodies[i], sizes[i]
+        for j = i + 1, n do
+            local b, B = bodies[j], sizes[j]
+            local dx = a.x - b.x
+            local ox = (A.half + B.half) * 0.9 - abs(dx)
+            if ox > 0 then
+                local dy = a.y + (A.down - A.up) / 2 - b.y - (B.down - B.up) / 2
+                local oy = (A.up + A.down + B.up + B.down) * 0.42 - abs(dy)
+                if oy > 0 then
+                    local sy, sx = (dy >= 0 and 1 or -1) * min(16, 4 + oy) * dt, (dx >= 0 and 1 or -1) * min(10, 2 + ox * 0.3) * dt
+                    local ka, kb = a.food and 0.25 or 1, b.food and 0.25 or 1
+                    a.x, a.y, b.x, b.y = a.x + sx * ka, a.y + sy * ka, b.x - sx * kb, b.y - sy * kb
                 end
             end
         end
@@ -1695,7 +1702,7 @@ local function Up()
     local p = press
     press = nil
     if p.held then ns.sand.Drop(p.held) end
-    if S.edit then if p.moved then DrawDecor(); ns.CheckThemes(); ns.Fire("stats") end return end
+    if S.edit then if p.moved then DrawDecor(); ns.CheckThemes(); ns.Fire("stats"); ns.Fire("chosen") end return end
     if p.moved then ns.Fire("stats"); if p.on and not p.wiped then DecorHint() end return end
     if S.pickedAt and clock - S.pickedAt < 0.4 then return end -- the second half of a double-click
     if ns.Eggs.Click(x, y) then return end
@@ -1758,9 +1765,10 @@ local function UpdateMouse(dt)
             if S.edit then
                 local d = press.d
                 if d then
-                    if not press.held then press.held = d; ns.sand.Hold(d, press.x, press.y) end
+                    if not press.held then ns.sand.Remember(); press.held = d; ns.sand.Hold(d, press.x, press.y) end
                     ns.sand.Drag(d, x, y)
                 elseif press.lx and (x ~= press.lx or y ~= press.ly) then -- empty sand: the hand shapes it
+                    if not press.kept and y >= ns.sand.Floor(x) - 10 then press.kept = true; ns.sand.Remember() end
                     ns.sand.Shape(press.lx, press.ly, x, y, min(1.6, 0.5 + hypot(x - press.lx, y - press.ly) * 0.12))
                     ns.sand.Trace(press.lx, press.ly, x, y, 0.9, "drag")
                 end

@@ -499,7 +499,7 @@ Aktuelle speichern
 #484
 Namen und Freunde verbergen
 Namen und Freunde teilen
-Speichert Thema und Dekorationen mit Position und Spiegelung. Sieh dir eine Einrichtung an, bevor du sie verwendest.
+Speichere Thema, Sand und Dekoration, wie sie jetzt sind. Sieh dir eine Einrichtung an, bevor du sie benutzt.
 %d Dekorationen
 Mit Gästen geteilt
 Braucht freie Dekorationen, ein freigeschaltetes Thema oder ein größeres Aquarium.
@@ -915,7 +915,7 @@ Der Sand bekommt seine erste Form zurück
 Ein sehr seltener Fund: der Gezeitenkompass! Er liegt im Lager im Laden.
 In der Truhe lag eine Perle.
 Du hast eine Perle im Sand gefunden.
-Du hast eine Muschel mit etwas Futter gefunden. +3 Futter.
+Du hast eine Muschel gefunden: %s. +3 Futter.
 Du drehst die Strömung. Pflanzen, Futter und Sand folgen ihr.
 Rückgängig
 1 Fisch wurde freigelassen.
@@ -934,3 +934,45 @@ Am größten
 Jetzt neu laden
 Das Spiel lädt seine Fenster neu. Das dauert einen Moment.
 Text und Knöpfe. Die Änderung kommt, wenn das Spiel neu lädt.
+Wie soll diese Einrichtung heißen?
+Füge hier den Text deiner Kopie ein.
+Kopie lesen
+Dieser Text ist nicht lesbar. Ist er vollständig?
+Die Kopie enthält %d Fische und %s Fänge. Sie ersetzt alles, was du hier hast. Du kannst es zwei Wochen lang rückgängig machen.
+Meine Sammlung ersetzen
+Kopie erstellen
+Drücke Strg+C und bewahre den Text in einem Dokument auf. Teile ihn nicht: Er enthält Namen aus deinem Gästebuch.
+Die Kopie konnte nicht erstellt werden.
+Kopie benutzen
+Sicher? Die alte zurückholen
+Kopie rückgängig machen
+Eine Kopie deiner Sammlung, für einen anderen Computer oder Account.
+Herzmuschel
+Miesmuschel
+Jakobsmuschel
+Turmschnecke
+Austernschale
+Sanddollar
+Fechterschnecke
+Nautilus
+Neue Muschel für die Sammlung: %s. %d von %d. +3 Futter.
+Du hast alle Muscheln gefunden! +%d Perlen.
+Seltenheit
+Neueste
+Stufe
+Laune
+Alle zeigen
+Suchen
+Gib einen Namen, eine Art oder einen Skin ein
+Fische mit: %s
+Finde und sortiere deine Fische
+Kein Fisch passt.
+Gefunden: %d
+Muscheln, %d von %d
+Die Sammlung ist vollständig.
+Sie liegen im Sand, jeden Tag neue. Drücke Einrichten, grabe sie aus und klicke sie danach an. Die ganze Sammlung gibt %d Perlen.
+Sand und Dekoration
+Drücke Einrichten. Ziehe im Sand, um ihn zu formen, und ziehe die Dekoration an ihren Platz. Schweres sinkt ein, und manches kann umfallen. Rückgängig geht einen Schritt zurück. Klicke auf den Filter, um die Strömung zu drehen. Unter „Themen“ kannst du bis zu sechs Einrichtungen speichern.
+Einen Schritt zurück: Dekoration, Sand und Lager
+%d Dinge aus dem Sand graben
+%d verschiedene Arten fangen

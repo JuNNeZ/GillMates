@@ -198,11 +198,22 @@ function ns.Upgrade(db)
         if not ns.themeBy[tank.theme] then tank.theme = theme end
         lost.decor[t] = lost.decor[t] or {}
         Sort(tank.decor, lost.decor[t], function(d) return ns.decorBy[d.k] ~= nil end)
+        for _, d in ipairs(tank.decor) do
+            d.x, d.y, d.a, d.up = ns.Clamp(tonumber(d.x) or 160, 0, 320), ns.Clamp(tonumber(d.y) or 165, 130, 178), ns.Tilt(d.a), ns.Lift(d.up)
+        end
+        if not ns.IsBed(tank.bed) then tank.bed = nil end
+        if tank.flow ~= nil then tank.flow = ns.Clamp(floor(tonumber(tank.flow) or 1), 1, 6) end
         for i = #tank.snails, 1, -1 do if not ns.art["s_" .. tostring(tank.snails[i].k) .. "1"] then table.remove(tank.snails, i) end end
     end
     db.lost = lost
     return db
 end
+
+-- How far a decoration leans, and how much it is held up by something else. Anything odd becomes nothing.
+function ns.Tilt(a) a = tonumber(a); return a and a == a and a ~= 0 and max(-24, min(24, floor(a))) or nil end
+function ns.Lift(n) n = tonumber(n); return n and n == n and n > 0 and min(60, floor(n)) or nil end
+-- The shape of the sand: 160 letters, each a height from -30 to 30
+function ns.IsBed(bed) return type(bed) == "string" and #bed == 160 and not bed:find("[^0-l]") end
 
 -- Something for the storage. Souvenirs only count as found in the album after a landing.
 function ns.GiveDecor(key, n) ns.db.store[key] = (ns.db.store[key] or 0) + (n or 1) end
@@ -771,6 +782,9 @@ function ns.Catch(id, n, zone, w, spec)
     end
     Remember(id, zone, n, w, spec, best)
     ns.Did("catch", n)
+    local today = ns.Jobs()
+    today.kinds = today.kinds or {}
+    if not today.kinds[id] then today.kinds[id] = true; ns.Did("kinds", 1) end
     ns.MonthCatch(n, zone)
     -- What was special about it, for the card and the sound
     local news = { record = record and old and old[2] > 0, skin = best and best.newSkin, trophy = ns.species[id].trophy and best and true, species = best and best.newSpecies }
@@ -1131,6 +1145,7 @@ local JOBS = {
     { "catch", 12, "Fang %d fisk", "Catch %d fish" }, { "feed", 12, "Få fiskene til at spise %d foderpiller", "Let the fish eat %d pellets" },
     { "scrub", 15, "Skrub %d alger af ruden", "Scrub %d patches of algae" }, { "pearl", 6, "Saml %d perler", "Gather %d pearls" },
     { "look", 5, "Kig til %d af dine fisk", "Look in on %d of your fish" },
+    { "dig", 2, "Grav %d ting fri af sandet", "Dig %d things out of the sand" }, { "kinds", 3, "Fang %d forskellige arter", "Catch %d different species" },
 }
 ns.JOBS = JOBS
 ns.JOB_PEARLS, ns.JOB_BONUS = 8, 12

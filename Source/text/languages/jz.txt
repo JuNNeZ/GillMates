@@ -499,7 +499,7 @@ Gem nu
 #484
 Hid nams ond frends
 Del nams ond frends
-Gemma tema ond pynts mid stad ond vending. Kika on en opset, for thu bruka it.
+Gem teman, sanden ond pynten, som the standa nu. Kig pa en opset, for thu bruga en.
 %d pynts
 Delt mid gests
 Needa fri pynts, en opned tema eller en storer akvar.
@@ -915,7 +915,7 @@ Sanden fanga sin firste form igen
 En mega sjelden find: Tidewater-kompassen! It ligga on lageren in kobhusen.
 Ther lag en perl in kisten.
 Thu finded en perl in sanden.
-Thu finded en skal med en smul foder. +3 foder.
+Thu fand en skal: %s. +3 foder.
 Thu wenda strömmen. Planter, foder ond sand folga med.
 Fortryda
 1 fisk ist sat fri.
@@ -934,3 +934,45 @@ Mega stor
 Genlada nu
 Spillet genlada sine winduer. It taga en smul tid.
 Text ond knapper. Forandringen komma, hwen spillet genlada.
+Hwat skal thenne opset heta?
+Set texten fra thin kopi in her.
+Lesa kopien
+Thenne text kan nit lesas. Er alt thar?
+Kopien hafa %d fisk ond %s fangsts. En tager pladsen fra alt, thu hafa her. Thu kan fortryda i to wiker.
+Byt min samling ud
+Lav en kopi
+Tryk Ctrl+C ond gem texten in en dokument. Del en nit: thar er namen fra thin gæstebook in en.
+Kopien kund nit laves.
+Bruga en kopi
+Sikker? Hent then gamla
+Fortryda kopien
+En kopi af thin samling, til en ander komputer eller konto.
+Hertmuskel
+Blamuskel
+Kammuskel
+Tornsnekk
+Osterskal
+Sanddolar
+Konkylja
+Nautil
+Ny skal til samlingen: %s. %d af %d. +3 foder.
+Thu hafa fund alla skaller! +%d perls.
+Seldenhed
+Nyast
+Niwo
+Humör
+Vis alla
+Söka
+Skriv en nam, en art eller en skin
+Vis fisk mid: %s
+Find ond sorter thin fisk
+Ingen fisk passa.
+Fund: %d
+Skaller, %d af %d
+Samlingen er fuld.
+The ligga in sanden, nya hwer dag. Tryk Flit pynt, grav them ud ond klik on them bagefter. Hela samlingen giva %d perls.
+Sand ond pynt
+Tryk Flit pynt. Trek in sanden for at forma en, ond trek pynten on plads. Tung pynt sinka in, ond nogt kan welta. Fortryda gaar en skrit tilbag. Klik on filtren for at wenda strömmen. Under Tems kan thu gemma op til sex opsets.
+En skrit tilbag: pynt, sand ond lager
+Grav %d ting ud af sanden
+Fang %d forskellig arts

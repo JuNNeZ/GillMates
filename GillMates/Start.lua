@@ -205,6 +205,7 @@ function E.ADDON_LOADED(name)
     if type(GillMatesDB) ~= "table" then GillMatesDB = type(AkvarietDB) == "table" and AkvarietDB or ns.NewDB() end
     AkvarietDB = nil
     ns.db = ns.Upgrade(GillMatesDB)
+    ns.copy.Tidy()
 end
 function E.PLAYER_LOGIN()
     W.Start()

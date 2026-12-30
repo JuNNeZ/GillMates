@@ -15,6 +15,7 @@ local WATER, DIG = 180, 110 -- where the background file keeps the water behind 
 local base, height, line, flat, hold, faces = {}, {}, {}, {}, {}, {}
 local tank, theme, bed
 local clock, awake, tick, dirty, quiet = 0, false, 0, false, 0
+local shape = 0 -- counts every change of the sand, so what stands on it only has to look again when it moved
 
 local function At(x) return x < 0 and 0 or x > LAST and LAST or floor(x + 0.5) end
 function G.Floor(x) return flat[At(x)] or 160 end
@@ -50,9 +51,13 @@ local function Load()
         height[x] = Clamp(base[x] + d, TOP, LOW)
         line[x], flat[x], faces[x] = floor(base[x] + 0.5), floor(height[x] + 0.5), nil
     end
+    shape = shape + 1
 end
+function G.Keep() if tank and base[0] then Save() end end -- so the shape can be copied right now
+function G.Reload(t) if tank == t then tank = nil end end -- the next Layout reads the shape again instead of keeping the old one
 function G.Smooth()
     if not tank then return end
+    shape = shape + 1
     for x = 0, LAST do height[x], flat[x] = base[x], line[x] end
     dirty = true
     Save()
@@ -60,13 +65,51 @@ function G.Smooth()
 end
 function G.Shaped() return tank ~= nil and tank.bed ~= nil end
 
+---------------------------------------------------------------- one step back while arranging
+-- Before every change the decorations, the storage and the sand are remembered. It only lasts until the game closes.
+local STEPS = 20
+local steps = {}
+local function Pieces() -- everything owned, wherever it stands. Something bought or found since makes the old steps useless.
+    local n = {}
+    for k, v in pairs(ns.db.store) do n[k] = v end
+    for _, t in ipairs({ "F", "S" }) do for _, d in ipairs(ns.db.tanks[t].decor) do n[d.k] = (n[d.k] or 0) + 1 end end
+    return n
+end
+local function Copy(from) local to = {}; for k, v in pairs(from) do to[k] = v end return to end
+function G.Remember()
+    if not Mine() or not tank or not base[0] then return end
+    Save()
+    local step = { tank = tank, theme = theme, bed = tank.bed, decor = {}, store = Copy(ns.db.store), all = Pieces() }
+    for i, d in ipairs(tank.decor) do step.decor[i] = Copy(d) end
+    steps[#steps + 1] = step
+    if #steps > STEPS then table.remove(steps, 1) end
+end
+local function Usable(step)
+    if not step or not Mine() or step.tank ~= tank or step.theme ~= theme then return false end
+    local now = Pieces()
+    for k, v in pairs(now) do if step.all[k] ~= v then return false end end
+    for k, v in pairs(step.all) do if now[k] ~= v then return false end end
+    return true
+end
+function G.Steps() return Usable(steps[#steps]) and #steps or 0 end
+function G.Undo()
+    local step = table.remove(steps)
+    if not Usable(step) then steps = {}; return false end
+    tank.decor, tank.bed, ns.db.store = step.decor, step.bed, step.store
+    tank = nil
+    G.Layout()
+    ns.CheckThemes()
+    ns.Fire("decor")
+    return true
+end
+
 ---------------------------------------------------------------- moving sand
 -- Sand is never made or lost: what leaves one column lands in another
 local function Push(from, to, amount)
     if from < 0 or to < 0 or from > LAST or to > LAST then return 0 end
     amount = min(amount * (hold[from] or 1), height[to] - TOP, LOW - height[from])
     if amount <= 0 then return 0 end
-    height[from], height[to] = height[from] + amount, height[to] - amount
+    height[from], height[to], shape = height[from] + amount, height[to] - amount, shape + 1
     return amount
 end
 local function Stir() awake, quiet = true, 0 end
@@ -349,7 +392,8 @@ end
 function G.Pose(d)
     local p = pose[d]
     if not p then p = { a = (d.a or 0) * TILT, sink = 0, vx = 0, vy = 0, spin = 0, still = 0 }; pose[d] = p end
-    if not p.awake and not p.held then
+    if not p.awake and not p.held and (p.shape ~= shape or p.dx ~= d.x or p.dy ~= d.y or p.da ~= d.a or p.up ~= d.up) then
+        p.shape, p.dx, p.dy, p.da, p.up = shape, d.x, d.y, d.a, d.up
         p.x, p.y, p.a = d.x, tank and base[0] and Rest(d, d.x) or d.y, (d.a or 0) * TILT
     end
     return p
@@ -365,7 +409,7 @@ local function Wake(d)
     local s = ns.decorBy[d.k]
     if not s or s.plant then return end
     local p = Pose(d)
-    if not p.awake then p.awake, p.still, p.rest, p.tries = true, 0, nil, nil; d.up = nil end
+    if not p.awake then p.awake, p.still, p.rest, p.tries, p.shape = true, 0, nil, nil, nil; d.up = nil end
     moving = true
 end
 function G.WakeAll() if tank then for _, d in ipairs(tank.decor) do Wake(d) end end end
@@ -390,7 +434,7 @@ local function Sleep(d, p)
         local gap = floor(Rest(d, x) - p.y + p.sink + 0.5)
         d.up = gap > 2 and gap or nil -- it leans on something
     end
-    p.awake, p.vx, p.vy, p.spin, p.rise, p.rest, p.time = nil, 0, 0, 0, nil, nil, nil
+    p.awake, p.vx, p.vy, p.spin, p.rise, p.rest, p.time, p.shape = nil, 0, 0, 0, nil, nil, nil, nil
     fieldDirty = true
 end
 
@@ -581,7 +625,7 @@ end
 function G.Drop(d)
     local p, s = Pose(d), ns.decorBy[d.k]
     if not p.held then return end
-    p.held = nil
+    p.held, p.shape = nil, nil
     p.a = G.Stand(d) == "l" and 0 or p.a
     d.x = Clamp(floor(p.x + 0.5), 6, 314)
     local deep = p.y - height[At(p.x)]
@@ -687,7 +731,46 @@ function G.Chest(d, dt) -- returns which picture: 0 closed, 3 open
 end
 
 ---------------------------------------------------------------- things buried in the sand
--- Three a day in each aquarium: dig, or let a fish on the bottom find them
+-- Three a day in each aquarium: dig, or let a fish on the bottom find them. The shells are a collection of their own.
+-- key, how common, name
+G.SHELLS = {
+    { "hjerte", 14, "Hjertemusling", "Cockle" }, { "blaa", 14, "Blåmusling", "Blue mussel" }, { "kam", 12, "Kammusling", "Scallop" },
+    { "taarn", 10, "Tårnsnegl", "Tower shell" }, { "oesters", 8, "Østersskal", "Oyster shell" }, { "dollar", 4, "Sanddollar", "Sand dollar" },
+    { "konk", 2.5, "Konkylie", "Conch" }, { "nautil", 1.5, "Nautil", "Nautilus" },
+}
+G.SHELL_PEARLS = 100
+L("Hjertemusling", "Cockle"); L("Blåmusling", "Blue mussel"); L("Kammusling", "Scallop"); L("Tårnsnegl", "Tower shell")
+L("Østersskal", "Oyster shell"); L("Sanddollar", "Sand dollar"); L("Konkylie", "Conch"); L("Nautil", "Nautilus")
+local shellBy, shellSum = {}, 0
+for _, s in ipairs(G.SHELLS) do shellBy[s[1]], shellSum = s, shellSum + s[2] end
+local function AnyShell()
+    local r = random() * shellSum
+    for _, s in ipairs(G.SHELLS) do r = r - s[2]; if r <= 0 then return s[1] end end
+    return G.SHELLS[1][1]
+end
+function G.ShellCount()
+    local n, has = 0, ns.db.shells or {}
+    for _, s in ipairs(G.SHELLS) do if has[s[1]] then n = n + 1 end end
+    return n
+end
+local function Collect(key)
+    local db, s = ns.db, shellBy[key]
+    db.shells = db.shells or {}
+    local new = not db.shells[key]
+    db.shells[key] = (db.shells[key] or 0) + 1
+    db.food = min(ns.MAX_FOOD, db.food + 3)
+    if not new then ns.Say(L("Du fandt en skal: %s. +3 foder.", "You found a shell: %s. +3 food."):format(L(s[3], s[4]))); return end
+    local n = G.ShellCount()
+    ns.Say(L("Ny skal til samlingen: %s. %d af %d. +3 foder.", "New shell for the collection: %s. %d of %d. +3 food."):format(L(s[3], s[4]), n, #G.SHELLS))
+    if n == #G.SHELLS and not db.shellPrize then
+        db.shellPrize = true
+        db.pearls = db.pearls + G.SHELL_PEARLS
+        ns.Gain(50)
+        ns.Say(L("Alle skaller er fundet! +%d perler.", "You have found every shell! +%d pearls."):format(G.SHELL_PEARLS))
+        ns.Fire("sound", "level")
+    end
+    ns.Fire("page")
+end
 local findTex = {}
 local function Finds()
     if not Mine() or not tank then return nil end
@@ -696,10 +779,11 @@ local function Finds()
         f = { day = Today() }
         local view = kit.view()
         for i = 1, 3 do
-            f[i] = { x = floor(view.x + view.w * (0.14 + 0.28 * (i - 1) + random() * 0.16)), deep = random(5, 8), k = i == 2 and "perle" or "skal" }
+            f[i] = { x = floor(view.x + view.w * (0.14 + 0.28 * (i - 1) + random() * 0.16)), deep = random(5, 8), k = i == 2 and "perle" or "skal", s = i ~= 2 and AnyShell() or nil }
         end
         tank.finds = f
     end
+    for i = 1, 3 do if f[i].k == "skal" and not shellBy[f[i].s] then f[i].s = AnyShell() end end
     return f
 end
 local function Deep(f) return base[f.x] + min(f.deep, max(2, floor(LOW - 2 - base[f.x]))) end -- never below what can be dug
@@ -714,9 +798,9 @@ function G.Take(x, y)
                 db.pearls = db.pearls + 1
                 ns.Say(L("Du fandt en perle i sandet.", "You found a pearl in the sand."))
             else
-                db.food = min(ns.MAX_FOOD, db.food + 3)
-                ns.Say(L("Du fandt en muslingeskal med lidt foder i. +3 foder.", "You found a shell with some food in it. +3 food."))
+                Collect(f.s)
             end
+            ns.Did("dig", 1)
             for _ = 1, 6 do Part(f.x, fy, (random() - 0.5) * 26, -12 - random() * 12, 0.9, { 1, 0.94, 0.86 }) end
             ns.Fire("sound", "pearl"); ns.Fire("stats")
             ns.Saw("find")
@@ -731,8 +815,8 @@ local function DrawFinds()
         local f, t = list and list[i], findTex[i]
         local on = f and Bare(f)
         if on then
-            if not t then t = ns.Art(S.water, "skal", "BACKGROUND", 3); findTex[i] = t end
-            ns.SetArt(t, f.k)
+            if not t then t = ns.Art(S.water, "perle", "BACKGROUND", 3); findTex[i] = t end
+            ns.SetArt(t, f.s and "skal_" .. f.s or f.k)
             kit.Fit(t)
             Put(t, f.x - floor(t.w / 2), Deep(f) - t.h + 2)
             if random() < 0.12 then Part(f.x + random(-2, 2), Deep(f) - 4, 0, 0, 0.7, { 1, 0.95, 0.8 }, false) end

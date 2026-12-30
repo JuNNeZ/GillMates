@@ -499,7 +499,7 @@ Salvar atual
 #484
 Ocultar nomes e amigos
 Compartilhar nomes e amigos
-Salva o tema e os enfeites com posição e lado. Veja uma prévia antes de usar uma decoração.
+Salva o tema, a areia e as decorações como estão agora. Veja uma prévia antes de usar uma decoração.
 %d enfeites
 Compartilhada com visitantes
 Precisa de enfeites livres, um tema liberado ou um aquário maior.
@@ -915,7 +915,7 @@ A areia volta à primeira forma
 Um achado muito raro: a Bússola das marés! Está no depósito da loja.
 Havia uma pérola no baú.
 Você achou uma pérola na areia.
-Você achou uma concha com um pouco de comida. +3 de comida.
+Você encontrou uma concha: %s. +3 de comida.
 Você vira a corrente. Plantas, comida e areia vão com ela.
 Desfazer
 1 peixe foi solto.
@@ -934,3 +934,45 @@ Máximo
 Recarregar agora
 O jogo recarrega as janelas. Leva um momento.
 Texto e botões. A mudança vem quando o jogo recarrega.
+Como se chama esta decoração?
+Cole aqui o texto da sua cópia.
+Ler a cópia
+Não é possível ler este texto. Ele está completo?
+A cópia tem %d peixes e %s capturas. Ela substitui tudo o que você tem aqui. Você pode desfazer por duas semanas.
+Substituir minha coleção
+Fazer uma cópia
+Pressione Ctrl+C e guarde o texto em um documento. Não compartilhe: ele contém nomes do seu livro de visitas.
+Não foi possível fazer a cópia.
+Usar uma cópia
+Certeza? Trazer a antiga de volta
+Desfazer a cópia
+Uma cópia da sua coleção, para outro computador ou conta.
+Berbigão
+Mexilhão
+Vieira
+Concha-torre
+Concha de ostra
+Bolacha-da-praia
+Búzio
+Náutilo
+Nova concha para a coleção: %s. %d de %d. +3 de comida.
+Você encontrou todas as conchas! +%d pérolas.
+Raridade
+Mais novos
+Nível
+Humor
+Mostrar todos
+Buscar
+Digite um nome, uma espécie ou um visual
+Peixes com: %s
+Busque e ordene seus peixes
+Nenhum peixe corresponde.
+Encontradas: %d
+Conchas, %d de %d
+A coleção está completa.
+Elas ficam na areia, novas a cada dia. Pressione Arrumar, desenterre-as e clique nelas depois. A coleção completa dá %d pérolas.
+Areia e decorações
+Pressione Arrumar. Arraste na areia para moldá-la e arraste as decorações para o lugar. As pesadas afundam e algumas podem tombar. Desfazer volta um passo. Clique no filtro para virar a corrente. Em “Temas” você pode salvar até seis decorações.
+Um passo atrás: decorações, areia e estoque
+Desenterre %d coisas da areia
+Pesque %d espécies diferentes

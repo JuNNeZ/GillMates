@@ -245,14 +245,15 @@ local function DrawTools()
     elseif S.edit then
         local d = S.chosen and ns.Tank().decor[S.chosen]
         Add("done", L("Færdig", "Done"), function() S.edit, S.chosen = false, nil; DrawTools() end, { lit = true })
+        if ns.sand.Steps() > 0 then Add("undo", L("Fortryd", "Undo"), function() ns.sand.Undo(); DrawTools() end, { tip = L("Ét skridt tilbage: pynt, sand og lager", "One step back: decorations, sand and storage") }) end
         if d then
-            Add("flip", L("Vend", "Flip"), function() d.f = not d.f or nil; local c = S.chosen; ns.Fire("decor"); S.chosen = c; DrawTools() end)
-            Add("store", L("Læg på lager", "Put in storage"), function() ns.StoreDecor(db.view, S.chosen); S.chosen = nil; DrawTools() end)
+            Add("flip", L("Vend", "Flip"), function() ns.sand.Remember(); d.f = not d.f or nil; local c = S.chosen; ns.Fire("decor"); S.chosen = c; DrawTools() end)
+            Add("store", L("Læg på lager", "Put in storage"), function() ns.sand.Remember(); ns.StoreDecor(db.view, S.chosen); S.chosen = nil; DrawTools() end)
             if not ns.decorBy[d.k].plant then
-                Add("stand", ns.sand.StandName(d), function() ns.sand.SetStand(d); DrawTools() end, { tip = L("Skift, om pynten kan vælte, rejser sig igen eller står fast", "Choose whether it can tip over, rises again or stands firm") })
+                Add("stand", ns.sand.StandName(d), function() ns.sand.Remember(); ns.sand.SetStand(d); DrawTools() end, { tip = L("Skift, om pynten kan vælte, rejser sig igen eller står fast", "Choose whether it can tip over, rises again or stands firm") })
             end
         elseif ns.sand.Shaped() then
-            Add("smooth", L("Glat sandet ud", "Smooth the sand"), function() ns.sand.Smooth(); DrawTools() end, { tip = L("Sandet får sin første form igen", "The sand gets its first shape back") })
+            Add("smooth", L("Glat sandet ud", "Smooth the sand"), function() ns.sand.Remember(); ns.sand.Smooth(); DrawTools() end, { tip = L("Sandet får sin første form igen", "The sand gets its first shape back") })
         end
     else
         Add("feed", L("Fodr", "Feed"), function() S.Feed() end, { tip = L("Eller klik i vandet", "Or click the water") })
@@ -778,7 +779,7 @@ function W.Immerse(on)
 end
 
 ---------------------------------------------------------------- giving a name
-local function Ask(question, value, letters, done)
+local function Ask(question, value, letters, done, word)
     if not naming then
         naming = CreateFrame("Frame", nil, panel)
         naming:SetFrameLevel(panel:GetFrameLevel() + 40)
@@ -808,13 +809,14 @@ local function Ask(question, value, letters, done)
         naming:Hide()
         done(name)
     end
-    local a = naming.ok.Set(L("Gem", "Save"), Done, { lit = true })
+    local a = naming.ok.Set(word or L("Gem", "Save"), Done, { lit = true })
     local b = naming.no.Set(L("Fortryd", "Cancel"), function() naming:Hide() end)
     naming.ok:ClearAllPoints(); naming.ok:SetSize(a, U(24)); naming.ok:SetPoint("TOPLEFT", U(12), -U(64))
     naming.no:ClearAllPoints(); naming.no:SetSize(b, U(24)); naming.no:SetPoint("LEFT", naming.ok, "RIGHT", U(6), 0)
     naming:Show()
     naming.edit:SetFocus()
 end
+W.Ask = Ask
 ns.On("select", function(_, time) if naming and not time then naming:Hide() end end) -- the box belongs to the fish it was opened for
 ns.On("rename", function(f)
     Ask(L("Hvad skal fisken hedde?", "What is this fish called?"), f.name or "", 24, function(name)

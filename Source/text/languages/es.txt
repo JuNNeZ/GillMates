@@ -499,7 +499,7 @@ Guardar actual
 #484
 Ocultar nombres y amigos
 Compartir nombres y amigos
-Guarda el tema y los adornos con su posición y orientación. Mira una vista previa antes de usar una decoración.
+Guarda el tema, la arena y los adornos como están ahora. Mira una decoración antes de usarla.
 %d adornos
 Compartida con visitantes
 Necesita adornos libres, un tema desbloqueado o un acuario más grande.
@@ -915,7 +915,7 @@ La arena recupera su primera forma
 Un hallazgo muy raro: ¡la Brújula de las mareas! Está en el almacén de la tienda.
 Había una perla en el cofre.
 Has encontrado una perla en la arena.
-Has encontrado una concha con algo de comida. +3 de comida.
+Has encontrado una concha: %s. +3 de comida.
 Giras la corriente. Las plantas, la comida y la arena la siguen.
 Deshacer
 Se ha liberado 1 pez.
@@ -934,3 +934,45 @@ Máximo
 Recargar ahora
 El juego recarga sus ventanas. Tarda un momento.
 Texto y botones. El cambio llega cuando el juego se recarga.
+¿Cómo se llama esta decoración?
+Pega aquí el texto de tu copia.
+Leer la copia
+No se puede leer este texto. ¿Está completo?
+La copia tiene %d peces y %s capturas. Sustituye todo lo que tienes aquí. Puedes deshacerlo durante dos semanas.
+Sustituir mi colección
+Hacer una copia
+Pulsa Ctrl+C y guarda el texto en un documento. No lo compartas: contiene nombres de tu libro de visitas.
+No se pudo hacer la copia.
+Usar una copia
+¿Seguro? Recuperar la anterior
+Deshacer la copia
+Una copia de tu colección, para otro ordenador u otra cuenta.
+Berberecho
+Mejillón
+Vieira
+Concha torre
+Concha de ostra
+Dólar de arena
+Caracola
+Nautilo
+Nueva concha para la colección: %s. %d de %d. +3 de comida.
+¡Has encontrado todas las conchas! +%d perlas.
+Rareza
+Más recientes
+Nivel
+Ánimo
+Mostrar todo
+Buscar
+Escribe un nombre, una especie o un aspecto
+Peces con: %s
+Busca y ordena tus peces
+Ningún pez coincide.
+Encontradas: %d
+Conchas, %d de %d
+La colección está completa.
+Están en la arena, nuevas cada día. Pulsa Colocar adornos, desentiérralas y haz clic en ellas después. La colección completa da %d perlas.
+Arena y adornos
+Pulsa Colocar adornos. Arrastra en la arena para darle forma y arrastra los adornos a su sitio. Los pesados se hunden y algunos pueden volcar. Deshacer retrocede un paso. Haz clic en el filtro para girar la corriente. En «Temas» puedes guardar hasta seis decoraciones.
+Un paso atrás: adornos, arena y almacén
+Desentierra %d cosas de la arena
+Pesca %d especies distintas

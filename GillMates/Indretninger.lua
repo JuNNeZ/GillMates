@@ -2,7 +2,8 @@
 local _, ns = ...
 local L = ns.L
 local floor, min, max = math.floor, math.min, math.max
-local MAX_LAYOUTS = 4
+local MAX_LAYOUTS = 6
+local MAX_NAME = 24
 local M = {}
 ns.layouts = M
 
@@ -29,7 +30,8 @@ local function CopyDecor(decor, limit)
         if type(d) ~= "table" or not ns.decorBy[d.k] then return end
         local x, y = tonumber(d.x), tonumber(d.y)
         if not x or not y or x ~= x or y ~= y then return end
-        out[i] = { k = d.k, x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 130, 178), f = d.f and true or nil, o = (d.o == "f" or d.o == "r" or d.o == "l") and d.o or nil }
+        out[i] = { k = d.k, x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 130, 178), f = d.f and true or nil, o = (d.o == "f" or d.o == "r" or d.o == "l") and d.o or nil,
+            a = ns.Tilt(d.a), up = ns.Lift(d.up), v = d.v and 1 or nil }
     end
     return out
 end
@@ -41,20 +43,29 @@ local function Get(t, slot)
     if type(layout) ~= "table" or not ns.themeBy[layout.theme] or not ns.SIZES[layout.size] then return end
     local decor = CopyDecor(layout.decor, ns.SIZES[layout.size].decor)
     if not decor then return end
-    return { theme = layout.theme, size = layout.size, decor = decor }
+    -- bed: the shape of the sand, "" when it was smooth. Layouts from before 1.15 have none, and leave the sand alone.
+    return { theme = layout.theme, size = layout.size, decor = decor, name = type(layout.name) == "string" and layout.name or nil,
+        bed = ns.IsBed(layout.bed) and layout.bed or layout.bed == "" and "" or nil, flow = tonumber(layout.flow) }
 end
 
 function M.Name(layout, slot)
-    return L("Indretning %d", "Layout %d"):format(slot) .. " · " .. ns.Named(ns.themeBy[layout.theme])
+    return (layout.name or L("Indretning %d", "Layout %d"):format(slot)) .. " · " .. ns.Named(ns.themeBy[layout.theme])
+end
+
+function M.Rename(t, slot, name)
+    if ns.guest or not Get(t, slot) then return false end
+    ns.db.layouts[t].slots[slot].name = name and name ~= "" and name:sub(1, MAX_NAME * 4) or nil
+    return true
 end
 
 function M.Save(t, slot)
     local state = State(t)
     if ns.guest or not state or not ValidSlot(slot) or state.slots[slot] then return false end
     local tank = ns.Tank(t)
+    if ns.sand then ns.sand.Keep() end
     local decor = CopyDecor(tank.decor, ns.Size(t).decor)
     if not decor then return false end
-    state.slots[slot] = { theme = tank.theme, size = tank.size, decor = decor }
+    state.slots[slot] = { theme = tank.theme, size = tank.size, decor = decor, bed = tank.bed or "", flow = tank.flow }
     return true
 end
 
@@ -79,6 +90,10 @@ function M.Apply(t, slot)
     if not reserve then return false end
     local tank = ns.Tank(t)
     ns.db.store, tank.decor, tank.theme = reserve, layout.decor, layout.theme
+    if layout.bed then
+        tank.bed, tank.flow = layout.bed ~= "" and layout.bed or nil, layout.flow
+        ns.sand.Reload(tank)
+    end
     ns.scene.edit, ns.scene.chosen = false, nil
     ns.CheckThemes()
     ns.Fire("size", t)
@@ -128,7 +143,7 @@ function M.Rows(t)
             ns.db.opts.visitNames = not ns.db.opts.visitNames or nil
             ns.Fire("page")
         end, { lit = ns.db.opts.visitNames } }
-    rows[#rows + 1] = { text = L("Gem tema og pynt med placering og spejling. Vælg en forhåndsvisning, før du bruger en indretning.", "Save the theme and decorations with their positions and flips. Preview a layout before using it."), buttons = actions }
+    rows[#rows + 1] = { text = L("Gem tema, sand og pynt, som det står nu. Vælg en forhåndsvisning, før du bruger en indretning.", "Save the theme, the sand and the decorations as they are now. Preview a layout before using it."), buttons = actions }
     for i = 1, MAX_LAYOUTS do
         local slot = i
         local layout = Get(t, slot)
@@ -148,6 +163,11 @@ function M.Rows(t)
                 { state.shared == slot and L("Stop deling", "Stop sharing") or L("Del med gæster", "Share with guests"), function()
                     if M.ToggleShared(t, slot) then ns.Fire("page") end
                 end, { off = state.shared ~= slot and not available } },
+                { L("Navn", "Name"), function()
+                    ns.window.Ask(L("Hvad skal indretningen hedde?", "What is this layout called?"), layout.name or "", MAX_NAME, function(name)
+                        M.Rename(t, slot, name); ns.Fire("page")
+                    end)
+                end },
                 { confirm[t] == slot and L("Slet nu?", "Delete now?") or L("Slet", "Delete"), function()
                     if confirm[t] == slot then M.Delete(t, slot); confirm[t], seen[t] = nil, nil else confirm[t] = slot end
                     ns.Fire("page")

@@ -54,8 +54,31 @@ local function UnpackSpecies(text)
     return out
 end
 
+-- The sand as 80 letters or digits, and how each decoration leans. Older versions skip both.
+local INK = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+local function PackSand(bed, decor)
+    local out = {}
+    if ns.IsBed(bed) then
+        for i = 1, 159, 2 do local n = bed:byte(i) - 47; out[#out + 1] = INK:sub(n, n) end
+        out = { "W," .. table.concat(out) }
+    end
+    for i, d in ipairs(decor) do
+        local a, up = ns.Tilt(d.a), ns.Lift(d.up)
+        if a or up or d.o or d.v then out[#out + 1] = ("A,%d,%d,%d,%s,%d"):format(i, a or 0, up or 0, d.o or "~", d.v and 1 or 0) end
+    end
+    return #out > 0 and ";" .. table.concat(out, ";") or ""
+end
+local function UnpackBed(text)
+    if not text or #text ~= 80 or text:find("%W") then return end
+    local n, out = {}, {}
+    for i = 1, 80 do n[i] = INK:find(text:sub(i, i), 1, true) + 47; if n[i] > 108 then return end end
+    for i = 1, 80 do out[i] = string.char(n[i], floor((n[i] + (n[i + 1] or n[i])) / 2 + 0.5)) end
+    return table.concat(out)
+end
+
 function V.Pack(t)
     local tank, out = ns.Tank(t), {}
+    ns.sand.Keep()
     local layout, label
     if ns.layouts then layout, label = ns.layouts.ForVisit(t) end
     local display = layout or tank
@@ -93,6 +116,8 @@ function V.Pack(t)
             if #pack + #suffix <= MAX_CHUNK * MAX_CHUNKS then pack = pack .. suffix end
         end
     end
+    local sand = PackSand(display.bed or layout and tank.bed, display.decor)
+    if #pack + #sand <= MAX_CHUNK * MAX_CHUNKS then pack = pack .. sand end
     return pack
 end
 
@@ -102,7 +127,7 @@ function V.Unpack(text, name)
     if #text > MAX_CHUNK * MAX_CHUNKS then return end
     local guest = { name = name, fish = {}, tank = { size = 1, theme = "soe", decor = {}, pearls = {}, algae = {}, snails = {}, growth = 0 } }
     for i = 1, ns.COLS * ns.ROWS do guest.tank.algae[i] = 0 end
-    local z, extra, slots, seen = nil, {}, {}, 0
+    local z, extra, slots, seen, stands, placed = nil, {}, {}, 0, {}, 0
     guest.hidden = 0
     for part in text:gmatch("[^;]+") do
         local p = {}
@@ -127,7 +152,15 @@ function V.Unpack(text, name)
         elseif p[1] == "D" then
             local x, y = tonumber(p[3]), tonumber(p[4])
             if not p[2] or not x or not y or #guest.tank.decor >= z.decor then return end
-            if ns.decorBy[p[2]] then table.insert(guest.tank.decor, { k = p[2], x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 130, 178), f = p[5] == "1" or nil }) end
+            placed = placed + 1
+            if ns.decorBy[p[2]] then
+                stands[placed] = { k = p[2], x = ns.Clamp(floor(x), 0, 320), y = ns.Clamp(floor(y), 130, 178), f = p[5] == "1" or nil }
+                table.insert(guest.tank.decor, stands[placed])
+            end
+        elseif p[1] == "W" then guest.tank.bed = guest.tank.bed or UnpackBed(p[2])
+        elseif p[1] == "A" then
+            local d = stands[tonumber(p[2])]
+            if d then d.a, d.up, d.o, d.v = ns.Tilt(p[3]), ns.Lift(p[4]), (p[5] == "f" or p[5] == "r" or p[5] == "l") and p[5] or nil, p[6] == "1" and 1 or nil end
         elseif p[1] == "S" then
             if not p[2] or #guest.tank.snails > 12 then return end
             if ns.art["s_" .. p[2] .. "1"] then table.insert(guest.tank.snails, { k = p[2], x = z.x + 20 + #guest.tank.snails * 23 % (z.w - 40), y = 150 - #guest.tank.snails * 9 % 60 }) end

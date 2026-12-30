@@ -499,7 +499,7 @@ Salva attuale
 #484
 Nascondi nomi e amici
 Condividi nomi e amici
-Salva il tema e le decorazioni con posizione e verso. Guarda l'anteprima prima di usare un allestimento.
+Salva il tema, la sabbia e le decorazioni così come sono ora. Guarda l'anteprima prima di usare un allestimento.
 %d decorazioni
 Condiviso con i visitatori
 Servono decorazioni libere, un tema sbloccato o un acquario più grande.
@@ -915,7 +915,7 @@ La sabbia riprende la sua prima forma
 Un ritrovamento rarissimo: la Bussola delle maree! È nel magazzino del negozio.
 C'era una perla nel forziere.
 Hai trovato una perla nella sabbia.
-Hai trovato una conchiglia con un po' di cibo. +3 cibo.
+Hai trovato una conchiglia: %s. +3 cibo.
 Giri la corrente. Piante, cibo e sabbia la seguono.
 Annulla
 1 pesce è stato liberato.
@@ -934,3 +934,45 @@ Massimo
 Ricarica ora
 Il gioco ricarica le sue finestre. Ci vuole un momento.
 Testo e pulsanti. Il cambiamento arriva quando il gioco si ricarica.
+Come si chiama questo allestimento?
+Incolla qui il testo della tua copia.
+Leggi la copia
+Questo testo non è leggibile. È completo?
+La copia contiene %d pesci e %s catture. Sostituisce tutto quello che hai qui. Puoi annullare per due settimane.
+Sostituisci la mia collezione
+Fai una copia
+Premi Ctrl+C e conserva il testo in un documento. Non condividerlo: contiene nomi del tuo libro degli ospiti.
+Non è stato possibile fare la copia.
+Usa una copia
+Sicuro? Riporta la vecchia
+Annulla la copia
+Una copia della tua collezione, per un altro computer o account.
+Cuore di mare
+Cozza
+Capasanta
+Turritella
+Guscio d'ostrica
+Dollaro della sabbia
+Strombo
+Nautilo
+Nuova conchiglia per la collezione: %s. %d di %d. +3 cibo.
+Hai trovato tutte le conchiglie! +%d perle.
+Rarità
+Più recenti
+Livello
+Umore
+Mostra tutti
+Cerca
+Scrivi un nome, una specie o un aspetto
+Pesci con: %s
+Cerca e ordina i tuoi pesci
+Nessun pesce corrisponde.
+Trovate: %d
+Conchiglie, %d di %d
+La collezione è completa.
+Sono nella sabbia, nuove ogni giorno. Premi Disponi, dissotterrale e poi cliccale. La collezione completa dà %d perle.
+Sabbia e decorazioni
+Premi Disponi. Trascina nella sabbia per modellarla e trascina le decorazioni al loro posto. Quelle pesanti affondano e alcune possono rovesciarsi. Annulla torna indietro di un passo. Clicca il filtro per girare la corrente. Sotto “Temi” puoi salvare fino a sei allestimenti.
+Un passo indietro: decorazioni, sabbia e deposito
+Dissotterra %d cose dalla sabbia
+Pesca %d specie diverse

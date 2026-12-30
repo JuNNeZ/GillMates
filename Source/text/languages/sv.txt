@@ -499,7 +499,7 @@ Spara nuvarande
 #484
 Dölj namn och vänner
 Dela namn och vänner
-Sparar tema och dekorationer med plats och riktning. Förhandsvisa en inredning innan du använder den.
+Spara temat, sanden och dekorationerna som de är nu. Förhandsgranska en inredning innan du använder den.
 %d dekorationer
 Delas med gäster
 Kräver lediga dekorationer, ett upplåst tema eller ett större akvarium.
@@ -915,7 +915,7 @@ Sanden får tillbaka sin första form
 Ett mycket sällsynt fynd: Tidvattenkompassen! Den ligger i förrådet i butiken.
 Det låg en pärla i kistan.
 Du hittade en pärla i sanden.
-Du hittade ett skal med lite foder i. +3 foder.
+Du hittade ett skal: %s. +3 foder.
 Du vänder strömmen. Växter, foder och sand följer med.
 Ångra
 1 fisk är släppt fri.
@@ -934,3 +934,45 @@ Störst
 Ladda om nu
 Spelet laddar om sina fönster. Det tar en stund.
 Text och knappar. Ändringen kommer när spelet laddas om.
+Vad ska inredningen heta?
+Klistra in texten från din kopia här.
+Läs kopian
+Texten kan inte läsas. Är allt med?
+Kopian har %d fiskar och %s fångster. Den ersätter allt du har här. Du kan ångra i två veckor.
+Ersätt min samling
+Gör en kopia
+Tryck Ctrl+C och spara texten i ett dokument. Dela den inte: den innehåller namn från din gästbok.
+Kopian kunde inte göras.
+Använd en kopia
+Säker? Hämta den gamla
+Ångra kopian
+En kopia av din samling, till en annan dator eller ett annat konto.
+Hjärtmussla
+Blåmussla
+Kammussla
+Tornsnäcka
+Ostronskal
+Sanddollar
+Trumpetsnäcka
+Nautilus
+Nytt skal till samlingen: %s. %d av %d. +3 foder.
+Du har hittat alla skal! +%d pärlor.
+Sällsynthet
+Nyaste
+Nivå
+Humör
+Visa alla
+Sök
+Skriv ett namn, en art eller ett skin
+Visar fiskar med: %s
+Hitta och sortera dina fiskar
+Ingen fisk passar.
+Hittade: %d
+Skal, %d av %d
+Samlingen är komplett.
+De ligger i sanden, nya varje dag. Tryck på Flytta om, gräv fram dem och klicka på dem efteråt. Hela samlingen ger %d pärlor.
+Sand och dekorationer
+Tryck på Flytta om. Dra i sanden för att forma den och dra dekorationerna på plats. Tunga sjunker ner, och en del kan välta. Ångra går ett steg tillbaka. Klicka på filtret för att vända strömmen. Under Teman kan du spara upp till sex inredningar.
+Ett steg tillbaka: dekorationer, sand och lager
+Gräv fram %d saker ur sanden
+Fånga %d olika arter
