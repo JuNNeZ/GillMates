@@ -10,7 +10,7 @@ local Put, Part = kit.Put, kit.Part
 
 local G = {}
 ns.sand = G
-local LAST, TOP, LOW = 319, 118, 176
+local LAST, TOP, LOW = 319, 118, 170
 local WATER, DIG = 180, 110 -- where the background file keeps the water behind the sand
 local base, height, line, flat, hold, faces = {}, {}, {}, {}, {}, {}
 local tank, theme, bed
@@ -72,6 +72,9 @@ end
 local function Stir() awake, quiet = true, 0 end
 function G.Push(from, to, amount) local n = Push(At(from), At(to), amount); if n > 0 then Stir() end return n end
 
+-- Air goes all the way up, however deep it starts
+function G.Bubble(x, y, vx, vy) Part(x, y, vx, vy, max(0.3, (y - kit.view().y) / -vy + 0.5), nil, true) end
+
 local plumeAt = 0
 function G.Plume(x, y, n, kick, dir)
     if clock - plumeAt < 0.09 or not bed then return end
@@ -127,14 +130,15 @@ local function Settle()
 end
 
 ---------------------------------------------------------------- drawing what has changed
-local dug, fill, rim = { n = 0 }, { n = 0 }, { n = 0 }
-local function Take(pool, sub)
-    pool.n = pool.n + 1
-    if not pool[pool.n] then pool[pool.n] = ns.Tex(S.water, "Bag_soe.tga", "BACKGROUND", sub) end
-    return pool[pool.n]
-end
+local dug, fill, rim = {}, {}, {}
+local round = 0 -- which drawing a bar belongs to
 local function Bar(pool, sub, x, y, w, h, c)
-    local t = Take(pool, sub)
+    local t = pool[x]
+    if not t then t = ns.Tex(S.water, "Bag_soe.tga", "BACKGROUND", sub); pool[x] = t end
+    local same = t.on and t.y == y and t.wide == w and t.high == h and t.theme == theme and t.k == S.k and t.glass == S.glass
+    t.round = round
+    if same then return end
+    t.on, t.y, t.wide, t.high, t.theme, t.k, t.glass = true, y, w, h, theme, S.k, S.glass
     if c then t:SetColorTexture(c[1], c[2], c[3], 1) end
     t:SetSize(w * S.k, h * S.k)
     t:SetAlpha(S.glass)
@@ -145,7 +149,7 @@ end
 local function Mix(a, b, u) return { a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u } end
 local function Draw()
     dirty = false
-    dug.n, fill.n, rim.n = 0, 0, 0
+    round = round + 1
     local view, x = kit.view(), nil
     local shade, light = Mix(bed.sand[2], { 0.11, 0.145, 0.17 }, 0.27), Mix(bed.sand[1], bed.sand[3], 0.54)
     x = max(0, floor(view.x))
@@ -155,8 +159,10 @@ local function Draw()
         while x + w <= last and line[x + w] == a and flat[x + w] == b do w = w + 1 end
         if b > a then -- a hollow: the water behind shows
             local t = Bar(dug, 1, x, a, w, b - a)
-            t:SetTexture(ns.MEDIA .. "Bag_" .. theme .. ".tga", "CLAMP", "CLAMP", "NEAREST")
-            t:SetTexCoord(x / 512, (x + w) / 512, (WATER + a - DIG) / 256, (WATER + b - DIG) / 256)
+            if t then
+                t:SetTexture(ns.MEDIA .. "Bag_" .. theme .. ".tga", "CLAMP", "CLAMP", "NEAREST")
+                t:SetTexCoord(x / 512, (x + w) / 512, (WATER + a - DIG) / 256, (WATER + b - DIG) / 256)
+            end
             Bar(rim, 2, x, b, w, 2, shade)
         elseif b < a then
             Bar(fill, 1, x, b, w, a - b + 2, bed.sand[1])
@@ -164,7 +170,7 @@ local function Draw()
         end
         x = x + w
     end
-    for _, pool in ipairs({ dug, fill, rim }) do for i = pool.n + 1, #pool do pool[i]:Hide() end end
+    for _, pool in ipairs({ dug, fill, rim }) do for _, t in pairs(pool) do if t.on and t.round ~= round then t.on = false; t:Hide() end end end
 end
 
 ---------------------------------------------------------------- tracks and ripples
@@ -225,6 +231,7 @@ end
 local ANGLES = { 0, 24, 49, 76, -21, -44 }
 local CELL = 16
 local field, fieldDirty = {}, true
+local heading = 0 -- turns slowly to the angle that was chosen
 local function Source()
     local view, level = kit.view(), Mine() and ns.GearLevel("filter") or 0
     if level > 0 then return view.x + 14, view.y + view.h / 3 + 8, 17 + level * 3 end
@@ -233,31 +240,44 @@ function G.Turned() return Source() and ANGLES[tank and tank.flow or 1] < -30 an
 local function BuildField()
     fieldDirty = false
     local sx, sy, power = Source()
-    local a = (ANGLES[tank.flow or 1] or 0) * pi / 180
+    local a = heading * pi / 180
     local ca, sa = cos(a), sin(a)
     for i = 0, 20 do
         for j = 0, 11 do
             local x, y = i * CELL + CELL / 2, j * CELL + CELL / 2
-            local u, v = 3.5 * bed.flow, 0
+            local u, v = (2 + 2.5 * bed.flow) * (1 - Clamp((y - 10) / 147, 0, 1) * 0.7), 0
             if sx then
                 local reach, across = (x - sx) * ca + (y - sy) * sa, -(x - sx) * sa + (y - sy) * ca
-                local jet = reach < -8 and 0 or max(0, 1 - abs(across) / (13 + max(0, reach) * 0.34)) * max(0, 1 - reach / 440)
+                local jet = reach < -8 and 0 or math.exp(-(across / (12 + max(0, reach) * 0.24)) ^ 2 - max(0, reach) / 260)
                 u, v = u + power * jet * ca, v + power * jet * sa
             end
             for _, d in ipairs(tank.decor) do
                 local s = ns.decorBy[d.k]
                 if s and not s.plant and s.w > 24 then
                     local p = G.Pose(d)
-                    local far = abs(x - p.x)
-                    if far < s.w + 10 and y > p.y - s.h - 16 and y < p.y + 5 then
-                        if d.k == "sten" and far < s.w * 0.25 then u, v = u * 1.24, v * 0.55 -- through the arch
-                        else u = u * (1 - 0.73 * max(0, 1 - far / (s.w + 10))) end
+                    local far, up = abs(x - p.x), p.y - s.h - y
+                    if far < s.w * 0.5 + 34 and up < 24 and y < p.y + 5 then
+                        if G.Arch(d, y) then u, v = u * 1.2, v * 0.6 -- through the arch
+                        else -- slower behind it, and lifted over it in front
+                            local near = 1 - far / (s.w * 0.5 + 34)
+                            local along = (x - p.x) * (u < 0 and -1 or 1)
+                            if along < s.w * 0.3 then v = v - near * abs(u) * 0.45 end
+                            u = u * (1 - near * (along >= 0 and 0.75 or 0.4))
+                        end
                     end
                 end
             end
-            field[j * 32 + i] = { u, v }
+            local above = G.Floor(x) - y -- along the ground near the ground
+            if above < 12 then v = v * Clamp(above / 12, 0, 1); u = u * (0.6 + 0.4 * Clamp(above / 12, 0, 1)) end
+            local c = field[j * 32 + i]
+            if c then c[1], c[2] = u, v else field[j * 32 + i] = { u, v } end
         end
     end
+end
+-- Is there a way through the stone arch here? Not when it has tipped over or is full of sand
+function G.Arch(d, y)
+    local p = G.Pose(d)
+    return d.k == "sten" and abs(p.a) < 0.36 and (not y or y > p.y - 18 and y < p.y - 1) and G.Floor(p.x) > p.y - 9
 end
 local STILL = { 0, 0 }
 function G.Current(x, y)
@@ -643,7 +663,7 @@ function G.Chest(d, dt) -- returns which picture: 0 closed, 3 open
     end
     c.t = c.t + dt
     local t = c.t
-    if t > 0.15 and t < 0.75 and c.air < t * 14 then c.air = c.air + 1; Part(p.x + random(-5, 5), p.y - 14, 0, -18 - random() * 16, 5, nil, true) end
+    if t > 0.15 and t < 0.75 and c.air < t * 14 then c.air = c.air + 1; G.Bubble(p.x + random(-5, 5), p.y - 14, 0, -18 - random() * 16) end
     if t > 0.45 and not c.given then
         c.given = true
         local db = ns.db
@@ -772,13 +792,17 @@ function G.Layout() -- after a new aquarium, water, size or background
         if tank and base[0] then Save() end
         tank, theme = now, now.theme
         Load()
+        heading, fieldDirty = ANGLES[tank.flow or 1] or 0, true
         ClearMarks()
         awake = false
         for _, d in ipairs(tank.decor) do pose[d] = nil end
     end
     dirty = true
 end
-function G.Redraw() dirty = true end
+function G.Redraw() -- a new size, or the picture was moved: everything is put again
+    for _, pool in ipairs({ dug, fill, rim }) do for _, t in pairs(pool) do t.k = nil end end
+    dirty = true
+end
 function G.Active() return awake, moving end
 local slow, step, last = 0, 0, nil
 function G.Update(dt, mouse, press)
@@ -791,6 +815,12 @@ function G.Update(dt, mouse, press)
         if dirty then Draw() end
     end
     if moving then Move(dt) end
+    local goal = ANGLES[tank.flow or 1] or 0
+    if heading ~= goal then
+        heading = heading + (goal - heading) * min(1, dt * 3)
+        if abs(goal - heading) < 0.5 then heading = goal end
+        if step == 0 or heading == goal then BuildField() end
+    end
     if driftAt > 0.28 then driftAt = 0; Drift() end
     if slow > 0.2 then
         slow = 0

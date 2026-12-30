@@ -96,6 +96,12 @@ local function UpdateParts(dt)
         if p.life > 0 then
             p.life = p.life - dt
             p.x, p.y = p.x + p.vx * dt, p.y + p.vy * dt
+            if p.bubble == true then -- air drifts with the water, and bursts at the surface
+                local u, v = ns.sand.Current(p.x, p.y)
+                p.x, p.y = p.x + u * dt * 0.63, p.y + min(v * 0.3, -p.vy * 0.7) * dt -- never pushed down
+                if p.vy < -5 and p.full > 1 then p.life = max(p.life, 0.05) end -- all the way up
+                if p.y < view.y + 5 and p.life > 0 and random() < 0.5 then for i = -1, 1, 2 do Part(p.x, view.y + 6, i * 9, -4, 0.3) end end
+            end
             if p.life <= 0 or p.y < view.y + 4 then p.life = 0; p:Hide()
             else
                 Put(p, p.x + (p.bubble and sin(clock * 3 + p.t) * 1.6 or 0), p.y)
@@ -215,9 +221,12 @@ local function Steer(f, q, dt)
         local l, row, m = Body(lead), floor((n + 1) / 2), Dim(lead)
         q.tx = InX(l.x - l.dir * row * max(17, m.half * 1.2), Side(f))
         q.ty = Clamp(l.y + (n % 2 == 0 and -1 or 1) * row * max(8, (m.up + m.down) * 0.55), Top(f), 150)
-        for _, tall in ipairs(S.tall) do -- the school parts around something large: some over, some past
+        for _, tall in ipairs(S.tall) do -- the school parts around something large: some over, some through or past
             local p, spec = ns.sand.Pose(tall), ns.decorBy[tall.k]
-            if n % 2 == 0 and abs(q.x - p.x) < spec.w / 2 + 16 and q.ty > p.y - spec.h - 10 then q.ty = max(Top(f), p.y - spec.h - 12) end
+            if abs(q.x - p.x) < spec.w / 2 + 16 and q.ty > p.y - spec.h - 10 then
+                if n % 2 == 0 then q.ty = max(Top(f), p.y - spec.h - 10 - row * 2)
+                elseif ns.sand.Arch(tall) then q.ty = p.y - 9 end
+            end
         end
         local far = hypot(q.tx - q.x, q.ty - q.y)
         if far < 7 then q.face = l.dir; if n > 1 then ns.Saw("school") end end
@@ -318,7 +327,7 @@ local function Begin(f, q)
         local tank = ns.Tank(t0)
         if S.hose and random() < 0.5 then
             local p = ns.sand.Pose(S.hose)
-            return { k = "see", t = 5 + random() * 4, x = InX(p.x + random(-30, 30), 20), y = p.y - 24 - random() * 20 }
+            return { k = "see", t = 5 + random() * 4, x = InX(p.x + (q.x < p.x and -1 or 1) * (34 + random() * 8), 20), y = p.y - 26 - random() * 24 }
         end
         local n = #tank.snails > 0 and tank.snails[random(#tank.snails)] or #tank.pearls > 0 and tank.pearls[random(#tank.pearls)]
         if mouse and mouse.idle < 6 then n = mouse end
@@ -352,8 +361,9 @@ local function Act(f, q, m, dt)
     end
     if not a and trait == "sky" and S.hose and not Asleep(f) then -- bubbles are too much for the shy
         local p = ns.sand.Pose(S.hose)
-        if abs(q.x - p.x) < 42 then
-            q.act = { k = "flee", slow = 1.2, t = 4, x = InX(p.x + (q.x >= p.x and 80 or -80), 16), y = q.y }
+        local at = p.x + ns.sand.Current(p.x, q.y) * (p.y - q.y) / 25 * 0.6 -- where the bubbles are at this height
+        if abs(q.x - at) < 42 then
+            q.act = { k = "flee", slow = 1.2, t = 4, x = InX(at + (q.x >= at and 80 or -80), 16), y = q.y }
             a = q.act
         end
     end
@@ -589,6 +599,7 @@ local function UpdateFood(dt)
     for _, p in ipairs(pellets) do
         if p.live then
             local u, v = ns.sand.Current(p.x, p.y)
+            if S.hose and abs(p.x - ns.sand.Pose(S.hose).x) < 38 then v = v - 14 end -- held up by the bubbles
             local ground = 168 + Clamp(ns.sand.Shift(p.x), -30, 8)
             if p.y < ground - 1 then p.x = InX(p.x + u * dt * 0.8, 14) end
             p.age, p.y = p.age + dt, Clamp(p.y + dt * (11 + v * 0.4), view.y + 6, ground)
@@ -1351,9 +1362,9 @@ local function UpdateDecor(dt)
         if f.d.k == "slange" then
             if random() < dt * 9 then
                 local u = ns.sand.Current(p.x, p.y - 20)
-                Part(p.x + (random() - 0.5) * f.spec.w * 0.9, p.y - 4, u * 0.3, -20 - random() * 10, 6, nil, true)
+                ns.sand.Bubble(p.x + (random() - 0.5) * f.spec.w * 0.9, p.y - 4, u * 0.3, -20 - random() * 10)
             end
-        elseif f.spec.bubbles and random() < dt * 0.6 then Part(p.x + random(-5, 5), p.y - 16, 0, -20 - random() * 8, 6, nil, true) end
+        elseif f.spec.bubbles and random() < dt * 0.6 then ns.sand.Bubble(p.x + random(-5, 5), p.y - 16, 0, -20 - random() * 8) end
         if f.spec.twinkle and random() < dt * 5 then
             local c = random(3)
             Part(p.x + random(-9, 9), p.y - random(8, 30), 0, 0, 0.7, c == 1 and { 1, 0.35, 0.35 } or c == 2 and { 1, 0.89, 0.35 } or { 0.42, 0.78, 1 }, false)

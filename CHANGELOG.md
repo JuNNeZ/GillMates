@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.13.0
+
+- The sand can be shaped. Press Arrange and drag in it: it slides down steep sides and keeps its shape. Fish, the pointer and decorations leave tracks.
+- Decorations have weight. They fall, sink in, slide, tip over and push each other. For each one you choose whether it can tip over, rises again or stands firm.
+- Click the filter to turn the current. Plants bend, food drifts and large decorations give shelter.
+- Fish on the bottom follow channels and build nests, schools part around large decorations, and shy fish hide behind banks of sand.
+- The treasure chest opens now and then: mostly air, sometimes a pearl, and very rarely something special.
+- Three things lie buried in each aquarium every day. Dig them out, or let a fish find them.
+- New decorations: Driftwood, Ship in a Bottle and Bubble Hose.
+- Six new kinds of behaviour to look for.
+
 ## 1.12.0
 
 - New backgrounds in all 21 waters, with more depth and hand-placed details along the bottom. Every zone has its own landmark.
