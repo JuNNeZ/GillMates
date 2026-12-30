@@ -917,3 +917,20 @@ Havia uma pérola no baú.
 Você achou uma pérola na areia.
 Você achou uma concha com um pouco de comida. +3 de comida.
 Você vira a corrente. Plantas, comida e areia vão com ela.
+Desfazer
+1 peixe foi solto.
+%d peixes foram soltos.
+Você pode desfazer por cinco minutos. Custa as %d pérolas que você ganhou.
+Desfazer custa %d pérolas, e você já as gastou.
+%s voltou.
+%d peixes voltaram.
+Aprender a pescar
+Começando a pescar? Aprenda com um instrutor de pesca e compre uma vara com um vendedor de artigos de pesca. Os guardas das grandes cidades mostram o caminho.
+Águas do mês
+%d de %d peixes, dá %d pérolas
+Águas do mês concluídas: %s. +%d pérolas.
+Normal
+Máximo
+Recarregar agora
+O jogo recarrega as janelas. Leva um momento.
+Texto e botões. A mudança vem quando o jogo recarrega.

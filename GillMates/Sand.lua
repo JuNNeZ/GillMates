@@ -702,10 +702,11 @@ local function Finds()
     end
     return f
 end
-local function Bare(f) return not f.got and height[f.x] and height[f.x] >= base[f.x] + f.deep - 1 end
+local function Deep(f) return base[f.x] + min(f.deep, max(2, floor(LOW - 2 - base[f.x]))) end -- never below what can be dug
+local function Bare(f) return not f.got and height[f.x] and height[f.x] >= Deep(f) - 1 end
 function G.Take(x, y)
     for _, f in ipairs(Finds() or {}) do
-        local fy = base[f.x] + f.deep
+        local fy = Deep(f)
         if Bare(f) and abs(f.x - x) < 8 and abs(fy - y) < 9 then
             f.got = true
             local db = ns.db
@@ -733,8 +734,8 @@ local function DrawFinds()
             if not t then t = ns.Art(S.water, "skal", "BACKGROUND", 3); findTex[i] = t end
             ns.SetArt(t, f.k)
             kit.Fit(t)
-            Put(t, f.x - floor(t.w / 2), base[f.x] + f.deep - t.h + 2)
-            if random() < 0.12 then Part(f.x + random(-2, 2), base[f.x] + f.deep - 4, 0, 0, 0.7, { 1, 0.95, 0.8 }, false) end
+            Put(t, f.x - floor(t.w / 2), Deep(f) - t.h + 2)
+            if random() < 0.12 then Part(f.x + random(-2, 2), Deep(f) - 4, 0, 0, 0.7, { 1, 0.95, 0.8 }, false) end
         end
         if t then t:SetShown(on or false) end
     end

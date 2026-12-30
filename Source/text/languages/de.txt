@@ -917,3 +917,20 @@ In der Truhe lag eine Perle.
 Du hast eine Perle im Sand gefunden.
 Du hast eine Muschel mit etwas Futter gefunden. +3 Futter.
 Du drehst die Strömung. Pflanzen, Futter und Sand folgen ihr.
+Rückgängig
+1 Fisch wurde freigelassen.
+%d Fische wurden freigelassen.
+Du kannst es fünf Minuten lang rückgängig machen. Es kostet die %d Perlen, die du bekommen hast.
+Rückgängig machen kostet %d Perlen, und du hast sie ausgegeben.
+%s ist wieder da.
+%d Fische sind wieder da.
+Angeln lernen
+Neu beim Angeln? Lerne es bei einem Angellehrer und kaufe eine Angel bei einem Händler für Angelbedarf. Die Wachen in den großen Städten zeigen dir den Weg.
+Gewässer des Monats
+%d von %d Fischen, bringt %d Perlen
+Gewässer des Monats geschafft: %s. +%d Perlen.
+Normal
+Am größten
+Jetzt neu laden
+Das Spiel lädt seine Fenster neu. Das dauert einen Moment.
+Text und Knöpfe. Die Änderung kommt, wenn das Spiel neu lädt.

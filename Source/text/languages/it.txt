@@ -917,3 +917,20 @@ C'era una perla nel forziere.
 Hai trovato una perla nella sabbia.
 Hai trovato una conchiglia con un po' di cibo. +3 cibo.
 Giri la corrente. Piante, cibo e sabbia la seguono.
+Annulla
+1 pesce è stato liberato.
+%d pesci sono stati liberati.
+Puoi annullare per cinque minuti. Costa le %d perle che hai ricevuto.
+Annullare costa %d perle, e le hai già spese.
+%s è tornato.
+%d pesci sono tornati.
+Imparare a pescare
+Mai pescato prima? Impara da un istruttore di pesca e compra una canna da un venditore di articoli da pesca. Le guardie delle grandi città indicano la strada.
+Le acque del mese
+%d pesci su %d, dà %d perle
+Acque del mese completate: %s. +%d perle.
+Normale
+Massimo
+Ricarica ora
+Il gioco ricarica le sue finestre. Ci vuole un momento.
+Testo e pulsanti. Il cambiamento arriva quando il gioco si ricarica.

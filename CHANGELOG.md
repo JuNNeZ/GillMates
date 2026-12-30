@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.14.0
+
+- Undo for five minutes after you set fish free. It costs the pearls you got.
+- Water of the month: catch 25 fish in one of the waters you already know, for 30 pearls. See it on the Log page.
+- Larger text and buttons, in two sizes, under Options. Offered where the screen has room.
+- Megaquarium shows the name of the fish under the pointer, and a new catch swims in at once while the others stay where they are.
+- The guide and the empty Fish page tell where to learn fishing.
+- Buried finds can always be dug out, also in the deepest waters.
+
 ## 1.13.0
 
 - The sand can be shaped. Press Arrange and drag in it: it slides down steep sides and keeps its shape. Fish, the pointer and decorations leave tracks.

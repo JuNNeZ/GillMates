@@ -174,12 +174,22 @@ ns.On("select", function() sure, dressing, trying = nil, nil, nil end)
 
 ---------------------------------------------------------------- fish
 local kind, sureAll = "all", nil
+local function LearnToFish()
+    return L("Ny med fiskestang? Lær fiskeri hos en fiskelærer, og køb en stang hos en forhandler af fiskegrej. Vagterne i de store byer viser vej.",
+        "New to fishing? Learn it from a fishing trainer and buy a pole from a fishing supplier. The guards in the large cities show the way.")
+end
 function P.fisk()
     local db, items = ns.db, {}
     local dup = ns.Duplicates()
+    local undo, cost = ns.Freed()
+    undo = undo > 0 and { text = undo == 1 and L("1 fisk er sat fri.", "1 fish was set free.") or L("%d fisk er sat fri.", "%d fish were set free."):format(undo), color = C.text,
+        buttons = { { L("Fortryd", "Undo"), function() ns.UndoFree(); Again() end, { lit = true, tip = L("Du kan fortryde i fem minutter. Det koster de %d perler, du fik.", "You can undo for five minutes. It costs the %d pearls you got."):format(cost) } } } } or nil
     if #db.fish == 0 then
-        return { { text = L("Her er tomt endnu. Fang en fisk i spillet, så flytter den ind. Den første af hver art lever altid.",
-            "Nothing here yet. Catch a fish in the game and it moves in. The first of every species always lives."), color = C.text } }
+        items[1] = { text = L("Her er tomt endnu. Fang en fisk i spillet, så flytter den ind. Den første af hver art lever altid.",
+            "Nothing here yet. Catch a fish in the game and it moves in. The first of every species always lives."), color = C.text }
+        items[2] = { text = LearnToFish() }
+        if undo then table.insert(items, 1, undo) end
+        return items
     end
     local buttons = {}
     for _, k in ipairs({ { "all", L("Alle", "All") }, { "F", L("Fersk", "Fresh") }, { "S", L("Salt", "Salt") } }) do
@@ -194,6 +204,7 @@ function P.fisk()
     end
     items[1] = { text = L("Hver fangst giver arten 1 point. Fisk, du sætter fri, giver flere. Pointene låser op for nye udseender.",
         "Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks."), buttons = buttons }
+    if undo then table.insert(items, 1, undo) end
     local clean = { F = ns.WaterClean("F"), S = ns.WaterClean("S") }
     local rooms = { F = ns.Room("F"), S = ns.Room("S"), swap = { F = ns.SwapFor("F"), S = ns.SwapFor("S") } }
     local groups = { F = {}, S = {}, pond = {} }
@@ -495,6 +506,13 @@ function P.log()
         items[#items + 1] = { title = text, color = jobs[i].done and C.good or nil, sub = jobs[i].done and L("Klaret", "Done") or L("%d af %d, giver %d perler", "%d of %d, gives %d pearls"):format(n, goal, ns.JOB_PEARLS), bar = { n / goal, jobs[i].done and C.good or C.water } }
     end
     items[#items + 1] = { text = jobs.bonus and L("Alt er klaret i dag. Der er nye opgaver i morgen.", "All done for today. New jobs tomorrow.") or L("Klarer du alle tre, får du %d perler og 20 foder ekstra.", "Finish all three for %d more pearls and 20 food."):format(ns.JOB_BONUS) }
+    local month = ns.Month()
+    if month then
+        local th = ns.themeBy[month.k]
+        items[#items + 1] = { head = L("Månedens farvand", "Water of the month") }
+        items[#items + 1] = { bag = th.key, title = ns.Named(th), color = month.done and C.good or nil, bar = { month.n / ns.MONTH_CATCH, month.done and C.good or C.water },
+            sub = ns.Places(th.zone) .. "\n" .. (month.done and L("Klaret", "Done") or L("%d af %d fisk, giver %d perler", "%d of %d fish, gives %d pearls"):format(month.n, ns.MONTH_CATCH, ns.MONTH_PEARLS)) }
+    end
     items[#items + 1] = { head = L("Seneste fangster", "Latest catches") }
     if #db.recent == 0 then items[#items + 1] = { text = L("Ingen nye fangster endnu.", "No new catches yet.") } end
     for _, c in ipairs(db.recent) do
@@ -535,6 +553,12 @@ function P.valg()
     for z = 1, 4 do small[#small + 1] = { z .. "×", function() o.small = z; ns.Fire("size") end, { lit = o.small == z } } end
     items[#items + 1] = { text = L("Størrelse på det store vindue", "Size of the large window"), color = C.text, buttons = zoom }
     items[#items + 1] = { text = L("Størrelse på det lille vindue", "Size of the small window"), color = C.text, buttons = small }
+    local sizes, room = {}, ns.window.TextRoom()
+    for i, n in ipairs({ L("Normal", "Normal"), L("Stor", "Large"), L("Størst", "Largest") }) do
+        sizes[i] = { n, function() o.text = i > 1 and i or nil; Again() end, { lit = (o.text or 1) == i } }
+    end
+    if (o.text or 1) ~= ns.textNow then sizes[#sizes + 1] = { L("Genindlæs nu", "Reload now"), ReloadUI, { tip = L("Spillet genindlæser sine vinduer. Det tager et øjeblik.", "The game reloads its windows. It takes a moment.") } } end
+    if room then items[#items + 1] = { text = L("Tekst og knapper. Ændringen kommer, når spillet genindlæses.", "Text and buttons. The change comes when the game reloads."), color = C.text, buttons = sizes } end
     local goals = {}
     for g = 60, 90, 10 do goals[#goals + 1] = { g .. " %", function() ns.db.goal = g; Again() end, { lit = ns.db.goal == g } } end
     items[#items + 1] = { text = L("Sneglene gør rent, til vandet er så klart:", "Snails clean until the water is this clear:"), color = C.text, buttons = goals }
@@ -583,6 +607,7 @@ function P.guide()
     Part(L("Sådan gør du", "How to play"), L("Klik i vandet for at fodre. Hold musen nede og træk for at skrubbe ruden. Mad, rent vand og pynt giver glade fisk, og glade fisk laver flere perler.",
         "Click the water to feed. Hold and drag to scrub the glass. Food, clean water and decorations make happy fish, and happy fish make more pearls."),
         { { L("Vis introen igen", "Show the intro again"), function() ns.Intro.Start() end } })
+    Part(L("At lære at fiske", "Learning to fish"), LearnToFish())
     Part(L("Nye fisk", "New fish"), L("Hver rigtig fangst kan blive til en levende fisk, og cirka hver ottende gør det. Den første af hver art og dine rekorder lever altid. Er akvariet fuldt, venter fisken i reserven, til du bytter den ind.",
         "Every real catch can become a living fish, and about one in eight does. The first of each species and your records always live. If the aquarium is full, the fish waits in the reserve until you swap it in."))
     Part(L("Skins", "Skins"), L("Hver ny levende fisk får et tilfældigt skin: %s. Efter 40 fisk uden et episk eller legendarisk er det næste mindst episk. Fisken beholder sit skin. Det første af hvert trofæ er altid naturligt.",

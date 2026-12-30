@@ -917,3 +917,20 @@ Había una perla en el cofre.
 Has encontrado una perla en la arena.
 Has encontrado una concha con algo de comida. +3 de comida.
 Giras la corriente. Las plantas, la comida y la arena la siguen.
+Deshacer
+Se ha liberado 1 pez.
+Se han liberado %d peces.
+Puedes deshacerlo durante cinco minutos. Cuesta las %d perlas que recibiste.
+Deshacerlo cuesta %d perlas, y ya las has gastado.
+%s ha vuelto.
+Han vuelto %d peces.
+Aprender a pescar
+¿Eres nuevo en la pesca? Apréndela con un instructor de pesca y compra una caña a un vendedor de artículos de pesca. Los guardias de las grandes ciudades te indican el camino.
+Aguas del mes
+%d de %d peces, da %d perlas
+Aguas del mes completadas: %s. +%d perlas.
+Normal
+Máximo
+Recargar ahora
+El juego recarga sus ventanas. Tarda un momento.
+Texto y botones. El cambio llega cuando el juego se recarga.

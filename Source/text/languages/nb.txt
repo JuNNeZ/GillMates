@@ -917,3 +917,20 @@ Det lå en perle i kisten.
 Du fant en perle i sanden.
 Du fant et skjell med litt fôr i. +3 fôr.
 Du snur strømmen. Planter, fôr og sand følger med.
+Angre
+1 fisk er satt fri.
+%d fisker er satt fri.
+Du kan angre i fem minutter. Det koster de %d perlene du fikk.
+Det koster %d perler å angre, og du har brukt dem.
+%s er tilbake.
+%d fisker er tilbake.
+Å lære å fiske
+Ny med fiskestang? Lær fiske hos en fiskelærer, og kjøp en stang hos en selger av fiskeutstyr. Vaktene i de store byene viser vei.
+Månedens farvann
+%d av %d fisker, gir %d perler
+Månedens farvann er klart: %s. +%d perler.
+Normal
+Størst
+Last inn på nytt
+Spillet laster vinduene sine på nytt. Det tar et øyeblikk.
+Tekst og knapper. Endringen kommer når spillet lastes inn på nytt.

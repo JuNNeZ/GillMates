@@ -1168,6 +1168,8 @@ local function CaptureView()
 end
 
 -- One clock for the whole tank. Its motion and positions are separate from the real tanks.
+local ShowName
+local nameTick = 0
 local function Update(_, elapsed)
     if snapshot then return end
     pending = pending + elapsed
@@ -1183,7 +1185,9 @@ local function Update(_, elapsed)
     if arrival and clock >= arrival.entryUntil then arrival.entryMark:Hide(); arrival = nil end
     SteerSchools(dt)
     local mx, my
-    if #schools > 0 then mx, my = WaterCursor() end
+    nameTick = (nameTick + 1) % 4
+    if #schools > 0 or nameTick == 0 then mx, my = WaterCursor() end
+    if nameTick == 0 then ShowName(mx, my) end
     IndexFish()
     -- Integrate all fish every step. In a crowd, predictive steering takes turns between
     -- batches. It looks 0.85 seconds ahead, so a turn every quarter second is enough. Keep it
@@ -1281,7 +1285,7 @@ local function ToggleFollow()
     Details()
 end
 
-local function SelectAt(x, y)
+local function FishAt(x, y)
     local nearest, level, distance
     for i = 1, #individuals do
         local q = swimmers[i]
@@ -1292,9 +1296,28 @@ local function SelectAt(x, y)
             nearest, level, distance = i, q.level, d
         end
     end
-    if not nearest then return false end
-    SelectFish(nearest)
-    return true
+    return nearest
+end
+
+local function SelectAt(x, y)
+    local nearest = FishAt(x, y)
+    if nearest then SelectFish(nearest) end
+    return nearest ~= nil
+end
+
+-- The name of the fish under the pointer
+local tagged
+ShowName = function(x, y)
+    local i = x and not placing and FishAt(x, y) or nil
+    if i == tagged and (not i or frame.tag:IsShown()) then return end
+    tagged = i
+    frame.tag:SetShown(i ~= nil)
+    if not i then return end
+    local f = individuals[i].fish
+    frame.tag.text:SetText(ns.FishName(f) .. (ns.Species(f) and " · " .. ns.Species(f) or ""))
+    frame.tag:SetSize(frame.tag.text:GetStringWidth() + 12, 20)
+    frame.tag:ClearAllPoints()
+    frame.tag:SetPoint("BOTTOM", swimmers[i].sprite, "TOP", 0, 3)
 end
 
 local function ClickTank()
@@ -1542,6 +1565,11 @@ local function Build()
     local mark = ns.Art(frame.marker, "fx_gold", "OVERLAY")
     mark:SetAllPoints()
     frame.marker:Hide()
+    frame.tag = CreateFrame("Frame", nil, tank)
+    frame.tag:SetFrameLevel(tank:GetFrameLevel() + 11)
+    ns.Fill(frame.tag, C.ink, "BACKGROUND", 0, 0.78):SetAllPoints()
+    frame.tag.text = Text(frame.tag, 13, C.text); frame.tag.text:SetPoint("CENTER")
+    frame.tag:Hide()
     frame.status = Text(frame, 13, C.soft); frame.status:SetPoint("BOTTOMLEFT", 14, 14)
     local close = Button(frame)
     ButtonLabel(close, "Luk", "Close", M.Close, nil, true)
@@ -1938,6 +1966,7 @@ function M.Refresh()
     if not frame or not frame:IsShown() then return end
     ClearFood()
     ClearHighlights()
+    frame.tag:Hide()
     if arrival then arrival.entryMark:Hide(); arrival = nil end
     for _, pair in ipairs(friends) do if pair.heart then pair.heart:Hide() end end
     ToggleZoom(false)
@@ -1963,6 +1992,46 @@ function M.Refresh()
     RefreshSpecies()
     RefreshStatus()
 end
+
+-- A fish that is caught while the view is open swims in at once. The others stay where they are.
+local function Join(uid)
+    if not frame or not frame:IsShown() or snapshot or spritePreview or InArchive() then return end
+    local at, open = {}, selected and selected.fish and selected.fish.u
+    for i, entry in ipairs(individuals) do
+        local q = swimmers[i]
+        at[entry.fish.u] = { q.x, q.y, q.vx, q.vy, q.sprite.dir }
+    end
+    ClearHighlights()
+    frame.tag:Hide()
+    if arrival then arrival.entryMark:Hide(); arrival = nil end
+    for _, pair in ipairs(friends) do if pair.heart then pair.heart:Hide() end end
+    Collect()
+    Stock()
+    local middle = {}
+    local new
+    for i, entry in ipairs(individuals) do
+        local q, was = swimmers[i], at[entry.fish.u]
+        if entry.fish.u == uid then new = i end
+        if was then
+            q.x, q.y = ns.Clamp(was[1], q.rx, width - q.rx), ns.Clamp(was[2], q.ry, bottom - q.ry)
+            q.vx, q.vy = was[3], was[4]
+            if q.sprite.dir ~= was[5] then q.sprite.dir = was[5]; q.sprite:Layout() end
+            Place(q)
+            if q.school then
+                local c = middle[q.school] or { 0, 0, 0 }
+                middle[q.school] = c
+                c[1], c[2], c[3] = c[1] + q.x, c[2] + q.y, c[3] + 1
+            end
+        end
+        if entry.fish.u == open then selected = entry end
+    end
+    for s, c in pairs(middle) do s.x, s.y = ns.Clamp(c[1] / c[3], s.rx, width - s.rx), ns.Clamp(c[2] / c[3], s.ry, bottom - s.ry) end
+    if new then StartArrival(new); ns.extras.TakeArrival() end
+    if panel:IsShown() then Details() end
+    RefreshSpecies()
+    RefreshStatus(true)
+end
+ns.On("catch", function(_, _, _, _, f) if f then C_Timer.After(0, function() Join(f.u) end) end end)
 
 function M.Population(archive, percent, cap)
     spritePreview = nil

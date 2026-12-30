@@ -1107,9 +1107,17 @@ local function Build()
     tinsert(UISpecialFrames, "GillMatesWindow")
 end
 
+-- Larger text makes everything around it larger too, as long as the window still has room on the screen
+local TEXT = { 1, 1.18, 1.38 }
+local function Unit(h)
+    local plain = max(1, h / 1080)
+    return max(plain, min(plain * (TEXT[ns.textNow] or 1), h / 760))
+end
+function W.TextRoom() return max(1, physH / 1080) * TEXT[2] <= physH / 760 end -- a small screen has no room for larger text
 function W.Start()
     physW, physH = GetPhysicalScreenSize()
-    ns.unit = max(1, physH / 1080)
+    ns.textNow = ns.db.opts.text or 1
+    ns.unit = Unit(physH)
     W.screen = physW .. "x" .. physH
 end
 
@@ -1119,7 +1127,7 @@ function W.NewScreen()
     local w, h = GetPhysicalScreenSize()
     if W.screen == w .. "x" .. h or w < 1 or h < 1 then return end
     W.screen = w .. "x" .. h
-    local fit = ns.unit / max(1, h / 1080)
+    local fit = ns.unit / Unit(h)
     physW, physH = w * fit, h * fit
     for _, f in pairs({ win or false, toast or false, ticker or false }) do if f then f:SetScale(768 / physH) end end
     if not win or not win:IsShown() then return end

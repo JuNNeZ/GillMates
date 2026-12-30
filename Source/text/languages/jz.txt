@@ -917,3 +917,20 @@ Ther lag en perl in kisten.
 Thu finded en perl in sanden.
 Thu finded en skal med en smul foder. +3 foder.
 Thu wenda strömmen. Planter, foder ond sand folga med.
+Fortryda
+1 fisk ist sat fri.
+%d fisker ist sat fri.
+Thu kan fortryda in fem minuter. It kosta the %d perler, thu fanged.
+It kosta %d perler at fortryda, ond thu haba brugt them.
+%s ist tilbage.
+%d fisker ist tilbage.
+Lerna at fiska
+Ny med fiskestang? Lerna it hos en fiskelerer, ond kob en stang hos en fiskegrej-kobman. Wagterne in the store byer wisa wejen.
+Monatens watre
+%d af %d fisker, giwa %d perler
+Monatens watre ist klar: %s. +%d perler.
+Normal
+Mega stor
+Genlada nu
+Spillet genlada sine winduer. It taga en smul tid.
+Text ond knapper. Forandringen komma, hwen spillet genlada.

@@ -917,3 +917,20 @@ Det låg en pärla i kistan.
 Du hittade en pärla i sanden.
 Du hittade ett skal med lite foder i. +3 foder.
 Du vänder strömmen. Växter, foder och sand följer med.
+Ångra
+1 fisk är släppt fri.
+%d fiskar är släppta fria.
+Du kan ångra i fem minuter. Det kostar de %d pärlor du fick.
+Det kostar %d pärlor att ångra, och du har gjort av med dem.
+%s är tillbaka.
+%d fiskar är tillbaka.
+Att lära sig fiska
+Ny med fiskespö? Lär dig fiska hos en fiskelärare och köp ett spö hos en försäljare av fiskeredskap. Vakterna i de stora städerna visar vägen.
+Månadens vatten
+%d av %d fiskar, ger %d pärlor
+Månadens vatten är klart: %s. +%d pärlor.
+Normal
+Störst
+Ladda om nu
+Spelet laddar om sina fönster. Det tar en stund.
+Text och knappar. Ändringen kommer när spelet laddas om.

@@ -917,3 +917,20 @@ Il y avait une perle dans le coffre.
 Vous avez trouvé une perle dans le sable.
 Vous avez trouvé un coquillage avec un peu de nourriture. +3 de nourriture.
 Vous tournez le courant. Les plantes, la nourriture et le sable le suivent.
+Annuler
+1 poisson a été relâché.
+%d poissons ont été relâchés.
+Tu peux annuler pendant cinq minutes. Cela coûte les %d perles reçues.
+Annuler coûte %d perles, et tu les as dépensées.
+%s est de retour.
+%d poissons sont de retour.
+Apprendre à pêcher
+Tu débutes à la pêche ? Apprends-la auprès d'un maître de pêche et achète une canne chez un marchand d'articles de pêche. Les gardes des grandes villes indiquent le chemin.
+Les eaux du mois
+%d poissons sur %d, donne %d perles
+Eaux du mois terminées : %s. +%d perles.
+Normal
+Très grand
+Recharger
+Le jeu recharge ses fenêtres. Cela prend un instant.
+Texte et boutons. Le changement arrive quand le jeu se recharge.

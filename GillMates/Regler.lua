@@ -771,6 +771,7 @@ function ns.Catch(id, n, zone, w, spec)
     end
     Remember(id, zone, n, w, spec, best)
     ns.Did("catch", n)
+    ns.MonthCatch(n, zone)
     -- What was special about it, for the card and the sound
     local news = { record = record and old and old[2] > 0, skin = best and best.newSkin, trophy = ns.species[id].trophy and best and true, species = best and best.newSpecies }
     if best then best.newSkin = nil end
@@ -899,6 +900,31 @@ function ns.Duplicates()
     return out
 end
 
+-- The last fish set free can come back for five minutes, for the pearls and points they gave
+local freed
+local REGRET = 300
+function ns.Freed() return freed and GetTime() - freed.at < REGRET and #freed.list or 0, freed and freed.pearls or 0 end
+function ns.UndoFree()
+    local db, last = ns.db, freed
+    if ns.Freed() == 0 then return false end
+    if db.pearls < last.pearls then
+        ns.Say(L("Det koster %d perler at fortryde, og du har brugt dem.", "Undoing this costs %d pearls, and you have spent them."):format(last.pearls))
+        return false
+    end
+    freed = nil
+    db.pearls = db.pearls - last.pearls
+    for _, f in ipairs(last.list) do
+        local left = (db.free[f.id] or 0) - FREE_POINTS[ns.FishRank(f)]
+        db.free[f.id] = left > 0 and left or nil
+        if f.tank and ns.Room(f.tank) < 1 then f.tank = nil end
+        table.insert(db.fish, f)
+    end
+    ns.Say(#last.list == 1 and L("%s er tilbage.", "%s is back."):format(ns.FishName(last.list[1])) or L("%d fisk er tilbage.", "%d fish are back."):format(#last.list))
+    ns.CheckThemes()
+    ns.Fire("fish")
+    return true
+end
+
 function ns.SetFree(wanted)
     local db, gone, points, pearls, before, list = ns.db, {}, 0, 0, {}, {}
     for _, f in ipairs(wanted) do if not f.favorite then list[#list + 1] = f end end -- a favourite is never set free
@@ -912,6 +938,7 @@ function ns.SetFree(wanted)
     end
     for i = #db.fish, 1, -1 do if gone[db.fish[i].u] then table.remove(db.fish, i) end end
     db.pearls = db.pearls + pearls
+    freed = { list = list, pearls = pearls, at = GetTime() }
     ns.Say(#list == 1 and L("%s blev sat fri. +%d artspoint og +%d perler.", "%s was set free. +%d species points and +%d pearls."):format(ns.FishName(list[1]), points, pearls)
         or L("%d fisk blev sat fri. +%d artspoint og +%d perler.", "%d fish were set free. +%d species points and +%d pearls."):format(#list, points, pearls))
     for id, r in pairs(before) do
@@ -1149,6 +1176,34 @@ function ns.Did(kind, n)
         db.pearls, db.food = db.pearls + ns.JOB_BONUS, min(ns.MAX_FOOD, db.food + 20)
         ns.Say(L("Alle dagens opgaver er klaret. +%d perler og 20 foder ekstra.", "All daily jobs done. +%d pearls and 20 extra food."):format(ns.JOB_BONUS))
     end
+end
+
+---------------------------------------------------------------- the water of the month
+-- One of the waters you have fished in before, so everyone can get there
+ns.MONTH_CATCH, ns.MONTH_PEARLS = 25, 30
+function ns.Month()
+    local db, key = ns.db, date("%Y%m")
+    local m = db.month
+    if m and m.key == key and ns.themeBy[m.k] then return m end
+    local been, list = {}, {}
+    for _, zones in pairs(db.seen) do for zone in pairs(zones) do been[ns.Zone(zone)] = true end end
+    for _, th in ipairs(ns.themes) do if th.zone and been[th.zone] then list[#list + 1] = th.key end end
+    if #list == 0 then return nil end
+    local at = floor(Hash(key, "water", "month") * #list) + 1
+    if m and list[at] == m.k then at = at % #list + 1 end -- not the same water twice in a row
+    db.month = { key = key, k = list[at], n = 0 }
+    return db.month
+end
+function ns.MonthCatch(n, zone)
+    local db, m = ns.db, ns.Month()
+    if not m or m.done or ns.Zone(zone) ~= ns.themeBy[m.k].zone then return end
+    m.n = m.n + n
+    if m.n < ns.MONTH_CATCH then return end
+    m.n, m.done = ns.MONTH_CATCH, true
+    db.pearls = db.pearls + ns.MONTH_PEARLS
+    ns.Gain(20)
+    ns.Say(L("Månedens farvand er klaret: %s. +%d perler.", "Water of the month done: %s. +%d pearls."):format(ns.Named(ns.themeBy[m.k]), ns.MONTH_PEARLS))
+    ns.Fire("sound", "goal")
 end
 
 ---------------------------------------------------------------- landing after a flight

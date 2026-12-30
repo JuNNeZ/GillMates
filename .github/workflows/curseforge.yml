@@ -73,6 +73,8 @@ jobs:
           lua5.1 tests/surroundings.lua
           lua5.1 tests/sand.lua
           lua5.1 tests/seabed-life.lua
+          lua5.1 tests/waiting-list.lua
+          lua5.1 tests/waiting-list.lua da 1280 720
 
       - name: Package the beta
         id: package

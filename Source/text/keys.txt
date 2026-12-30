@@ -891,3 +891,20 @@ There was a pearl in the chest.
 You found a pearl in the sand.
 You found a shell with some food in it. +3 food.
 You turn the current. Plants, food and sand follow it.
+Undo
+1 fish was set free.
+%d fish were set free.
+You can undo for five minutes. It costs the %d pearls you got.
+Undoing this costs %d pearls, and you have spent them.
+%s is back.
+%d fish are back.
+Learning to fish
+New to fishing? Learn it from a fishing trainer and buy a pole from a fishing supplier. The guards in the large cities show the way.
+Water of the month
+%d of %d fish, gives %d pearls
+Water of the month done: %s. +%d pearls.
+Normal
+Largest
+Reload now
+The game reloads its windows. It takes a moment.
+Text and buttons. The change comes when the game reloads.
