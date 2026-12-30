@@ -194,7 +194,6 @@ Lud bi ny nivel ond mals. Gamens ogen ar krafti ond kan nit skruvas ned her.
 Smal luds
 Kliks, fodder, perls ond kobs.
 Lat frends visita
-Gelda frendlisten, gilden ond gruppen.
 Knop bi minimappen
 Version %s. Akvaren bruka %.2f ms per bild.
 Hoe thu spila
@@ -213,8 +212,8 @@ Mens thu spila
 Vinduen krympa, hwen thu fiska, ond hida sig in kamp. Hogerklik on minimapknopen for de smal vinduen.
 Pausfisk
 Til lang rids ond waitetid: ful de hel skermen mid fisks ond se verlden bak dem. Bruk knopen eller skriv /gillmates pause. It stoppa mid Escape eller in kamp.
-#210
 Prov it
+#210
 Frends
 Trykka po Visit for at se en frends akvarie. Thu bod skal hav GillMates. Thu kan ogso skriva /gillmates visit Nam
 %s fangs ar redd fram thin log, ond %d fisks ar flited ind.
@@ -244,8 +243,8 @@ Hid panel
 Vis panel
 On visit hos %s
 Grot vindu
-#240
 Smal vindu
+#240
 Bilden ligga in mappen Screenshots.
 Luk pausfisk
 Hwat skal fisken heta?
@@ -275,8 +274,8 @@ Foddermaskin
 Vatterklok
 Ek
 Drivtimmer
-#270
 Mahogni
+#270
 Nigtelfentre
 Isbloks
 Goblingold
@@ -306,8 +305,8 @@ Skovso
 Lagun
 Isvatter
 Mangrov
-#300
 Vulkandyb
+#300
 Jungleruins
 Manskinkust
 De oasen
@@ -337,8 +336,8 @@ Gost
 Stoped in gold
 Sternhimmel
 JuNNeZ
-#330
 Dug in sanden after fodder.
+#330
 Swimma fri omkring.
 Hida om dagen ond jaga om nigten.
 en vrak, slot, skul, ribs eller stenbog
@@ -368,8 +367,8 @@ Goldsnegelen
 Fredag de 13.
 Diskofisken
 Marks
-#360
 Juvel
+#360
 Mester
 Fang %d fisks
 Lat fisksen eta %d pillers
@@ -399,8 +398,8 @@ Legfuld
 Modig
 Selskablig
 Drilsk
-#390
 Skal se al ting tet on.
+#390
 Hida sig fram brat movs ond bank on glasen.
 Ar first til fodderen ond tigga om mor.
 Taka it slow ond resta on bunden.
@@ -430,8 +429,8 @@ Artpunkts: %d av %d. So geta thu looken %s.
 Wether in akvariet
 Folga wetheren, hwar thu ar in spillen.
 Wether
-#420
 Rain, snow og sandstorms hvor du er kan sees in akvaren og. Som fisks kigga op on rainen, snow maka dem slow, og lightning maka dem jumpa.
+#420
 Setta thu it fri, giva it %d artpunkts ond 1 perl.
 Dato nit gemmed
 Ukend art
@@ -461,8 +460,8 @@ Seg welkom til snegelen in %s
 Opna %s
 %s · %s\nFisks in dis akvar: %d/%d
 \nPassend pynts: %d/%d
-#450
 %s/%s artpunkts · %s mangla
+#450
 Losna mal
 Pinna mal
 Bak til albumen
@@ -492,8 +491,8 @@ Hostens show
 %s · nivel %d
 Se fisk
 Opset %d
-#480
 Gemmed opsets
+#480
 Gem nu
 Hid nams ond frends
 Del nams ond frends
@@ -523,8 +522,8 @@ Fisk fram en gemmed ugebild
 Fang fram logen, vised som prova
 Stop at folga
 Folg dis fisk
-#510
 Hel akvaren
+#510
 Ner on
 %s fanged · %s%% av logen · %s her
 Nen arts in dis vis.
@@ -554,8 +553,8 @@ Folg dagen
 Skumring
 Ugebild fram %s · %d fisks
 Visa %s av %s fangs · wunsched %s · loft %d
-#540
 %s livend fisks · %d arts · klik in vatteren for at fodda eller on en fisk for fangtals
+#540
 Velg en vis. Loften gelda fangs fram logen.
 Al fangs
 Livend fisks
@@ -585,8 +584,8 @@ Egen not
 Ret not
 Not om fisken
 Tak ud av showen
-#570
 Til showen
+#570
 Thin show
 Velg op til fem fisks fram deres kort.
 Ret text
@@ -616,8 +615,8 @@ Fisketripen for
 Find in Megaquarium
 Fang en fisk, so starta thin first rapport.
 Tak ud av ruten
-#600
 Til ruten
+#600
 Fiskerut
 Tak op til tre zons fram feltbogen.
 Feltbog
@@ -647,8 +646,8 @@ Lagt til: %d
 Fanged on tripen: %s
 Venta on thin first fang
 %s ar opned · kik on lageren
-#630
 %s · %d/%d arts in dis vatter
+#630
 Live Pond: %s ar opned ond ligga on lageren.
 Tak elsking weg
 Elsked
@@ -678,8 +677,8 @@ In midten
 Frys
 Effekts
 Tak foto
-#660
 WoW kan nit taka en bild her.
+#660
 Luk artkort
 Tom find
 Fisk thu folga
@@ -709,8 +708,8 @@ Skrevne fangs
 Venter på bekræft
 Fiskereferens
 Fiskevands
-#690
 Ingen arter skrevet her endnu.
+#690
 Dine fangs: %s
 Ingen fiskevands skrevet endnu.
 Adgangssteds
@@ -734,15 +733,14 @@ Grot fisks med vagten in namet. De talla ik som arts.
 Ny fisks ar jung. De ar halfgroed po level 3 ond folgroed po level 6. Glad fisks groa fastest. Trofes ond fisks, der slo thin rekord, ar grot fram starten.
 Ingen fram thin frendlist, grup eller guild ar online.
 Online nu
-Vag en, der ar online, eller skriv en nam. Thu bod skal hav GillMates, ond listen kan ik visa, hvem der hav det.
 Hold musen over level, perls, fod eller vand for at se, hvad de gor, ond hvordan thu fo mer.
 Opdater
 Swap ind
 Swap ind in frisk
 Swap ind in salt
-#720
 Akvaren ar ful. Swappa plads med %s.
 Tallen overst
+#720
 Trofes, %d av %d
 Skriv en nam
 Jung. Halfgroed po level 3.
@@ -771,9 +769,9 @@ Tag %s på for %d perls
 %d arts giva %d perls
 %d skins giva %d perls
 Dagly line in chatten
-#750
 Daglys jobs og perlsen på bunden, fyrste gang du logga in.
  · +1 perl
+#750
  · +%d perls
 Målfisk catched!
 En trofæ!
@@ -802,9 +800,9 @@ Text på fisks in posen
 Visa fangsts og artpunkts, nar du holda musen ower en fisk.
 Genways
 Rul med musehjulen ower watren for at changa storrelsen. Escape go en step tilbag. Du kan vælga en key der åbna akvarsen in gamets options under Keybindings.
-#780
 En tip til fisketuren
 Dagens fangsts samla sig her
+#780
 Klik for at åbna it
 Åbna eller lukka akvarsen
 Åbna eller lukka Live Pond
@@ -833,9 +831,9 @@ Ingen gæster yet. Nar en frend visita dig, sta it her.
 Fisksen her
 Dis akvar hav %d harts.
 Dis akvar hav 1 hart.
-#810
 Jeres samlings
 Skriv en hilsen
+#810
 fanged in %s
 Du hav %d arts og %d skins. %s hav %d arts og %d skins. %d arts hav I begge.
 level %d
@@ -864,9 +862,9 @@ Svømma in stime
 Tre stimefisks in samme akvar
 Ligga in sin hule
 Åls og noget med holes
-#840
 Roda in sanden
 Catfisks og andre der bo on bunden
+#840
 Snappa luft
 Fisks der bo near surfacen
 Skyda frem
@@ -895,9 +893,9 @@ En skip in en flask in watren
 Skattkisten opna
 En skattkist, thet standa up
 Bygga en rede in sanden
-#870
 Bundfisk ond en fri plet sand
 Nogt gemt in sanden
+#870
 Grav in sanden, hwen thu flytta pynt
 Strömmen wenda
 Klik on filtren
@@ -926,9 +924,9 @@ Monatens watre
 Monatens watre ist klar: %s. +%d perler.
 Normal
 Mega stor
-#900
 Genlada nu
 Spillet genlada sine winduer. It taga en smul tid.
+#900
 Text ond knapper. Forandringen komma, hwen spillet genlada.
 Hwat skal thenne opset heta?
 Set texten fra thin kopi in her.
@@ -957,9 +955,9 @@ Seldenhed
 Nyast
 Niwo
 Humör
-#930
 Vis alla
 Söka
+#930
 Skriv en nam, en art eller en skin
 Vis fisk mid: %s
 Find ond sorter thin fisk
@@ -987,11 +985,10 @@ Nu: %s
 Giver en strøm, som du wender ved at klikke på filtren.
 Dine: %s
 Fang: %s
-Æ akvarie, do har framme: fisk, pynt, sand, hjerter ond hvilken slags do har fanged. Resten vælger do her.
-#960
 Do har fanged %d av %d. Di mørke mangler do ennu.
 Fler sidor
 Færre sidor
+#960
 Do har nen levende fisk av den slags, der kan få æ udseende %s på.
 Do har sendt en hilsen til %s. Den komme kun frem, mens i begge er online.
 Do har sendt et hjert til %s. Det komme kun frem, mens i begge er online.
@@ -1019,12 +1016,68 @@ Klik for at stil den ind
 Klik for at brug den
 Ny baggrund · %s
 En ny belonning!
-#990
 Eller mak akvaren sturre in butikken.
 En sturre akvar kan kobes fra niveau %d.
 Tryk Swap ind po fiskens kort.
+#990
 En helt ny art!
 Ny pynt po lager
 Thar kan hojst ligg %d perls po sandet. Saml dem, so thar kan kom mor.
 Saml %d perls (fuld)
 Dine gamle fangs giva thu akvarniveau %d.
+Din tungest: %s
+Bod akvarier: fisk ond deres vegt, pynt, sand, hjerter ond hvilken slags do har fanged. Resten vælger do her.
+gav en godbit
+Det kom ik frem til %s. Besøg agen om lidt, ond try en gang mer.
+%s hav got dit hjert.
+%s hav got din godbit.
+%s hav got din hilsen.
+%s gav din fisks en godbit. +1 perl.
+%s gav din fisks en godbit.
+Ga over til det ander akvarie ...
+%s hos %s: %d fisks ond %d pynts.
+Battle.net-frend
+Vis arter mid: %s
+Skriv en art eller en sted
+Ingen arter passa. Try en del af namen eller en sted.
+Vag en, der ar online, eller skriv en nam. Dem mid GillMates star øverst. Resten hav det måske ik, eller hav en older version.
+Gelda frends, og på Battle.net, gilden ond gruppen.
+hav GillMates
+Din frend get besked, en gang om dagen.
+Nit seed endnu
+Besøgs: %d
+Dyrs på besøg, %d af %d
+Dem kom forbi, mens æ akvarie ar åben, hvis pynten passa dem. Hold musen over en dyr for at se, hvad der lokka det.
+Nyt dyr på besøg: %s. +%d perls.
+Wisken ar komed: %s ond %d mer.
+#1020
+Mål nåed: %d arts som Mester ond %d dyrs på besøg. +%d perls.
+%s fangster! +%d perls.
+hav en wisk
+%d arts mid udsenet Mester giva %d perls
+%d dyrs på besøg giva %d perls
+%s fangster giva %d perls
+Wiskebobler
+En gang imellem visa en fisk, hvad den mangla.
+Frosk
+Tri plants i frisk vatter
+Skildpad
+Drivtimmer ond frisk vatter mindst 80 % ren
+Salamander
+En hule i frisk vatter om natten
+Søhest
+Tri plants i salt vatter
+Blekspruit
+En skattkist eller en skibsvrak i salt vatter
+Vandman
+En lygte i salt vatter om natten
+Ukend ting
+Nyt på krogen: %s
+%s nummer %d på krogen
+På krogen: %s
+ · %s til lager
+Fanged: %s
+Næste præmie ved nummer %d.
+Alle præmier ar hentet.
+Fundet på krogen, %s
+Skrammel, muslinger, plants og kister kan giva perls, fod eller pynt. Nummer 1, 10, 50 og 100 af den samme ting giva altid perls.

@@ -194,7 +194,6 @@ Suono per nuovi livelli e obiettivi. Quello del gioco è forte e qui non si può
 Piccoli suoni
 Clic, cibo, perle e acquisti.
 Permetti le visite degli amici
-Vale per lista amici, gilda e gruppo.
 Pulsante della minimappa
 Versione %s. L'acquario usa %.2f ms per aggiornamento.
 Come si gioca
@@ -213,8 +212,8 @@ Mentre giochi
 La finestra si rimpicciolisce mentre peschi e si nasconde in combattimento. Clic destro sul pulsante della minimappa per la finestra piccola.
 Salvaschermo
 Per lunghe cavalcate e attese: riempi lo schermo di pesci e guarda il mondo dietro di loro. Usa il pulsante o scrivi /gillmates screensaver. Finisce con Esc o in combattimento.
-#210
 Prova
+#210
 Amici
 Premi Visita per vedere l'acquario di un amico. Serve GillMates a entrambi. Puoi anche scrivere /gillmates visit Nome
 %s catture lette dal tuo registro e %d pesci sono arrivati.
@@ -244,8 +243,8 @@ Nascondi pannello
 Mostra pannello
 In visita da %s
 Finestra grande
-#240
 Finestra piccola
+#240
 L'immagine è nella cartella Screenshots.
 Chiudi il salvaschermo
 Come si chiama questo pesce?
@@ -275,8 +274,8 @@ Mangiatoia
 Orologio ad acqua
 Quercia
 Legno di mare
-#270
 Mogano
+#270
 Legno degli elfi della notte
 Blocchi di ghiaccio
 Oro goblin
@@ -306,8 +305,8 @@ Lago nel bosco
 Laguna
 Acqua gelida
 Mangrovia
-#300
 Abisso vulcanico
+#300
 Rovine della giungla
 Costa al chiaro di luna
 L'oasi
@@ -337,8 +336,8 @@ Fantasma
 Fuso nell'oro
 Cielo stellato
 JuNNeZ
-#330
 Scava nella sabbia in cerca di cibo.
+#330
 Nuota liberamente.
 Si nasconde di giorno e caccia di notte.
 un relitto, un castello, un teschio, costole o un arco di pietra
@@ -368,8 +367,8 @@ La lumaca d'oro
 Venerdì 13
 Il pesce disco
 Disegno
-#360
 Gioiello
+#360
 Maestro
 Pesca %d pesci
 Fai mangiare ai pesci %d granuli
@@ -399,8 +398,8 @@ Giocoso
 Coraggioso
 Socievole
 Dispettoso
-#390
 Deve vedere tutto da vicino.
+#390
 Si nasconde dai movimenti bruschi e dai colpetti sul vetro.
 È il primo a mangiare e ne chiede ancora.
 Se la prende comoda e riposa sul fondo.
@@ -430,8 +429,8 @@ Punti specie: %d di %d. Poi ottieni l'aspetto %s.
 Meteo nell'acquario
 Segue il meteo del luogo in cui ti trovi nel gioco.
 Meteo
-#420
 Pioggia, neve e tempeste di sabbia dove ti trovi si vedono anche nell'acquario. Alcuni pesci guardano la pioggia, la neve li rallenta e i fulmini li fanno sobbalzare.
+#420
 Se lo liberi, dà %d punti specie e 1 perla.
 Data non registrata
 Specie sconosciuta
@@ -461,8 +460,8 @@ Accogli la lumaca: %s
 Sblocca %s
 %s · %s\nPesci in questo acquario: %d/%d
 \nDecorazioni adatte: %d/%d
-#450
 %s/%s punti specie · ne mancano %s
+#450
 Sgancia obiettivo
 Fissa obiettivo
 Torna all'album
@@ -492,8 +491,8 @@ Mostra dell'ospite
 %s · livello %d
 Vedi pesce
 Allestimento %d
-#480
 Allestimenti salvati
+#480
 Salva attuale
 Nascondi nomi e amici
 Condividi nomi e amici
@@ -523,8 +522,8 @@ Pesce di una vista settimanale salvata
 Cattura del diario, mostrata con un pesce di esempio
 Non seguire più
 Segui questo pesce
-#510
 Tutto l'acquario
+#510
 Primo piano
 %s pescati · %s%% del diario · %s qui
 Nessuna specie in questa vista.
@@ -554,8 +553,8 @@ Segui l'ora del giorno
 Crepuscolo
 Vista settimanale del %s · %d pesci
 Mostra %s di %s catture · richieste %s · limite %d
-#540
 %s pesci vivi · %d specie · clicca l'acqua per dare cibo o un pesce per le sue catture
+#540
 Scegli una vista. Il limite vale per le catture del diario.
 Tutte le catture
 Pesci vivi
@@ -585,8 +584,8 @@ Nota personale
 Modifica nota
 Nota sul pesce
 Togli dalla mostra
-#570
 Aggiungi alla mostra
+#570
 La tua mostra
 Scegli fino a cinque pesci dalle loro schede.
 Modifica testo
@@ -616,8 +615,8 @@ Uscita di pesca precedente
 Trova nel Megaquarium
 Pesca un pesce per iniziare il tuo primo rapporto.
 Togli dal percorso
-#600
 Aggiungi al percorso
+#600
 Percorso di pesca
 Aggiungi fino a tre zone dalla guida da campo.
 Guida da campo
@@ -647,8 +646,8 @@ Aggiunti: %d
 Catture dell'uscita: %s
 In attesa della tua prima cattura
 %s sbloccato · vedi magazzino
-#630
 %s · %d/%d specie in queste acque
+#630
 Live Pond: %s è stato sbloccato ed è in magazzino.
 Togli dai preferiti
 Preferito
@@ -678,8 +677,8 @@ Centra
 Blocca
 Effetti
 Scatta foto
-#660
 WoW non può fare uno screenshot qui.
+#660
 Chiudi scheda
 Cancella ricerca
 Pesce seguito
@@ -709,8 +708,8 @@ Catture documentate
 In attesa di conferma
 Riferimento di pesca
 Acque di pesca
-#690
 Qui non sono ancora documentate specie.
+#690
 Le tue catture: %s
 Non sono ancora documentati luoghi di pesca.
 Punti di accesso
@@ -734,15 +733,14 @@ Pesci grandi con il peso nel nome. Non contano come specie.
 I nuovi pesci sono piccoli. Sono giovani al livello 3 e adulti al livello 6. I pesci felici crescono più in fretta. I trofei e i pesci che battono il tuo record sono grandi da subito.
 Nessuno della tua lista amici, del gruppo o della gilda è online.
 Online ora
-Scegli qualcuno che è online o scrivi un nome. Serve GillMates a entrambi, e la lista non può mostrare chi lo ha.
 Punta livello, perle, cibo o acqua per vedere a cosa servono e come averne di più.
 Aggiorna
 Scambia
 Scambia in acqua dolce
 Scambia in acqua salata
-#720
 L'acquario è pieno. Prende il posto di %s.
 I numeri in alto
+#720
 Trofei, %d di %d
 Scrivi un nome
 Piccolo. Giovane al livello 3.
@@ -771,9 +769,9 @@ Metti %s per %d perle
 %d specie danno %d perle
 %d livree danno %d perle
 Riga giornaliera in chat
-#750
 I compiti del giorno e le perle sul fondo, al primo accesso della giornata.
  · +1 perla
+#750
  · +%d perle
 Pesce obiettivo catturato!
 Un trofeo!
@@ -802,9 +800,9 @@ Testo sui pesci nelle borse
 Mostra catture e punti specie quando indichi un pesce.
 Scorciatoie
 Gira la rotellina del mouse sull'acqua per cambiare la dimensione. Esc torna indietro di un passo. Nelle opzioni del gioco, in Assegnazione tasti, puoi scegliere un tasto che apre l'acquario.
-#780
 Un consiglio per la pesca
 Le catture di oggi si ritrovano qui
+#780
 Clicca per aprirlo
 Apri o chiudi l'acquario
 Apri o chiudi Live Pond
@@ -833,9 +831,9 @@ Ancora nessun ospite. Quando un amico ti visita, compare qui.
 I pesci di qui
 Questo acquario ha %d cuori.
 Questo acquario ha 1 cuore.
-#810
 Le vostre collezioni
 Scrivi un saluto
+#810
 pescato in %s
 Hai %d specie e %d livree. %s ha %d specie e %d livree. Avete %d specie in comune.
 livello %d
@@ -864,9 +862,9 @@ Nuota in banco
 Tre pesci da banco in un acquario
 Sta nella sua tana
 Anguille e qualcosa con dei buchi
-#840
 Scava nella sabbia
 Pesci gatto e altri che vivono sul fondo
+#840
 Boccheggia in superficie
 Pesci che vivono vicino alla superficie
 Scatta in avanti
@@ -895,9 +893,9 @@ Una nave in bottiglia nell'acqua
 Il forziere si apre
 Un forziere che sta dritto
 Costruisce un nido nella sabbia
-#870
 Pesci di fondo e un tratto di sabbia libero
 Qualcosa di nascosto nella sabbia
+#870
 Scava nella sabbia mentre arredi
 La corrente cambia
 Clicca il filtro
@@ -926,9 +924,9 @@ Le acque del mese
 Acque del mese completate: %s. +%d perle.
 Normale
 Massimo
-#900
 Ricarica ora
 Il gioco ricarica le sue finestre. Ci vuole un momento.
+#900
 Testo e pulsanti. Il cambiamento arriva quando il gioco si ricarica.
 Come si chiama questo allestimento?
 Incolla qui il testo della tua copia.
@@ -957,9 +955,9 @@ Rarità
 Più recenti
 Livello
 Umore
-#930
 Mostra tutti
 Cerca
+#930
 Scrivi un nome, una specie o un aspetto
 Pesci con: %s
 Cerca e ordina i tuoi pesci
@@ -987,11 +985,10 @@ Ora: %s
 Crea una corrente che puoi girare cliccando sul filtro.
 I tuoi: %s
 Da pescare: %s
-L’acquario che hai aperto: pesci, decorazioni, sabbia, cuori e le specie che hai pescato. Il resto lo scegli qui.
-#960
 Hai pescato %d su %d. Quelli scuri ti mancano ancora.
 Altre pagine
 Meno pagine
+#960
 Non hai un pesce vivo di questa specie a cui dare l’aspetto %s.
 Hai inviato un saluto a %s. Arriva solo finché siete entrambi online.
 Hai inviato un cuore a %s. Arriva solo finché siete entrambi online.
@@ -1019,12 +1016,68 @@ Clicca per posizionarlo
 Clicca per usarlo
 Nuovo sfondo · %s
 Una nuova ricompensa!
-#990
 Oppure ingrandisci l'acquario nel negozio.
 Un acquario più grande si può comprare dal livello %d.
 Premi Scambia nella scheda del pesce.
+#990
 Una specie tutta nuova!
 Nuova decorazione in magazzino
 La sabbia tiene al massimo %d perle. Raccoglile per farne arrivare altre.
 Raccogli %d perle (pieno)
 Le tue vecchie catture ti portano al livello acquario %d.
+Il tuo più pesante: %s
+Entrambi gli acquari: pesci e il loro peso, decorazioni, sabbia, cuori e le specie che hai pescato. Il resto lo scegli qui.
+ha dato un bocconcino
+Non è arrivato a %s. Torna a visitare tra un momento e riprova.
+%s ha ricevuto il tuo cuore.
+%s ha ricevuto il tuo bocconcino.
+%s ha ricevuto il tuo saluto.
+%s ha dato un bocconcino ai tuoi pesci. +1 perla.
+%s ha dato un bocconcino ai tuoi pesci.
+Andiamo all’altro acquario ...
+%s da %s: %d pesci e %d decorazioni.
+Amico di Battle.net
+Specie con: %s
+Scrivi una specie o un luogo
+Nessuna specie corrisponde. Prova con parte del nome o un luogo.
+Scegli qualcuno che è online o scrivi un nome. Chi ha GillMates è in alto. Gli altri forse non lo hanno, o hanno una versione più vecchia.
+Vale per gli amici, anche su Battle.net, gilda e gruppo.
+ha GillMates
+Il tuo amico viene avvisato, una volta al giorno.
+Non ancora visto
+Visite: %d
+Animali in visita, %d di %d
+Passano mentre l’acquario è aperto, se le decorazioni piacciono loro. Punta un animale per vedere cosa lo attira.
+Nuovo animale in visita: %s. +%d perle.
+Desiderio esaudito: %s e altri %d.
+#1020
+Obiettivo raggiunto: %d specie come Maestro e %d animali in visita. +%d perle.
+%s catture! +%d perle.
+ha un desiderio
+%d specie con l’aspetto Maestro danno %d perle
+%d animali in visita danno %d perle
+%s catture danno %d perle
+Bolle dei desideri
+Ogni tanto un pesce mostra cosa gli manca.
+Rana
+Tre piante in acqua dolce
+Tartaruga
+Legno di mare e acqua dolce pulita almeno all’80%
+Tritone
+Una grotta in acqua dolce di notte
+Cavalluccio marino
+Tre piante in acqua salata
+Polpo
+Un forziere o un relitto in acqua salata
+Medusa
+Una lanterna in acqua salata di notte
+Oggetto sconosciuto
+Nuovo all’amo: %s
+%s numero %d all’amo
+All’amo: %s
+ · %s in magazzino
+Catture: %s
+Prossimo premio al numero %d.
+Tutti i premi sono stati vinti.
+Trovato all’amo, %s
+Cianfrusaglie, vongole, piante e forzieri possono dare perle, cibo o decorazioni. Il numero 1, 10, 50 e 100 della stessa cosa dà sempre perle.

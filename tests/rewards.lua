@@ -24,7 +24,7 @@ assert(Lines() == 1 and db.pearls == pearls, "the second login of the day is not
 print = show
 
 -- Every fifth catch brings one pearl, also when they come many at a time
-db.netted, db.opts.toast, db.prizes = 0, true, { species = 8, skins = 6 }
+db.netted, db.opts.toast, db.prizes = 0, true, { species = 10, skins = 6, masters = 6, animals = 2 }
 local known
 for _, f in ipairs(db.fish) do if not ns.species[f.id].trophy then known = f.id end end
 pearls = db.pearls

@@ -263,7 +263,7 @@ db.opts.text = nil
 W.Start()
 
 ---------------------------------------------------------------- a visit ends with the window
-ns.guest = { name = "Ven", fish = {}, tank = { size = 1, theme = "soe", decor = {}, pearls = {}, algae = {}, snails = {}, growth = 0 } }
+ns.guest = { marks = {}, name = "Ven", fish = {}, tank = { size = 1, theme = "soe", decor = {}, pearls = {}, algae = {}, snails = {}, growth = 0 } }
 for i = 1, ns.COLS * ns.ROWS do ns.guest.tank.algae[i] = 0 end
 ns.Fire("size"); Tick(3)
 W.Hide()

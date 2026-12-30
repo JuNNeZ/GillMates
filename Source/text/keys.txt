@@ -188,7 +188,6 @@ Sound for new levels and goals. The game's own is loud and cannot be turned down
 Small sounds
 Clicks, food, pearls and purchases.
 Let friends visit
-Applies to your friends list, guild and group.
 Minimap button
 Version %s. The aquarium uses %.2f ms per update.
 How to play
@@ -711,7 +710,6 @@ Large fish with their weight in the name. They do not count as species.
 New fish are young. They are half grown at level 3 and adult at level 6. Happy fish grow fastest. Trophies and fish that beat your record are large from the start.
 Nobody from your friends list, group or guild is online.
 Online now
-Pick someone who is online, or type a name. You both need GillMates, and the list cannot show who has it.
 Point at the level, pearls, food or water to see what they do and how to get more.
 Refresh
 Swap in
@@ -956,7 +954,6 @@ Now: %s
 Makes a current that you turn by clicking the filter.
 Yours: %s
 Catch: %s
-The aquarium you have open: fish, decorations, sand, hearts and which species you have caught. The rest you choose here.
 You have caught %d of %d. The dark ones are still missing.
 More pages
 Fewer pages
@@ -995,3 +992,58 @@ New decoration in storage
 The sand holds at most %d pearls. Gather them so more can come.
 Gather %d pearls (full)
 Your old catches put you at aquarium level %d.
+Your heaviest: %s
+Both aquariums: fish and their weight, decorations, sand, hearts and which species you have caught. The rest you choose here.
+gave a treat
+It did not reach %s. Visit again in a moment and try once more.
+%s got your heart.
+%s got your treat.
+%s got your greeting.
+%s gave your fish a treat. +1 pearl.
+%s gave your fish a treat.
+Walking over to the other aquarium ...
+%s at %s's place: %d fish and %d decorations.
+Battle.net friend
+Showing species with: %s
+Type a species or a place
+No species match. Try part of the name or a place.
+Pick someone who is online, or type a name. Those with GillMates are at the top. The rest may not have it, or have an older version.
+Applies to friends, also on Battle.net, your guild and group.
+has GillMates
+Your friend is told, once a day.
+Not seen yet
+Visits: %d
+Visiting animals, %d of %d
+They come by while the aquarium is open, if the decorations suit them. Point at an animal to see what calls it.
+New visiting animal: %s. +%d pearls.
+Wish granted: %s and %d more.
+Goal reached: %d species as Master and %d visiting animals. +%d pearls.
+%s catches! +%d pearls.
+has a wish
+%d species with the Master look give %d pearls
+%d visiting animals give %d pearls
+%s catches give %d pearls
+Wish bubbles
+Now and then a fish shows what it is missing.
+Frog
+Three plants in freshwater
+Turtle
+Driftwood and freshwater at least 80% clean
+Newt
+A cave in freshwater at night
+Seahorse
+Three plants in saltwater
+Octopus
+A treasure chest or a shipwreck in saltwater
+Jellyfish
+A lantern in saltwater at night
+Unknown item
+New on the hook: %s
+%s number %d on the hook
+On the hook: %s
+ · %s for the storage
+Caught: %s
+Next prize at number %d.
+Every prize has been won.
+Found on the hook, %s
+Junk, clams, plants and chests can give pearls, food or decorations. Number 1, 10, 50 and 100 of the same thing always give pearls.

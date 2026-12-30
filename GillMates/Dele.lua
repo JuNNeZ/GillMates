@@ -189,12 +189,15 @@ end
 local PIC = { fish = { 84, 46 }, art = { 56, 46 }, bag = { 104, 58 }, wood = { 56, 40 } }
 local CELLW, CELLH = 62, 56
 
-local function Kind(o) return o.wood and "wood" or o.fish and "fish" or o.art and "art" or o.bag and "bag" end
+local function Kind(o) return o.wood and "wood" or o.fish and "fish" or o.art and "art" or o.icon and "icon" or o.bag and "bag" end
 
 local function MakePic(p)
     p.back = ns.Fill(p, { 0.055, 0.21, 0.26 }, "BACKGROUND", 3)
     p.back:SetAllPoints()
     p.art = ns.Tex(p, "Ting.tga", "ARTWORK")
+    p.icon = p:CreateTexture(nil, "ARTWORK") -- a picture from the game itself
+    p.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    p.icon:SetPoint("LEFT", 4, 0) -- the number stands to the right of it
     p.bag = ns.Tex(p, "Bag_soe.tga", "BORDER")
     p.bag:SetAllPoints()
     p:SetClipsChildren(true)
@@ -246,6 +249,7 @@ local function DrawPic(p, o, w, h)
     end
     p.fish:SetShown(kind == "fish")
     p.art:SetShown(kind == "art")
+    p.icon:SetShown(kind == "icon")
     p.bag:SetShown(kind == "bag")
     if kind == "fish" then
         local stage = o.livePreview and o.livePreview.stage
@@ -261,6 +265,9 @@ local function DrawPic(p, o, w, h)
         p.art:SetPoint("CENTER")
         local d = o.dim and 0.12 or 1
         p.art:SetVertexColor(d, d, d)
+    elseif kind == "icon" then
+        p.icon:SetTexture(o.icon)
+        p.icon:SetSize(min(w, h) - 14, min(w, h) - 14)
     elseif kind == "bag" then
         p.bag:SetTexture(ns.MEDIA .. "Bag_" .. o.bag .. ".tga", "CLAMP", "CLAMP", "NEAREST")
         p.bag:SetTexCoord(0, 320 / 512, 0, 180 / 256)

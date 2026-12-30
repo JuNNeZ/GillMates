@@ -252,10 +252,13 @@ local function DrawTools()
     end
     for _, b in pairs(TOOLS) do b:Hide() end
     if ns.guest then
-        Add("feed", L("Giv en godbid", "Give a treat"), function() S.Feed() end)
+        Add("feed", L("Giv en godbid", "Give a treat"), ns.visit.Treat, { tip = ns.guest.both and L("Din ven får besked, én gang om dagen.", "Your friend is told, once a day.") or nil })
         local old = not ns.guest.hearts and L("Din ven har en ældre version af GillMates.", "Your friend has an older version of GillMates.") or nil
-        Add("heart", ns.guest.liked and L("Hjerte sendt", "Heart sent") or L("Send et hjerte", "Send a heart"), ns.visit.Heart, { off = old ~= nil or ns.guest.liked == true, tip = old })
+        Add("heart", ns.guest.marks.liked and L("Hjerte sendt", "Heart sent") or L("Send et hjerte", "Send a heart"), ns.visit.Heart, { off = old ~= nil or ns.guest.marks.liked == true, tip = old })
         Add("book", L("Skriv en hilsen", "Write a greeting"), ns.visit.Write, { off = old ~= nil, tip = old or L("Den kommer i din vens gæstebog.", "It goes in your friend's guest book.") })
+        if ns.guest.both then
+            for _, t in ipairs({ "F", "S" }) do Add(t, ns.WaterName(t), function() ns.visit.Look(t) end, { lit = ns.guest.water == t }) end
+        end
         Add("home", L("Gå hjem", "Go home"), function() ns.guest = nil; ns.Fire("size") end, { lit = true })
     elseif S.edit then
         local d = S.chosen and ns.Tank().decor[S.chosen]
@@ -1031,6 +1034,17 @@ local function Answer(id, n, pearls, food, where)
     if o.calm or fighting or not full and (toast and toast:IsShown() or GillMatesLivePond and GillMatesLivePond:IsShown()) then return end
     Line(text)
 end
+
+-- Something on the hook that was not a fish. big: worth reading, and worth a sound
+ns.On("hook", function(text, big)
+    local o, full = ns.db.opts, Full()
+    if not full and W.IsShown() then
+        if ns.guest or W.photo or W.resting then return end
+        ns.Say(text, big)
+    elseif o.ticker and not o.calm and not fighting and not (not full and (toast and toast:IsShown() or GillMatesLivePond and GillMatesLivePond:IsShown())) then Line(text)
+    else return end
+    if big then ns.Fire("sound", "goal") end
+end)
 
 -- The most special thing about a catch gives the card its heading and the sound
 local function Special(news)

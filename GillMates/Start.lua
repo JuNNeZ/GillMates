@@ -273,6 +273,10 @@ end
 function E.DISPLAY_SIZE_CHANGED() if ns.db then W.NewScreen() end end
 E.UI_SCALE_CHANGED = E.DISPLAY_SIZE_CHANGED
 function E.CHAT_MSG_ADDON(...) if ns.db then ns.visit.OnMessage(...) end end
+function E.BN_CHAT_MSG_ADDON(prefix, text, how, id)
+    if not ns.db or issecretvalue and issecretvalue(id) or type(id) ~= "number" then return end
+    ns.visit.OnMessage(prefix, text, how, ("bn:%.0f"):format(id))
+end
 function E.PLAYER_LOGOUT() if ns.db then ns.sand.Sleep(); ns.db.time = GetServerTime() end end
 
 for name in pairs(E) do f:RegisterEvent(name) end

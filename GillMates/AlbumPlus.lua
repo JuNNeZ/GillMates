@@ -130,6 +130,19 @@ function A.Where(id)
     end
     return out
 end
+-- Does the species live in a water whose name passes the test? All of them, not only the three that are shown.
+function A.LivesIn(id, test)
+    local sp = ns.species[id]
+    for c in (FISH_WATERS[id] or sp and FISH_WATERS[sp.kin] or ""):gmatch(".") do if WATERS[c] and test(WATERS[c]) then return true end end
+    for place, sites in pairs(ns.fishingWaters or {}) do
+        if type(sites) == "table" and test(place) then
+            for _, site in ipairs(sites) do
+                for _, fish in ipairs(site.fish or {}) do if fish == id or sp and fish == sp.kin then return true end end
+            end
+        end
+    end
+    return false
+end
 function A.WhereHint(id)
     local places = A.Where(id)
     return #places > 0 and L("Prøv: %s", "Try: %s"):format(table.concat(places, ", ")) or nil

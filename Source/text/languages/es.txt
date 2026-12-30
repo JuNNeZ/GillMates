@@ -194,7 +194,6 @@ Sonido de nivel nuevo y objetivos. El del juego es fuerte y no se puede bajar aq
 Sonidos pequeños
 Clics, comida, perlas y compras.
 Permitir visitas de amigos
-Vale para tu lista de amigos, hermandad y grupo.
 Botón del minimapa
 Versión %s. El acuario usa %.2f ms por actualización.
 Cómo se juega
@@ -213,8 +212,8 @@ Mientras juegas
 La ventana se encoge mientras pescas y se oculta en combate. Clic derecho en el botón del minimapa para la ventana pequeña.
 Salvapantallas
 Para viajes largos y esperas: llena la pantalla de peces y mira el mundo detrás. Usa el botón o escribe /gillmates screensaver. Termina con Escape o en combate.
-#210
 Probar
+#210
 Amigos
 Pulsa Visitar para ver el acuario de un amigo. Los dos necesitáis GillMates. También puedes escribir /gillmates visit Nombre
 Se han leído %s capturas de tu registro y se han mudado %d peces.
@@ -244,8 +243,8 @@ Ocultar panel
 Mostrar panel
 De visita en casa de %s
 Ventana grande
-#240
 Ventana pequeña
+#240
 La imagen está en la carpeta Screenshots.
 Cerrar el salvapantallas
 ¿Cómo se llama este pez?
@@ -275,8 +274,8 @@ Comedero
 Reloj de agua
 Roble
 Leño marino
-#270
 Caoba
+#270
 Madera de elfo de la noche
 Bloques de hielo
 Oro goblin
@@ -306,8 +305,8 @@ Lago del bosque
 Laguna
 Agua helada
 Manglar
-#300
 Abismo volcánico
+#300
 Ruinas de la selva
 Costa a la luz de la luna
 El oasis
@@ -337,8 +336,8 @@ Fantasma
 Fundido en oro
 Cielo estrellado
 JuNNeZ
-#330
 Escarba en la arena buscando comida.
+#330
 Nada libremente.
 Se esconde de día y caza de noche.
 un naufragio, un castillo, un cráneo, costillas o un arco de piedra
@@ -368,8 +367,8 @@ El caracol dorado
 Viernes 13
 El pez disco
 Dibujo
-#360
 Joya
+#360
 Maestro
 Pesca %d peces
 Haz que los peces coman %d bolitas
@@ -399,8 +398,8 @@ Juguetón
 Valiente
 Sociable
 Travieso
-#390
 Tiene que verlo todo de cerca.
+#390
 Se esconde de los movimientos bruscos y los golpes en el cristal.
 Es el primero en comer y pide más.
 Se lo toma con calma y descansa en el fondo.
@@ -430,8 +429,8 @@ Puntos de especie: %d de %d. Después consigues el aspecto %s.
 Tiempo en el acuario
 Sigue el tiempo que hace donde estás en el juego.
 Tiempo
-#420
 La lluvia, la nieve y las tormentas de arena de donde estás también se ven en el acuario. Algunos peces miran la lluvia, la nieve los vuelve lentos y los rayos los sobresaltan.
+#420
 Si lo liberas, da %d puntos de especie y 1 perla.
 Fecha no registrada
 Especie desconocida
@@ -461,8 +460,8 @@ Da la bienvenida al caracol: %s
 Desbloquea %s
 %s · %s\nPeces en este acuario: %d/%d
 \nAdornos a juego: %d/%d
-#450
 %s/%s puntos de especie · faltan %s
+#450
 Soltar objetivo
 Fijar objetivo
 Volver al álbum
@@ -492,8 +491,8 @@ Exposición del anfitrión
 %s · nivel %d
 Ver pez
 Decoración %d
-#480
 Decoraciones guardadas
+#480
 Guardar actual
 Ocultar nombres y amigos
 Compartir nombres y amigos
@@ -523,8 +522,8 @@ Pez de una vista semanal guardada
 Captura del registro, mostrada con un pez de ejemplo
 Dejar de seguir
 Seguir a este pez
-#510
 Acuario entero
+#510
 Primer plano
 %s pescados · %s%% del registro · %s aquí
 No hay especies en esta vista.
@@ -554,8 +553,8 @@ Seguir la hora del día
 Crepúsculo
 Vista semanal del %s · %d peces
 Se ven %s de %s capturas · pedidas %s · límite %d
-#540
 %s peces vivos · %d especies · haz clic en el agua para dar de comer o en un pez para ver sus capturas
+#540
 Elige una vista. El límite se aplica a las capturas del registro.
 Todas las capturas
 Peces vivos
@@ -585,8 +584,8 @@ Nota personal
 Editar nota
 Nota del pez
 Quitar de la exposición
-#570
 Añadir a la exposición
+#570
 Tu exposición
 Elige hasta cinco peces desde sus fichas.
 Editar texto
@@ -616,8 +615,8 @@ Salida de pesca anterior
 Buscar en el Megaquarium
 Pesca un pez para empezar tu primer informe.
 Quitar de la ruta
-#600
 Añadir a la ruta
+#600
 Ruta de pesca
 Añade hasta tres zonas desde la guía de campo.
 Guía de campo
@@ -647,8 +646,8 @@ Añadidos: %d
 Capturas de la salida: %s
 Esperando tu primera captura
 %s desbloqueado · mira el almacén
-#630
 %s · %d/%d especies en estas aguas
+#630
 Live Pond: %s se ha desbloqueado y está en el almacén.
 Quitar favorito
 Favorito
@@ -678,8 +677,8 @@ Centrar
 Congelar
 Efectos
 Hacer foto
-#660
 WoW no puede hacer una captura de pantalla aquí.
+#660
 Cerrar ficha
 Borrar búsqueda
 Pez seguido
@@ -709,8 +708,8 @@ Capturas documentadas
 Pendiente de confirmación
 Referencia de pesca
 Zonas de pesca
-#690
 Aún no se han documentado especies aquí.
+#690
 Tus capturas: %s
 Aún no se han documentado lugares de pesca.
 Puntos de acceso
@@ -734,15 +733,14 @@ Peces grandes con el peso en el nombre. No cuentan como especies.
 Los peces nuevos son crías. Son jóvenes en el nivel 3 y adultos en el nivel 6. Los peces felices crecen más rápido. Los trofeos y los peces que baten tu récord son grandes desde el principio.
 No hay nadie conectado de tu lista de amigos, grupo o hermandad.
 Conectados ahora
-Elige a alguien conectado o escribe un nombre. Los dos necesitáis GillMates, y la lista no puede mostrar quién lo tiene.
 Señala el nivel, las perlas, la comida o el agua para ver qué hacen y cómo conseguir más.
 Actualizar
 Cambiar
 Cambiar a agua dulce
 Cambiar a agua salada
-#720
 El acuario está lleno. Cambia su sitio con %s.
 Los números de arriba
+#720
 Trofeos, %d de %d
 Escribir un nombre
 Cría. Joven en el nivel 3.
@@ -771,9 +769,9 @@ Poner %s por %d perlas
 %d especies dan %d perlas
 %d diseños dan %d perlas
 Línea diaria en el chat
-#750
 Las tareas diarias y las perlas del fondo, la primera vez que entras cada día.
  · +1 perla
+#750
  · +%d perlas
 ¡Pez objetivo capturado!
 ¡Un trofeo!
@@ -802,9 +800,9 @@ Texto en los peces de tus bolsas
 Muestra capturas y puntos de especie al señalar un pez.
 Atajos
 Gira la rueda del ratón sobre el agua para cambiar el tamaño. Escape retrocede un paso. En las opciones del juego, en Atajos de teclado, puedes elegir una tecla que abra el acuario.
-#780
 Un consejo para la pesca
 Aquí se reúnen las capturas de hoy
+#780
 Haz clic para abrirlo
 Abrir o cerrar el acuario
 Abrir o cerrar Live Pond
@@ -833,9 +831,9 @@ Aún no hay visitas. Cuando un amigo te visite, aparecerá aquí.
 Los peces de aquí
 Este acuario tiene %d corazones.
 Este acuario tiene 1 corazón.
-#810
 Vuestras colecciones
 Escribir un saludo
+#810
 pescado en %s
 Tienes %d especies y %d diseños. %s tiene %d especies y %d diseños. Coincidís en %d especies.
 nivel %d
@@ -864,9 +862,9 @@ Nada en banco
 Tres peces de banco en un acuario
 Está en su cueva
 Anguilas y algo con huecos
-#840
 Escarba en la arena
 Peces gato y otros que viven en el fondo
+#840
 Boquea en la superficie
 Peces que viven cerca de la superficie
 Sale disparado
@@ -895,9 +893,9 @@ Un barco en una botella en el agua
 El cofre del tesoro se abre
 Un cofre del tesoro que esté derecho
 Construye un nido en la arena
-#870
 Peces de fondo y un trozo de arena libre
 Algo escondido en la arena
+#870
 Cava en la arena mientras decoras
 La corriente cambia
 Haz clic en el filtro
@@ -926,9 +924,9 @@ Aguas del mes
 Aguas del mes completadas: %s. +%d perlas.
 Normal
 Máximo
-#900
 Recargar ahora
 El juego recarga sus ventanas. Tarda un momento.
+#900
 Texto y botones. El cambio llega cuando el juego se recarga.
 ¿Cómo se llama esta decoración?
 Pega aquí el texto de tu copia.
@@ -957,9 +955,9 @@ Rareza
 Más recientes
 Nivel
 Ánimo
-#930
 Mostrar todo
 Buscar
+#930
 Escribe un nombre, una especie o un aspecto
 Peces con: %s
 Busca y ordena tus peces
@@ -987,11 +985,10 @@ Ahora: %s
 Crea una corriente que giras haciendo clic en el filtro.
 Tuyos: %s
 Pesca: %s
-El acuario que tienes abierto: peces, decoración, arena, corazones y qué especies has pescado. Lo demás lo eliges aquí.
-#960
 Has pescado %d de %d. Los oscuros aún te faltan.
 Más páginas
 Menos páginas
+#960
 No tienes ningún pez vivo de esta especie que pueda llevar el aspecto %s.
 Has enviado un saludo a %s. Solo llega mientras los dos estéis conectados.
 Has enviado un corazón a %s. Solo llega mientras los dos estéis conectados.
@@ -1019,12 +1016,68 @@ Haz clic para colocarlo
 Haz clic para usarlo
 Nuevo fondo · %s
 ¡Una nueva recompensa!
-#990
 O amplía el acuario en la tienda.
 Puedes comprar un acuario más grande a partir del nivel %d.
 Pulsa Cambiar en la ficha del pez.
+#990
 ¡Una especie totalmente nueva!
 Nuevo adorno en el almacén
 La arena admite como máximo %d perlas. Recógelas para que puedan salir más.
 Recoger %d perlas (lleno)
 Tus capturas antiguas te ponen en el nivel de acuario %d.
+Tu más pesado: %s
+Los dos acuarios: peces y su peso, decoración, arena, corazones y qué especies has pescado. Lo demás lo eliges aquí.
+dio una golosina
+No le llegó a %s. Vuelve a visitarle en un momento e inténtalo otra vez.
+%s ha recibido tu corazón.
+%s ha recibido tu golosina.
+%s ha recibido tu saludo.
+%s ha dado una golosina a tus peces. +1 perla.
+%s ha dado una golosina a tus peces.
+Vamos al otro acuario ...
+%s en casa de %s: %d peces y %d adornos.
+Amigo de Battle.net
+Especies con: %s
+Escribe una especie o un lugar
+Ninguna especie coincide. Prueba con parte del nombre o un lugar.
+Elige a alguien conectado o escribe un nombre. Quienes tienen GillMates aparecen arriba. Los demás quizá no lo tengan o usen una versión anterior.
+Vale para amigos, también de Battle.net, hermandad y grupo.
+tiene GillMates
+Tu amigo recibe un aviso, una vez al día.
+Aún no visto
+Visitas: %d
+Animales de visita, %d de %d
+Pasan mientras el acuario está abierto, si les gusta la decoración. Señala un animal para ver qué lo atrae.
+Nuevo animal de visita: %s. +%d perlas.
+Deseo cumplido: %s y %d más.
+#1020
+Meta alcanzada: %d especies como Maestro y %d animales de visita. +%d perlas.
+¡%s capturas! +%d perlas.
+tiene un deseo
+%d especies con el aspecto Maestro dan %d perlas
+%d animales de visita dan %d perlas
+%s capturas dan %d perlas
+Burbujas de deseos
+De vez en cuando un pez muestra lo que le falta.
+Rana
+Tres plantas en agua dulce
+Tortuga
+Leño marino y agua dulce limpia al 80 % o más
+Tritón
+Una cueva en agua dulce de noche
+Caballito de mar
+Tres plantas en agua salada
+Pulpo
+Un cofre del tesoro o un naufragio en agua salada
+Medusa
+Un farol en agua salada de noche
+Objeto desconocido
+Nuevo en el anzuelo: %s
+%s número %d en el anzuelo
+En el anzuelo: %s
+ · %s para el almacén
+Capturas: %s
+Próximo premio en el número %d.
+Todos los premios conseguidos.
+Hallado en el anzuelo, %s
+La basura, las almejas, las plantas y los cofres pueden dar perlas, comida o decoración. El número 1, 10, 50 y 100 de lo mismo siempre da perlas.

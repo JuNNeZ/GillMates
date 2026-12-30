@@ -363,3 +363,58 @@ def spotted(item, stage, poses, states, pose, eye):
         out[on, :3] = (a[on, :3] * (1 - cover) + np.array(colour) * cover * (0.55 + 0.45 * a[on, :3].mean(1, keepdims=True) / 160)).clip(0, 255).round()
         return out
     return [paint(a) for a in poses], {n: paint(a) for n, a in states.items()}
+
+
+# Fish that must look like their name. The grown fish is recoloured before the sizes are made, so young fish and trophies follow.
+def ramp(light, *stops):
+    """Light from 0 to 1 as a colour between the stops."""
+    at = np.linspace(0, 1, len(stops))
+    return np.dstack([np.interp(light, at, [bytes.fromhex(c)[i] for c in stops]) for i in range(3)])
+
+
+def rainbow(at):
+    """Red, orange, yellow, green, blue and violet, in clear bands."""
+    bands = np.array([list(bytes.fromhex(c)) for c in ("ff4c4c", "ff9a35", "ffe14d", "57d863", "46a8ff", "a765f0")], float)
+    return bands[np.clip((at * 6).astype(int), 0, 5)]
+
+
+def named(item, poses, states):
+    def paint(a, box):
+        x0, y0, x1, y1 = box
+        out, rgb = a.copy(), a[..., :3].astype(float)
+        gy, gx = np.mgrid[:a.shape[0], :a.shape[1]] + 0.5
+        u, v = (gx - x0) / (x1 - x0), (gy - y0) / (y1 - y0)
+        light = rgb @ (0.3, 0.59, 0.11) / 255
+        strong = rgb.max(2) - rgb.min(2)
+        if item == 6358: # Oily Blackmouth: lips, jaw and throat as black as oil, the teeth stay
+            on = (u > 0.7 - 0.12 * (v > 0.74)) & (v > 0.54 + 0.28 * np.clip(0.86 - u, 0, 1)) & (light < 0.62)
+            new = ramp(np.clip(light * 1.7, 0, 1), "07080d", "12141f", "262b3d", "4a5470")
+        elif item in (8365, 8366): # Mithril Head Trout: a polished silver-blue head
+            on = (u > 0.79 + 0.035 * np.cos((v - 0.5) * 5)) & (light > 0.13)
+            new = ramp(np.clip((light - 0.13) / 0.85, 0, 1), "33466b", "6582b4", "9fbce6", "d5e6ff", "ffffff")
+            seam = on & (u < 0.805 + 0.035 * np.cos((v - 0.5) * 5))
+            new[seam] = new[seam] * 0.55
+        elif item == 13888: # Darkclaw Lobster: the claws are nearly black
+            on = u > 0.8
+            new = ramp(np.clip(light * 1.9, 0, 1), "0b0a10", "1e1a26", "3b3445", "6d6378")
+        elif item == 6361: # Rainbow Fin Albacore: every fin runs through the colours
+            on = (rgb[..., 0] - rgb[..., 1] > 45) & (strong > 60)
+            new = rainbow((gx * 0.8 + gy) / 26 % 1) * np.clip(0.35 + 1.45 * light, 0, 1.1)[..., None]
+        elif item == 6360: # Steelscale Crushfish: plates of steel, the fins stay orange
+            on = (rgb[..., 0] - rgb[..., 2] < 40) & (light > 0.13)
+            new = ramp(np.clip(light * 1.08, 0, 1), "1c2733", "43566a", "7389a0", "a9bccd", "e4edf4")
+            plate = (((gx + 3 * (np.floor(gy / 4) % 2)) % 6 < 1) | (gy % 4 < 1)) & (v < 0.66) & (u > 0.24) & (u < 0.76)
+            new[plate] *= 0.8
+        on = on & (a[..., 3] > 0)
+        out[on, :3] = new[on].round().clip(0, 255)
+        return out
+
+    if item not in NAMED:
+        return poses, states
+    solid = states["base"][..., 3] > 0
+    ys, xs = np.nonzero(solid)
+    box = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    return [paint(a, box) for a in poses], {n: paint(a, box) for n, a in states.items()}
+
+
+NAMED = (6358, 8365, 8366, 13888, 6360, 6361)

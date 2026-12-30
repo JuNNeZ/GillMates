@@ -26,12 +26,12 @@ Never edit these files by hand. They are generated:
 
 Use `/gillmates megasprites` to watch one sample fish of every species in Megaquarium. The preview is separate from your collection and weekly views.
 
-## CurseForge betas
+## CurseForge releases
 
-The [CurseForge beta workflow](.github/workflows/curseforge.yml) tests and packages changes on pushes to `main` and stores a private ZIP in GitHub Actions. The file version and title include the workflow run number and commit. The workflow uses the top version section of [CHANGELOG.md](CHANGELOG.md).
+The [CurseForge release workflow](.github/workflows/curseforge.yml) tests and packages changes on pushes to `main` and stores a private ZIP in GitHub Actions. These test builds have the workflow run number and commit in their version. The workflow uses the top version section of [CHANGELOG.md](CHANGELOG.md).
 
-Batch routine changes into a single beta. When the batch is ready, run **CurseForge beta** from the Actions tab on `main` and enable **Upload a scheduled beta or an urgent hotfix to CurseForge**. Use the same switch to ship an urgent fix separately. Leave the switch off for a private test build.
+When a version is ready, run **CurseForge release** from the Actions tab on `main` and enable **Publish an official release on CurseForge**. The file gets the plain version, such as `1.17.0`, and is marked as an official release. It goes public as soon as CurseForge approves it, so try it in the game first. The top changelog section must have the same version. Leave the switch off for a private test build.
 
-Uploads require the repository Actions secret `CF_API_KEY` with an [author upload token](https://support.curseforge.com/en/support/solutions/articles/9000197321-curseforge-upload-api) for project 1911893. After CurseForge approval, publish the uploaded beta from the project's Files tab.
+Uploads require the repository Actions secret `CF_API_KEY` with an [author upload token](https://support.curseforge.com/en/support/solutions/articles/9000197321-curseforge-upload-api) for project 1911893. A ZIP with `-beta` or `-rc` in its version is uploaded as a beta and waits for a manual release.
 
 When switching WoW Forever client versions, update both the addon's `Interface` value and the workflow's `WOW_VERSION` setting. The upload step resolves the configured version against CurseForge before sending the file.

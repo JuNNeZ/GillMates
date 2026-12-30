@@ -9,7 +9,7 @@ C_EncodingUtil = { -- not real compression, only a text that can be turned back
     DecodeBase64 = function(s) return (s:gsub("%x%x", function(h) return string.char(tonumber(h, 16)) end)) end,
 }
 function UnitIsAFK() return AFK or false end
-C_Item = { RequestLoadItemDataByID = function() end, GetItemNameByID = function(id) return "Item " .. id end }
+C_Item = { RequestLoadItemDataByID = function() end, GetItemInfoInstant = function() end, GetItemQualityByID = function() end, GetItemNameByID = function(id) return "Item " .. id end }
 function GetLocale() return LOC or "enUS" end
 function UnitFactionGroup() return FACTION or "Horde" end
 objs, SW, SH = {}, SW or 1920, SH or 1080
@@ -44,7 +44,7 @@ end
 function R:CreateTexture(_, l, _, s) l = l or "ARTWORK"; assert(LV[l]); s = s or 0; assert(s >= -8 and s <= 7, "sublevel " .. s); local o = new("tex", self); o.layer = LV[l] * 100 + s; return o end
 function R:SetDrawLayer(l, s) assert(s >= -8 and s <= 7); self.layer = LV[l] * 100 + s end
 function R:CreateFontString(_, l) local o = new("fs", self); o.layer = LV[l or "ARTWORK"] * 100 + 50; return o end
-function R:SetTexture(f, h, v, m) self.file = f:match("[^\\]+$"); if f:find("GillMates", 1, true) then assert(io.open("GillMates/Media/" .. self.file), "mangler " .. self.file):close() end self.filter, self.wrap = m, h; return true end
+function R:SetTexture(f, h, v, m) if type(f) == "number" then self.file = "icon" .. f return true end self.file = f:match("[^\\]+$"); if f:find("GillMates", 1, true) then assert(io.open("GillMates/Media/" .. self.file), "mangler " .. self.file):close() end self.filter, self.wrap = m, h; return true end
 function R:SetColorTexture(r, g, b, a) assert(type(b) == "number"); self.file = "*"; self.fill = { r, g, b, a or 1 } end
 function R:SetVertexColor(r, g, b, a) assert(type(b) == "number"); self.color = { r, g, b, a or self.color[4] } end
 function R:SetGradient(o, a, b) self.grad = { a, b } end

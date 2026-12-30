@@ -194,7 +194,6 @@ Som de novos níveis e metas. O do jogo é alto e não pode ser baixado aqui.
 Sons pequenos
 Cliques, comida, pérolas e compras.
 Permitir visitas de amigos
-Vale para sua lista de amigos, guilda e grupo.
 Botão do minimapa
 Versão %s. O aquário usa %.2f ms por atualização.
 Como jogar
@@ -213,8 +212,8 @@ Enquanto você joga
 A janela encolhe enquanto você pesca e some em combate. Clique com o botão direito no botão do minimapa para a janela pequena.
 Protetor de tela
 Para longas cavalgadas e esperas: encha a tela de peixes e veja o mundo atrás deles. Use o botão ou digite /gillmates screensaver. Termina com Esc ou em combate.
-#210
 Testar
+#210
 Amigos
 Clique em Visitar para ver o aquário de um amigo. Os dois precisam do GillMates. Você também pode digitar /gillmates visit Nome
 %s capturas foram lidas do seu registro e %d peixes se mudaram.
@@ -244,8 +243,8 @@ Ocultar painel
 Mostrar painel
 Visitando %s
 Janela grande
-#240
 Janela pequena
+#240
 A imagem está na pasta Screenshots.
 Fechar o protetor de tela
 Como se chama este peixe?
@@ -275,8 +274,8 @@ Alimentador
 Relógio de água
 Carvalho
 Tronco do mar
-#270
 Mogno
+#270
 Madeira élfica noturna
 Blocos de gelo
 Ouro goblin
@@ -306,8 +305,8 @@ Lago da floresta
 Laguna
 Água gelada
 Mangue
-#300
 Abismo vulcânico
+#300
 Ruínas da selva
 Costa ao luar
 O oásis
@@ -337,8 +336,8 @@ Fantasma
 Fundido em ouro
 Céu estrelado
 JuNNeZ
-#330
 Cava a areia atrás de comida.
+#330
 Nada livremente.
 Se esconde de dia e caça à noite.
 um naufrágio, um castelo, um crânio, costelas ou um arco de pedra
@@ -368,8 +367,8 @@ O caracol dourado
 Sexta-feira 13
 O peixe disco
 Marcas
-#360
 Joia
+#360
 Mestre
 Pesque %d peixes
 Faça os peixes comerem %d grãos
@@ -399,8 +398,8 @@ Brincalhão
 Valente
 Sociável
 Travesso
-#390
 Precisa ver tudo de perto.
+#390
 Esconde-se de movimentos bruscos e batidas no vidro.
 É o primeiro a comer e pede mais.
 Leva a vida com calma e descansa no fundo.
@@ -430,8 +429,8 @@ Pontos da espécie: %d de %d. Depois você ganha o visual %s.
 Clima no aquário
 Segue o clima de onde você está no jogo.
 Clima
-#420
 Chuva, neve e tempestades de areia de onde você está também aparecem no aquário. Alguns peixes olham para a chuva, a neve os deixa lentos e os raios os assustam.
+#420
 Se for solto, dá %d pontos de espécie e 1 pérola.
 Data não registrada
 Espécie desconhecida
@@ -461,8 +460,8 @@ Receba o caracol: %s
 Libere %s
 %s · %s\nPeixes neste aquário: %d/%d
 \nEnfeites que combinam: %d/%d
-#450
 %s/%s pontos de espécie · faltam %s
+#450
 Soltar meta
 Fixar meta
 Voltar ao álbum
@@ -492,8 +491,8 @@ Exposição do anfitrião
 %s · nível %d
 Ver peixe
 Decoração %d
-#480
 Decorações salvas
+#480
 Salvar atual
 Ocultar nomes e amigos
 Compartilhar nomes e amigos
@@ -523,8 +522,8 @@ Peixe de uma visão semanal salva
 Captura do registro, mostrada com um peixe de exemplo
 Parar de seguir
 Seguir este peixe
-#510
 Aquário inteiro
+#510
 Primeiro plano
 %s pescados · %s%% do registro · %s aqui
 Nenhuma espécie nesta visão.
@@ -554,8 +553,8 @@ Seguir a hora do dia
 Crepúsculo
 Visão semanal de %s · %d peixes
 Mostrando %s de %s capturas · pedido %s · limite %d
-#540
 %s peixes vivos · %d espécies · clique na água para alimentar ou em um peixe para ver as capturas
+#540
 Escolha uma visão. O limite vale para as capturas do registro.
 Todas as capturas
 Peixes vivos
@@ -585,8 +584,8 @@ Nota pessoal
 Editar nota
 Nota do peixe
 Tirar da exposição
-#570
 Pôr na exposição
+#570
 Sua exposição
 Escolha até cinco peixes pelas fichas deles.
 Editar texto
@@ -616,8 +615,8 @@ Pescaria anterior
 Achar no Megaquarium
 Pesque um peixe para começar seu primeiro relatório.
 Tirar da rota
-#600
 Pôr na rota
+#600
 Rota de pesca
 Adicione até três zonas pelo guia de campo.
 Guia de campo
@@ -647,8 +646,8 @@ Adicionados: %d
 Capturas da pescaria: %s
 Esperando sua primeira captura
 %s liberado · veja o depósito
-#630
 %s · %d/%d espécies nestas águas
+#630
 Live Pond: %s foi liberado e está no depósito.
 Tirar dos favoritos
 Favorito
@@ -678,8 +677,8 @@ Centralizar
 Congelar
 Efeitos
 Tirar foto
-#660
 O WoW não consegue tirar uma captura de tela aqui.
+#660
 Fechar ficha
 Limpar busca
 Peixe seguido
@@ -709,8 +708,8 @@ Capturas documentadas
 Aguardando confirmação
 Referência de pesca
 Águas de pesca
-#690
 Ainda não há espécies documentadas aqui.
+#690
 Suas capturas: %s
 Ainda não há locais de pesca documentados.
 Pontos de acesso
@@ -734,15 +733,14 @@ Peixes grandes com o peso no nome. Não contam como espécies.
 Peixes novos são filhotes. São jovens no nível 3 e adultos no nível 6. Peixes felizes crescem mais rápido. Troféus e peixes que batem seu recorde são grandes desde o início.
 Ninguém da sua lista de amigos, grupo ou guilda está online.
 Online agora
-Escolha alguém que está online ou digite um nome. Os dois precisam do GillMates, e a lista não pode mostrar quem tem.
 Aponte para nível, pérolas, comida ou água para ver o que fazem e como conseguir mais.
 Atualizar
 Trocar
 Trocar para água doce
 Trocar para água salgada
-#720
 O aquário está cheio. Troca de lugar com %s.
 Os números no topo
+#720
 Troféus, %d de %d
 Digitar um nome
 Filhote. Jovem no nível 3.
@@ -771,9 +769,9 @@ Vestir %s por %d pérolas
 %d espécies dão %d pérolas
 %d estampas dão %d pérolas
 Linha diária no chat
-#750
 As tarefas diárias e as pérolas no fundo, na primeira vez que você entra no dia.
  · +1 pérola
+#750
  · +%d pérolas
 Peixe-alvo capturado!
 Um troféu!
@@ -802,9 +800,9 @@ Texto nos peixes das bolsas
 Mostra capturas e pontos da espécie ao apontar para um peixe.
 Atalhos
 Gire a roda do mouse sobre a água para mudar o tamanho. Escape volta um passo. Nas opções do jogo, em Atalhos de teclado, você pode escolher uma tecla que abre o aquário.
-#780
 Uma dica para a pescaria
 As capturas de hoje se reúnem aqui
+#780
 Clique para abrir
 Abrir ou fechar o aquário
 Abrir ou fechar o Live Pond
@@ -833,9 +831,9 @@ Nenhuma visita ainda. Quando um amigo visitar você, aparece aqui.
 Os peixes daqui
 Este aquário tem %d corações.
 Este aquário tem 1 coração.
-#810
 As coleções de vocês
 Escrever uma mensagem
+#810
 pescado em %s
 Você tem %d espécies e %d estampas. %s tem %d espécies e %d estampas. Vocês têm %d espécies em comum.
 nível %d
@@ -864,9 +862,9 @@ Nada em cardume
 Três peixes de cardume no mesmo aquário
 Fica na sua toca
 Enguias e algo com buracos
-#840
 Revira a areia
 Bagres e outros que vivem no fundo
+#840
 Abocanha na superfície
 Peixes que vivem perto da superfície
 Dispara para a frente
@@ -895,9 +893,9 @@ Um navio na garrafa dentro da água
 O baú do tesouro se abre
 Um baú do tesouro em pé
 Constrói um ninho na areia
-#870
 Peixes de fundo e um trecho de areia livre
 Algo escondido na areia
+#870
 Cave na areia enquanto arruma
 A corrente vira
 Clique no filtro
@@ -926,9 +924,9 @@ Começando a pescar? Aprenda com um instrutor de pesca e compre uma vara com um 
 Águas do mês concluídas: %s. +%d pérolas.
 Normal
 Máximo
-#900
 Recarregar agora
 O jogo recarrega as janelas. Leva um momento.
+#900
 Texto e botões. A mudança vem quando o jogo recarrega.
 Como se chama esta decoração?
 Cole aqui o texto da sua cópia.
@@ -957,9 +955,9 @@ Raridade
 Mais novos
 Nível
 Humor
-#930
 Mostrar todos
 Buscar
+#930
 Digite um nome, uma espécie ou um visual
 Peixes com: %s
 Busque e ordene seus peixes
@@ -987,11 +985,10 @@ Agora: %s
 Cria uma corrente que você vira clicando no filtro.
 Seus: %s
 Pesque: %s
-O aquário que você está com aberto: peixes, decorações, areia, corações e quais espécies você pescou. O resto você escolhe aqui.
-#960
 Você pescou %d de %d. Os escuros ainda faltam.
 Mais páginas
 Menos páginas
+#960
 Você não tem nenhum peixe vivo desta espécie para usar o visual %s.
 Você enviou uma saudação para %s. Ela só chega enquanto os dois estiverem online.
 Você enviou um coração para %s. Ele só chega enquanto os dois estiverem online.
@@ -1019,12 +1016,68 @@ Clique para colocar
 Clique para usar
 Novo fundo · %s
 Uma nova recompensa!
-#990
 Ou amplie o aquário na loja.
 Um aquário maior pode ser comprado a partir do nível %d.
 Aperte Trocar na ficha do peixe.
+#990
 Uma espécie totalmente nova!
 Novo enfeite no estoque
 A areia comporta no máximo %d pérolas. Colete-as para que venham mais.
 Coletar %d pérolas (cheio)
 Suas capturas antigas colocam você no nível de aquário %d.
+Seu mais pesado: %s
+Os dois aquários: peixes e o peso deles, decorações, areia, corações e quais espécies você pescou. O resto você escolhe aqui.
+deu um petisco
+Não chegou a %s. Visite de novo daqui a pouco e tente outra vez.
+%s recebeu seu coração.
+%s recebeu seu petisco.
+%s recebeu sua saudação.
+%s deu um petisco aos seus peixes. +1 pérola.
+%s deu um petisco aos seus peixes.
+Indo até o outro aquário ...
+%s na casa de %s: %d peixes e %d enfeites.
+Amigo do Battle.net
+Espécies com: %s
+Digite uma espécie ou um lugar
+Nenhuma espécie combina. Tente parte do nome ou um lugar.
+Escolha alguém que está online ou digite um nome. Quem tem GillMates aparece no topo. Os outros talvez não tenham, ou usem uma versão mais antiga.
+Vale para amigos, também no Battle.net, guilda e grupo.
+tem GillMates
+Seu amigo é avisado, uma vez por dia.
+Ainda não visto
+Visitas: %d
+Animais de visita, %d de %d
+Eles passam enquanto o aquário está aberto, se gostarem da decoração. Aponte para um animal para ver o que o atrai.
+Novo animal de visita: %s. +%d pérolas.
+Desejo realizado: %s e mais %d.
+#1020
+Meta alcançada: %d espécies como Mestre e %d animais de visita. +%d pérolas.
+%s capturas! +%d pérolas.
+tem um desejo
+%d espécies com o visual Mestre dão %d pérolas
+%d animais de visita dão %d pérolas
+%s capturas dão %d pérolas
+Balões de desejo
+De vez em quando um peixe mostra o que falta para ele.
+Sapo
+Três plantas em água doce
+Tartaruga
+Tronco do mar e água doce pelo menos 80% limpa
+Salamandra
+Uma caverna em água doce à noite
+Cavalo-marinho
+Três plantas em água salgada
+Polvo
+Um baú do tesouro ou um naufrágio em água salgada
+Água-viva
+Uma lanterna em água salgada à noite
+Item desconhecido
+Novo no anzol: %s
+%s número %d no anzol
+No anzol: %s
+ · %s no estoque
+Capturas: %s
+Próximo prêmio no número %d.
+Todos os prêmios conquistados.
+Encontrado no anzol, %s
+Tralhas, mariscos, plantas e baús podem dar pérolas, comida ou decorações. O número 1, 10, 50 e 100 da mesma coisa sempre dá pérolas.

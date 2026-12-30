@@ -194,7 +194,6 @@ Ljud vid ny nivå och avklarade mål. Spelets eget är kraftigt och kan inte sä
 Små ljud
 Klick, foder, pärlor och köp.
 Låt vänner hälsa på
-Gäller din vänlista, ditt guild och din grupp.
 Knapp vid minikartan
 Version %s. Akvariet använder %.2f ms per uppdatering.
 Så gör du
@@ -213,8 +212,8 @@ Medan du spelar
 Fönstret krymper när du fiskar och döljs i strid. Högerklicka på knappen vid minikartan för det lilla fönstret.
 Pausfisk
 För långa ritter och väntan: fyll hela skärmen med fiskar och se världen bakom dem. Använd knappen eller skriv /gillmates pause. Det slutar med Escape eller i strid.
-#210
 Prova
+#210
 Vänner
 Tryck på Besök för att se en väns akvarium. Båda behöver GillMates. Du kan också skriva /gillmates visit Namn
 %s fångster hämtades från din logg och %d fiskar flyttade in.
@@ -244,8 +243,8 @@ Dölj panelen
 Visa panelen
 Hemma hos %s
 Stort fönster
-#240
 Litet fönster
+#240
 Bilden finns i mappen Screenshots.
 Stäng pausfisk
 Vad ska fisken heta?
@@ -275,8 +274,8 @@ Foderautomat
 Vattenur
 Ek
 Drivved
-#270
 Mahogny
+#270
 Nattalvsträ
 Isblock
 Goblinguld
@@ -306,8 +305,8 @@ Skogssjö
 Lagun
 Isvatten
 Mangrove
-#300
 Vulkandjup
+#300
 Djungelruiner
 Månskenskusten
 Oasen
@@ -337,8 +336,8 @@ Spöke
 Gjuten i guld
 Stjärnhimmel
 JuNNeZ
-#330
 Gräver i sanden efter mat.
+#330
 Simmar fritt omkring.
 Gömmer sig på dagen och jagar på natten.
 ett vrak, ett slott, en skalle, revben eller ett stenvalv
@@ -368,8 +367,8 @@ Guldsnigeln
 Fredagen den 13:e
 Diskofisken
 Teckning
-#360
 Juvel
+#360
 Mästare
 Fånga %d fiskar
 Få fiskarna att äta %d foderkulor
@@ -399,8 +398,8 @@ Lekfull
 Modig
 Sällskaplig
 Retsam
-#390
 Måste se allt på nära håll.
+#390
 Gömmer sig för häftiga rörelser och knackningar på glaset.
 Är först vid maten och tigger om mer.
 Tar det lugnt och vilar på botten.
@@ -430,8 +429,8 @@ Artpoäng: %d av %d. Sedan får du utseendet %s.
 Väder i akvariet
 Följer vädret där du är i spelet.
 Väder
-#420
 Regn, snö och sandstormar där du är syns också i akvariet. Några fiskar tittar upp på regnet, snö gör dem långsammare och blixtar får dem att rycka till.
+#420
 Släpps den fri ger den %d artpoäng och 1 pärla.
 Datum ej sparat
 Okänd art
@@ -461,8 +460,8 @@ Välkomna snigeln i %s
 Lås upp %s
 %s · %s\nFiskar i det här akvariet: %d/%d
 \nPassande dekorationer: %d/%d
-#450
 %s/%s artpoäng · %s kvar
+#450
 Lossa mål
 Fäst mål
 Tillbaka till albumet
@@ -492,8 +491,8 @@ Värdens utställning
 %s · nivå %d
 Visa fisk
 Inredning %d
-#480
 Sparade inredningar
+#480
 Spara nuvarande
 Dölj namn och vänner
 Dela namn och vänner
@@ -523,8 +522,8 @@ Fisk från en sparad veckobild
 Fångst från loggen, visad med en exempelfisk
 Sluta följa
 Följ den här fisken
-#510
 Hela akvariet
+#510
 Närbild
 %s fångade · %s%% av loggen · %s här
 Inga arter i den här vyn.
@@ -554,8 +553,8 @@ Följ dygnet
 Skymning
 Veckobild från %s · %d fiskar
 Visar %s av %s fångster · önskat %s · tak %d
-#540
 %s levande fiskar · %d arter · klicka i vattnet för att mata eller på en fisk för fångsttal
+#540
 Välj en vy. Taket gäller fångster från loggen.
 Alla fångster
 Levande fiskar
@@ -585,8 +584,8 @@ Egen anteckning
 Ändra anteckning
 Anteckning om fisken
 Ta bort från utställning
-#570
 Till utställning
+#570
 Din utställning
 Välj upp till fem fiskar från deras fiskkort.
 Ändra text
@@ -616,8 +615,8 @@ Förra fisketuren
 Hitta i Megaquarium
 Fånga en fisk för att börja din första rapport.
 Ta bort från rutt
-#600
 Lägg till i rutt
+#600
 Fiskerutt
 Lägg till upp till tre zoner från fältguiden.
 Fältguide
@@ -647,8 +646,8 @@ Tillagda: %d
 Fångat på turen: %s
 Väntar på din första fångst
 %s upplåst · se förrådet
-#630
 %s · %d/%d arter i det här vattnet
+#630
 Live Pond: %s är upplåst och ligger i förrådet.
 Ta bort favorit
 Favorit
@@ -678,8 +677,8 @@ Centrera
 Frys
 Effekter
 Ta foto
-#660
 WoW kan inte ta en skärmbild här.
+#660
 Stäng artkort
 Rensa sökning
 Fisk du följer
@@ -709,8 +708,8 @@ Dokumenterade fångster
 Väntar på bekräftelse
 Fiskereferens
 Fiskevatten
-#690
 Inga arter har dokumenterats här ännu.
+#690
 Dina fångster: %s
 Inga fiskevatten har dokumenterats ännu.
 Åtkomstpunkter
@@ -734,15 +733,14 @@ Stora fiskar med vikten i namnet. De räknas inte som arter.
 Nya fiskar är unga. De är halvvuxna på nivå 3 och vuxna på nivå 6. Glada fiskar växer snabbast. Troféer och fiskar som slår ditt rekord är stora från början.
 Ingen från din vänlista, grupp eller ditt gille är online.
 Online nu
-Välj någon som är online eller skriv ett namn. Båda behöver GillMates, och listan kan inte visa vem som har det.
 Peka på nivå, pärlor, foder eller vatten för att se vad de gör och hur du får mer.
 Uppdatera
 Byt in
 Byt in i sött
 Byt in i salt
-#720
 Akvariet är fullt. Byter plats med %s.
 Siffrorna högst upp
+#720
 Troféer, %d av %d
 Skriv ett namn
 Unge. Halvvuxen på nivå 3.
@@ -771,9 +769,9 @@ Ta på %s för %d pärlor
 %d arter ger %d pärlor
 %d skins ger %d pärlor
 Daglig rad i chatten
-#750
 Dagens uppgifter och pärlorna på bottnen, första gången du loggar in.
  · +1 pärla
+#750
  · +%d pärlor
 Målfisk fångad!
 En trofé!
@@ -802,9 +800,9 @@ Text på fiskar i väskorna
 Visar fångster och artpoäng när du pekar på en fisk.
 Genvägar
 Rulla mushjulet över vattnet för att ändra storleken. Escape går ett steg tillbaka. I spelets inställningar under kortkommandon kan du välja en tangent som öppnar akvariet.
-#780
 Ett tips för fisketuren
 Dagens fångster samlas här
+#780
 Klicka för att öppna det
 Öppna eller stäng akvariet
 Öppna eller stäng Live Pond
@@ -833,9 +831,9 @@ Inga gäster ännu. När en vän besöker dig står det här.
 Fiskarna här
 Det här akvariet har fått %d hjärtan.
 Det här akvariet har fått 1 hjärta.
-#810
 Era samlingar
 Skriv en hälsning
+#810
 fångad i %s
 Du har %d arter och %d skins. %s har %d arter och %d skins. %d av arterna har ni båda.
 nivå %d
@@ -864,9 +862,9 @@ Simmar i stim
 Tre stimfiskar i samma akvarium
 Ligger i sin grotta
 Ålar och något med hål i
-#840
 Bökar i sanden
 Malar och andra som lever på botten
+#840
 Snappar luft
 Fiskar som lever nära ytan
 Skjuter fart framåt
@@ -895,9 +893,9 @@ Ett flaskskepp i vattnet
 Skattkistan öppnas
 En skattkista som står rakt
 Bygger bo i sanden
-#870
 Bottenfiskar och en öppen bit sand
 Något gömt i sanden
+#870
 Gräv i sanden medan du möblerar
 Strömmen vänder
 Klicka på filtret
@@ -926,9 +924,9 @@ Månadens vatten
 Månadens vatten är klart: %s. +%d pärlor.
 Normal
 Störst
-#900
 Ladda om nu
 Spelet laddar om sina fönster. Det tar en stund.
+#900
 Text och knappar. Ändringen kommer när spelet laddas om.
 Vad ska inredningen heta?
 Klistra in texten från din kopia här.
@@ -957,9 +955,9 @@ Sällsynthet
 Nyaste
 Nivå
 Humör
-#930
 Visa alla
 Sök
+#930
 Skriv ett namn, en art eller ett skin
 Visar fiskar med: %s
 Hitta och sortera dina fiskar
@@ -987,11 +985,10 @@ Nu: %s
 Ger en ström som du vänder genom att klicka på filtret.
 Dina: %s
 Fånga: %s
-Akvariet du har öppet: fiskar, pynt, sand, hjärtan och vilka arter du har fångat. Resten väljer du här.
-#960
 Du har fångat %d av %d. De mörka saknar du fortfarande.
 Fler sidor
 Färre sidor
+#960
 Du har ingen levande fisk av den här arten som kan få utseendet %s.
 Du har skickat en hälsning till %s. Den kommer bara fram medan ni båda är online.
 Du har skickat ett hjärta till %s. Det kommer bara fram medan ni båda är online.
@@ -1019,12 +1016,68 @@ Klicka för att ställa in den
 Klicka för att använda den
 Ny bakgrund · %s
 En ny belöning!
-#990
 Eller utöka akvariet i butiken.
 Ett större akvarium kan köpas från nivå %d.
 Tryck på Byt in på fiskens kort.
+#990
 En helt ny art!
 Ny dekoration i förrådet
 Sanden rymmer högst %d pärlor. Samla dem så att fler kan komma.
 Samla %d pärlor (fullt)
 Dina gamla fångster ger dig akvarienivå %d.
+Din tyngsta: %s
+Båda akvarierna: fiskar och deras vikt, pynt, sand, hjärtan och vilka arter du har fångat. Resten väljer du här.
+gav en godbit
+Det kom inte fram till %s. Besök igen om en stund och försök en gång till.
+%s har fått ditt hjärta.
+%s har fått din godbit.
+%s har fått din hälsning.
+%s gav dina fiskar en godbit. +1 pärla.
+%s gav dina fiskar en godbit.
+Går över till det andra akvariet ...
+%s hos %s: %d fiskar och %d dekorationer.
+Battle.net-vän
+Visar arter med: %s
+Skriv en art eller en plats
+Inga arter passar. Prova en del av namnet eller en plats.
+Välj någon som är online eller skriv ett namn. De som har GillMates står överst. Resten har det kanske inte, eller har en äldre version.
+Gäller vänner, även på Battle.net, ditt guild och din grupp.
+har GillMates
+Din vän får veta det, en gång om dagen.
+Inte sedd än
+Besök: %d
+Djur på besök, %d av %d
+De kommer förbi medan akvariet är öppet, om pyntet passar dem. Peka på ett djur för att se vad som lockar det.
+Nytt djur på besök: %s. +%d pärlor.
+Önskan uppfylld: %s och %d till.
+#1020
+Mål nått: %d arter som Mästare och %d djur på besök. +%d pärlor.
+%s fångster! +%d pärlor.
+har en önskan
+%d arter med utseendet Mästare ger %d pärlor
+%d djur på besök ger %d pärlor
+%s fångster ger %d pärlor
+Önskebubblor
+Då och då visar en fisk vad den saknar.
+Groda
+Tre växter i sötvatten
+Sköldpadda
+Drivved och minst 80 % rent sötvatten
+Salamander
+En grotta i sötvatten på natten
+Sjöhäst
+Tre växter i saltvatten
+Bläckfisk
+En skattkista eller ett skeppsvrak i saltvatten
+Manet
+En lykta i saltvatten på natten
+Okänt föremål
+Nytt på kroken: %s
+%s nummer %d på kroken
+På kroken: %s
+ · %s till förrådet
+Fångat: %s
+Nästa pris vid nummer %d.
+Alla priser är hämtade.
+Hittat på kroken, %s
+Skräp, musslor, växter och kistor kan ge pärlor, foder eller pynt. Nummer 1, 10, 50 och 100 av samma sak ger alltid pärlor.

@@ -204,6 +204,7 @@ def cut(job):
     if item in grow.FORM:
         how, spine = grow.FORM[item]
         poses, states, grey = shaped(poses, states, grey, spine=spine, **how)
+    poses, states = grow.named(item, poses, states)
     adult = poses, states, grey
     palette = np.unique(np.concatenate([a[a[..., 3] > 200][:, :3] for a in (*poses, *states.values())]), axis=0).astype(float)
     old = bounds([pixels(p) for p in before])

@@ -201,8 +201,8 @@ local function Sound(db)
     for id, ranks in pairs(db.album) do
         if not Integer(id, 1, math.huge) or not Numbers(ranks, { 1, 2, 3, 4, 5 }) then return false end
     end
-    for _, key in ipairs({ "free", "store", "shells", "themeGoals", "prizes", "sights" }) do
-        if db[key] ~= nil and not CounterMap(db[key], key == "free" and "number" or "string") then return false end
+    for _, key in ipairs({ "free", "store", "shells", "themeGoals", "prizes", "sights", "animals", "hook" }) do
+        if db[key] ~= nil and not CounterMap(db[key], (key == "free" or key == "hook") and "number" or "string") then return false end
     end
     if db.prizes and not Numbers(db.prizes, { "species", "skins" }) then return false end
     if db.albumPlus ~= nil and not AlbumDetails(db.albumPlus) then return false end

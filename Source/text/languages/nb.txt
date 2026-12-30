@@ -194,7 +194,6 @@ Lyd ved nytt nivå og klarte mål. Spillets egen er kraftig og kan ikke skrus ne
 Små lyder
 Klikk, fôr, perler og kjøp.
 La venner besøke deg
-Gjelder vennelisten, guildet og gruppen din.
 Knapp ved minikartet
 Versjon %s. Akvariet bruker %.2f ms per oppdatering.
 Slik gjør du
@@ -213,8 +212,8 @@ Mens du spiller
 Vinduet blir lite når du fisker, og skjules i kamp. Høyreklikk på knappen ved minikartet for det lille vinduet.
 Pausefisk
 For lange rideturer og venting: fyll hele skjermen med fisk og se verden bak dem. Bruk knappen eller skriv /gillmates pause. Det slutter med Escape eller i kamp.
-#210
 Prøv
+#210
 Venner
 Trykk på Besøk for å se akvariet til en venn. Begge må ha GillMates. Du kan også skrive /gillmates visit Navn
 %s fangster ble hentet fra loggen din, og %d fisker flyttet inn.
@@ -244,8 +243,8 @@ Skjul panel
 Vis panel
 På besøk hos %s
 Stort vindu
-#240
 Lite vindu
+#240
 Bildet ligger i mappen Screenshots.
 Lukk pausefisk
 Hva skal fisken hete?
@@ -275,8 +274,8 @@ Fôrautomat
 Vannur
 Eik
 Drivved
-#270
 Mahogni
+#270
 Nattalvetre
 Isblokker
 Goblingull
@@ -306,8 +305,8 @@ Skogstjern
 Lagune
 Isvann
 Mangrove
-#300
 Vulkandyp
+#300
 Jungelruiner
 Måneskinnskysten
 Oasen
@@ -337,8 +336,8 @@ Spøkelse
 Støpt i gull
 Stjernehimmel
 JuNNeZ
-#330
 Roter i sanden etter mat.
+#330
 Svømmer fritt omkring.
 Gjemmer seg om dagen og jakter om natten.
 et vrak, et slott, en hodeskalle, ribbein eller en steinbue
@@ -368,8 +367,8 @@ Gullsneglen
 Fredag den 13.
 Diskofisken
 Tegning
-#360
 Juvel
+#360
 Mester
 Fang %d fisker
 Få fiskene til å spise %d fôrkuler
@@ -399,8 +398,8 @@ Leken
 Modig
 Selskapelig
 Ertelysten
-#390
 Må se alt på nært hold.
+#390
 Gjemmer seg for brå bevegelser og banking på glasset.
 Er først ved maten og tigger om mer.
 Tar det med ro og hviler på bunnen.
@@ -430,8 +429,8 @@ Artspoeng: %d av %d. Da får du utseendet %s.
 Vær i akvariet
 Følger været der du er i spillet.
 Vær
-#420
 Regn, snø og sandstorm der du er, vises også i akvariet. Noen fisk ser opp på regnet, snø gjør dem tregere, og lyn får dem til å skvette.
+#420
 Settes den fri, gir den %d artspoeng og 1 perle.
 Dato ikke lagret
 Ukjent art
@@ -461,8 +460,8 @@ Prøv samme farvann som grunnarten.
 Lås opp %s
 %s · %s\nFisk i dette akvariet: %d/%d
 \nPassende pynt: %d/%d
-#450
 %s/%s artspoeng · %s igjen
+#450
 Løsne mål
 Fest mål
 Tilbake til albumet
@@ -492,8 +491,8 @@ Vertens utstilling
 %s · nivå %d
 Vis fisk
 Innredning %d
-#480
 Lagrede innredninger
+#480
 Lagre nåværende
 Skjul navn og venner
 Del navn og venner
@@ -523,8 +522,8 @@ Fisk fra et lagret ukebilde
 Fangst fra loggen, vist med en eksempelfisk
 Slutt å følge
 Følg denne fisken
-#510
 Hele akvariet
+#510
 Nærbilde
 %s fanget · %s%% av loggen · %s her
 Ingen arter i denne visningen.
@@ -554,8 +553,8 @@ Følg døgnet
 Skumring
 Ukebilde fra %s · %d fisk
 Viser %s av %s fangster · ønsket %s · tak %d
-#540
 %s levende fisk · %d arter · klikk i vannet for å mate eller på en fisk for fangsttall
+#540
 Velg en visning. Taket gjelder fangster fra loggen.
 Alle fangster
 Levende fisk
@@ -585,8 +584,8 @@ Personlig notat
 Rediger notat
 Notat om fisken
 Fjern fra utstilling
-#570
 Til utstilling
+#570
 Din utstilling
 Velg opptil fem fisk fra fiskekortene.
 Rediger tekst
@@ -616,8 +615,8 @@ Forrige fisketur
 Finn i Megaquarium
 Fang en fisk for å starte din første rapport.
 Fjern fra rute
-#600
 Legg til i rute
+#600
 Fiskerute
 Legg til opptil tre soner fra feltguiden.
 Feltguide
@@ -647,8 +646,8 @@ Lagt til: %d
 Fanget på turen: %s
 Venter på din første fangst
 %s låst opp · se lageret
-#630
 %s · %d/%d arter i dette farvannet
+#630
 Live Pond: %s er låst opp og ligger på lageret.
 Fjern favoritt
 Favoritt
@@ -678,8 +677,8 @@ Sentrer
 Frys
 Effekter
 Ta bilde
-#660
 WoW kan ikke ta et skjermbilde her.
+#660
 Lukk artskort
 Tøm søket
 Fisk du følger
@@ -709,8 +708,8 @@ Dokumenterte fangster
 Venter på bekreftelse
 Fiskereferanse
 Fiskevann
-#690
 Ingen arter er dokumentert her ennå.
+#690
 Dine fangster: %s
 Ingen fiskevann er dokumentert ennå.
 Adkomstpunkter
@@ -734,15 +733,14 @@ Store fisker med vekten i navnet. De teller ikke som arter.
 Nye fisker er unger. De er halvvoksne på nivå 3 og voksne på nivå 6. Glade fisker vokser raskest. Trofeer og fisker som slår rekorden din, er store fra starten.
 Ingen fra vennelisten, gruppen eller guildet ditt er pålogget.
 Pålogget nå
-Velg en som er pålogget, eller skriv et navn. Begge må ha GillMates, og listen kan ikke vise hvem som har det.
 Hold musen over nivå, perler, fôr eller vann for å se hva de gjør, og hvordan du får mer.
 Oppdater
 Bytt inn
 Bytt inn i ferskt
 Bytt inn i salt
-#720
 Akvariet er fullt. Bytter plass med %s.
 Tallene øverst
+#720
 Trofeer, %d av %d
 Skriv et navn
 Unge. Halvvoksen på nivå 3.
@@ -771,9 +769,9 @@ Ta på %s for %d perler
 %d arter gir %d perler
 %d skins gir %d perler
 Daglig linje i chatten
-#750
 Dagens oppgaver og perlene på bunnen, første gang du logger inn.
  · +1 perle
+#750
  · +%d perler
 Målfisk fanget!
 Et trofé!
@@ -802,9 +800,9 @@ Tekst på fisk i sekkene
 Viser fangster og artspoeng når du peker på en fisk.
 Snarveier
 Rull musehjulet over vannet for å endre størrelsen. Escape går ett skritt tilbake. I spillets innstillinger under hurtigtaster kan du velge en tast som åpner akvariet.
-#780
 Et tips til fisketuren
 Dagens fangster samler seg her
+#780
 Klikk for å åpne det
 Åpne eller lukk akvariet
 Åpne eller lukk Live Pond
@@ -833,9 +831,9 @@ Ingen gjester ennå. Når en venn besøker deg, står det her.
 Fiskene her
 Dette akvariet har fått %d hjerter.
 Dette akvariet har fått 1 hjerte.
-#810
 Samlingene deres
 Skriv en hilsen
+#810
 fanget i %s
 Du har %d arter og %d skins. %s har %d arter og %d skins. %d av artene har dere begge.
 nivå %d
@@ -864,9 +862,9 @@ Svømmer i stim
 Tre stimfisk i samme akvarium
 Ligger i hulen sin
 Ål og noe med hull i
-#840
 Roter i sanden
 Maller og andre som lever på bunnen
+#840
 Snapper luft
 Fisk som lever nær overflaten
 Skyter fremover
@@ -895,9 +893,9 @@ Et flaskeskip i vannet
 Skattekisten åpner seg
 En skattekiste som står rett
 Bygger rede i sanden
-#870
 Bunnfisk og et åpent stykke sand
 Noe gjemt i sanden
+#870
 Grav i sanden mens du flytter pynt
 Strømmen snur
 Klikk på filteret
@@ -926,9 +924,9 @@ Månedens farvann
 Månedens farvann er klart: %s. +%d perler.
 Normal
 Størst
-#900
 Last inn på nytt
 Spillet laster vinduene sine på nytt. Det tar et øyeblikk.
+#900
 Tekst og knapper. Endringen kommer når spillet lastes inn på nytt.
 Hva skal innredningen hete?
 Lim inn teksten fra kopien din her.
@@ -957,9 +955,9 @@ Sjeldenhet
 Nyeste
 Nivå
 Humør
-#930
 Vis alle
 Søk
+#930
 Skriv et navn, en art eller et skin
 Viser fisk med: %s
 Finn og sorter fiskene dine
@@ -987,11 +985,10 @@ Nå: %s
 Lager en strøm som du snur ved å klikke på filteret.
 Dine: %s
 Fang: %s
-Akvariet du har åpent: fisk, pynt, sand, hjerter og hvilke arter du har fanget. Resten velger du her.
-#960
 Du har fanget %d av %d. De mørke mangler du ennå.
 Flere sider
 Færre sider
+#960
 Du har ingen levende fisk av denne arten som kan få utseendet %s.
 Du har sendt en hilsen til %s. Den kommer bare frem mens dere begge er pålogget.
 Du har sendt et hjerte til %s. Det kommer bare frem mens dere begge er pålogget.
@@ -1019,12 +1016,68 @@ Klikk for å sette den inn
 Klikk for å bruke den
 Ny bakgrunn · %s
 En ny belønning!
-#990
 Eller utvid akvariet i butikken.
 Et større akvarium kan kjøpes fra nivå %d.
 Trykk Bytt inn på fiskekortet.
+#990
 En helt ny art!
 Ny pynt på lageret
 Det kan høyst ligge %d perler på sanden. Samle dem, så det kan komme flere.
 Samle %d perler (fullt)
 Dine gamle fangster gir deg akvarienivå %d.
+Din tyngste: %s
+Begge akvariene: fisk og vekten deres, pynt, sand, hjerter og hvilke arter du har fanget. Resten velger du her.
+ga en godbit
+Det kom ikke frem til %s. Besøk igjen om litt, og prøv en gang til.
+%s har fått hjertet ditt.
+%s har fått godbiten din.
+%s har fått hilsenen din.
+%s ga fiskene dine en godbit. +1 perle.
+%s ga fiskene dine en godbit.
+Går over til det andre akvariet ...
+%s hos %s: %d fisk og %d pyntegjenstander.
+Battle.net-venn
+Viser arter med: %s
+Skriv en art eller et sted
+Ingen arter passer. Prøv en del av navnet eller et sted.
+Velg en som er pålogget, eller skriv et navn. De som har GillMates, står øverst. Resten har det kanskje ikke, eller har en eldre versjon.
+Gjelder venner, også på Battle.net, guildet og gruppen din.
+har GillMates
+Vennen din får beskjed, én gang om dagen.
+Ikke sett ennå
+Besøk: %d
+Dyr på besøk, %d av %d
+De kommer forbi mens akvariet er åpent, hvis pynten passer dem. Hold musen over et dyr for å se hva som lokker det.
+Nytt dyr på besøk: %s. +%d perler.
+Ønsket er oppfylt: %s og %d til.
+#1020
+Mål nådd: %d arter som Mester og %d dyr på besøk. +%d perler.
+%s fangster! +%d perler.
+har et ønske
+%d arter med utseendet Mester gir %d perler
+%d dyr på besøk gir %d perler
+%s fangster gir %d perler
+Ønskebobler
+Av og til viser en fisk hva den mangler.
+Frosk
+Tre planter i ferskvann
+Skilpadde
+Drivved og minst 80 % rent ferskvann
+Salamander
+En hule i ferskvann om natten
+Sjøhest
+Tre planter i saltvann
+Blekksprut
+En skattekiste eller et skipsvrak i saltvann
+Manet
+En lykt i saltvann om natten
+Ukjent ting
+Nytt på kroken: %s
+%s nummer %d på kroken
+På kroken: %s
+ · %s til lageret
+Fanget: %s
+Neste premie ved nummer %d.
+Alle premier er hentet.
+Funnet på kroken, %s
+Skrot, muslinger, planter og kister kan gi perler, fôr eller pynt. Nummer 1, 10, 50 og 100 av samme ting gir alltid perler.

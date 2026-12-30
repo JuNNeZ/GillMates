@@ -97,7 +97,7 @@ rows[3].buttons[1][2](); assert(#db.guests == 30); V.BookRows()[3].buttons[1][2]
 W.OpenTab("besoeg"); Tick(5)
 
 -- 1.9 and older: their aquariums open as before, only without hearts and comparison
-local old = pack:gsub(";V,2,%d+;C,%d+,[%d.]+", "")
+local old = pack:gsub(";V,3,%d+;C,%d+,[%d.]+", "")
 assert(old ~= pack)
 guest = assert(Visit(old, "Gerd"))
 assert(not guest.hearts and not guest.album and #guest.fish == ns.CountIn("F"))

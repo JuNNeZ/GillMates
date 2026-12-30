@@ -166,6 +166,20 @@ local function Settle(c, id, weight)
     end
 end
 
+-- Something that is not a fish. It only counts from a real fishing window, so an opened clam or a picked herb never does.
+local function SettleOther(c, id, from, n)
+    c.finds = c.finds or {}
+    local e = c.finds[id] or { window = 0, chat = 0, done = 0 }
+    c.finds[id] = e
+    if from == "chat" then e.chat = e.chat + n else e.window = max(e.window, n) end
+    n = max(e.window, e.chat) - e.done
+    if n < 1 then return end
+    e.done = e.done + n
+    if C.mode ~= "own" then return end
+    Credit(id, n)
+    ns.hook.Add(id, n)
+end
+
 local function ItemID(link)
     return type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
 end
@@ -183,6 +197,7 @@ local function ReadWindow()
     window = window or {}
     local c = window.cast or Current()
     -- The game can be a moment late in saying that this is fishing loot. A bobber that was just clicked is proof enough.
+    window.real = real and not Corpse()
     if Corpse() or (not real and not (c and c.stop and GetTime() - c.stop < 1.5)) then
         window.other = true
         return
@@ -206,19 +221,21 @@ local function ReadWindow()
     end
     window.cast, window.other = c, nil
     c.zone = c.zone or ZoneHere()
-    local sum = {}
+    local sum, finds = {}, {}
     for slot = 1, GetNumLootItems() do
         local _, _, amount = GetLootSlotInfo(slot)
         local link = GetLootSlotLink(slot)
         if not Secret(link) and not Secret(amount) then
             local id = ItemID(link)
-            if ns.Fished(id) then sum[id] = (sum[id] or 0) + max(1, amount or 1) end
+            local to = ns.Fished(id) and sum or id and window.real and finds
+            if to then to[id] = (to[id] or 0) + max(1, amount or 1) end
         end
     end
     for id, n in pairs(sum) do
         c.window[id] = max(c.window[id] or 0, n)
         Settle(c, id)
     end
+    for id, n in pairs(finds) do SettleOther(c, id, "window", n) end
 end
 
 local patterns
@@ -262,13 +279,15 @@ local function ReadChat(text, guid, lineID)
     local amount = pattern.amount == 1 and a or pattern.amount == 2 and b
     local id = ItemID(link)
     local c = window and window.cast or Current()
-    if not c or not ns.Fished(id) then return end
+    local fish = ns.Fished(id)
+    if not c or not id or not fish and not (window and window.real) then return end
     if not Secret(lineID) and type(lineID) == "number" and lineID > 0 then
         c.lines = c.lines or {}
         if c.lines[lineID] then return end
         c.lines[lineID] = true
     end
     c.zone = c.zone or ZoneHere()
+    if not fish then return SettleOther(c, id, "chat", tonumber(amount) or 1) end
     c.chat[id] = (c.chat[id] or 0) + (tonumber(amount) or 1)
     Settle(c, id)
 end
@@ -378,6 +397,7 @@ function C.Sync()
     local db, key, rows = ns.db, CharKey(), {}
     db.credit[key], db.credit["*"] = db.credit[key] or {}, db.credit["*"] or {}
     local mine, pool = db.credit[key], db.credit["*"]
+    ns.hook.Old(mine)
     local function Take(e, want)
         table.sort(e.rows, function(a, b) if a[3] ~= b[3] then return a[3] > b[3] end return a[2] < b[2] end)
         for _, r in ipairs(e.rows) do
@@ -458,7 +478,12 @@ function C.Start()
     if type(TFL) == "table" and type(TFL.On) == "function" and not TFL.inert then
         C.mode = "tfl"
         TFL:On("TFL_CATCH", function(_, c)
-            if type(c) ~= "table" or c.test or c.junk or not ns.Fished(tonumber(c.itemID)) then return end
+            local id = type(c) == "table" and not c.test and tonumber(c.itemID)
+            if not id then return end
+            if c.junk or not ns.Fished(id) then -- its word is enough: nothing it calls junk becomes a new species
+                if not ns.species[id] then Credit(id, 1); ns.hook.Add(id, 1) end
+                return
+            end
             Count(c.itemID, 1, c.zone, tonumber(c.weight), c.specimen and true or false)
         end)
     end

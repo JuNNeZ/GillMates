@@ -1678,6 +1678,7 @@ function S.Draw()
     crab.x = InX(crab.x, 12)
     if giant.on then giant.on, giant.wait = false, 60; giant.f:Hide() end
     ns.Eggs.Clear()
+    ns.animals.Clear()
     ns.sand.Layout()
     DrawDecor()
     DrawFish()
@@ -1776,7 +1777,7 @@ local function Up()
         return
     end
     if S.pickedAt and clock - S.pickedAt < 0.4 then return end -- the second half of a double-click
-    if ns.Eggs.Click(x, y) then return end
+    if ns.Eggs.Click(x, y) or ns.animals.Click(x, y) then return end
     if not ns.guest and ns.sand.Take(x, y) then return end
     local f = FishAt(x, y)
     if f then
@@ -1869,6 +1870,7 @@ local function Thing(x, y)
     local i = DecorAt(x, y)
     if not ns.guest and d.OnFilter(x, y) and not (S.edit and i) then return "filter", L("Filter", "Filter"), L("klik for at dreje strømmen", "click to turn the current") end
     if S.edit then return end -- a click there chooses the piece
+    if ns.animals.Under(x, y) then return ns.animals.Thing(x, y) end
     for _, n in ipairs(ns.Tank(t0).snails) do
         if hypot(n.x - x, n.y - y) < 11 then return n, L("Snegl", "Snail"), L("klik for at sige hej", "click to say hello") end
     end
@@ -1971,6 +1973,7 @@ local function Update(_, elapsed)
     UpdateGiant(dt)
     ns.weather.Update(dt)
     ns.Eggs.Update(dt)
+    ns.animals.Update(dt)
     UpdateLabel()
     if #list > 0 and random() < dt * 0.7 then local q = Body(list[random(#list)]); Part(q.x + q.dir * 8, q.y - 3, 0, -16, 7, nil, true) end
     S.algaeAt = (S.algaeAt or 0) - dt

@@ -13,6 +13,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import gaester
+
 HERE = Path(__file__).parent
 ADDON = HERE.parents[1] / "GillMates"
 FREE = 160  # Ting.tga is empty below this line
@@ -177,6 +179,7 @@ NEW = {
     "d_drivtoemmer": picture("d_drivtoemmer").crop(picture("d_drivtoemmer").getbbox()),
     "d_flaskeskib": picture("d_flaskeskib").crop(picture("d_flaskeskib").getbbox()),
     "kiste1": lid(3), "kiste2": lid(5), "kiste3": lid(7),
+    **gaester.pictures(),
 }
 
 

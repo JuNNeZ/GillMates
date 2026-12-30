@@ -1,4 +1,4 @@
-name: CurseForge beta
+name: CurseForge release
 
 on:
   push:
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: Upload a scheduled beta or an urgent hotfix to CurseForge
+        description: Publish an official release on CurseForge
         type: boolean
         default: false
 
@@ -20,14 +20,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: curseforge-beta
+  group: curseforge-release
   cancel-in-progress: false
 
 env:
   WOW_VERSION: 1.60.1
 
 jobs:
-  beta:
+  release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -85,23 +85,36 @@ jobs:
           lua5.1 tests/catching.lua da 1280 720
           lua5.1 tests/pages.lua
           lua5.1 tests/pages.lua da 1280 720
+          lua5.1 tests/friendly.lua
+          lua5.1 tests/friendly.lua da 1280 720
+          lua5.1 tests/visiting-animals.lua
+          lua5.1 tests/visiting-animals.lua da 1280 720
+          lua5.1 tests/hook-finds.lua
+          lua5.1 tests/hook-finds.lua da
+          lua5.1 tests/hook-finds.lua en tfl
 
-      - name: Package the beta
+      - name: Package the addon
         id: package
+        env:
+          OFFICIAL: ${{ github.event_name == 'workflow_dispatch' && inputs.upload == true }}
         run: |
-          suffix="${GITHUB_RUN_NUMBER}.${GITHUB_SHA:0:8}"
-          zip_file=$(python3 Tools/package.py --build-id "$suffix")
+          # An upload gets the plain version. Every other run is a test build with a suffix.
+          if [ "$OFFICIAL" = "true" ]; then
+            zip_file=$(python3 Tools/package.py)
+          else
+            zip_file=$(python3 Tools/package.py --build-id "${GITHUB_RUN_NUMBER}.${GITHUB_SHA:0:8}")
+          fi
           echo "path=$zip_file" >> "$GITHUB_OUTPUT"
           python3 Tools/curseforge.py "$zip_file" --wow-version "$WOW_VERSION" --changelog CHANGELOG.md --dry-run
 
       - name: Save ZIP in GitHub Actions
         uses: actions/upload-artifact@v4
         with:
-          name: GillMates-beta-${{ github.run_number }}
+          name: GillMates-${{ github.run_number }}
           path: ${{ steps.package.outputs.path }}
           if-no-files-found: error
 
-      - name: Upload beta to CurseForge
+      - name: Upload to CurseForge
         if: github.event_name == 'workflow_dispatch' && inputs.upload == true
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}

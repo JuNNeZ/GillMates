@@ -328,6 +328,7 @@ function P.fisk()
                 local f = e.f
                 local sub = { L("Niveau %d", "Level %d"):format(f.lv) }
                 if f.tank then sub[#sub + 1] = L("humør %d", "mood %d"):format(ns.Mood(f, clean[f.tank])) end
+                if f.tank and ns.WishMet(f) == false then sub[#sub + 1] = L("har et ønske", "has a wish") end
                 local first = { ns.Species(f), Skin(f) }
                 if not first[1] then first = { Skin(f) } end
                 if ns.FishRank(f) > 1 then first[#first + 1] = ns.RarityName(ns.FishRank(f)) end
@@ -454,6 +455,25 @@ function P.butik()
 end
 
 ---------------------------------------------------------------- album
+local seek, seekFold = nil, nil -- what the album is searched for, and its folded form
+-- A species is found by its name, its water, or a place where it was caught or can be caught
+local function Sought(id)
+    local s = ns.species[id]
+    local function Hit(text) return ns.FoldName(text):find(seekFold, 1, true) end
+    if Hit(s.name) or Hit(ns.WaterName(s.water)) then return true end
+    for zone in pairs(ns.db.seen[id] or {}) do if Hit(zone) then return true end end
+    return A ~= nil and A.LivesIn(id, Hit)
+end
+local function SeekRow()
+    return { text = seek and L("Viser arter med: %s", "Showing species with: %s"):format(seek) or L("Find en art", "Find a species"), color = C.text, buttons = { { seek and L("Vis alle", "Show all") or L("Søg", "Search"), function()
+        if seek then seek, seekFold = nil, nil; Again() return end
+        ns.window.Ask(L("Skriv en art eller et sted", "Type a species or a place"), "", 40, function(text)
+            seek = text ~= "" and text or nil
+            seekFold = seek and ns.FoldName(seek)
+            Again()
+        end, L("Søg", "Search"))
+    end, { lit = seek ~= nil } } } }
+end
 function P.album()
     if A then
         if A.selected then return A.SpeciesRows(A.selected) end
@@ -463,7 +483,9 @@ function P.album()
     local known, hidden, live = {}, {}, #db.fish
     local big, bigHidden = {}, {}
     for id, s in pairs(ns.species) do
-        if s.trophy then table.insert(db.album[id] and big or bigHidden, id) else table.insert(db.album[id] and known or hidden, id) end
+        if not seek or Sought(id) then
+            if s.trophy then table.insert(db.album[id] and big or bigHidden, id) else table.insert(db.album[id] and known or hidden, id) end
+        end
     end
     local function ByName(a, b) local x, y = ns.species[a].name, ns.species[b].name; if x ~= y then return x < y end return a < b end
     table.sort(known, ByName); table.sort(hidden, ByName)
@@ -474,63 +496,76 @@ function P.album()
         return ns.species[a].min < ns.species[b].min
     end
     table.sort(big, ByKind); table.sort(bigHidden, ByKind)
-    local skins, nskin = {}, 0
-    local sample = known[1] or big[1] or 6303
-    local kinds = 0
-    for _, s in ipairs(ns.skins) do if db.skins[s.key] or not s.secret then kinds = kinds + 1
-        local has = db.skins[s.key]
-        if has then nskin = nskin + 1 end
-        skins[#skins + 1] = { fish = { sample, ns.Style(sample, s.key), not has and { 0.02, 0.09, 0.12 } or nil }, tip = has and ns.SkinName(s.key) or L("Ikke fundet endnu", "Not found yet"), tip2 = ns.RarityName(s.rank) }
-    end end
-    local sou, nsou = {}, 0
-    for _, d in ipairs(ns.decor) do
-        if d.souvenir and not d.rare then
-            local has = db.souvenirs[d.key]
-            if has then nsou = nsou + 1 end
-            local mine = has or ns.OwnsDecor(d.key) -- from the passport or Live Pond
-            sou[#sou + 1] = { art = "d_" .. d.key, dim = not mine, tip = mine and ns.Named(d) or L("Ikke fundet endnu", "Not found yet"), tip2 = L("Land med griffen i %s", "Land on a flight in %s"):format(ns.Places(d.souvenir, true)) }
+    if seek then
+        items[1] = SeekRow()
+        if #known + #hidden + #big + #bigHidden == 0 then items[2] = { text = L("Ingen arter passer. Prøv en del af navnet eller et sted.", "No species match. Try part of the name or a place.") } end
+    else
+        local skins, nskin = {}, 0
+        local sample = known[1] or big[1] or 6303
+        local kinds = 0
+        for _, s in ipairs(ns.skins) do if db.skins[s.key] or not s.secret then kinds = kinds + 1
+            local has = db.skins[s.key]
+            if has then nskin = nskin + 1 end
+            skins[#skins + 1] = { fish = { sample, ns.Style(sample, s.key), not has and { 0.02, 0.09, 0.12 } or nil }, tip = has and ns.SkinName(s.key) or L("Ikke fundet endnu", "Not found yet"), tip2 = ns.RarityName(s.rank) }
+        end end
+        local sou, nsou = {}, 0
+        for _, d in ipairs(ns.decor) do
+            if d.souvenir and not d.rare then
+                local has = db.souvenirs[d.key]
+                if has then nsou = nsou + 1 end
+                local mine = has or ns.OwnsDecor(d.key) -- from the passport or Live Pond
+                sou[#sou + 1] = { art = "d_" .. d.key, dim = not mine, tip = mine and ns.Named(d) or L("Ikke fundet endnu", "Not found yet"), tip2 = L("Land med griffen i %s", "Land on a flight in %s"):format(ns.Places(d.souvenir, true)) }
+            end
         end
-    end
-    items[1] = { text = L("%d af %d arter, %d af %d skins og %d levende fisk af %s fangster.", "%d of %d species, %d of %d skins and %d living fish from %s catches."):format(#known, #known + #hidden, nskin, kinds, live, ns.Num(db.casts)), color = C.text }
-    if ns.extras then items[#items + 1] = ns.extras.Navigation() end
-    if A then for _, row in ipairs(A.GoalRows()) do items[#items + 1] = row end end
-    for _, kind in ipairs({ "species", "skins" }) do
-        local prize, n = ns.NextPrize(kind), ns.Collected(kind)
-        if prize then
-            items[#items + 1] = { title = (kind == "species" and L("Ved %d arter får du %d perler", "%d species give %d pearls") or L("Ved %d skins får du %d perler", "%d skins give %d pearls")):format(prize[1], prize[2]),
-                sub = n .. "/" .. prize[1], bar = { min(1, n / prize[1]), C.gold } }
+        items[1] = { text = L("%d af %d arter, %d af %d skins og %d levende fisk af %s fangster.", "%d of %d species, %d of %d skins and %d living fish from %s catches."):format(#known, #known + #hidden, nskin, kinds, live, ns.Num(db.casts)), color = C.text }
+        items[#items + 1] = SeekRow()
+        if ns.extras then items[#items + 1] = ns.extras.Navigation() end
+        if A then for _, row in ipairs(A.GoalRows()) do items[#items + 1] = row end end
+        for _, kind in ipairs({ "species", "skins", "masters", "animals" }) do
+            local prize, n = ns.NextPrize(kind), ns.Collected(kind)
+            if prize then
+                items[#items + 1] = { title = (kind == "species" and L("Ved %d arter får du %d perler", "%d species give %d pearls")
+                    or kind == "masters" and L("Ved %d arter med udseendet Mester får du %d perler", "%d species with the Master look give %d pearls")
+                    or kind == "animals" and L("Ved %d dyr på besøg får du %d perler", "%d visiting animals give %d pearls") or L("Ved %d skins får du %d perler", "%d skins give %d pearls")):format(prize[1], prize[2]),
+                    sub = n .. "/" .. prize[1], bar = { min(1, n / prize[1]), C.gold } }
+            end
         end
-    end
-    items[#items + 1] = { head = L("Skins", "Skins") }
-    items[#items + 1] = { text = L("En ny levende fisk får et tilfældigt skin: %s. Et episk eller legendarisk kommer senest om %d levende fisk.",
-        "A new living fish gets a random skin: %s. An epic or legendary one comes within %d living fish."):format(ns.OddsText(), ns.SureIn()) .. RarePearls() }
-    items[#items + 1] = { cells = skins }
-    items[#items + 1] = { head = L("Souvenirs, %d af %d", "Souvenirs, %d of %d"):format(nsou, #sou) }
-    items[#items + 1] = { cells = sou }
-    local shells, has = {}, db.shells or {}
-    for _, s in ipairs(ns.sand.SHELLS) do
-        shells[#shells + 1] = { art = "skal_" .. s[1], dim = not has[s[1]], tip = has[s[1]] and L(s[3], s[4]) or L("Ikke fundet endnu", "Not found yet"),
-            tip2 = has[s[1]] and L("Fundet: %d", "Found: %d"):format(has[s[1]]) or nil }
-    end
-    items[#items + 1] = { head = L("Skaller, %d af %d", "Shells, %d of %d"):format(ns.sand.ShellCount(), #shells) }
-    items[#items + 1] = { text = db.shellPrize and L("Samlingen er fuldendt.", "The collection is complete.")
-        or L("De ligger i sandet, nye hver dag. Tryk på Flyt pynt, grav dem fri, og klik på dem bagefter. Hele samlingen giver %d perler.", "They lie in the sand, new ones every day. Press Arrange, dig them out and click them afterwards. The whole collection gives %d pearls."):format(ns.sand.SHELL_PEARLS) }
-    items[#items + 1] = { cells = shells }
-    local secrets, nsec = {}, 0
-    for i, s in ipairs(ns.SECRETS) do
-        local has = db.eggs.found[i]
-        if has then nsec = nsec + 1 end
-        local tip = has and L(s[1], s[2]) or L("Ikke fundet endnu", "Not found yet")
-        secrets[i] = not has and { art = "udraab", dim = true, tip = tip } or s.art and { art = s.art, tip = tip }
-            or { fish = { sample, s.fish == "nemo" and ns.NEMO or ns.Style(sample, s.fish), s.shadow }, tip = tip }
-    end
-    items[#items + 1] = { head = L("Hemmeligheder, %d af %d", "Secrets, %d of %d"):format(nsec, #secrets) }
-    items[#items + 1] = { text = L("Akvariet gemmer på hemmeligheder. Nogle kommer på bestemte dage, andre skal du selv finde.", "The aquarium hides secrets. Some come on certain days, others you must find yourself.") }
-    items[#items + 1] = { cells = secrets }
-    local letters = ns.Eggs and ns.Eggs.ReadLetters() or {}
-    if #letters > 0 then
-        items[#items + 1] = { head = L("Breve fra flasker", "Letters from bottles") }
-        for _, text in ipairs(letters) do items[#items + 1] = { text = text, color = C.text } end
+        local past = db.casts % ns.CATCH_GOAL
+        items[#items + 1] = { title = L("Ved %s fangster får du %d perler", "%s catches give %d pearls"):format(ns.Num(db.casts - past + ns.CATCH_GOAL), ns.CATCH_PRIZE),
+            sub = ns.Num(db.casts) .. "/" .. ns.Num(db.casts - past + ns.CATCH_GOAL), bar = { past / ns.CATCH_GOAL, C.gold } }
+        items[#items + 1] = { head = L("Skins", "Skins") }
+        items[#items + 1] = { text = L("En ny levende fisk får et tilfældigt skin: %s. Et episk eller legendarisk kommer senest om %d levende fisk.",
+            "A new living fish gets a random skin: %s. An epic or legendary one comes within %d living fish."):format(ns.OddsText(), ns.SureIn()) .. RarePearls() }
+        items[#items + 1] = { cells = skins }
+        items[#items + 1] = { head = L("Souvenirs, %d af %d", "Souvenirs, %d of %d"):format(nsou, #sou) }
+        items[#items + 1] = { cells = sou }
+        for _, row in ipairs(ns.animals.Rows()) do items[#items + 1] = row end
+        for _, row in ipairs(ns.hook.Rows()) do items[#items + 1] = row end
+        local shells, has = {}, db.shells or {}
+        for _, s in ipairs(ns.sand.SHELLS) do
+            shells[#shells + 1] = { art = "skal_" .. s[1], dim = not has[s[1]], tip = has[s[1]] and L(s[3], s[4]) or L("Ikke fundet endnu", "Not found yet"),
+                tip2 = has[s[1]] and L("Fundet: %d", "Found: %d"):format(has[s[1]]) or nil }
+        end
+        items[#items + 1] = { head = L("Skaller, %d af %d", "Shells, %d of %d"):format(ns.sand.ShellCount(), #shells) }
+        items[#items + 1] = { text = db.shellPrize and L("Samlingen er fuldendt.", "The collection is complete.")
+            or L("De ligger i sandet, nye hver dag. Tryk på Flyt pynt, grav dem fri, og klik på dem bagefter. Hele samlingen giver %d perler.", "They lie in the sand, new ones every day. Press Arrange, dig them out and click them afterwards. The whole collection gives %d pearls."):format(ns.sand.SHELL_PEARLS) }
+        items[#items + 1] = { cells = shells }
+        local secrets, nsec = {}, 0
+        for i, s in ipairs(ns.SECRETS) do
+            local has = db.eggs.found[i]
+            if has then nsec = nsec + 1 end
+            local tip = has and L(s[1], s[2]) or L("Ikke fundet endnu", "Not found yet")
+            secrets[i] = not has and { art = "udraab", dim = true, tip = tip } or s.art and { art = s.art, tip = tip }
+                or { fish = { sample, s.fish == "nemo" and ns.NEMO or ns.Style(sample, s.fish), s.shadow }, tip = tip }
+        end
+        items[#items + 1] = { head = L("Hemmeligheder, %d af %d", "Secrets, %d of %d"):format(nsec, #secrets) }
+        items[#items + 1] = { text = L("Akvariet gemmer på hemmeligheder. Nogle kommer på bestemte dage, andre skal du selv finde.", "The aquarium hides secrets. Some come on certain days, others you must find yourself.") }
+        items[#items + 1] = { cells = secrets }
+        local letters = ns.Eggs and ns.Eggs.ReadLetters() or {}
+        if #letters > 0 then
+            items[#items + 1] = { head = L("Breve fra flasker", "Letters from bottles") }
+            for _, text in ipairs(letters) do items[#items + 1] = { text = text, color = C.text } end
+        end
     end
     local function Row(id)
         local a, r, p, g = db.album[id], ns.LookRank(id), ns.Points(id), ns.Goals(id)
@@ -558,8 +593,10 @@ function P.album()
         items[#items + 1] = { head = L("Mangler, %d arter", "Missing, %d species"):format(#hidden) }
         Missing(hidden)
     end
-    items[#items + 1] = { head = L("Trofæer, %d af %d", "Trophies, %d of %d"):format(#big, #big + #bigHidden) }
-    items[#items + 1] = { text = L("Store fisk med vægten i navnet. De tæller ikke med som arter.", "Large fish with their weight in the name. They do not count as species.") }
+    if #big + #bigHidden > 0 then
+        items[#items + 1] = { head = L("Trofæer, %d af %d", "Trophies, %d of %d"):format(#big, #big + #bigHidden) }
+        items[#items + 1] = { text = L("Store fisk med vægten i navnet. De tæller ikke med som arter.", "Large fish with their weight in the name. They do not count as species.") }
+    end
     for _, id in ipairs(big) do Row(id) end
     if #bigHidden > 0 then Missing(bigHidden) end
     return items
@@ -569,18 +606,19 @@ end
 function P.besoeg()
     ns.visit.Refresh()
     local o, items = ns.db.opts, {}
-    items[1] = { text = L("Vælg en, der er på, eller skriv et navn. I skal begge have GillMates, og listen kan ikke vise, hvem der har det.",
-        "Pick someone who is online, or type a name. You both need GillMates, and the list cannot show who has it."), color = C.text,
+    items[1] = { text = L("Vælg en, der er på, eller skriv et navn. Dem med GillMates står øverst. Resten har det måske ikke, eller de har en ældre udgave.",
+        "Pick someone who is online, or type a name. Those with GillMates are at the top. The rest may not have it, or have an older version."), color = C.text,
         buttons = { { L("Skriv et navn", "Type a name"), function() ns.Fire("askvisit") end, { lit = true } }, { L("Opdatér", "Refresh"), Again } } }
-    items[2] = { title = L("Lad venner besøge dig", "Let friends visit"), sub = L("Gælder vennelisten, dit guild og din gruppe.", "Applies to your friends list, guild and group."),
+    items[2] = { title = L("Lad venner besøge dig", "Let friends visit"), sub = L("Gælder venner, også på Battle.net, dit guild og din gruppe.", "Applies to friends, also on Battle.net, your guild and group."),
         buttons = { { o.visits and L("Til", "On") or L("Fra", "Off"), function() o.visits = not o.visits; Again() end, { lit = o.visits } } } }
     items[3] = ns.visit.Sharing()
     local online = ns.visit.Online()
     items[4] = { head = L("På lige nu", "Online now") }
     if #online == 0 then items[5] = { text = L("Ingen fra vennelisten, din gruppe eller dit guild er på.", "Nobody from your friends list, group or guild is online.") } end
     for _, e in ipairs(online) do
-        local name = e[1]
-        items[#items + 1] = { title = name, sub = e[2], buttons = { { L("Besøg", "Visit"), function() ns.visit.Ask(name) end } } }
+        local name, to = e[1], e[3]
+        items[#items + 1] = { title = name, color = e[4] and C.good or nil, sub = e[2] .. (e[4] and " · " .. L("har GillMates", "has GillMates") or ""),
+            buttons = { { L("Besøg", "Visit"), function() ns.visit.Ask(name, to) end, { lit = e[4] } } } }
     end
     for _, row in ipairs(ns.visit.BookRows()) do items[#items + 1] = row end
     return items
@@ -664,6 +702,7 @@ function P.valg()
     Switch("ticker", L("Svar på hver fangst", "Answer every catch"), L("En kort linje med artspoint, når fisken ikke flytter ind.", "A short line with species points when the fish does not move in."))
     Switch("tooltip", L("Tekst på fisk i posen", "Text on fish in your bags"), L("Viser fangster og artspoint, når du holder musen over en fisk.", "Shows catches and species points when you point at a fish."))
     Switch("daily", L("Daglig linje i chatten", "Daily line in chat"), L("Dagens opgaver og perlerne på bunden, første gang du logger ind.", "The daily jobs and the pearls on the sand, the first time you log in."))
+    Switch("wishes", L("Ønskebobler", "Wish bubbles"), L("En fisk viser en gang imellem, hvad den mangler.", "Now and then a fish shows what it is missing."))
     Switch("calm", L("Rolig visning", "Calm viewing"), L("Dæmper lys og lyn og viser færre partikler og almindelige fangstkort.", "Dims light and lightning and shows fewer particles and common catch cards."))
     local loud, fan = {}, {}
     for i, n in ipairs({ L("Fra", "Off"), L("Lav", "Low"), L("Mellem", "Medium"), L("Høj", "High") }) do
@@ -675,7 +714,7 @@ function P.valg()
     items[#items + 1] = { text = L("Akvariets lydstyrke", "Aquarium volume"), color = C.text, buttons = loud }
     items[#items + 1] = { text = L("Lyd ved nyt niveau og klarede mål. Spillets egen er kraftig og kan ikke skrues ned her.", "Sound for new levels and goals. The game's own is loud and cannot be turned down here."), color = C.text, buttons = fan }
     Switch("taps", L("Små lyde", "Small sounds"), L("Klik, foder, perler og køb.", "Clicks, food, pearls and purchases."))
-    Switch("visits", L("Lad venner besøge dig", "Let friends visit"), L("Gælder vennelisten, dit guild og din gruppe.", "Applies to your friends list, guild and group."))
+    Switch("visits", L("Lad venner besøge dig", "Let friends visit"), L("Gælder venner, også på Battle.net, dit guild og din gruppe.", "Applies to friends, also on Battle.net, your guild and group."))
     Switch("naturals", L("Kun naturfarver", "Natural colours only"),
         L("Skins gemmes stadig, mens akvarierne viser arternes egne farver.", "Skins are kept while the tanks show the species' own colours."),
         function() ns.Fire("fish") end)

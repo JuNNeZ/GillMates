@@ -1,19 +1,63 @@
 -- Visits: ask a friend for a look at their aquarium. Sent as short addon messages, shown as a guest that is never saved.
 local _, ns = ...
 local L = ns.L
-local floor = math.floor
+local floor, random = math.floor, math.random
 local PREFIX, VERSION = "GillMates", "1"
 local V = {}
 ns.visit = V
 local asked, incoming, answered = nil, nil, {}
 
-local function Send(text, to)
-    if C_ChatInfo and C_ChatInfo.SendAddonMessage then C_ChatInfo.SendAddonMessage(PREFIX, text, "WHISPER", to) end
+---------------------------------------------------------------- messages and names
+-- Somebody is reached by name, or over Battle.net as "bn:" and the number of the game they are in.
+local function Game(to) return tonumber(to and to:match("^bn:(%d+)$")) end
+local function Send(text, to, how, tries)
+    local id, result = not how and Game(to), nil
+    if id then
+        if C_BattleNet and C_BattleNet.SendGameData then result = C_BattleNet.SendGameData(id, PREFIX, text) end
+    elseif C_ChatInfo and C_ChatInfo.SendAddonMessage then result = C_ChatInfo.SendAddonMessage(PREFIX, text, how or "WHISPER", to) end
+    tries = tries or 0
+    if (result == 3 or result == 8) and tries < 8 then -- the game asks for a slower pace
+        C_Timer.After(1.2, function() Send(text, to, how, tries + 1) end)
+    end
+end
+
+local function Secret(v) return issecretvalue and issecretvalue(v) end
+local function Safe(name) return not Secret(name) and type(name) == "string" and name ~= "" end
+local function Short(name) return Ambiguate and Ambiguate(name, "none") or name end
+-- Battle.net friends in this game right now: { [game account] = character }. Never the name of the person.
+local function Battle()
+    local out, api = {}, C_BattleNet
+    if not (BNGetNumFriends and api and api.GetFriendNumGameAccounts and api.GetFriendGameAccountInfo) then return out end
+    local total = BNGetNumFriends()
+    if Secret(total) or type(total) ~= "number" then return out end
+    for i = 1, total do
+        local games = api.GetFriendNumGameAccounts(i)
+        for j = 1, not Secret(games) and games or 0 do
+            local g = api.GetFriendGameAccountInfo(i, j)
+            if g and not (Secret(g.gameAccountID) or Secret(g.isOnline) or Secret(g.clientProgram) or Secret(g.wowProjectID) or Secret(g.isInCurrentRegion))
+                and g.gameAccountID and g.isOnline and g.clientProgram == (BNET_CLIENT_WOW or "WoW") and g.wowProjectID == WOW_PROJECT_ID
+                and g.isInCurrentRegion ~= false and Safe(g.characterName) then
+                local realm = Safe(g.realmName) and g.realmName ~= GetRealmName() and "-" .. g.realmName:gsub("%s", "") or ""
+                out[g.gameAccountID] = g.characterName .. realm
+            end
+        end
+    end
+    return out
+end
+local function Who(peer) -- the name to show, nil when a Battle.net friend has left
+    local id = Game(peer)
+    if id then return Battle()[id] end
+    return Short(peer)
+end
+local function Same(a, b)
+    if Game(a) or Game(b) then return a == b end
+    return ns.FoldName(Short(a)) == ns.FoldName(Short(b))
 end
 
 ---------------------------------------------------------------- packing: known keys and bounded escaped labels
 local MAX_CHUNK, MAX_CHUNKS = 230, 20
 local MAX_LABEL_BYTES = 48
+local MAX_WEIGHT = 9999999 -- hundredths of a pound
 
 local function Encode(label)
     if type(label) ~= "string" then return "~" end
@@ -85,7 +129,8 @@ function V.Pack(t)
     out[1] = ("T,%s,%s,%d,%s"):format(VERSION, t, tank.size, display.theme)
     local fish, positions = ns.InTank(t), {}
     for i, f in ipairs(fish) do positions[f.u] = i end
-    for _, f in ipairs(fish) do out[#out + 1] = ("F,%d,%s,%d,%d,%d,%d,%d,%d"):format(f.id, ns.Worn(f), f.lv, f.sp and 1 or 0, f.look or 0, (select(3, ns.Trait(f))), ns.Stage(f), ns.FishStyle(f, true) == ns.NEMO and 1 or 0) end
+    for _, f in ipairs(fish) do out[#out + 1] = ("F,%d,%s,%d,%d,%d,%d,%d,%d,%d"):format(f.id, ns.Worn(f), f.lv, f.sp and 1 or 0, f.look or 0, (select(3, ns.Trait(f))), ns.Stage(f), ns.FishStyle(f, true) == ns.NEMO and 1 or 0,
+        ns.Clamp(floor((f.w or 0) * 100 + 0.5), 0, MAX_WEIGHT)) end -- the weight came with 1.17
     for _, d in ipairs(display.decor) do out[#out + 1] = ("D,%s,%d,%d,%d"):format(d.k, d.x, d.y, d.f and 1 or 0) end
     for _, s in ipairs(tank.snails) do out[#out + 1] = ("S,%s"):format(s.k) end
     -- Older clients already skip unknown record types after T.
@@ -101,8 +146,9 @@ function V.Pack(t)
         end
     end
     local pack = table.concat(out, ";")
-    -- From 1.10: this aquarium has a guest book, and what has been caught, so two collections can be compared
-    local more = (";V,2,%d;C,%d,%s"):format(ns.db.hearts or 0, ns.Collected("skins"), V.PackSpecies())
+    -- From 1.10: this aquarium has a guest book, and what has been caught, so two collections can be compared.
+    -- 3, from 1.17: both aquariums can be seen, and hearts, greetings and treats are answered.
+    local more = (";V,3,%d;C,%d,%s"):format(ns.db.hearts or 0, ns.Collected("skins"), V.PackSpecies())
     if #pack + #more <= MAX_CHUNK * MAX_CHUNKS then pack = pack .. more end
     if ns.extras then
         local exhibit, caption = ns.extras.SharedExhibit()
@@ -121,11 +167,16 @@ function V.Pack(t)
     return pack
 end
 
+local function Weight(text)
+    local n = text and #text <= 7 and text:match("^%d+$") and tonumber(text) or 0
+    return n > 0 and n / 100 or nil
+end
+
 -- Everything from outside is checked against what this addon knows. A fish or decoration from a newer version is left out,
 -- and anything malformed gives nil.
 function V.Unpack(text, name)
     if #text > MAX_CHUNK * MAX_CHUNKS then return end
-    local guest = { name = name, fish = {}, tank = { size = 1, theme = "soe", decor = {}, pearls = {}, algae = {}, snails = {}, growth = 0 } }
+    local guest = { name = name, marks = {}, fish = {}, tank = { size = 1, theme = "soe", decor = {}, pearls = {}, algae = {}, snails = {}, growth = 0 } }
     for i = 1, ns.COLS * ns.ROWS do guest.tank.algae[i] = 0 end
     local z, extra, slots, seen, stands, placed = nil, {}, {}, 0, {}, 0
     guest.hidden = 0
@@ -145,7 +196,7 @@ function V.Unpack(text, name)
             if not ns.species[id] then guest.hidden = guest.hidden + 1
             else
             local look, trait, size = tonumber(p[6]), tonumber(p[7]), tonumber(p[8]) -- the size and Nemo came with 0.6.3
-            guest.fish[#guest.fish + 1] = { u = -#guest.fish - 1, id = id, sk = ns.skinBy[p[3]] and p[3] or "nat", lv = ns.Clamp(floor(lv), 1, 10), sp = p[5] == "1" or nil, look = look and ns.LOOKS[look] and look or nil, st = size and (size == 1 or size == 2 or size == 3 or size == 4) and size or nil, nemo = p[9] == "1" or nil, xp = 0, fd = 70, pa = 0, tank = "G",
+            guest.fish[#guest.fish + 1] = { u = -#guest.fish - 1, id = id, sk = ns.skinBy[p[3]] and p[3] or "nat", lv = ns.Clamp(floor(lv), 1, 10), sp = p[5] == "1" or nil, look = look and ns.LOOKS[look] and look or nil, st = size and (size == 1 or size == 2 or size == 3 or size == 4) and size or nil, nemo = p[9] == "1" or nil, w = Weight(p[10]), xp = 0, fd = 70, pa = 0, tank = "G",
                 tr = trait and ns.TRAITS[trait] and trait or #guest.fish % #ns.TRAITS + 1 }
             slots[seen] = guest.fish[#guest.fish]
             end
@@ -166,6 +217,7 @@ function V.Unpack(text, name)
             if ns.art["s_" .. p[2] .. "1"] then table.insert(guest.tank.snails, { k = p[2], x = z.x + 20 + #guest.tank.snails * 23 % (z.w - 40), y = 150 - #guest.tank.snails * 9 % 60 }) end
         elseif p[1] == "V" and not guest.hearts then
             guest.hearts = ns.Clamp(floor(tonumber(p[3]) or 0), 0, 99999)
+            guest.both = p[2] ~= nil and p[2]:match("^%d%d?$") ~= nil and tonumber(p[2]) >= 3
         elseif p[1] == "C" and not guest.album then
             guest.skins, guest.album = ns.Clamp(floor(tonumber(p[2]) or 0), 0, 99), UnpackSpecies(p[3])
         elseif p[1] == "L" and not guest.layout then
@@ -212,6 +264,11 @@ function V.Card(f)
     end
     if f.name then facts[#facts + 1] = L("Art: %s", "Species: %s"):format(species.name) end
     if friend then facts[#facts + 1] = L("Bedste ven: %s", "Best friend: %s"):format(ns.FishName(friend)) end
+    if f.w then
+        facts[#facts + 1] = L("Vægt: %s", "Weight: %s"):format(ns.Weight(f.w))
+        local best = ns.Best(f.id)
+        if best > 0 then facts[#facts + 1] = L("Din tungeste: %s", "Your heaviest: %s"):format(ns.Weight(best)) end
+    end
     local items = {
         { text = "", buttons = { { L("Tilbage", "Back"), function() ns.scene.Select(nil) end } } },
         { hero = true, fish = { f.id, ns.FishStyle(f) }, title = title, sub = table.concat(facts, "\n") },
@@ -288,12 +345,12 @@ end
 -- Every sharing choice in one place, on the Visit page
 function V.Sharing()
     local o = ns.db.opts
-    local layout, label = nil, nil
-    if ns.layouts then layout, label = ns.layouts.ForVisit(ns.db.view) end
+    local labels = {}
+    if ns.layouts then for _, t in ipairs({ "F", "S" }) do labels[#labels + 1] = select(2, ns.layouts.ForVisit(t)) end end
     local text = L("Det kan venner se", "What friends can see") .. "\n"
-        .. L("Det akvarie, du har fremme: fisk, pynt, sand, hjerter og hvilke arter du har fanget. Resten vælger du her.",
-            "The aquarium you have open: fish, decorations, sand, hearts and which species you have caught. The rest you choose here.")
-    if label then text = text .. "\n" .. L("Delt indretning: %s", "Shared layout: %s"):format(label) end
+        .. L("Begge akvarier: fisk og deres vægt, pynt, sand, hjerter og hvilke arter du har fanget. Resten vælger du her.",
+            "Both aquariums: fish and their weight, decorations, sand, hearts and which species you have caught. The rest you choose here.")
+    for _, label in ipairs(labels) do text = text .. "\n" .. L("Delt indretning: %s", "Shared layout: %s"):format(label) end
     local buttons = { { o.visitNames and L("Skjul navne og venner", "Hide names and friends") or L("Del navne og venner", "Share names and friends"),
         function() o.visitNames = not o.visitNames or nil; ns.Fire("page") end, { lit = o.visitNames } } }
     local count, shared = ns.extras.ExhibitShare()
@@ -307,9 +364,11 @@ function V.Sharing()
 end
 
 ---------------------------------------------------------------- who may look
-local function Short(name) return Ambiguate and Ambiguate(name, "none") or name end
 local function Known(name)
+    local friends = Battle()
+    if Game(name) then return friends[Game(name)] ~= nil end
     local short = Short(name)
+    for _, n in pairs(friends) do if n == short then return true end end
     if C_FriendList and C_FriendList.GetFriendInfo and C_FriendList.GetFriendInfo(short) then return true end
     if UnitInParty and UnitInParty(short) or UnitInRaid and UnitInRaid(short) then return true end
     if IsInGuild and IsInGuild() and GetNumGuildMembers then
@@ -322,7 +381,7 @@ local function Known(name)
 end
 
 ---------------------------------------------------------------- the guest book
--- Kept in db.guests, the newest first: { n = name, d = day, h = a heart, t = what was written }
+-- Kept in db.guests, the newest first: { n = name, d = day, h = a heart, g = a treat, t = what was written }
 local function Day() local d = ns.Today(); return d.year * 10000 + d.month * 100 + d.day end
 local function Entry(name)
     local db, day = ns.db, Day()
@@ -355,7 +414,7 @@ function V.BookRows()
         or (db.hearts or 0) == 1 and L("Dit akvarie har fået 1 hjerte.", "Your aquarium has 1 heart.") or L("Dit akvarie har fået %d hjerter.", "Your aquarium has %d hearts."):format(db.hearts or 0) }
     for _, entry in ipairs(book) do
         local e = entry
-        local sub = ns.albumPlus.FormatDay(e.d) .. (e.h and " · " .. L("gav et hjerte", "gave a heart") or "")
+        local sub = ns.albumPlus.FormatDay(e.d) .. (e.h and " · " .. L("gav et hjerte", "gave a heart") or "") .. (e.g and " · " .. L("gav en godbid", "gave a treat") or "")
         rows[#rows + 1] = { title = e.n, sub = e.t and sub .. "\n" .. e.t or sub, buttons = { { sure == e and L("Slet nu?", "Delete now?") or L("Slet", "Delete"), function()
             if sure == e then
                 sure = nil
@@ -367,35 +426,73 @@ function V.BookRows()
     return rows
 end
 
--- As a guest: a heart, once a visit, and a line in the book
+-- As a guest: what is sent to the host is answered from 1.17, so it is only called delivered when it was
+local waiting = {}
+local function Deliver(kind, text, got, unanswered, lost)
+    local guest = ns.guest
+    local to = guest.from or guest.name
+    Send(text, to)
+    if not guest.both then ns.Say(unanswered) return end
+    local mine = { to = to, text = got:format(guest.name) }
+    waiting[kind] = mine
+    C_Timer.After(12, function()
+        if waiting[kind] ~= mine then return end
+        waiting[kind] = nil
+        if lost then lost() end
+        ns.Say(L("Det nåede ikke frem til %s. Besøg igen om lidt, og prøv en gang til.", "It did not reach %s. Visit again in a moment and try once more."):format(guest.name))
+        ns.Fire("chosen")
+    end)
+end
+-- A heart, once a visit, a line in the book, and a treat that reaches the host once a day
 function V.Heart()
     local guest = ns.guest
-    if not guest or not guest.hearts or guest.liked then return end
-    guest.liked = true
-    Send("HEART", guest.from or guest.name)
+    if not guest or not guest.hearts or guest.marks.liked then return end
+    guest.marks.liked = true
     ns.scene.Splash()
-    ns.Say(L("Du har sendt et hjerte til %s. Det når kun frem, mens I begge er på.", "You sent %s a heart. It only arrives while you are both online."):format(guest.name))
+    Deliver("heart", "HEART", L("%s har fået dit hjerte.", "%s got your heart."), L("Du har sendt et hjerte til %s. Det når kun frem, mens I begge er på.", "You sent %s a heart. It only arrives while you are both online."):format(guest.name),
+        function() guest.marks.liked = nil end)
     ns.Fire("chosen")
+end
+local treated = {}
+function V.Treat()
+    local guest = ns.guest
+    if not guest then return end
+    ns.scene.Feed()
+    if not guest.both or treated[guest.name] == Day() then return end
+    treated[guest.name] = Day()
+    Deliver("treat", "TREAT", L("%s har fået din godbid.", "%s got your treat."), nil, function() treated[guest.name] = nil end)
 end
 function V.Write()
     local guest = ns.guest
     if not guest or not guest.hearts then return end
     ns.extras.EditText(L("Skriv i gæstebogen", "Write in the guest book"), "", 40, function(text)
         if not text or ns.guest ~= guest then return end
-        Send("BOOK," .. Encode(text), guest.from or guest.name)
-        ns.Say(L("Du har sendt en hilsen til %s. Den når kun frem, mens I begge er på.", "You sent %s a greeting. It only arrives while you are both online."):format(guest.name))
+        Deliver("book", "BOOK," .. Encode(text), L("%s har fået din hilsen.", "%s got your greeting."), L("Du har sendt en hilsen til %s. Den når kun frem, mens I begge er på.", "You sent %s a greeting. It only arrives while you are both online."):format(guest.name))
     end)
 end
 local wrote = {}
+local TREAT_PEARLS = 5 -- pearls a day from treats, one from each guest
 local function FromGuest(text, sender) -- only from someone who may visit and has been here within the hour
     local now = GetTime()
     if not ns.db.opts.visits or not answered[sender] or now - answered[sender] > 3600 or not Known(sender) then return end
-    local name = Short(sender)
+    local name = Who(sender)
     if text == "HEART" then
         local e = Entry(name)
+        Send("GOT,heart", sender)
         if e.h then return end
         e.h, e.new, ns.db.hearts = 1, true, (ns.db.hearts or 0) + 1
         ns.Say(L("%s gav dit akvarie et hjerte.", "%s gave your aquarium a heart."):format(name))
+        ns.Fire("sound", "goal")
+    elseif text == "TREAT" then
+        local e, day, n = Entry(name), Day(), 0
+        Send("GOT,treat", sender)
+        if e.g then return end
+        for _, o in ipairs(ns.db.guests) do if o.g and o.d == day then n = n + 1 end end
+        e.g, e.new = 1, true
+        if n < TREAT_PEARLS then
+            ns.db.pearls = ns.db.pearls + 1
+            ns.Say(L("%s gav dine fisk en godbid. +1 perle.", "%s gave your fish a treat. +1 pearl."):format(name))
+        else ns.Say(L("%s gav dine fisk en godbid.", "%s gave your fish a treat."):format(name)) end
         ns.Fire("sound", "goal")
     else
         local line = Decode(text:match("^BOOK,(.+)$"))
@@ -403,6 +500,7 @@ local function FromGuest(text, sender) -- only from someone who may visit and ha
         wrote[sender] = now
         local e = Entry(name)
         e.t, e.new = line, true
+        Send("GOT,book", sender)
         ns.Say(L("%s har skrevet i din gæstebog.", "%s wrote in your guest book."):format(name))
     end
     ns.Fire("page")
@@ -422,50 +520,88 @@ local function Refuse(why, sender) -- 1.9 and older do not know the word and sim
     Send("NO," .. why, sender)
 end
 
-function V.Ask(name)
-    name = name and name:match("^%s*(%S+)%s*$")
-    if not name then ns.Say(L("Skriv /gillmates besøg og et navn.", "Type /gillmates visit and a name.")); ns.window.Show(); return end
-    asked, incoming = { name = name, at = GetTime() }, nil
-    Send("ASK", name)
-    ns.window.Show()
-    ns.Say(L("Banker på hos %s ...", "Knocking on %s's door ..."):format(name))
-    local mine = asked
+-- One question at a time. what: { name, to, water and guest when it is the other aquarium of a visit }
+local function Expect(what)
+    asked, incoming = what, nil
     local got = 0
+    local function Gone() return what.guest and ns.guest ~= what.guest end -- went home meanwhile
     local function Wait()
-        if asked ~= mine then return end
+        if asked ~= what then return end
         if incoming and incoming.got > got then got = incoming.got; C_Timer.After(4, Wait) return end -- a large aquarium is still on its way
-        asked = nil
-        if incoming then
-            incoming = nil
-            ns.Say(L("Forbindelsen til %s blev afbrudt. Prøv igen.", "The connection to %s was lost. Try again."):format(name))
+        local cut = incoming
+        asked, incoming = nil, nil
+        if Gone() then return end
+        if cut then ns.Say(L("Forbindelsen til %s blev afbrudt. Prøv igen.", "The connection to %s was lost. Try again."):format(what.name))
         else
             ns.Say(L("%s svarer ikke. I skal begge være på og have GillMates, og I skal være venner, i samme guild eller gruppe.",
-                "%s does not answer. You both need to be online with GillMates, and be friends, guild mates or in the same group."):format(name))
+                "%s does not answer. You both need to be online with GillMates, and be friends, guild mates or in the same group."):format(what.name))
         end
     end
     C_Timer.After(8, Wait)
 end
+function V.Ask(name, to)
+    name = name and name:match("^%s*([^%s:]+)%s*$")
+    if not name then ns.Say(L("Skriv /gillmates besøg og et navn.", "Type /gillmates visit and a name.")); ns.window.Show(); return end
+    to = to or name
+    Expect({ name = name, to = to })
+    Send("ASK", to)
+    ns.window.Show()
+    ns.Say(L("Banker på hos %s ...", "Knocking on %s's door ..."):format(name))
+end
+
+local function Enter(guest)
+    ns.guest = guest
+    ns.scene.Select(nil)
+    ns.scene.edit = false
+    ns.Fire("size")
+end
+-- The host's other aquarium. It is fetched once and kept for the rest of the visit.
+function V.Look(t)
+    local guest = ns.guest
+    if not guest or guest.water == t then return end
+    if guest.other then Enter(guest.other) return end
+    if not guest.both or asked then return end
+    Expect({ name = guest.name, to = guest.from, water = t, guest = guest })
+    Send("LOOK," .. t, guest.from)
+    ns.Say(L("Går over til det andet akvarie ...", "Walking over to the other aquarium ..."))
+end
+
+local looked = {}
+local function Show(t, to)
+    local pack = V.Pack(t)
+    local n = math.ceil(#pack / MAX_CHUNK)
+    for i = 1, n do
+        C_Timer.After((i - 1) * 0.3, function() Send(("%d/%d:%s"):format(i, n, pack:sub((i - 1) * MAX_CHUNK + 1, i * MAX_CHUNK)), to) end)
+    end
+end
+local function Knock(sender, t) -- t: the water, when it is somebody already here who wants to see the other one
+    local now, last = GetTime(), t and looked or answered
+    if not ns.db.opts.visits then Refuse("off", sender) return end
+    if not Known(sender) then Refuse("known", sender) return end
+    if last[sender] and now - last[sender] < (t and 5 or 15) then Refuse("wait", sender) return end
+    last[sender] = now
+    if t then answered[sender] = answered[sender] or now; Show(t, sender) return end
+    V.Has(sender)
+    Entry(Who(sender)).new = true
+    ns.Fire("stats")
+    Show(ns.db.view, sender)
+    ns.Say(L("%s kigger på dit akvarie.", "%s is looking at your aquarium."):format(Who(sender)))
+end
 
 function V.OnMessage(prefix, text, _, sender)
-    if issecretvalue and issecretvalue(prefix) or prefix ~= PREFIX or issecretvalue and (issecretvalue(text) or issecretvalue(sender)) then return end
-    if text == "ASK" then
-        local now = GetTime()
-        if not ns.db.opts.visits then Refuse("off", sender) return end
-        if not Known(sender) then Refuse("known", sender) return end
-        if answered[sender] and now - answered[sender] < 15 then Refuse("wait", sender) return end
-        answered[sender] = now
-        Entry(Short(sender)).new = true
-        ns.Fire("stats")
-        local pack = V.Pack(ns.db.view)
-        local n = math.ceil(#pack / MAX_CHUNK)
-        for i = 1, n do
-            C_Timer.After((i - 1) * 0.3, function() Send(("%d/%d:%s"):format(i, n, pack:sub((i - 1) * MAX_CHUNK + 1, i * MAX_CHUNK)), sender) end)
-        end
-        ns.Say(L("%s kigger på dit akvarie.", "%s is looking at your aquarium."):format(Short(sender)))
+    if Secret(prefix) or prefix ~= PREFIX or Secret(text) or Secret(sender) or type(text) ~= "string" or type(sender) ~= "string" then return end
+    if text == "ASK" then Knock(sender) return end
+    local water = text:match("^LOOK,([FS])$")
+    if water then Knock(sender, water) return end
+    if text == "HI" or text == "HERE" then V.Greeted(text, sender) return end
+    if text == "HEART" or text == "TREAT" or text:sub(1, 5) == "BOOK," then FromGuest(text, sender) return end
+    local kind = text:match("^GOT,(%l+)$")
+    if kind then
+        local mine = waiting[kind]
+        if mine and Same(mine.to, sender) then waiting[kind] = nil; ns.Say(mine.text) end
         return
     end
-    if text == "HEART" or text:sub(1, 5) == "BOOK," then FromGuest(text, sender) return end
-    if not asked or ns.FoldName(Short(sender)) ~= ns.FoldName(Short(asked.name)) then return end
+    if not asked or not Same(sender, asked.to) then return end
     local no = REASON[text:match("^NO,(%l+)$") or ""]
     if no then
         local name = asked.name
@@ -480,27 +616,38 @@ function V.OnMessage(prefix, text, _, sender)
     if incoming[i] or n ~= incoming.n then return end
     incoming[i], incoming.got = part, incoming.got + 1
     if incoming.got < n then return end
-    local guest = V.Unpack(table.concat(incoming, "", 1, n), Short(sender))
+    local what = asked
+    local guest = V.Unpack(table.concat(incoming, "", 1, n), Game(sender) and what.name or Short(sender))
     asked, incoming = nil, nil
-    if not guest then ns.Say(L("Akvariet kunne ikke læses. I har måske hver sin version.", "The aquarium could not be read. You may have different versions.")); return end
+    if what.guest and ns.guest ~= what.guest then return end -- went home meanwhile
+    if not guest or what.water and guest.water ~= what.water then ns.Say(L("Akvariet kunne ikke læses. I har måske hver sin version.", "The aquarium could not be read. You may have different versions.")); return end
     guest.from = sender
-    ns.guest = guest
-    ns.scene.Select(nil)
-    ns.scene.edit = false
-    ns.Fire("size")
-    ns.Say(L("Velkommen hos %s: %d fisk og %d stykker pynt.", "Welcome to %s: %d fish and %d decorations."):format(guest.name, #guest.fish, #guest.tank.decor)
-        .. (guest.hidden > 0 and L(" %d fisk er nyere end din version og kan ikke vises.", " %d fish are newer than your version and cannot be shown."):format(guest.hidden) or ""))
+    V.Has(sender)
+    if what.guest then guest.other, what.guest.other, guest.marks = what.guest, guest, what.guest.marks end
+    Enter(guest)
+    local hidden = guest.hidden > 0 and L(" %d fisk er nyere end din version og kan ikke vises.", " %d fish are newer than your version and cannot be shown."):format(guest.hidden) or ""
+    if what.guest then
+        ns.Say(L("%s hos %s: %d fisk og %d stykker pynt.", "%s at %s's place: %d fish and %d decorations."):format(ns.WaterName(guest.water), guest.name, #guest.fish, #guest.tank.decor) .. hidden)
+    else
+        ns.Say(L("Velkommen hos %s: %d fisk og %d stykker pynt.", "Welcome to %s: %d fish and %d decorations."):format(guest.name, #guest.fish, #guest.tank.decor) .. hidden)
+    end
 end
 
----------------------------------------------------------------- who is online
-local function Safe(name) return type(name) == "string" and not (issecretvalue and issecretvalue(name)) and name ~= "" end
--- Friends, group and guild mates that can be visited: { { name, where } ... }
+---------------------------------------------------------------- who is online, and who has GillMates
+local has = {} -- [name] = when they last answered
+function V.Has(peer)
+    local name = Who(peer)
+    if name then has[name] = GetTime() end
+end
+-- Friends, group and guild mates that can be visited: { { name, where, how to reach them, whether they have GillMates } ... },
+-- the ones with GillMates first
 function V.Online()
-    local out, had, me = {}, {}, UnitName("player")
-    local function Add(name, where)
-        if not Safe(name) or Short(name) == me or had[Short(name)] or #out >= 60 then return end
+    local out, had, me, now = {}, {}, UnitName("player"), GetTime()
+    local function Add(name, where, to)
+        if not Safe(name) or Short(name) == me or had[Short(name)] then return end
         had[Short(name)] = true
-        out[#out + 1] = { name, where }
+        local at = has[Short(name)]
+        out[#out + 1] = { name, where, to or name, at ~= nil and now - at < 1800, n = #out }
     end
     if C_FriendList and C_FriendList.GetNumFriends and C_FriendList.GetFriendInfoByIndex then
         for i = 1, C_FriendList.GetNumFriends() or 0 do
@@ -508,6 +655,10 @@ function V.Online()
             if info and info.connected then Add(info.name, L("Ven", "Friend")) end
         end
     end
+    local games = {}
+    for id, name in pairs(Battle()) do games[#games + 1] = { id, name } end
+    table.sort(games, function(a, b) return a[2] < b[2] end)
+    for _, g in ipairs(games) do Add(g[2], L("Battle.net-ven", "Battle.net friend"), ("bn:%.0f"):format(g[1])) end
     if GetNumGroupMembers and GetNumGroupMembers() > 0 then
         local raid = IsInRaid and IsInRaid()
         for i = 1, raid and GetNumGroupMembers() or 4 do
@@ -524,10 +675,50 @@ function V.Online()
             if online then Add(name, L("Guild", "Guild")) end
         end
     end
+    table.sort(out, function(a, b) if a[4] ~= b[4] then return a[4] end return a.n < b.n end)
+    for i = #out, 61, -1 do out[i] = nil end
     return out
+end
+
+-- A quiet hello when the Visit page opens, at most once a minute. Whoever lets friends visit answers.
+local helloAt
+local function Hello()
+    local now = GetTime()
+    if helloAt and now - helloAt < 60 then return end
+    helloAt = now
+    if IsInGuild and IsInGuild() then Send("HI", nil, "GUILD") end
+    if GetNumGroupMembers and GetNumGroupMembers() > 0 then
+        Send("HI", nil, IsInGroup and IsInGroup(LE_PARTY_CATEGORY_INSTANCE or 2) and "INSTANCE_CHAT" or IsInRaid and IsInRaid() and "RAID" or "PARTY")
+    end
+    local n = 0
+    for _, e in ipairs(V.Online()) do
+        if n < 20 and not e[4] and (e[2] == L("Ven", "Friend") or Game(e[3])) then
+            n = n + 1
+            C_Timer.After(n * 0.5, function() Send("HI", e[3]) end)
+        end
+    end
+end
+local greeted, redraw = {}, false
+function V.Greeted(text, sender)
+    local now = GetTime()
+    if not Game(sender) and Short(sender) == UnitName("player") then return end
+    if text == "HI" then
+        if not ns.db.opts.visits or greeted[sender] and now - greeted[sender] < 30 or not Known(sender) then return end
+        greeted[sender] = now
+        C_Timer.After(random() * 3, function() Send("HERE", sender) end) -- not a whole guild at the same moment
+    elseif helloAt and now - helloAt < 90 and Known(sender) then
+        V.Has(sender)
+        if redraw then return end
+        redraw = true
+        C_Timer.After(0.5, function()
+            redraw = false
+            if ns.window.IsShown() and ns.window.tab == "besoeg" and not ns.guest then ns.Fire("page") end
+        end)
+    end
 end
 local rosterAt
 function V.Refresh() -- the game only has a fresh guild list when somebody asks for it
+    Hello()
     if rosterAt and GetTime() - rosterAt < 15 then return end
     rosterAt = GetTime()
     if IsInGuild and IsInGuild() and C_GuildInfo and C_GuildInfo.GuildRoster then C_GuildInfo.GuildRoster() end

@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.17.5
+
+**Visiting animals**
+- Six animals now drop in while your aquarium is open: a frog, a turtle, a newt, a seahorse, an octopus and a jellyfish.
+- Each of them likes certain decorations. The album shows what calls them and who has been by.
+- The first time one of them visits you get 25 pearls. Click it to say hello.
+
+**Wishes**
+- Now and then a fish shows a small bubble with what it is missing. Click the bubble to open its card. You can turn the bubbles off under Options.
+- The Fish page marks the fish that have a wish, and you are told when a wish comes true.
+
+**Found on the hook**
+- Junk, clams, plants, bottles and chests now count too. They can give pearls, food for the fish or a decoration, and a chest always gives something.
+- Number 1, 10, 50 and 100 of the same thing always give pearls. The luck grows each time you get nothing.
+- The album shows everything you have found and when the next prize comes. Only things you really fish up count.
+
+**Fish that look like their name**
+- Oily Blackmouth has a black mouth, and Mithril Head Trout a shining mithril head.
+- Darkclaw Lobster has dark claws, Steelscale Crushfish scales of steel, and Rainbow Fin Albacore fins in all the colours of the rainbow.
+
+**Goals that go on**
+- New pearl rewards at 44 and all 48 species, for species with the Master look, and for visiting animals.
+- Every 500th catch gives 150 pearls.
+
+**Visits and album (from 1.17.0, which was never published)**
+- See both of a friend's aquariums, with the weight of the fish. Friends who visit you can see the same.
+- A treat reaches your friend once a day and gives a pearl. You are told whether hearts, greetings and treats arrived.
+- The Visit page shows who has GillMates, and Battle.net friends who play WoW Forever, also from other realms.
+- Search the album for a species or a place.
+
+## 1.17.0
+
+**Visits**
+- See both of a friend's aquariums. Freshwater and Saltwater have their own buttons while you visit.
+- A fish card on a visit shows the weight, next to your own heaviest of the species.
+- Give a treat now reaches your friend, once a day. It is written in the guest book and gives your friend a pearl, up to five a day.
+- You are told when a heart, a greeting or a treat has arrived, and also when it has not.
+- The Visit page shows who has GillMates and puts them first. Friends with an older version are not marked, but you can still visit each other.
+- Battle.net friends who play WoW Forever are on the list, also from other realms. They only see your character's name.
+- If you let friends visit, they can now see both aquariums and the weight of your fish. You can turn visits off on the Visit page.
+
+**Album**
+- Search the album for a species or a place.
+
 ## 1.16.0
 
 **The first fish and every catch**

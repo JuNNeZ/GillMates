@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Upload a GillMates beta using the CurseForge author upload API."""
+"""Upload GillMates using the CurseForge author upload API.
+
+A plain version such as 1.17.0 is an official release and goes public as soon as CurseForge approves it.
+A version with a suffix (-beta.N or -rc.N) is a beta that waits for a manual release.
+"""
 import argparse
 import json
 import os
@@ -65,12 +69,15 @@ def main():
     if len(sections) < 2:
         raise SystemExit("Missing a version heading in the changelog.")
     notes = ("## " + sections[1]).strip()
+    official = re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", version) is not None
+    if official and sections[1].split("\n", 1)[0].strip() != version:
+        raise SystemExit(f"The newest changelog section is not {version}.")
     metadata = {
-        "displayName": f"GillMates {version}" if "-beta." in version else f"GillMates {version} Beta",
-        "releaseType": "beta",
+        "displayName": f"GillMates {version}",
+        "releaseType": "release" if official else "beta",
         "changelogType": "markdown",
         "changelog": notes,
-        "isMarkedForManualRelease": True,
+        "isMarkedForManualRelease": not official,
     }
     if args.dry_run:
         print(json.dumps({**metadata, "wowVersion": args.wow_version}, indent=2))

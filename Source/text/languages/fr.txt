@@ -194,7 +194,6 @@ Son des nouveaux niveaux et des objectifs. Celui du jeu est fort et ne peut pas 
 Petits sons
 Clics, nourriture, perles et achats.
 Laisser les amis vous rendre visite
-Vaut pour vos amis, votre guilde et votre groupe.
 Bouton de la minicarte
 Version %s. L'aquarium utilise %.2f ms par mise à jour.
 Comment jouer
@@ -213,8 +212,8 @@ Pendant que vous jouez
 La fenêtre rétrécit pendant la pêche et se cache en combat. Clic droit sur le bouton de la minicarte pour la petite fenêtre.
 Écran de veille
 Pour les longues chevauchées et l'attente : remplissez l'écran de poissons et voyez le monde derrière. Utilisez le bouton ou tapez /gillmates screensaver. Échap ou un combat y met fin.
-#210
 Essayer
+#210
 Amis
 Appuyez sur Visiter pour voir l'aquarium d'un ami. Il vous faut GillMates à tous les deux. Vous pouvez aussi taper /gillmates visit Nom
 %s prises ont été lues dans votre journal et %d poissons se sont installés.
@@ -244,8 +243,8 @@ Cacher le panneau
 Montrer le panneau
 En visite chez %s
 Grande fenêtre
-#240
 Petite fenêtre
+#240
 L'image est dans le dossier Screenshots.
 Fermer l'écran de veille
 Comment s'appelle ce poisson ?
@@ -275,8 +274,8 @@ Distributeur
 Horloge à eau
 Chêne
 Bois flotté
-#270
 Acajou
+#270
 Bois elfe de la nuit
 Blocs de glace
 Or gobelin
@@ -306,8 +305,8 @@ Lac forestier
 Lagon
 Eau glacée
 Mangrove
-#300
 Abysse volcanique
+#300
 Ruines de la jungle
 Côte au clair de lune
 L'oasis
@@ -337,8 +336,8 @@ Fantôme
 Coulé dans l'or
 Ciel étoilé
 JuNNeZ
-#330
 Fouille le sable pour se nourrir.
+#330
 Nage librement.
 Se cache le jour et chasse la nuit.
 une épave, un château, un crâne, des côtes ou une arche de pierre
@@ -368,8 +367,8 @@ L'escargot d'or
 Vendredi 13
 Le poisson disco
 Motif
-#360
 Joyau
+#360
 Maître
 Pêcher %d poissons
 Faire manger %d granulés aux poissons
@@ -399,8 +398,8 @@ Joueur
 Courageux
 Sociable
 Taquin
-#390
 Doit tout voir de près.
+#390
 Se cache des gestes brusques et des coups sur la vitre.
 Premier arrivé à la nourriture, il en redemande.
 Prend son temps et se repose au fond.
@@ -430,8 +429,8 @@ Points d'espèce : %d sur %d. Ensuite, vous obtenez l'aspect %s.
 Météo dans l'aquarium
 Suit la météo du lieu où vous êtes dans le jeu.
 Météo
-#420
 La pluie, la neige et les tempêtes de sable du lieu où vous êtes se voient aussi dans l'aquarium. Certains poissons regardent la pluie, la neige les ralentit et les éclairs les font sursauter.
+#420
 Relâché, il donne %d points d'espèce et 1 perle.
 Date non enregistrée
 Espèce inconnue
@@ -461,8 +460,8 @@ Accueillez l'escargot : %s
 Débloquer %s
 %s · %s\nPoissons dans cet aquarium : %d/%d
 \nDécorations assorties : %d/%d
-#450
 %s/%s points d'espèce · encore %s
+#450
 Détacher l'objectif
 Épingler l'objectif
 Retour à l'album
@@ -492,8 +491,8 @@ Exposition de l'hôte
 %s · niveau %d
 Voir le poisson
 Aménagement %d
-#480
 Aménagements enregistrés
+#480
 Enregistrer l'actuel
 Masquer noms et amis
 Partager noms et amis
@@ -523,8 +522,8 @@ Poisson d'une vue de la semaine enregistrée
 Prise du journal, montrée par un poisson exemple
 Ne plus suivre
 Suivre ce poisson
-#510
 Aquarium entier
+#510
 Gros plan
 %s pêchés · %s%% du journal · %s ici
 Aucune espèce dans cette vue.
@@ -554,8 +553,8 @@ Suivre l'heure du jour
 Crépuscule
 Vue de la semaine du %s · %d poissons
 %s prises montrées sur %s · demandé %s · limite %d
-#540
 %s poissons vivants · %d espèces · cliquez dans l'eau pour nourrir ou sur un poisson pour ses prises
+#540
 Choisissez une vue. La limite concerne les prises du journal.
 Toutes les prises
 Poissons vivants
@@ -585,8 +584,8 @@ Note personnelle
 Modifier la note
 Note sur le poisson
 Retirer de l'exposition
-#570
 Ajouter à l'exposition
+#570
 Votre exposition
 Choisissez jusqu'à cinq poissons depuis leur fiche.
 Modifier le texte
@@ -616,8 +615,8 @@ Sortie de pêche précédente
 Trouver dans le Megaquarium
 Pêchez un poisson pour commencer votre premier rapport.
 Retirer de l'itinéraire
-#600
 Ajouter à l'itinéraire
+#600
 Itinéraire de pêche
 Ajoutez jusqu'à trois zones depuis le guide de terrain.
 Guide de terrain
@@ -647,8 +646,8 @@ Ajoutés : %d
 Prises de la sortie : %s
 En attente de votre première prise
 %s débloqué · voir la réserve
-#630
 %s · %d/%d espèces dans ces eaux
+#630
 Live Pond : %s est débloqué et mis en réserve.
 Retirer des favoris
 Favori
@@ -678,8 +677,8 @@ Recentrer
 Figer
 Effets
 Prendre la photo
-#660
 WoW ne peut pas faire de capture d'écran ici.
+#660
 Fermer la fiche
 Effacer la recherche
 Poisson suivi
@@ -709,8 +708,8 @@ Prises documentées
 En attente de confirmation
 Référence de pêche
 Lieux de pêche
-#690
 Aucune espèce n’est encore documentée ici.
+#690
 Vos prises : %s
 Aucun lieu de pêche n’est encore documenté.
 Points d’accès
@@ -734,15 +733,14 @@ De gros poissons avec leur poids dans le nom. Ils ne comptent pas comme espèces
 Les nouveaux poissons sont petits. Ils sont jeunes au niveau 3 et adultes au niveau 6. Les poissons heureux grandissent plus vite. Les trophées et les poissons qui battent votre record sont grands dès le début.
 Personne de votre liste d'amis, de votre groupe ou de votre guilde n'est en ligne.
 En ligne
-Choisissez quelqu'un en ligne ou tapez un nom. Il vous faut GillMates à tous les deux, et la liste ne peut pas montrer qui l'a.
 Pointez le niveau, les perles, la nourriture ou l'eau pour voir à quoi ils servent et comment en obtenir plus.
 Actualiser
 Échanger
 Échanger en eau douce
 Échanger en eau salée
-#720
 L'aquarium est plein. Prend la place de %s.
 Les chiffres en haut
+#720
 Trophées, %d sur %d
 Taper un nom
 Alevin. Jeune au niveau 3.
@@ -771,9 +769,9 @@ Mettre %s pour %d perles
 %d espèces rapportent %d perles
 %d apparences rapportent %d perles
 Ligne quotidienne dans le chat
-#750
 Les tâches du jour et les perles au fond, à la première connexion de la journée.
  · +1 perle
+#750
  · +%d perles
 Poisson cible attrapé !
 Un trophée !
@@ -802,9 +800,9 @@ Texte sur les poissons dans vos sacs
 Affiche les prises et les points d'espèce quand vous pointez un poisson.
 Raccourcis
 Tournez la molette au-dessus de l'eau pour changer la taille. Échap revient d'un pas. Dans les options du jeu, sous Raccourcis clavier, vous pouvez choisir une touche qui ouvre l'aquarium.
-#780
 Un conseil pour la pêche
 Les prises du jour se retrouvent ici
+#780
 Cliquez pour l'ouvrir
 Ouvrir ou fermer l'aquarium
 Ouvrir ou fermer Live Pond
@@ -833,9 +831,9 @@ Pas encore d'invités. Quand un ami vous rend visite, cela s'affiche ici.
 Les poissons d'ici
 Cet aquarium a %d cœurs.
 Cet aquarium a 1 cœur.
-#810
 Vos collections
 Écrire un mot
+#810
 pêché : %s
 Vous avez %d espèces et %d apparences. %s a %d espèces et %d apparences. Vous avez %d espèces en commun.
 niveau %d
@@ -864,9 +862,9 @@ Nage en banc
 Trois poissons de banc dans un même aquarium
 Reste dans sa grotte
 Les anguilles et un décor avec des trous
-#840
 Fouille le sable
 Les poissons-chats et les autres qui vivent au fond
+#840
 Gobe à la surface
 Les poissons qui vivent près de la surface
 Se propulse en avant
@@ -895,9 +893,9 @@ Un bateau en bouteille dans l'eau
 Le coffre au trésor s'ouvre
 Un coffre au trésor bien droit
 Construit un nid dans le sable
-#870
 Des poissons de fond et un coin de sable libre
 Quelque chose de caché dans le sable
+#870
 Creusez dans le sable en décorant
 Le courant tourne
 Cliquez sur le filtre
@@ -926,9 +924,9 @@ Les eaux du mois
 Eaux du mois terminées : %s. +%d perles.
 Normal
 Très grand
-#900
 Recharger
 Le jeu recharge ses fenêtres. Cela prend un instant.
+#900
 Texte et boutons. Le changement arrive quand le jeu se recharge.
 Comment s'appelle cet aménagement ?
 Colle ici le texte de ta copie.
@@ -957,9 +955,9 @@ Rareté
 Récents
 Niveau
 Humeur
-#930
 Tout afficher
 Chercher
+#930
 Écris un nom, une espèce ou une apparence
 Poissons avec : %s
 Cherche et trie tes poissons
@@ -987,11 +985,10 @@ Actuel : %s
 Crée un courant que vous tournez en cliquant sur le filtre.
 Les vôtres : %s
 À pêcher : %s
-L’aquarium que vous avez ouvert : poissons, décorations, sable, cœurs et les espèces que vous avez pêchées. Le reste se choisit ici.
-#960
 Vous en avez pêché %d sur %d. Ceux en sombre vous manquent encore.
 Plus de pages
 Moins de pages
+#960
 Vous n’avez aucun poisson vivant de cette espèce pour porter l’apparence %s.
 Vous avez envoyé un message à %s. Il n’arrive que si vous êtes tous les deux en ligne.
 Vous avez envoyé un cœur à %s. Il n’arrive que si vous êtes tous les deux en ligne.
@@ -1019,12 +1016,68 @@ Cliquez pour le placer
 Cliquez pour l'utiliser
 Nouveau fond · %s
 Une nouvelle récompense !
-#990
 Ou agrandissez l'aquarium dans la boutique.
 Un aquarium plus grand s'achète à partir du niveau %d.
 Appuyez sur Échanger sur la fiche du poisson.
+#990
 Une toute nouvelle espèce !
 Nouveau décor en réserve
 Le sable contient au plus %d perles. Ramassez-les pour qu'il puisse en venir d'autres.
 Ramasser %d perles (plein)
 Vos anciennes prises vous placent au niveau d'aquarium %d.
+Votre plus lourd : %s
+Les deux aquariums : poissons et leur poids, décorations, sable, cœurs et les espèces que vous avez pêchées. Le reste se choisit ici.
+a offert une friandise
+Cela n’est pas arrivé chez %s. Revenez en visite dans un moment et réessayez.
+%s a reçu votre cœur.
+%s a reçu votre friandise.
+%s a reçu votre message.
+%s a offert une friandise à vos poissons. +1 perle.
+%s a offert une friandise à vos poissons.
+On passe à l’autre aquarium ...
+%s chez %s : %d poissons et %d décorations.
+Ami Battle.net
+Espèces avec : %s
+Écris une espèce ou un lieu
+Aucune espèce ne correspond. Essaie une partie du nom ou un lieu.
+Choisissez quelqu'un en ligne ou tapez un nom. Ceux qui ont GillMates sont en haut. Les autres ne l'ont peut-être pas, ou ont une version plus ancienne.
+Vaut pour vos amis, aussi sur Battle.net, votre guilde et votre groupe.
+a GillMates
+Votre ami est prévenu, une fois par jour.
+Pas encore vu
+Visites : %d
+Animaux en visite, %d sur %d
+Ils passent quand l’aquarium est ouvert, si les décorations leur plaisent. Pointez un animal pour voir ce qui l’attire.
+Nouvel animal en visite : %s. +%d perles.
+Souhait exaucé : %s et %d autres.
+#1020
+Objectif atteint : %d espèces en Maître et %d animaux en visite. +%d perles.
+%s prises ! +%d perles.
+a un souhait
+%d espèces avec l’aspect Maître rapportent %d perles
+%d animaux en visite rapportent %d perles
+%s prises rapportent %d perles
+Bulles de souhait
+De temps en temps, un poisson montre ce qui lui manque.
+Grenouille
+Trois plantes en eau douce
+Tortue
+Bois flotté et eau douce propre à 80 % au moins
+Triton
+Une grotte en eau douce la nuit
+Hippocampe
+Trois plantes en eau salée
+Pieuvre
+Un coffre au trésor ou une épave en eau salée
+Méduse
+Une lanterne en eau salée la nuit
+Objet inconnu
+Nouveau à l’hameçon : %s
+%s numéro %d à l’hameçon
+À l’hameçon : %s
+ · %s pour la réserve
+Prises : %s
+Prochain prix au numéro %d.
+Tous les prix sont gagnés.
+Trouvé à l’hameçon, %s
+Camelote, palourdes, plantes et coffres peuvent donner des perles, de la nourriture ou des décorations. Les numéros 1, 10, 50 et 100 du même objet donnent toujours des perles.

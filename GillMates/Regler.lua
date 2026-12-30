@@ -106,7 +106,7 @@ function ns.NewDB()
         album = {}, skins = { nat = 1 }, free = {}, seen = {}, mystery = {}, credit = {}, gear = {}, store = {}, souvenirs = {},
         eggs = { found = {}, duck = 0, wait = { murloc = 60 * random(20, 60), duck = 60 * random(4, 15), old = 60 } },
         ownThemes = { soe = 1, lag = 1 }, prizes = { species = 0, skins = 0 }, themeGoals = {}, flights = 0, time = 0, recent = {}, wood = "eg", woods = { eg = 1 },
-        opts = { lang = "auto", zoom = 0, small = 2, volume = 2, fanfare = "soft", taps = true, fishing = true, flight = true, combat = true, minimap = 200, toast = true, daily = true, tooltip = true, calm = false, visits = true, button = true, panel = true, afk = false, glass = 40, weather = true, ticker = true },
+        opts = { lang = "auto", zoom = 0, small = 2, volume = 2, fanfare = "soft", taps = true, fishing = true, flight = true, combat = true, minimap = 200, toast = true, daily = true, tooltip = true, calm = false, visits = true, wishes = true, button = true, panel = true, afk = false, glass = 40, weather = true, ticker = true },
     }
 end
 
@@ -690,34 +690,42 @@ ns.CATCH_PEARL = 5
 ---------------------------------------------------------------- rewards for the collection
 -- { how many, pearls }, once each. Trophies and mystery fish are extra and do not count.
 ns.PRIZES = {
-    species = { { 5, 25 }, { 10, 40 }, { 15, 60 }, { 20, 80 }, { 25, 100 }, { 30, 150 }, { 35, 200 }, { 40, 400 } },
+    species = { { 5, 25 }, { 10, 40 }, { 15, 60 }, { 20, 80 }, { 25, 100 }, { 30, 150 }, { 35, 200 }, { 40, 400 }, { 44, 500 }, { 48, 800 } },
     skins = { { 3, 20 }, { 6, 40 }, { 9, 80 }, { 12, 150 }, { 15, 250 }, { 17, 500 } },
+    masters = { { 1, 50 }, { 3, 100 }, { 6, 200 }, { 12, 400 }, { 24, 800 }, { 48, 1500 } }, -- species worn as Master
+    animals = { { 3, 60 }, { 6, 200 } },
 }
+ns.CATCH_GOAL, ns.CATCH_PRIZE = 500, 150 -- every so many catches, for ever
 function ns.Collected(kind)
     local n = 0
     if kind == "species" then
         for id in pairs(ns.db.album) do local s = ns.species[id]; if s and not s.trophy and not s.mystery then n = n + 1 end end
+    elseif kind == "masters" then
+        for id in pairs(ns.db.album) do local s = ns.species[id]; if s and not s.trophy and not s.mystery and ns.LookRank(id) > 2 then n = n + 1 end end
+    elseif kind == "animals" then return ns.animals.Count()
     else
         for key in pairs(ns.db.skins) do if ns.skinBy[key] and not ns.skinBy[key].secret then n = n + 1 end end
     end
     return n
 end
-function ns.NextPrize(kind) return ns.PRIZES[kind][ns.db.prizes[kind] + 1] end
+function ns.NextPrize(kind) return ns.PRIZES[kind][(ns.db.prizes[kind] or 0) + 1] end
 function ns.CheckPrizes()
-    local db, pearls = ns.db, 0
+    local db, pearls, more = ns.db, 0, 0 -- more: from the goals beside the collection
     for kind in pairs(ns.PRIZES) do
         local n, prize = ns.Collected(kind), ns.NextPrize(kind)
         while prize and n >= prize[1] do
-            pearls, db.prizes[kind] = pearls + prize[2], db.prizes[kind] + 1
+            if kind == "masters" or kind == "animals" then more = more + prize[2] else pearls = pearls + prize[2] end
+            db.prizes[kind] = (db.prizes[kind] or 0) + 1
             prize = ns.NextPrize(kind)
         end
     end
-    if pearls == 0 then return 0 end
-    db.pearls = db.pearls + pearls
-    ns.Say(L("Din samling: %d arter og %d skins. +%d perler.", "Your collection: %d species and %d skins. +%d pearls."):format(ns.Collected("species"), ns.Collected("skins"), pearls), true)
+    if pearls + more == 0 then return 0 end
+    db.pearls = db.pearls + pearls + more
+    if more > 0 then ns.Say(L("Mål nået: %d arter som Mester og %d dyr på besøg. +%d perler.", "Goal reached: %d species as Master and %d visiting animals. +%d pearls."):format(ns.Collected("masters"), ns.Collected("animals"), more), true) end
+    if pearls > 0 then ns.Say(L("Din samling: %d arter og %d skins. +%d perler.", "Your collection: %d species and %d skins. +%d pearls."):format(ns.Collected("species"), ns.Collected("skins"), pearls), true) end
     ns.Fire("sound", "goal")
     ns.Fire("stats")
-    return pearls
+    return pearls + more
 end
 
 -- One catch. rec: the heaviest from this water. Returns the living fish, if it became one.
@@ -732,6 +740,11 @@ local function Roll(id, zone, w, spec, rec, quiet, gift)
     if not e then e = { 0, 0 }; here[zone] = e end
     e[1] = e[1] + 1
     db.casts, db.food = db.casts + 1, min(ns.MAX_FOOD, db.food + 1)
+    if not quiet and db.casts % ns.CATCH_GOAL == 0 then
+        db.pearls = db.pearls + ns.CATCH_PRIZE
+        ns.Say(L("%s fangster! +%d perler.", "%s catches! +%d pearls."):format(ns.Num(db.casts), ns.CATCH_PRIZE), true)
+        ns.Fire("sound", "goal")
+    end
     local key = id .. "@" .. zone
     local s = ns.species[id]
     -- the first of a trophy like "32 Pound Catfish" looks the way it does in the game. The next ones have the fine skins
