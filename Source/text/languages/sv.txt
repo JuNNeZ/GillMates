@@ -37,7 +37,6 @@ Hoppa över
 Alger växer %d%% långsammare
 Skrapar en femtedel av glaset var %d:e timme
 Sniglar äter %d%% snabbare
-Samlar %d pärlor i timmen
 Håller fiskarna minst %d%% mätta med din mat
 Akvariet sköter sig i upp till %d timmar utan dig
 Sötvatten
@@ -58,8 +57,8 @@ Dagens uppgift klar: %s. +%d pärlor.
 Alla dagens uppgifter är klara. +%d pärlor och 20 extra mat.
 Du hittade en souvenir i %s: %s. Den ligger i förrådet i butiken.
 Du landade och hittade 3 pärlor till akvariet.
-#60
 Här bor inga fiskar än.
+#60
 Maten är slut. Varje fisk du fångar ger mer.
 Inga pärlor på sanden just nu. Glada fiskar gör fler.
 %d pärlor samlade.
@@ -89,8 +88,8 @@ söt- och saltvatten
 Önskan uppfylld: %s.
 Önskar sig %s.
 Ge namn
-#90
 Byt utseende
+#90
 Säker? Släpp fri
 Släpp fri
 Släpps den fri ger den %d artpoäng och %d pärlor.
@@ -120,8 +119,8 @@ Vatten
 Andra bakgrunder
 Akvarier
 Nästa: %s, %d fiskar och %d dekorationer.\n%s
-#120
 %s pärlor
+#120
 Största storleken, 14 fiskar och 16 dekorationer
 Bygg ut
 Utrustning, %d av 30 steg
@@ -151,8 +150,8 @@ Dina arter
 %d av %d poäng till %s
 Alla tre utseendena är dina
 Saknas, %d arter
-#150
 Inte fångad än
+#150
 Dagens uppgifter
 %d av %d, ger %d pärlor
 Allt klart för i dag. Nya uppgifter i morgon.
@@ -182,8 +181,8 @@ Pausfisk när du är AFK
 Fiskar över hela skärmen tills du är tillbaka.
 Så tydligt är vattnet i pausfisk:
 Visa fångster
-#180
 Ett litet kort när en levande fisk flyttar in.
+#180
 Låg
 Mellan
 Hög
@@ -213,8 +212,8 @@ Utseenden
 Medan du spelar
 Fönstret krymper när du fiskar och döljs i strid. Högerklicka på knappen vid minikartan för det lilla fönstret.
 Pausfisk
-#210
 För långa ritter och väntan: fyll hela skärmen med fiskar och se världen bakom dem. Använd knappen eller skriv /gillmates pause. Det slutar med Escape eller i strid.
+#210
 Prova
 Vänner
 Tryck på Besök för att se en väns akvarium. Båda behöver GillMates. Du kan också skriva /gillmates visit Namn
@@ -244,15 +243,14 @@ Fiskar över hela skärmen med världen bakom. Musen går rakt igenom. Stäng me
 Dölj panelen
 Visa panelen
 Hemma hos %s
-#240
 Stort fönster
+#240
 Litet fönster
 Bilden finns i mappen Screenshots.
 Stäng pausfisk
 Vad ska fisken heta?
 Spara
 Avbryt
-Ny art i akvariet
 Oj!
 Den lever!
  · fullt, i reserven
@@ -275,9 +273,9 @@ Snigelsallad
 Eremitkräfta
 Foderautomat
 Vattenur
-#270
 Ek
 Drivved
+#270
 Mahogny
 Nattalvsträ
 Isblock
@@ -306,9 +304,9 @@ Månlykta
 Kärrsvampar
 Skogssjö
 Lagun
-#300
 Isvatten
 Mangrove
+#300
 Vulkandjup
 Djungelruiner
 Månskenskusten
@@ -337,9 +335,9 @@ Magma
 Azerit
 Spöke
 Gjuten i guld
-#330
 Stjärnhimmel
 JuNNeZ
+#330
 Gräver i sanden efter mat.
 Simmar fritt omkring.
 Gömmer sig på dagen och jagar på natten.
@@ -368,9 +366,9 @@ Den Gamle
 Namntricket
 Guldsnigeln
 Fredagen den 13:e
-#360
 Diskofisken
 Teckning
+#360
 Juvel
 Mästare
 Fånga %d fiskar
@@ -401,6 +399,7 @@ Lekfull
 Modig
 Sällskaplig
 Retsam
+#390
 Måste se allt på nära håll.
 Gömmer sig för häftiga rörelser och knackningar på glaset.
 Är först vid maten och tigger om mer.
@@ -431,9 +430,9 @@ Artpoäng: %d av %d. Sedan får du utseendet %s.
 Väder i akvariet
 Följer vädret där du är i spelet.
 Väder
+#420
 Regn, snö och sandstormar där du är syns också i akvariet. Några fiskar tittar upp på regnet, snö gör dem långsammare och blixtar får dem att rycka till.
 Släpps den fri ger den %d artpoäng och 1 pärla.
-#424
 Datum ej sparat
 Okänd art
 Fiskens historia
@@ -454,7 +453,6 @@ Din logg har inga fångster av den här arten än.
 \nSenaste daterade fångst: %s
 Okänd zon
 Platser att prova
-#444
 Classic-referens. Fångstplatser och krav kan skilja sig i WoW Forever. Din egen logg visas ovanför.
 Nat Pagles fiskeuppdrag
 Fisketävlingen i Stranglethorn
@@ -463,6 +461,7 @@ Välkomna snigeln i %s
 Lås upp %s
 %s · %s\nFiskar i det här akvariet: %d/%d
 \nPassande dekorationer: %d/%d
+#450
 %s/%s artpoäng · %s kvar
 Lossa mål
 Fäst mål
@@ -475,7 +474,6 @@ Visa tema
 Passande arter
 Dekorationer och souvenirer
 Visa art
-#464
 Fäst samlarmål
 Milstolpar
 %s fångster i din logg
@@ -494,9 +492,9 @@ Värdens utställning
 %s · nivå %d
 Visa fisk
 Inredning %d
+#480
 Sparade inredningar
 Spara nuvarande
-#484
 Dölj namn och vänner
 Dela namn och vänner
 Spara temat, sanden och dekorationerna som de är nu. Förhandsgranska en inredning innan du använder den.
@@ -517,7 +515,6 @@ Det finns inga levande fiskar än.
 Klicka på en fisk för att se din fångst och var den bor.
 Totalt fångade: %s
 Levande: %s
-#504
 Sött: %d · Salt: %d · Reserv: %d
 Rekord: %s
 Ingen vikt sparad
@@ -526,6 +523,7 @@ Fisk från en sparad veckobild
 Fångst från loggen, visad med en exempelfisk
 Sluta följa
 Följ den här fisken
+#510
 Hela akvariet
 Närbild
 %s fångade · %s%% av loggen · %s här
@@ -538,7 +536,6 @@ Fångsttal och rekord kräver två veckobilder med sparad fångsthistorik.
 En äldre veckobild sparade bara ett urval. Ändringar per art kan inte jämföras här.
 I vyn: %s till %s
 Ny art i fångstloggen
-#524
 +%s fångade
 Nytt rekord: %s
 Inga ändringar i jämförbara tal.
@@ -557,9 +554,9 @@ Följ dygnet
 Skymning
 Veckobild från %s · %d fiskar
 Visar %s av %s fångster · önskat %s · tak %d
+#540
 %s levande fiskar · %d arter · klicka i vattnet för att mata eller på en fisk för fångsttal
 Välj en vy. Taket gäller fångster från loggen.
-#544
 Alla fångster
 Levande fiskar
 Platserna följer arternas andel av dina fångster.
@@ -580,7 +577,6 @@ Nyare månad
 Hitta art
 Sök efter en art
 Rensa filter
-#564
 Inga sparade fångster för den här vyn.
 Flest på en känd plats: %s (%s)
 Flest under %s (%s)
@@ -589,19 +585,17 @@ Egen anteckning
 Ändra anteckning
 Anteckning om fisken
 Ta bort från utställning
+#570
 Till utställning
 Din utställning
 Välj upp till fem fiskar från deras fiskkort.
 Ändra text
 Utställningens text
-Delas med besökare
-Dela med besökare
 Ta bort
 Anteckningar
 Sök i anteckningar
 Inga anteckningar hittades.
 Fältguide och fiskepass
-#584
 %s fångster · %d/%d arter till en stämpel
 Välj zon
 Lossa zon
@@ -619,11 +613,10 @@ Fångstplatsen kan skilja sig i WoW Forever
 Senaste fisketuren
 Förra fisketuren
 %s · %s fångster · %d nya zonrekord
-Fångstkarta
 Hitta i Megaquarium
 Fånga en fisk för att börja din första rapport.
-#604
 Ta bort från rutt
+#600
 Lägg till i rutt
 Fiskerutt
 Lägg till upp till tre zoner från fältguiden.
@@ -643,7 +636,6 @@ Filtrera samlingen
 Fångad i zon
 Sök på zonens namn
 Spara filter
-#624
 Filternamn
 Återställ
 Inga fiskar passar filtren.
@@ -655,6 +647,7 @@ Tillagda: %d
 Fångat på turen: %s
 Väntar på din första fångst
 %s upplåst · se förrådet
+#630
 %s · %d/%d arter i det här vattnet
 Live Pond: %s är upplåst och ligger i förrådet.
 Ta bort favorit
@@ -664,7 +657,6 @@ Favoriter, namngivna, rekord, sällsynta och fiskar i akvarierna stannar.
 Lugn visning
 Dämpar ljus och blixtar och visar färre partiklar och kort för vanliga fångster.
 Skins sparas medan akvarierna visar arternas egna färger.
-#644
 Nästa stopp: %s
 Fäst vatten: %s
 %s/%s poäng till nästa utseende
@@ -677,7 +669,6 @@ Målfisk
 Stopp besökt
 Helskärm
 Bara akvariet. Klicka på en fisk för att hälsa eller i vattnet för att mata. Avsluta med Escape.
-Megaquarium
 Hela akvariet
 Kvadrat
 Fotokomposition
@@ -685,9 +676,9 @@ Sparad i Screenshots
 Nästa fisk
 Centrera
 Frys
-#664
 Effekter
 Ta foto
+#660
 WoW kan inte ta en skärmbild här.
 Stäng artkort
 Rensa sökning
@@ -706,7 +697,6 @@ Förra vyn
 Nästa vy
 Ladda
 Namn
-#684
 Ett namn som redan finns ersätter den sparade vyn.
 Vy och veckobilder
 Har anteckning
@@ -719,6 +709,7 @@ Dokumenterade fångster
 Väntar på bekräftelse
 Fiskereferens
 Fiskevatten
+#690
 Inga arter har dokumenterats här ännu.
 Dina fångster: %s
 Inga fiskevatten har dokumenterats ännu.
@@ -749,6 +740,7 @@ Uppdatera
 Byt in
 Byt in i sött
 Byt in i salt
+#720
 Akvariet är fullt. Byter plats med %s.
 Siffrorna högst upp
 Troféer, %d av %d
@@ -779,6 +771,7 @@ Ta på %s för %d pärlor
 %d arter ger %d pärlor
 %d skins ger %d pärlor
 Daglig rad i chatten
+#750
 Dagens uppgifter och pärlorna på bottnen, första gången du loggar in.
  · +1 pärla
  · +%d pärlor
@@ -809,6 +802,7 @@ Text på fiskar i väskorna
 Visar fångster och artpoäng när du pekar på en fisk.
 Genvägar
 Rulla mushjulet över vattnet för att ändra storleken. Escape går ett steg tillbaka. I spelets inställningar under kortkommandon kan du välja en tangent som öppnar akvariet.
+#780
 Ett tips för fisketuren
 Dagens fångster samlas här
 Klicka för att öppna det
@@ -839,14 +833,13 @@ Inga gäster ännu. När en vän besöker dig står det här.
 Fiskarna här
 Det här akvariet har fått %d hjärtan.
 Det här akvariet har fått 1 hjärta.
-Din hälsning har skickats till %s.
+#810
 Era samlingar
 Skriv en hälsning
 fångad i %s
 Du har %d arter och %d skins. %s har %d arter och %d skins. %d av arterna har ni båda.
 nivå %d
 Gästbok
-Ditt hjärta har skickats till %s.
 Hjärta skickat
 Håll också utkik efter:
 Beteenden du har sett: %d av %d
@@ -871,6 +864,7 @@ Simmar i stim
 Tre stimfiskar i samma akvarium
 Ligger i sin grotta
 Ålar och något med hål i
+#840
 Bökar i sanden
 Malar och andra som lever på botten
 Snappar luft
@@ -901,6 +895,7 @@ Ett flaskskepp i vattnet
 Skattkistan öppnas
 En skattkista som står rakt
 Bygger bo i sanden
+#870
 Bottenfiskar och en öppen bit sand
 Något gömt i sanden
 Gräv i sanden medan du möblerar
@@ -931,6 +926,7 @@ Månadens vatten
 Månadens vatten är klart: %s. +%d pärlor.
 Normal
 Störst
+#900
 Ladda om nu
 Spelet laddar om sina fönster. Det tar en stund.
 Text och knappar. Ändringen kommer när spelet laddas om.
@@ -961,6 +957,7 @@ Sällsynthet
 Nyaste
 Nivå
 Humör
+#930
 Visa alla
 Sök
 Skriv ett namn, en art eller ett skin
@@ -976,3 +973,58 @@ Tryck på Flytta om. Dra i sanden för att forma den och dra dekorationerna på 
 Ett steg tillbaka: dekorationer, sand och lager
 Gräv fram %d saker ur sanden
 Fånga %d olika arter
+klicka för att vända strömmen
+klicka för att plocka upp
+klicka för att säga hej
+klicka för att öppna
+klicka för att skaka den
+klicka för att röra vid den
+Pärla
+Snigel
+Vill du forma sanden? Tryck på Flytta om och dra i sanden.
+Vill du flytta dekorationer? Tryck på + för det stora fönstret och sedan på Flytta om.
+Nu: %s
+Ger en ström som du vänder genom att klicka på filtret.
+Dina: %s
+Fånga: %s
+Akvariet du har öppet: fiskar, pynt, sand, hjärtan och vilka arter du har fångat. Resten väljer du här.
+#960
+Du har fångat %d av %d. De mörka saknar du fortfarande.
+Fler sidor
+Färre sidor
+Du har ingen levande fisk av den här arten som kan få utseendet %s.
+Du har skickat en hälsning till %s. Den kommer bara fram medan ni båda är online.
+Du har skickat ett hjärta till %s. Det kommer bara fram medan ni båda är online.
+Dela utställningen
+Det här kan vänner se
+Utställningen delas
+Under Teman kan du dela en sparad inredning.
+Inredningar
+Brev från flaskor
+Ge en av dina fiskar utseendet %s:
+Fiskeboken
+Man vet ännu ingenting om fiskarna i %s.
+Megaquarium
+Det här kan du fånga i %s
+Föregående
+Tryck igen för att ta av utseendet.
+Den gör %s gånger så många pärlor som en vanlig fisk.
+%s: sanden är full med %d pärlor. Samla dem så att fiskarna kan göra fler.
+Flytta en fisk till reserven för att få plats.
+Samlar upp till %d pärlor i timmen
+Sällsyntare skins ger fler pärlor, upp till %d gånger så många.
+Klicka för att byta in den
+Sanden i varje akvarium rymmer högst %d pärlor.
+Klicka för att ställa in den
+Klicka för att använda den
+Ny bakgrund · %s
+En ny belöning!
+#990
+Eller utöka akvariet i butiken.
+Ett större akvarium kan köpas från nivå %d.
+Tryck på Byt in på fiskens kort.
+En helt ny art!
+Ny dekoration i förrådet
+Sanden rymmer högst %d pärlor. Samla dem så att fler kan komma.
+Samla %d pärlor (fullt)
+Dina gamla fångster ger dig akvarienivå %d.

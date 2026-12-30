@@ -67,6 +67,7 @@ for _, d in ipairs(ns.decor) do
 end
 tank.decor = {}; ns.Fire("decor"); Tick(2)
 db.food = 50
+for _, f in ipairs(db.fish) do if f.tank == "F" then local q = kit.Body(f); q.x, q.y, q.act = view.x + 12, view.y + 30, nil end end -- nobody where the clicks land
 Click(160, 90); assert(db.food == 49, "the water no longer feeds")
 db.intro = 2; tank.decor = { { k = "tang", x = 160, y = 172 } }; ns.Fire("decor"); Tick(2)
 Click(160, 160); assert(db.food == 48, "the tour cannot be finished on a plant")

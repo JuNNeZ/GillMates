@@ -156,40 +156,45 @@ local function EditText(title, value, limit, save, strata)
     if not editor then
         local p = CreateFrame("Frame", nil, UIParent)
         editor = p
+        p:SetIgnoreParentScale(true)
         p:SetFrameStrata("DIALOG")
         p:EnableMouse(true)
         p:SetPoint("CENTER")
-        p:SetSize(380, 106)
         ns.Box(p, ns.COLOR.deep, ns.COLOR.gold, ns.COLOR.woodDark)
         p.label = ns.Text(p, 14)
-        p.label:SetPoint("TOPLEFT", 12, -9)
+        p.label:SetPoint("TOPLEFT", ns.U(12), -ns.U(9))
+        p.label:SetWidth(ns.U(356))
         p.edit = CreateFrame("EditBox", nil, p)
         ns.SetFont(p.edit, 14)
         p.edit:SetTextColor(1, 1, 1)
         p.edit:SetAutoFocus(false)
-        p.edit:SetPoint("TOPLEFT", 12, -31)
-        p.edit:SetSize(356, 26)
+        p.edit:SetSize(ns.U(356), ns.U(26))
         ns.Fill(p.edit, ns.COLOR.ink):SetAllPoints()
         p.ok, p.close = ns.Button(p), ns.Button(p)
-        p.ok:SetSize(88, 24)
-        p.close:SetSize(88, 24)
-        p.ok:SetPoint("BOTTOMLEFT", 12, 12)
-        p.close:SetPoint("LEFT", p.ok, "RIGHT", 6, 0)
+        p.ok:SetPoint("BOTTOMLEFT", ns.U(12), ns.U(12))
+        p.close:SetPoint("LEFT", p.ok, "RIGHT", ns.U(6), 0)
         p.edit:SetScript("OnEscapePressed", function() p:Hide() end)
         p.edit:SetScript("OnEnterPressed", function() p.ok.click() end)
         p:SetScript("OnHide", function() p.edit:ClearFocus() end)
     end
     editor:SetFrameStrata(strata or "DIALOG")
+    editor:SetScale(ns.window.Scale())
     editor.label:SetText(title)
+    local under = math.ceil(editor.label:GetStringHeight()) -- the field lies under the title, however many lines it takes
+    editor:SetSize(ns.U(380), math.max(ns.U(106), under + ns.U(85)))
+    editor.edit:ClearAllPoints()
+    editor.edit:SetPoint("TOPLEFT", ns.U(12), -(ns.U(15) + under))
     editor.edit:SetMaxLetters(limit)
     editor.edit:SetText(value or "")
-    editor.ok.Set(L("Gem", "Save"), function()
+    editor.ok.want = editor.ok.Set(L("Gem", "Save"), function()
         local value = editor.edit:GetText():gsub("[%c|]", ""):match("^%s*(.-)%s*$")
         editor:Hide()
         save(value ~= "" and value or nil)
         Again()
     end)
-    editor.close.Set(L("Luk", "Close"), function() editor:Hide() end)
+    local shut = editor.close.Set(L("Luk", "Close"), function() editor:Hide() end)
+    editor.ok:SetSize(math.max(ns.U(88), editor.ok.want or 0), ns.U(24))
+    editor.close:SetSize(math.max(ns.U(88), shut), ns.U(24))
     editor:Show()
     editor.edit:SetFocus()
 end
@@ -356,6 +361,13 @@ function J.FishRow(f)
         } }
 end
 
+-- For the Visit page: how many fish the exhibit holds, and whether guests see it
+function J.ExhibitShare(toggle)
+    local fish, e = ExhibitFishList()
+    if toggle then e.shared = not e.shared end
+    return #fish, e.shared == true
+end
+
 function J.SharedExhibit()
     local fish, e = ExhibitFishList()
     if not e.shared or #fish == 0 then return end
@@ -368,7 +380,7 @@ local function ExhibitRows()
         { text = e.caption or L("Vælg op til fem fisk fra deres fiskekort.", "Choose up to five fish from their fish cards."),
             buttons = { { L("Redigér tekst", "Edit caption"), function()
                 EditText(L("Udstillingens tekst", "Exhibit caption"), e.caption, 90, function(v) e.caption = v end)
-            end }, { e.shared and L("Delt ved besøg", "Shared with visitors") or L("Del ved besøg", "Share with visitors"), function()
+            end }, { e.shared and L("Delt med gæster", "Shared with guests") or L("Del med gæster", "Share with guests"), function()
                 e.shared = not e.shared
                 Again()
             end, { lit = e.shared } } } } }
@@ -510,6 +522,47 @@ local function AddWaterList(rows, place, player)
     end
 end
 
+-- What can be caught where you stand: the waters of the guide, the classic leads and your own catches. Missing ones first
+function J.HereRows()
+    local place = J.Zone(GetRealZoneText and GetRealZoneText())
+    if not place then return {} end
+    place = catalogue.Zone(place)
+    local here, ids, caught = {}, {}, 0
+    local function Add(id)
+        local base = FishID(id)
+        local s = base and ns.species[base]
+        if s and not s.trophy and not s.mystery and not here[base] then here[base] = true; ids[#ids + 1] = base end
+    end
+    for _, site in ipairs(type(catalogue[place]) == "table" and catalogue[place] or {}) do
+        for _, id in ipairs(site.fish or {}) do Add(id) end
+    end
+    for id in pairs(ns.albumPlus.ZoneHints(place)) do Add(id) end
+    for id in pairs(ZoneData(place)) do Add(id) end
+    local name = ns.ZoneLabel(place)
+    local rows = { { head = L("Det kan du fange i %s", "What you can catch in %s"):format(name) } }
+    if #ids == 0 then
+        rows[2] = { text = L("Der vides endnu ikke noget om fiskene i %s.", "Nothing is known yet about the fish in %s."):format(name) }
+        return rows, false
+    end
+    local album = ns.db.album
+    table.sort(ids, function(a, b)
+        if not album[a] ~= not album[b] then return not album[a] end
+        return ns.species[a].name < ns.species[b].name
+    end)
+    local cells = {}
+    for i, id in ipairs(ids) do
+        local id, has = id, album[id] ~= nil
+        if has then caught = caught + 1 end
+        cells[i] = { fish = { id, ns.Style(id, "nat"), not has and { 0.02, 0.09, 0.12 } or nil }, tip = ns.species[id].name,
+            tip2 = has and L("Dine fangster: %s", "Your catches: %s"):format(ns.Num(ns.Caught(id))) or L("Ikke fanget endnu", "Not caught yet"),
+            click = function() ns.albumPlus.Open(id) end }
+    end
+    rows[2] = { text = L("Du har fanget %d af %d. De mørke mangler du endnu.", "You have caught %d of %d. The dark ones are still missing."):format(caught, #ids)
+        .. "\n" .. L("Fangststed kan afvige i WoW Forever", "Catch location may differ in WoW Forever") }
+    rows[3] = { cells = cells }
+    return rows, true
+end
+
 local function ZoneRows()
     local s = State()
     local rows = { { head = L("Feltguide og fangstpas", "Field guide and fishing passport") } }
@@ -533,6 +586,8 @@ local function ZoneRows()
         local ordered = {}
         for place in pairs(names) do ordered[#ordered + 1] = place end
         table.sort(ordered)
+        local here, known = J.HereRows()
+        if known == false then for _, row in ipairs(here) do Add(rows, row) end end
         for _, place in ipairs(ordered) do
             local place = place
             local total = totals[place]
@@ -559,6 +614,8 @@ local function ZoneRows()
             ns.Fire("fishingTarget")
         end, { lit = s.pinned == zone } },
     } })
+    local now = J.Zone(GetRealZoneText and GetRealZoneText())
+    if now and catalogue.Zone(now) == zone then for _, row in ipairs((J.HereRows())) do Add(rows, row) end end
     AddWaterList(rows, place, player)
     local prize = Prize(zone)
     local icon = ns.decorBy[prize].plant and "p_" .. prize .. "Lav" or "d_" .. prize
@@ -606,7 +663,7 @@ local function TripRows()
         table.sort(catches, function(a, b) return (a.order or 0) > (b.order or 0) or (a.order or 0) == (b.order or 0) and a.id < b.id end)
         for _, row in ipairs(catches) do
             local row = row
-            local buttons = { { L("Fangstkort", "Catch map"), function() ns.albumPlus.Open(row.id) end } }
+            local buttons = { { L("Se art i album", "View species in album"), function() ns.albumPlus.Open(row.id) end } }
             if row.uid and ns.FishBy(row.uid) then
                 buttons[#buttons + 1] = { L("Find i Megaakvariet", "Find in Megaquarium"), function() ns.mega.Find(row.uid) end }
             end
@@ -884,12 +941,21 @@ local sections = {
 }
 function J.Navigation(active)
     local buttons = {}
+    -- Folded up: the field guide, the trips once there is one, and the rest behind one button. The book's own pages show everything.
+    local own = active and ns.pages[active] and active ~= "log"
+    local open = own or ns.db.opts.book
     for _, v in ipairs(sections) do
         local section = v
-        buttons[#buttons + 1] = { L(unpack(section.title)), function() ns.window.OpenTab(section.key) end, { lit = active == section.key } }
+        if open or section.key == "felt" or section.key == "tur" and State().trip then
+            buttons[#buttons + 1] = { L(unpack(section.title)), function() ns.window.OpenTab(section.key) end, { lit = active == section.key } }
+        end
+    end
+    if not own then
+        buttons[#buttons + 1] = { open and L("Færre sider", "Fewer pages") or L("Flere sider", "More pages"),
+            function() ns.db.opts.book = not ns.db.opts.book or nil; Again() end }
     end
     if active then buttons[#buttons + 1] = { L("Album", "Album"), function() ns.albumPlus.Close(); ns.window.OpenTab("album") end } end
-    return { text = "", buttons = buttons }
+    return { text = L("Fiskebogen", "Fishing book"), color = ns.COLOR.gold, buttons = buttons }
 end
 for _, v in ipairs(sections) do
     local section = v
@@ -1327,7 +1393,7 @@ do
         progress.unlocked = true
         local reward = scene.reward
         ns.GiveDecor(reward)
-        return ns.Named(ns.decorBy[reward])
+        return ns.Named(ns.decorBy[reward]), reward
     end
 
     -- Rings on the surface: where a new fish comes in, and now and then above the one that swims highest
@@ -1384,11 +1450,44 @@ do
         if not fish:IsShown() then fish:Show() end
     end
 
+    -- The fish under the pointer: its name, and a click opens it
+    local label
+    local function Under()
+        if not frame.water:IsMouseOver() then return end
+        local cx, cy = GetCursorPosition()
+        local s = frame.water:GetEffectiveScale()
+        local x, y = cx / s - frame.water:GetLeft(), frame.water:GetTop() - cy / s
+        for _, fish in ipairs(swimmers) do
+            if fish.catch and fish:IsShown() and fish.drawX and abs(x - fish.drawX) < fish.half + 4 and abs(y - fish.drawY) < 18 then return fish end
+        end
+    end
+    local function Living(catch) return catch.u and ns.FishBy(catch.u) end
+    local function Name()
+        local fish = Under()
+        if not fish then label:Hide(); return end
+        local f = Living(fish.catch)
+        local text = f and ns.FishName(f) or ns.species[fish.catch.id].name
+        if label.text:GetText() ~= text then label.text:SetText(text) end
+        local w = label.text:GetStringWidth() + 12
+        label:SetSize(w, ns.U(18))
+        label:ClearAllPoints()
+        label:SetPoint("TOPLEFT", frame.water, "TOPLEFT", ns.Clamp(fish.drawX - w / 2, 2, max(2, WIDTH - w - 2)), -max(2, fish.drawY - 38))
+        label:Show()
+    end
+    local function Open()
+        local fish = not InCombatLockdown() and Under()
+        if not fish then return end
+        local f = Living(fish.catch)
+        if f then ns.window.OpenFish(f)
+        elseif not (ns.window.photo or ns.window.immersive) then ns.guest = nil; ns.albumPlus.Open(fish.catch.id) end
+    end
+
     local function Update(_, elapsed)
         pending = pending + elapsed
         if pending < 0.04 then return end
         local dt = min(pending, 0.1)
         pending = 0
+        Name()
         for _, fish in ipairs(swimmers) do
             if fish.catch then
                 if fish.age < 0 and fish.age + dt >= 0 then Ring(24) end
@@ -1544,6 +1643,15 @@ do
         water:SetPoint("TOPLEFT", 8, -37)
         water:SetSize(WIDTH, HEIGHT)
         water:SetClipsChildren(true)
+        frame:EnableMouse(true) -- clicks on the pond do not go through to the world
+        water:EnableMouse(true)
+        water:SetScript("OnMouseUp", function(_, b) if b == "LeftButton" then Open() end end)
+        label = CreateFrame("Frame", nil, water)
+        label:SetFrameLevel(water:GetFrameLevel() + 20)
+        ns.Fill(label, { 0.02, 0.09, 0.11 }, "BACKGROUND", 0, 0.78):SetAllPoints()
+        label.text = ns.Text(label, 12)
+        label.text:SetPoint("CENTER")
+        label:Hide()
         frame.backdrop = ns.Tex(water, "Bag_t_a.tga", "BACKGROUND")
         frame.backdrop:SetAllPoints()
         frame.decor = {}
@@ -1591,7 +1699,7 @@ do
         trip.zone = place or trip.zone
         trip.spot = spot
         if place and spot then catalogue.Record(State(), place, spot, SpotKey(spot), FishID(id), n) end
-        local unlocked = RecordSpecies(state, SceneKey(place), id)
+        local unlocked, prize = RecordSpecies(state, SceneKey(place), id)
 
         local arrivals, visible = {}, min(n, LIMIT)
         local recent = trip.recent
@@ -1599,13 +1707,14 @@ do
         for i = 1, visible do
             local actual = i == visible and fish
             local catch = { id = id, sk = actual and actual.sk or "nat", stage = actual and ns.Stage(actual) or 3,
-                look = actual and actual.look or nil }
+                look = actual and actual.look or nil, u = actual and actual.u or nil }
             recent[#recent + 1] = catch
             arrivals[catch] = (i - 1) * 0.12
         end
         Refresh(arrivals)
         if unlocked then
             ns.Say(L("Live Pond: %s er låst op og lagt på lager.", "Live Pond: %s was unlocked and added to storage."):format(unlocked))
+            ns.Fire("reward", "decor", prize, nil, id)
         end
         if unlocked or ns.window and ns.window.shownPage == "felt" then Again() end
     end)

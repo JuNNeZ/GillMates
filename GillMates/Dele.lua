@@ -481,6 +481,9 @@ function ns.List(parent)
         local y, w = 0, list.view:GetWidth()
         for _, o in ipairs(items) do o.h = Measure(o, w); o.y = y; y = y + o.h end
         list.high = y
+        for _, o in ipairs(items) do
+            if o.reveal then list.at, o.reveal = min(o.y, max(list.at, o.y + o.h - list.view:GetHeight())), nil end
+        end
         for _, r in ipairs(list.rows) do r.item = nil end
         list.Draw()
     end

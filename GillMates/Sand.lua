@@ -84,18 +84,26 @@ local function SamePieces(a, b)
     for k, v in pairs(b) do if a[k] ~= v then return false end end
     return true
 end
-function G.Remember()
-    if not Mine() or not tank or not base[0] then return end
+-- layout: a saved layout is about to be used, which can also change the background and the current
+function G.Remember(layout)
+    if not Mine() or not tank or not base[0] or tank ~= ns.Tank(ns.db.view) then return end
     local last, owned = steps[#steps], Pieces()
     if last and not SamePieces(last.all, owned) then steps = {} end
     Save()
-    local step = { tank = tank, theme = theme, bed = tank.bed, decor = {}, all = owned }
+    local step = { tank = tank, theme = theme, after = layout and layout.theme or theme, layout = layout and true or nil, bed = tank.bed, flow = tank.flow, decor = {}, all = owned }
     for i, d in ipairs(tank.decor) do step.decor[i] = Copy(d) end
     steps[#steps + 1] = step
-    if #steps > STEPS then table.remove(steps, 1) end
+    local first, n = nil, 0
+    for i, s in ipairs(steps) do if s.tank == tank then first, n = first or i, n + 1 end end
+    if n > STEPS then table.remove(steps, first) end
+end
+local function Last() -- each aquarium has steps of its own
+    local at, n = nil, 0
+    for i, s in ipairs(steps) do if s.tank == tank then at, n = i, n + 1 end end
+    return at, n
 end
 local function RestoredStock(step)
-    if not step or not Mine() or step.tank ~= tank or step.theme ~= theme then return end
+    if not step or not Mine() or step.tank ~= tank or step.after ~= theme then return end
     if not SamePieces(step.all, Pieces()) then return end
 
     -- Trade only the decorations in this tank with today's shared stock.
@@ -108,15 +116,19 @@ local function RestoredStock(step)
     end
     return stock
 end
-function G.Steps() return RestoredStock(steps[#steps]) and #steps or 0 end
+function G.Steps() local at, n = Last(); return RestoredStock(steps[at]) and n or 0 end
+function G.LayoutUsed() return G.Steps() > 0 and steps[Last()].layout == true end -- the last change was a saved layout
 function G.Undo()
-    local step = steps[#steps]
+    local at = Last()
+    local step = steps[at]
     local stock = RestoredStock(step)
     if not stock then return false end
-    table.remove(steps)
+    table.remove(steps, at)
     tank.decor, tank.bed, ns.db.store = step.decor, step.bed, stock
+    if step.layout then tank.theme, tank.flow = step.theme, step.flow end
     tank = nil
     G.Layout()
+    if step.layout then ns.Fire("size", ns.db.view) end
     ns.CheckThemes()
     ns.Fire("decor")
     return true
@@ -808,6 +820,12 @@ local function Finds()
 end
 local function Deep(f) return base[f.x] + min(f.deep, max(2, floor(LOW - 2 - base[f.x]))) end -- never below what can be dug
 local function Bare(f) return not f.got and height[f.x] and height[f.x] >= Deep(f) - 1 end
+function G.FindAt(x, y) -- an uncovered find under the pointer
+    for _, f in ipairs(Finds() or {}) do
+        if Bare(f) and abs(f.x - x) < 8 and abs(Deep(f) - y) < 9 then return f end
+    end
+end
+function G.ShellName(key) local s = shellBy[key]; return s and L(s[3], s[4]) end
 function G.Take(x, y)
     for _, f in ipairs(Finds() or {}) do
         local fy = Deep(f)
@@ -840,6 +858,8 @@ local function DrawFinds()
             kit.Fit(t)
             Put(t, f.x - floor(t.w / 2), Deep(f) - t.h + 2)
             if random() < 0.12 then Part(f.x + random(-2, 2), Deep(f) - 4, 0, 0, 0.7, { 1, 0.95, 0.8 }, false) end
+        elseif f and not f.got and random() < 0.008 then -- still buried: now and then a bubble tells where
+            G.Bubble(f.x + random(-2, 2), G.Floor(f.x) - 1, 0, -14)
         end
         if t then t:SetShown(on or false) end
     end

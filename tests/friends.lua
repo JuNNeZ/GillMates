@@ -93,7 +93,7 @@ friend = false; Tick(700); Hear("BOOK,later", "Finn"); assert(db.guests[1].t:fin
 for i = 1, 45 do Knock("Guest" .. string.char(64 + i % 26 + 1) .. i) end
 assert(#db.guests == 30, "the book grows without end")
 rows = V.BookRows(); assert(#rows == 32)
-rows[3].buttons[1][2](); assert(#db.guests == 29)
+rows[3].buttons[1][2](); assert(#db.guests == 30); V.BookRows()[3].buttons[1][2](); assert(#db.guests == 29) -- asks first
 W.OpenTab("besoeg"); Tick(5)
 
 -- 1.9 and older: their aquariums open as before, only without hearts and comparison

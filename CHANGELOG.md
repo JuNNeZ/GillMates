@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.16.0
+
+**The first fish and every catch**
+- Your first fish always comes first, with a card that stays longer and a line in chat. The tip about Live Pond waits.
+- Finished jobs, prizes and new looks stay readable. The next catch no longer writes over them.
+- A new species has its own heading and fanfare. Ordinary fish that go to the reserve get a small line instead of a card.
+- A new background or decoration comes with a card, and a click uses it.
+- Catches also show in the Megaquarium and in Immersive.
+- When the aquarium is full, the message says what you can do.
+- An old fishing log gives a new collection a fair starting level.
+- The first few catches of a species no longer fill the aquarium with grown record fish. The log keeps every record.
+
+**In the aquarium**
+- A click in the water always answers, also when a fish card is open or everyone is full.
+- Point at the filter, the chest, a snail or a decoration to see its name and what a click does.
+- Pick up finds and turn the filter while you arrange. Bubbles show where something lies buried.
+- The chosen decoration shows its name, and Escape lets go of it first.
+- Point at a fish in Live Pond to see its name, and click to open it.
+- Fish caught while the window was closed swim in when you open it.
+
+**Pages**
+- "What you can catch" shows the species of the zone you are in, with the missing ones first.
+- The most used buttons are at the top of the fish card, with Previous and Next. Skins opens where you can see it.
+- The extra pages are gathered under Fishing book, and an empty aquarium only shows the buttons you need.
+- Wear a new look straight from the album. The album shows the natural fish, and letters from bottles are kept there.
+- The Visit page has one place for what friends can see, and counts new visits. Deleting from the guest book asks first.
+
+**Rewards**
+- Daily jobs always fit what you have, and looking in on fish counts different fish.
+- You are told when the sand is full of pearls, and that rarer skins make more of them.
+- The last step of the hermit crab can now work at its full speed.
+
+**Nothing gets lost**
+- Using a second copy of a collection no longer loses the first one. Up to three replaced collections wait, and Undo the copy goes through them one at a time. The collection you started with always stays among them for its two weeks.
+- Using a saved layout can be undone, with the background, the sand and the current you had. The button is next to your saved layouts.
+- Undo treats a decoration placed from storage as a step of its own, and each aquarium has its own steps.
+- Every fish you set free can come back for five minutes, not only the last one.
+- The box for copies closes when a fight starts, so it no longer keeps the keyboard.
+- Hide in combat also hides the catch cards. They wait until the fight is over.
+- Yellowtail and Salmon trophies have the colors, habits and catch locations of Spotted Yellowtail and Whitescale Salmon.
+- Pop-up boxes follow the text size, and the side panel stays on the screen. More small screens can use larger text.
+
 ## 1.15.1
 
 - Undo no longer duplicates a decoration when you have moved pieces between the two aquariums. If a piece it needs stands in the other aquarium, Undo waits until the piece is back in storage.

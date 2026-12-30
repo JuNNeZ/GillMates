@@ -252,6 +252,14 @@ local LETTERS = {
     function() return "Vi ses de 23. juli. Tak kak mid til fisksen." end,
 }
 ns.LETTERS = LETTERS
+-- Every letter found so far. Saves from before they were kept only know how far the bottles had come
+function E.ReadLetters()
+    local eggs, out = ns.db.eggs, {}
+    for i, text in ipairs(LETTERS) do
+        if eggs.read and eggs.read[i] or i <= (eggs.letter or 0) then out[#out + 1] = text() end
+    end
+    return out
+end
 local letter
 local function Letter()
     local eggs = ns.db.eggs
@@ -266,7 +274,10 @@ local function Letter()
         letter.shut = ns.Button(letter)
     end
     local n = (eggs.letter or 0) % #LETTERS + 1
-    if test ~= 5 then eggs.letter = n end
+    if test ~= 5 then
+        eggs.letter, eggs.read = n, eggs.read or {}
+        eggs.read[n] = true
+    end
     local w = min(U(300), K.view().w * S.k - U(20))
     letter.text:SetWidth(w - U(32)); letter.text:SetText(LETTERS[n]())
     letter.text:ClearAllPoints(); letter.text:SetPoint("TOPLEFT", U(16), -U(14))

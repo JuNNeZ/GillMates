@@ -71,10 +71,10 @@ ns.On("fishing", function(on)
     rest = nil
     if on then
         -- The first time a line goes in: there is a small window made for this
-        if not ns.db.pondOffer and not W.photo and not W.immersive and not W.resting then
+        if not ns.db.pondOffer and ns.db.casts > 0 and not W.photo and not W.immersive and not W.resting then
             ns.db.pondOffer = 1
             if not ns.pond.IsShown() then
-                ns.Toast({ f = { id = 6303, sk = "nat" }, top = L("Et tip til fisketuren", "A tip for the trip"), name = "Live Pond", life = 12, sub = L("Dagens fangster samler sig her", "Today's catches gather here"),
+                ns.Toast({ f = { id = 6303, sk = "nat" }, top = L("Et tip til fisketuren", "A tip for the trip"), name = "Live Pond", life = 12, prio = 0, sub = L("Dagens fangster samler sig her", "Today's catches gather here"),
                     hint = L("Klik for at åbne det", "Click to open it"), click = function() if not ns.pond.IsShown() then ns.pond.Toggle() end end })
             end
         end
@@ -255,15 +255,18 @@ function E.PLAYER_FLAGS_CHANGED(unit)
 end
 function E.PLAYER_REGEN_DISABLED()
     W.DropKeys()
+    ns.copy.Hide() -- its text field would keep the keyboard
     ns.mega.Close(false)
     if W.resting then W.Rest(false) end
     if W.immersive then W.Immerse(false) end
     if not (ns.db and ns.db.opts.combat) then return end
+    W.Fight(true)
     if ns.pond.IsShown() then pond = true; ns.pond.Close() end
     if W.IsShown() then hidden = true; W.Hide() end
 end
 function E.PLAYER_REGEN_ENABLED()
     W.Keys()
+    W.Fight(false)
     if hidden then hidden = nil; W.Show() end
     if pond then pond = nil; if not ns.pond.IsShown() then ns.pond.Toggle() end end
 end

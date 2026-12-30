@@ -29,8 +29,8 @@ local said = {}
 ns.On("say", function(text) said[#said + 1] = text end)
 local function Said(text) for _, t in ipairs(said) do if t == text then return true end end end
 
--- A line goes in for the first time: Live Pond is offered once, and a click opens it
-assert(GillMates.AddCatch(6308, 1, "Darkshore", 2)); Tick(400)
+-- The line goes in again after the first catch and its card: Live Pond is offered once, and a click opens it
+assert(GillMates.AddCatch(6308, 1, "Darkshore", 2)); Tick(500)
 Event("UNIT_SPELLCAST_CHANNEL_START", "player", "x", 7620); Tick(3)
 local offer = assert(Shows(L("Klik for at åbne det", "Click to open it")), "Live Pond is not offered").parent
 assert(Shows(L("Dagens fangster samler sig her", "Today's catches gather here")))

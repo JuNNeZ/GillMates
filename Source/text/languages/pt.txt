@@ -37,7 +37,6 @@ Pular
 As algas crescem %d%% mais devagar
 Raspa um quinto do vidro a cada %d horas
 Os caracóis comem %d%% mais rápido
-Junta %d pérolas por hora
 Mantém os peixes pelo menos %d%% satisfeitos com a sua ração
 O aquário funciona até %d horas sem você
 Água doce
@@ -58,8 +57,8 @@ Tarefa do dia concluída: %s. +%d pérolas.
 Todas as tarefas do dia concluídas. +%d pérolas e 20 de ração extra.
 Você achou uma lembrança em %s: %s. Está no depósito da loja.
 Você pousou e achou 3 pérolas para o aquário.
-#60
 Nenhum peixe mora aqui ainda.
+#60
 A ração acabou. Cada peixe que você pesca dá mais.
 Sem pérolas na areia agora. Peixes felizes fazem mais.
 %d pérolas recolhidas.
@@ -89,8 +88,8 @@ Vive em %s
 Desejo realizado: %s.
 Deseja %s.
 Dar nome
-#90
 Mudar visual
+#90
 Certeza? Soltar
 Soltar
 Se for solto, dá %d pontos de espécie e %d pérolas.
@@ -120,8 +119,8 @@ Comprar
 Outros fundos
 Aquários
 Próximo: %s, %d peixes e %d enfeites.\n%s
-#120
 %s pérolas
+#120
 Tamanho máximo, 14 peixes e 16 enfeites
 Ampliar
 Equipamento, %d de 30 passos
@@ -151,8 +150,8 @@ Suas espécies
 %d de %d pontos para %s
 Os três visuais são seus
 Faltam %d espécies
-#150
 Ainda não pescado
+#150
 Tarefas do dia
 %d de %d, dá %d pérolas
 Tudo feito por hoje. Novas tarefas amanhã.
@@ -182,8 +181,8 @@ Protetor de tela quando você estiver LDT
 Peixes na tela toda até você voltar.
 Opacidade da água no protetor de tela:
 Mostrar capturas
-#180
 Um pequeno cartão quando um peixe vivo se muda.
+#180
 Baixo
 Médio
 Alto
@@ -213,8 +212,8 @@ Visuais
 Enquanto você joga
 A janela encolhe enquanto você pesca e some em combate. Clique com o botão direito no botão do minimapa para a janela pequena.
 Protetor de tela
-#210
 Para longas cavalgadas e esperas: encha a tela de peixes e veja o mundo atrás deles. Use o botão ou digite /gillmates screensaver. Termina com Esc ou em combate.
+#210
 Testar
 Amigos
 Clique em Visitar para ver o aquário de um amigo. Os dois precisam do GillMates. Você também pode digitar /gillmates visit Nome
@@ -244,15 +243,14 @@ Peixes na tela toda com o mundo atrás. O mouse passa direto. Feche com Esc.
 Ocultar painel
 Mostrar painel
 Visitando %s
-#240
 Janela grande
+#240
 Janela pequena
 A imagem está na pasta Screenshots.
 Fechar o protetor de tela
 Como se chama este peixe?
 Salvar
 Cancelar
-Nova espécie no aquário
 Uau!
 Está vivo!
  · cheio, na reserva
@@ -275,9 +273,9 @@ Salada de caracol
 Caranguejo-eremita
 Alimentador
 Relógio de água
-#270
 Carvalho
 Tronco do mar
+#270
 Mogno
 Madeira élfica noturna
 Blocos de gelo
@@ -306,9 +304,9 @@ Lanterna lunar
 Cogumelos do pântano
 Lago da floresta
 Laguna
-#300
 Água gelada
 Mangue
+#300
 Abismo vulcânico
 Ruínas da selva
 Costa ao luar
@@ -337,9 +335,9 @@ Magma
 Azerita
 Fantasma
 Fundido em ouro
-#330
 Céu estrelado
 JuNNeZ
+#330
 Cava a areia atrás de comida.
 Nada livremente.
 Se esconde de dia e caça à noite.
@@ -368,9 +366,9 @@ O Ancião
 O truque do nome
 O caracol dourado
 Sexta-feira 13
-#360
 O peixe disco
 Marcas
+#360
 Joia
 Mestre
 Pesque %d peixes
@@ -401,6 +399,7 @@ Brincalhão
 Valente
 Sociável
 Travesso
+#390
 Precisa ver tudo de perto.
 Esconde-se de movimentos bruscos e batidas no vidro.
 É o primeiro a comer e pede mais.
@@ -431,9 +430,9 @@ Pontos da espécie: %d de %d. Depois você ganha o visual %s.
 Clima no aquário
 Segue o clima de onde você está no jogo.
 Clima
+#420
 Chuva, neve e tempestades de areia de onde você está também aparecem no aquário. Alguns peixes olham para a chuva, a neve os deixa lentos e os raios os assustam.
 Se for solto, dá %d pontos de espécie e 1 pérola.
-#424
 Data não registrada
 Espécie desconhecida
 História do peixe
@@ -454,7 +453,6 @@ Seu registro ainda não tem capturas desta espécie.
 \nÚltima captura com data: %s
 Zona desconhecida
 Lugares para tentar
-#444
 Referência do Classic. Locais e requisitos podem ser diferentes no WoW Forever. Seu próprio registro aparece acima.
 Missão de pesca de Nat Pagle
 Torneio de pesca da Selva do Espinhaço
@@ -463,6 +461,7 @@ Receba o caracol: %s
 Libere %s
 %s · %s\nPeixes neste aquário: %d/%d
 \nEnfeites que combinam: %d/%d
+#450
 %s/%s pontos de espécie · faltam %s
 Soltar meta
 Fixar meta
@@ -475,7 +474,6 @@ Ver tema
 Espécies que combinam
 Enfeites e lembranças
 Ver espécie
-#464
 Meta de coleção fixada
 Marcos
 %s capturas no seu registro
@@ -494,9 +492,9 @@ Exposição do anfitrião
 %s · nível %d
 Ver peixe
 Decoração %d
+#480
 Decorações salvas
 Salvar atual
-#484
 Ocultar nomes e amigos
 Compartilhar nomes e amigos
 Salva o tema, a areia e as decorações como estão agora. Veja uma prévia antes de usar uma decoração.
@@ -517,7 +515,6 @@ Ainda não há peixes vivos.
 Clique em um peixe para ver sua captura e onde ele vive.
 Total pescado: %s
 Vivos: %s
-#504
 Doce: %d · Mar: %d · Reserva: %d
 Recorde: %s
 Sem peso registrado
@@ -526,6 +523,7 @@ Peixe de uma visão semanal salva
 Captura do registro, mostrada com um peixe de exemplo
 Parar de seguir
 Seguir este peixe
+#510
 Aquário inteiro
 Primeiro plano
 %s pescados · %s%% do registro · %s aqui
@@ -538,7 +536,6 @@ Totais e recordes precisam de duas visões semanais com histórico de capturas.
 Uma visão antiga salvou só uma amostra. As mudanças por espécie não podem ser comparadas aqui.
 Na visão: %s para %s
 Espécie nova no registro
-#524
 +%s pescados
 Novo recorde: %s
 Nenhuma mudança nos totais comparáveis.
@@ -557,9 +554,9 @@ Seguir a hora do dia
 Crepúsculo
 Visão semanal de %s · %d peixes
 Mostrando %s de %s capturas · pedido %s · limite %d
+#540
 %s peixes vivos · %d espécies · clique na água para alimentar ou em um peixe para ver as capturas
 Escolha uma visão. O limite vale para as capturas do registro.
-#544
 Todas as capturas
 Peixes vivos
 Os lugares seguem a parte de cada espécie nas suas capturas.
@@ -580,7 +577,6 @@ Próximo mês
 Buscar espécie
 Buscar uma espécie
 Limpar filtro
-#564
 Nenhuma captura registrada para esta visão.
 Mais em um local conhecido: %s (%s)
 Mais no período %s (%s)
@@ -589,19 +585,17 @@ Nota pessoal
 Editar nota
 Nota do peixe
 Tirar da exposição
+#570
 Pôr na exposição
 Sua exposição
 Escolha até cinco peixes pelas fichas deles.
 Editar texto
 Texto da exposição
-Compartilhada em visitas
-Compartilhar em visitas
 Tirar
 Notas
 Buscar notas
 Nenhuma nota encontrada.
 Guia de campo e passaporte de pesca
-#584
 %s capturas · %d/%d espécies para um carimbo
 Escolher zona
 Soltar zona
@@ -619,11 +613,10 @@ O local pode ser diferente no WoW Forever
 Última pescaria
 Pescaria anterior
 %s · %s capturas · %d novos recordes da zona
-Mapa de capturas
 Achar no Megaquarium
 Pesque um peixe para começar seu primeiro relatório.
-#604
 Tirar da rota
+#600
 Pôr na rota
 Rota de pesca
 Adicione até três zonas pelo guia de campo.
@@ -643,7 +636,6 @@ Filtrar a coleção
 Pescado na zona
 Buscar nome da zona
 Salvar filtro
-#624
 Nome do filtro
 Redefinir
 Nenhum peixe combina com estes filtros.
@@ -655,6 +647,7 @@ Adicionados: %d
 Capturas da pescaria: %s
 Esperando sua primeira captura
 %s liberado · veja o depósito
+#630
 %s · %d/%d espécies nestas águas
 Live Pond: %s foi liberado e está no depósito.
 Tirar dos favoritos
@@ -664,7 +657,6 @@ Ficam os favoritos, os peixes com nome, os recordes, os raros e os dos aquários
 Visão calma
 Suaviza a luz e os raios e mostra menos partículas e fichas de capturas comuns.
 As estampas ficam guardadas enquanto os aquários mostram as cores próprias das espécies.
-#644
 Próxima parada: %s
 Águas fixadas: %s
 %s/%s pontos para o próximo visual
@@ -677,7 +669,6 @@ Alvo
 Parada visitada
 Imersão
 Só o aquário. Clique em um peixe para cumprimentar ou na água para alimentar. Saia com Escape.
-Megaquarium
 Aquário inteiro
 Quadrado
 Enquadramento da foto
@@ -685,9 +676,9 @@ Salva em Screenshots
 Próximo peixe
 Centralizar
 Congelar
-#664
 Efeitos
 Tirar foto
+#660
 O WoW não consegue tirar uma captura de tela aqui.
 Fechar ficha
 Limpar busca
@@ -706,7 +697,6 @@ Visão anterior
 Próxima visão
 Carregar
 Nome
-#684
 Um nome já usado substitui a visão salva.
 Visão e semanas
 Tem nota
@@ -719,6 +709,7 @@ Capturas documentadas
 Aguardando confirmação
 Referência de pesca
 Águas de pesca
+#690
 Ainda não há espécies documentadas aqui.
 Suas capturas: %s
 Ainda não há locais de pesca documentados.
@@ -749,6 +740,7 @@ Atualizar
 Trocar
 Trocar para água doce
 Trocar para água salgada
+#720
 O aquário está cheio. Troca de lugar com %s.
 Os números no topo
 Troféus, %d de %d
@@ -779,6 +771,7 @@ Vestir %s por %d pérolas
 %d espécies dão %d pérolas
 %d estampas dão %d pérolas
 Linha diária no chat
+#750
 As tarefas diárias e as pérolas no fundo, na primeira vez que você entra no dia.
  · +1 pérola
  · +%d pérolas
@@ -809,6 +802,7 @@ Texto nos peixes das bolsas
 Mostra capturas e pontos da espécie ao apontar para um peixe.
 Atalhos
 Gire a roda do mouse sobre a água para mudar o tamanho. Escape volta um passo. Nas opções do jogo, em Atalhos de teclado, você pode escolher uma tecla que abre o aquário.
+#780
 Uma dica para a pescaria
 As capturas de hoje se reúnem aqui
 Clique para abrir
@@ -839,14 +833,13 @@ Nenhuma visita ainda. Quando um amigo visitar você, aparece aqui.
 Os peixes daqui
 Este aquário tem %d corações.
 Este aquário tem 1 coração.
-Sua mensagem foi enviada para %s.
+#810
 As coleções de vocês
 Escrever uma mensagem
 pescado em %s
 Você tem %d espécies e %d estampas. %s tem %d espécies e %d estampas. Vocês têm %d espécies em comum.
 nível %d
 Livro de visitas
-Seu coração foi enviado para %s.
 Coração enviado
 Fique de olho também em:
 Comportamentos que você viu: %d de %d
@@ -871,6 +864,7 @@ Nada em cardume
 Três peixes de cardume no mesmo aquário
 Fica na sua toca
 Enguias e algo com buracos
+#840
 Revira a areia
 Bagres e outros que vivem no fundo
 Abocanha na superfície
@@ -901,6 +895,7 @@ Um navio na garrafa dentro da água
 O baú do tesouro se abre
 Um baú do tesouro em pé
 Constrói um ninho na areia
+#870
 Peixes de fundo e um trecho de areia livre
 Algo escondido na areia
 Cave na areia enquanto arruma
@@ -931,6 +926,7 @@ Começando a pescar? Aprenda com um instrutor de pesca e compre uma vara com um 
 Águas do mês concluídas: %s. +%d pérolas.
 Normal
 Máximo
+#900
 Recarregar agora
 O jogo recarrega as janelas. Leva um momento.
 Texto e botões. A mudança vem quando o jogo recarrega.
@@ -961,6 +957,7 @@ Raridade
 Mais novos
 Nível
 Humor
+#930
 Mostrar todos
 Buscar
 Digite um nome, uma espécie ou um visual
@@ -976,3 +973,58 @@ Pressione Arrumar. Arraste na areia para moldá-la e arraste as decorações par
 Um passo atrás: decorações, areia e estoque
 Desenterre %d coisas da areia
 Pesque %d espécies diferentes
+clique para virar a corrente
+clique para pegar
+clique para dar oi
+clique para abrir
+clique para balançar
+clique para tocar
+Pérola
+Caracol
+Quer moldar a areia? Clique em Arrumar e arraste na areia.
+Quer mover a decoração? Clique em + para a janela grande e depois em Arrumar.
+Agora: %s
+Cria uma corrente que você vira clicando no filtro.
+Seus: %s
+Pesque: %s
+O aquário que você está com aberto: peixes, decorações, areia, corações e quais espécies você pescou. O resto você escolhe aqui.
+#960
+Você pescou %d de %d. Os escuros ainda faltam.
+Mais páginas
+Menos páginas
+Você não tem nenhum peixe vivo desta espécie para usar o visual %s.
+Você enviou uma saudação para %s. Ela só chega enquanto os dois estiverem online.
+Você enviou um coração para %s. Ele só chega enquanto os dois estiverem online.
+Compartilhar a exposição
+O que os amigos veem
+Exposição compartilhada
+Em Temas você pode compartilhar uma disposição salva.
+Disposições
+Cartas das garrafas
+Dê o visual %s a um dos seus peixes:
+Livro de pesca
+Ainda não se sabe nada sobre os peixes de %s.
+Megaquarium
+O que você pode pescar em %s
+Anterior
+Aperte de novo para tirar o visual.
+Ele faz %s vezes mais pérolas que um peixe comum.
+%s: a areia está cheia com %d pérolas. Colete-as para os peixes poderem fazer mais.
+Mova um peixe para a reserva para abrir espaço.
+Coleta até %d pérolas por hora
+Visuais mais raros fazem mais pérolas, até %d vezes mais.
+Clique para trocar
+A areia de cada aquário comporta no máximo %d pérolas.
+Clique para colocar
+Clique para usar
+Novo fundo · %s
+Uma nova recompensa!
+#990
+Ou amplie o aquário na loja.
+Um aquário maior pode ser comprado a partir do nível %d.
+Aperte Trocar na ficha do peixe.
+Uma espécie totalmente nova!
+Novo enfeite no estoque
+A areia comporta no máximo %d pérolas. Colete-as para que venham mais.
+Coletar %d pérolas (cheio)
+Suas capturas antigas colocam você no nível de aquário %d.

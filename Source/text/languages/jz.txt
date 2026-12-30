@@ -27,8 +27,8 @@ Al fisks swimma bakwerds idag.
 Welkom! Her liva fisksen, thu hav fanged in gamen.
 Klik in vatteren for at fodda fisksen.
 Algs maka glasen gron. Hold musknopen ond drag for at skrubba dem av.
+#30
 Glad fisks maka perls. For musen over perlen on sanden for at taka it.
-#31
 Klik on en fisk for at se, hoe it hav it.
 Du ar redy. Go fisk, so flitta mor in. Hele guiden ligga under ?, og dar kan du og se introen agen.
 Klar
@@ -37,7 +37,6 @@ Spring over
 Algs groa %d%% slower
 Skrapa en fiftel av glasen ever %d timer
 Snegels eta %d%% snapper
-Samla %d perls in timen
 Holda fisks mindst %d%% ful mid thin fodder
 Akvaren kora op til %d timer udan thu
 Frisk vatter
@@ -59,7 +58,7 @@ Al dagens werk ar klared. +%d perls ond 20 ekstra fodder.
 Thu finded en suvenir in %s: %s. It ligga on lageren in kobhusen.
 Thu landed ond finded 3 perls til akvaren.
 Her liva nen fisks endnu.
-#61
+#60
 Thu hav nit mor fodder. Ever fisk, thu fanga, giva mor.
 Nen perls on sanden nu. Glad fisks maka mor.
 %d perls samled.
@@ -90,7 +89,7 @@ Wisken ar komed: %s.
 Wiska sig %s.
 Giv nam
 Skift look
-#91
+#90
 Sikker? Set fri
 Set fri
 Setta thu it fri, giva it %d artpunkts ond %d perls.
@@ -121,7 +120,7 @@ Ander bakgrunds
 Akvars
 Nekst: %s, %d fisks ond %d pynts.\n%s
 %s perls
-#121
+#120
 Storst storels, 14 fisks ond 16 pynts
 Groa
 Gear, %d av 30 staps
@@ -152,7 +151,7 @@ Thin arts
 Al tre looks ar thin
 Mangla, %d arts
 Nit fanged endnu
-#151
+#150
 Dagens werk
 %d av %d, giva %d perls
 Al ar klared idag. Ny werk koma imorgen.
@@ -183,7 +182,7 @@ Fisks over de hel skermen, til thu ar bak.
 So tet ar vatteren in pausfisk:
 Vis fangs
 En smal kort, hwen en livend fisk flita ind.
-#181
+#180
 Lag
 Middel
 Hog
@@ -214,7 +213,7 @@ Mens thu spila
 Vinduen krympa, hwen thu fiska, ond hida sig in kamp. Hogerklik on minimapknopen for de smal vinduen.
 Pausfisk
 Til lang rids ond waitetid: ful de hel skermen mid fisks ond se verlden bak dem. Bruk knopen eller skriv /gillmates pause. It stoppa mid Escape eller in kamp.
-#211
+#210
 Prov it
 Frends
 Trykka po Visit for at se en frends akvarie. Thu bod skal hav GillMates. Thu kan ogso skriva /gillmates visit Nam
@@ -245,14 +244,13 @@ Hid panel
 Vis panel
 On visit hos %s
 Grot vindu
-#241
+#240
 Smal vindu
 Bilden ligga in mappen Screenshots.
 Luk pausfisk
 Hwat skal fisken heta?
 Gem
 Fortryd
-Ny art in akvaren
 Wau!
 It liva!
  · ful, in reserven
@@ -276,8 +274,8 @@ Hermitkrab
 Foddermaskin
 Vatterklok
 Ek
-#271
 Drivtimmer
+#270
 Mahogni
 Nigtelfentre
 Isbloks
@@ -307,8 +305,8 @@ Sumpsvamps
 Skovso
 Lagun
 Isvatter
-#301
 Mangrov
+#300
 Vulkandyb
 Jungleruins
 Manskinkust
@@ -338,8 +336,8 @@ Azerit
 Gost
 Stoped in gold
 Sternhimmel
-#331
 JuNNeZ
+#330
 Dug in sanden after fodder.
 Swimma fri omkring.
 Hida om dagen ond jaga om nigten.
@@ -369,8 +367,8 @@ Namtriken
 Goldsnegelen
 Fredag de 13.
 Diskofisken
-#361
 Marks
+#360
 Juvel
 Mester
 Fang %d fisks
@@ -401,6 +399,7 @@ Legfuld
 Modig
 Selskablig
 Drilsk
+#390
 Skal se al ting tet on.
 Hida sig fram brat movs ond bank on glasen.
 Ar first til fodderen ond tigga om mor.
@@ -431,9 +430,9 @@ Artpunkts: %d av %d. So geta thu looken %s.
 Wether in akvariet
 Folga wetheren, hwar thu ar in spillen.
 Wether
+#420
 Rain, snow og sandstorms hvor du er kan sees in akvaren og. Som fisks kigga op on rainen, snow maka dem slow, og lightning maka dem jumpa.
 Setta thu it fri, giva it %d artpunkts ond 1 perl.
-#424
 Dato nit gemmed
 Ukend art
 Fiskens saga
@@ -454,7 +453,6 @@ In thin log ar nen fangs av dis art endnu.
 \nNyest fang mid dato: %s
 Ukend zon
 Stads at prova
-#444
 Classic-raden. Fangstads ond kravs kan vera anders in WoW Forever. Thin egen log ligga over.
 Nat Pagles fiskequest
 Fiskekampen in Stranglethorn
@@ -463,6 +461,7 @@ Seg welkom til snegelen in %s
 Opna %s
 %s · %s\nFisks in dis akvar: %d/%d
 \nPassend pynts: %d/%d
+#450
 %s/%s artpunkts · %s mangla
 Losna mal
 Pinna mal
@@ -475,7 +474,6 @@ Se tema
 Passend arts
 Pynts ond suvenirs
 Se art
-#464
 Pinned samlemal
 Milstens
 %s fangs in thin log
@@ -494,9 +492,9 @@ Hostens show
 %s · nivel %d
 Se fisk
 Opset %d
+#480
 Gemmed opsets
 Gem nu
-#484
 Hid nams ond frends
 Del nams ond frends
 Gem teman, sanden ond pynten, som the standa nu. Kig pa en opset, for thu bruga en.
@@ -517,7 +515,6 @@ Der ar nen livend fisks endnu.
 Klik on en fisk for at se thin fang ond hwar it liva.
 Fanged in al: %s
 Livend: %s
-#504
 Frisk: %d · Salt: %d · Reserv: %d
 Rekord: %s
 Nen vegt gemmed
@@ -526,6 +523,7 @@ Fisk fram en gemmed ugebild
 Fang fram logen, vised som prova
 Stop at folga
 Folg dis fisk
+#510
 Hel akvaren
 Ner on
 %s fanged · %s%% av logen · %s her
@@ -538,7 +536,6 @@ Fangtals ond rekords needa to ugebilds mid gemmed fangsaga.
 En older ugebild gemmed onli en del. So kan arts nit matchas her.
 In visen: %s til %s
 Ny art in fanglogen
-#524
 +%s fanged
 Ny rekord: %s
 Nen skift in tals, der kan matchas.
@@ -557,9 +554,9 @@ Folg dagen
 Skumring
 Ugebild fram %s · %d fisks
 Visa %s av %s fangs · wunsched %s · loft %d
+#540
 %s livend fisks · %d arts · klik in vatteren for at fodda eller on en fisk for fangtals
 Velg en vis. Loften gelda fangs fram logen.
-#544
 Al fangs
 Livend fisks
 Pladsen folga, hoe mukel av thin fangs ever art ar.
@@ -580,7 +577,6 @@ Nyer maned
 Find art
 Find en art
 Tom filter
-#564
 Nen gemmed fangs for dis vis.
 Mest on en kend stad: %s (%s)
 Mest in tiden %s (%s)
@@ -589,19 +585,17 @@ Egen not
 Ret not
 Not om fisken
 Tak ud av showen
+#570
 Til showen
 Thin show
 Velg op til fem fisks fram deres kort.
 Ret text
 Showens text
-Delt mid gests
-Del mid gests
 Tak weg
 Nots
 Find in nots
 Nen nots finded.
 Feltbog ond fiskepas
-#584
 %s fangs · %d/%d arts til en stempel
 Velg zon
 Losna zon
@@ -619,11 +613,10 @@ Staden kan vera anders in WoW Forever
 Nyest fisketrip
 Fisketripen for
 %s · %s fangs · %d ny zonrekords
-Fangkort
 Find in Megaquarium
 Fang en fisk, so starta thin first rapport.
-#604
 Tak ud av ruten
+#600
 Til ruten
 Fiskerut
 Tak op til tre zons fram feltbogen.
@@ -643,7 +636,6 @@ Sorter samlingen
 Fanged in zon
 Find zonens nam
 Gem filter
-#624
 Filternam
 Nulstil
 Nen fisks passa til filtersen.
@@ -655,6 +647,7 @@ Lagt til: %d
 Fanged on tripen: %s
 Venta on thin first fang
 %s ar opned · kik on lageren
+#630
 %s · %d/%d arts in dis vatter
 Live Pond: %s ar opned ond ligga on lageren.
 Tak elsking weg
@@ -664,7 +657,6 @@ Elsked fisks, dem mid nam, rekords, seldens ond dem in akvarsen bliva.
 Rolig vis
 Dempa ljus ond lyns ond visa ferre bits ond kort for vanlig fangs.
 Skinsen ar gemmed, mens akvarsen visa artsens egen farvs.
-#644
 Nekst stop: %s
 Pinned vatter: %s
 %s/%s punkts til nekst look
@@ -677,7 +669,6 @@ Malfisk
 Stopen ar gjord
 Dyk ind
 Onli akvaren. Klik on en fisk for at hilsa eller in vatteren for at fodda. Ud mid Escape.
-Megaquarium
 Hel akvaren
 Firkant
 Fotobild
@@ -685,9 +676,9 @@ Gemmed in Screenshots
 Nekst fisk
 In midten
 Frys
-#664
 Effekts
 Tak foto
+#660
 WoW kan nit taka en bild her.
 Luk artkort
 Tom find
@@ -706,7 +697,6 @@ Vis for
 Nekst vis
 Hent
 Nam
-#684
 En nam, der alredi ar brukt, taka pladsen fra den gamold vis.
 Vis ond ugebilds
 Hav en not
@@ -719,6 +709,7 @@ Skrevne fangs
 Venter på bekræft
 Fiskereferens
 Fiskevands
+#690
 Ingen arter skrevet her endnu.
 Dine fangs: %s
 Ingen fiskevands skrevet endnu.
@@ -749,6 +740,7 @@ Opdater
 Swap ind
 Swap ind in frisk
 Swap ind in salt
+#720
 Akvaren ar ful. Swappa plads med %s.
 Tallen overst
 Trofes, %d av %d
@@ -779,6 +771,7 @@ Tag %s på for %d perls
 %d arts giva %d perls
 %d skins giva %d perls
 Dagly line in chatten
+#750
 Daglys jobs og perlsen på bunden, fyrste gang du logga in.
  · +1 perl
  · +%d perls
@@ -809,6 +802,7 @@ Text på fisks in posen
 Visa fangsts og artpunkts, nar du holda musen ower en fisk.
 Genways
 Rul med musehjulen ower watren for at changa storrelsen. Escape go en step tilbag. Du kan vælga en key der åbna akvarsen in gamets options under Keybindings.
+#780
 En tip til fisketuren
 Dagens fangsts samla sig her
 Klik for at åbna it
@@ -839,14 +833,13 @@ Ingen gæster yet. Nar en frend visita dig, sta it her.
 Fisksen her
 Dis akvar hav %d harts.
 Dis akvar hav 1 hart.
-Din hilsen blev sended til %s.
+#810
 Jeres samlings
 Skriv en hilsen
 fanged in %s
 Du hav %d arts og %d skins. %s hav %d arts og %d skins. %d arts hav I begge.
 level %d
 Gæstebook
-Dit hart blev sended til %s.
 Hart sended
 Hold og øje med:
 Adfærd du hav sett: %d af %d
@@ -871,6 +864,7 @@ Svømma in stime
 Tre stimefisks in samme akvar
 Ligga in sin hule
 Åls og noget med holes
+#840
 Roda in sanden
 Catfisks og andre der bo on bunden
 Snappa luft
@@ -901,6 +895,7 @@ En skip in en flask in watren
 Skattkisten opna
 En skattkist, thet standa up
 Bygga en rede in sanden
+#870
 Bundfisk ond en fri plet sand
 Nogt gemt in sanden
 Grav in sanden, hwen thu flytta pynt
@@ -931,6 +926,7 @@ Monatens watre
 Monatens watre ist klar: %s. +%d perler.
 Normal
 Mega stor
+#900
 Genlada nu
 Spillet genlada sine winduer. It taga en smul tid.
 Text ond knapper. Forandringen komma, hwen spillet genlada.
@@ -961,6 +957,7 @@ Seldenhed
 Nyast
 Niwo
 Humör
+#930
 Vis alla
 Söka
 Skriv en nam, en art eller en skin
@@ -976,3 +973,58 @@ Tryk Flit pynt. Trek in sanden for at forma en, ond trek pynten on plads. Tung p
 En skrit tilbag: pynt, sand ond lager
 Grav %d ting ud af sanden
 Fang %d forskellig arts
+klik for at wenda strömmen
+klik for at samla op
+klik for at sige hej
+klik for at åbne
+klik for at rysta den
+klik for at røra ved den
+Perl
+Sneil
+Vil du forma sanden? Tryk på Flit pynt, og drag in sanden.
+Vil du flitta pynten? Tryk på + for det grote vindu, og tryk på Flit pynt der.
+Nu: %s
+Giver en strøm, som du wender ved at klikke på filtren.
+Dine: %s
+Fang: %s
+Æ akvarie, do har framme: fisk, pynt, sand, hjerter ond hvilken slags do har fanged. Resten vælger do her.
+#960
+Do har fanged %d av %d. Di mørke mangler do ennu.
+Fler sidor
+Færre sidor
+Do har nen levende fisk av den slags, der kan få æ udseende %s på.
+Do har sendt en hilsen til %s. Den komme kun frem, mens i begge er online.
+Do har sendt et hjert til %s. Det komme kun frem, mens i begge er online.
+Del æ udstilling
+Hvad venner kan se
+Æ udstilling er delt
+Under Temaer kan do dele en gemt indretning.
+Indretninger
+Breve fra flasker
+Giv jen av thin fisk æ udseende %s:
+Æ fiskebog
+Der er ingen, der ved noget om æ fisk i %s ennu.
+Megaquarium
+Det kan do fang i %s
+Forrige
+Tryk agen for å tå æ udseende av.
+Den laver %s gang so mang perls som en almindelig fisk.
+%s: sandet er fuld mid %d perls. Saml dem, so fisks kan mak mor.
+Flyt en fisk til reserven, so thar er plads.
+Samla op til %d perls in timen
+Mor sjelden skins maka mor perls, op til %d gang so mang.
+Klik for at swappe den ind
+Thar kan hojst ligg %d perls po sandet in ever akvar.
+Klik for at stil den ind
+Klik for at brug den
+Ny baggrund · %s
+En ny belonning!
+#990
+Eller mak akvaren sturre in butikken.
+En sturre akvar kan kobes fra niveau %d.
+Tryk Swap ind po fiskens kort.
+En helt ny art!
+Ny pynt po lager
+Thar kan hojst ligg %d perls po sandet. Saml dem, so thar kan kom mor.
+Saml %d perls (fuld)
+Dine gamle fangs giva thu akvarniveau %d.

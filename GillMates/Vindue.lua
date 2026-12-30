@@ -31,6 +31,20 @@ local function Reach(l, t)
     return round(ns.Clamp(l, keep - w, physW - keep)), round(ns.Clamp(t, U(36), physH))
 end
 
+-- A panel that opens beyond the right edge moves the window left, and back again when it closes
+local nudge
+local function Inside()
+    local l, t = win:GetLeft(), win:GetTop()
+    if not l then return end
+    if nudge and math.abs(l - nudge.to) > 1 then nudge = nil end -- it has been moved since
+    local home = nudge and nudge.from or l
+    local x = home
+    if panel:IsShown() then x = max(0, min(home, round(physW - win:GetWidth()))) end
+    nudge = x ~= home and { from = home, to = x } or nil
+    if x == l then return end
+    win:ClearAllPoints(); win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", round(x), round(t))
+end
+
 -- Edges on whole screen pixels keep the pixels square
 local function Snap()
     local l, t = win:GetLeft(), win:GetTop()
@@ -52,6 +66,7 @@ local function PlaceSaved()
     else
         win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", round((physW - w) / 2), round((physH + h) / 2))
     end
+    Inside()
 end
 
 ---------------------------------------------------------------- wood
@@ -250,15 +265,18 @@ local function DrawTools()
             Add("flip", L("Vend", "Flip"), function() ns.sand.Remember(); d.f = not d.f or nil; local c = S.chosen; ns.Fire("decor"); S.chosen = c; DrawTools() end)
             Add("store", L("Læg på lager", "Put in storage"), function() ns.sand.Remember(); ns.StoreDecor(db.view, S.chosen); S.chosen = nil; DrawTools() end)
             if not ns.decorBy[d.k].plant then
-                Add("stand", ns.sand.StandName(d), function() ns.sand.Remember(); ns.sand.SetStand(d); DrawTools() end, { tip = L("Skift, om pynten kan vælte, rejser sig igen eller står fast", "Choose whether it can tip over, rises again or stands firm") })
+                Add("stand", L("Nu: %s", "Now: %s"):format(ns.sand.StandName(d)), function() ns.sand.Remember(); ns.sand.SetStand(d); DrawTools() end, { tip = L("Skift, om pynten kan vælte, rejser sig igen eller står fast", "Choose whether it can tip over, rises again or stands firm") })
             end
         elseif ns.sand.Shaped() then
             Add("smooth", L("Glat sandet ud", "Smooth the sand"), function() ns.sand.Remember(); ns.sand.Smooth(); DrawTools() end, { tip = L("Sandet får sin første form igen", "The sand gets its first shape back") })
         end
     else
-        Add("feed", L("Fodr", "Feed"), function() S.Feed() end, { tip = L("Eller klik i vandet", "Or click the water") })
+        local none = #db.fish == 0 -- before the first fish most buttons have nothing to do
+        if not none then Add("feed", L("Fodr", "Feed"), function() S.Feed() end, { tip = L("Eller klik i vandet", "Or click the water") }) end
         local n = #ns.Tank().pearls
-        Add("pearls", n == 1 and L("Saml 1 perle", "Gather 1 pearl") or n > 0 and L("Saml %d perler", "Gather %d pearls"):format(n) or L("Ingen perler", "No pearls"), S.Gather, { off = n == 0, tip = L("Eller før musen hen over dem", "Or move the mouse over them") })
+        local full = n >= ns.MAX_SAND
+        if not none or n > 0 then Add("pearls", n == 1 and L("Saml 1 perle", "Gather 1 pearl") or full and L("Saml %d perler (fuldt)", "Gather %d pearls (full)"):format(n) or n > 0 and L("Saml %d perler", "Gather %d pearls"):format(n) or L("Ingen perler", "No pearls"), S.Gather,
+            { off = n == 0, tip = full and L("Der kan højst ligge %d perler på sandet. Saml dem, så der kan komme flere.", "The sand holds at most %d pearls. Gather them so more can come."):format(ns.MAX_SAND) or L("Eller før musen hen over dem", "Or move the mouse over them") }) end
         for _, t in ipairs({ "F", "S" }) do
             Add(t, ("%s %d/%d"):format(small and (t == "F" and L("Fersk", "Fresh") or L("Salt", "Salt")) or ns.WaterName(t), ns.CountIn(t), ns.Size(t).fish), function() db.view = t; S.Select(nil); ns.Fire("size") end, { lit = db.view == t })
         end
@@ -268,12 +286,15 @@ local function DrawTools()
             local nextPlace = RouteStop()
             if nextPlace then Add("routeDone", L("Stop besøgt", "Stop visited"), function() ns.extras.MarkStop(nextPlace) end) end
         else
-            Add("edit", L("Flyt pynt", "Arrange"), function() S.edit = true; S.Select(nil); ns.Say(L("Træk pynten på plads, eller træk i sandet for at forme det. Klik på et stykke pynt for at vende det eller lægge det væk.", "Drag decorations into place, or drag in the sand to shape it. Click a decoration to flip it or put it away.")); DrawTools() end)
-            Add("photo", L("Foto", "Photo"), function() W.Photo() end, { tip = L("Tag et billede uden knapper", "Take a picture without buttons") })
-            Add("visit", L("Besøg", "Visit"), function() W.OpenTab("besoeg") end, { tip = L("Kig på en vens akvarie", "Look at a friend's aquarium") })
+            if not none or db.casts > 0 then Add("edit", L("Flyt pynt", "Arrange"), function() S.edit = true; S.Select(nil); ns.Say(L("Træk pynten på plads, eller træk i sandet for at forme det. Klik på et stykke pynt for at vende det eller lægge det væk.", "Drag decorations into place, or drag in the sand to shape it. Click a decoration to flip it or put it away.")); DrawTools() end) end
+            if not none then Add("photo", L("Foto", "Photo"), function() W.Photo() end, { tip = L("Tag et billede uden knapper", "Take a picture without buttons") }) end
+            local new = ns.visit.Unseen()
+            Add("visit", L("Besøg", "Visit") .. (new > 0 and " (" .. new .. ")" or ""), function() W.OpenTab("besoeg") end, { tip = L("Kig på en vens akvarie", "Look at a friend's aquarium") })
+            if not none then
             Add("immerse", L("Fordybelse", "Immersive"), function() W.Immerse(true) end, { tip = L("Kun akvariet. Klik på en fisk for at hilse, eller i vandet for at fodre. Luk med Escape.", "Just the aquarium. Click a fish to greet it or the water to feed. Exit with Escape.") })
-            Add("mega", L("Megaakvarium", "Mega Aquarium"), function() ns.mega.Show() end)
+            Add("mega", L("Megaakvarium", "Megaquarium"), function() ns.mega.Show() end)
             Add("rest", L("Pausefisk", "Screensaver"), function() W.Rest(true) end, { tip = L("Fisk over hele skærmen med verden bagved. Musen går lige igennem. Luk med Escape.", "Fish across the whole screen with the world behind them. The mouse goes straight through. Close with Escape.") })
+            end
             Add("panel", db.opts.panel and L("Skjul panel", "Hide panel") or L("Vis panel", "Show panel"), function() db.opts.panel = not db.opts.panel; W.Layout() end)
         end
     end
@@ -301,16 +322,36 @@ local function Strip()
     strip:Show()
 end
 -- While the window is closed the last few wait, and are shown one after another the next time it opens.
-local unseen = {}
-local function Say(text)
-    if not (win and win:IsShown()) then
-        for i = #unseen, 1, -1 do if unseen[i] == text then table.remove(unseen, i) end end
-        unseen[#unseen + 1] = text
-        if #unseen > 4 then table.remove(unseen, 1) end
+-- A message worth reading (a finished job, a prize, a new look) is not talked over: what comes meanwhile waits its turn.
+local unseen, kept = {}, {}
+local held, later -- the shown message is one to keep; the latest ordinary line waiting behind it
+local HOLD = 5
+local function Queue(text)
+    for i = #unseen, 1, -1 do if unseen[i] == text then table.remove(unseen, i) end end
+    unseen[#unseen + 1] = text
+    if #unseen > 4 then
+        local drop = 1
+        for i = #unseen - 1, 1, -1 do if not kept[unseen[i]] then drop = i end end
+        table.remove(unseen, drop)
+    end
+end
+local function Say(text, keep)
+    if keep then kept[text] = true end
+    if not (win and win:IsShown()) then Queue(text) return end
+    if held and message and GetTime() - messageAt < HOLD then
+        if keep then Queue(text) else later = text end
         return
     end
-    message, messageAt = text, GetTime()
+    message, messageAt, held = text, GetTime(), keep
     cabinet.say:SetText(text); Strip()
+end
+local function Due() return message and GetTime() - messageAt > ((unseen[1] or later) and (held and HOLD or 6) or 14) end
+local function Following()
+    message, held = nil, nil
+    local text = table.remove(unseen, 1)
+    if text then Say(text, kept[text]) return end
+    text, later = later, nil
+    if text then Say(text) else cabinet.say:SetText("") end
 end
 ns.On("say", Say)
 
@@ -318,6 +359,7 @@ ns.On("say", Say)
 -- Escape first leaves what was opened inside the window: arranging, a fish card, a species, a visit. Then it closes the window.
 local function Step()
     if not W.IsShown() or W.photo or W.resting then return end
+    if S.edit and S.chosen then return function() S.chosen = nil; DrawTools() end end
     if S.edit then return function() S.edit, S.chosen = false, nil; W.Layout() end end
     if W.mode == "big" and ns.db.opts.panel then
         if W.card then return function() S.Select(nil) end end
@@ -437,6 +479,7 @@ function W.Layout()
     under = height - hh - wh - edge * 2
     W.headWide = left
     win:SetSize(left + (show and U(PANEL) or 0), height)
+    if not bare and show ~= W.sided then W.sided = show; Inside() end
 
     head:ClearAllPoints(); head:SetPoint("TOPLEFT"); head:SetSize(left, max(1, hh))
     head.title:SetShown(not small)
@@ -846,7 +889,9 @@ function W.OpenFish(f)
 end
 
 local queue = {}
+local fighting -- "Hide in combat" is on and there is a fight: the cards wait
 local function NextToast()
+    if fighting then return end
     local e = table.remove(queue, 1)
     if not e then return end
     if not toast then
@@ -869,7 +914,7 @@ local function NextToast()
             local f = toast.about
             toast.left = 0
             if toast.action then toast.action() return end
-            if f.u then W.OpenFish(f) elseif ns.albumPlus and not W.photo and not W.immersive then ns.guest = nil; ns.albumPlus.Open(f.id) else W.Show() end
+            if f.u then W.OpenFish(f) elseif ns.albumPlus and not W.photo and not W.immersive then ns.guest = nil; ns.albumPlus.Open(f.id, f.look) else W.Show() end
         end)
         toast:SetScript("OnUpdate", function(_, dt)
             toast.left = toast.left - dt
@@ -883,7 +928,7 @@ local function NextToast()
     local minW, minH = ns.PortraitMinimum(f.id, style)
     local picW, picH = max(U(92), minW), max(U(54), minH)
     local hint = e.hint or f.u and #ns.db.fish <= 3 -- until the first few have shown that the card can be clicked
-    toast.about, toast.action = f, e.click
+    toast.about, toast.action, toast.entry = f, e.click, e
     local h, textX = max(U(hint and 92 or 74), picH + U(20)), picW + U(20)
     toast:SetSize(textX + U(208), h)
     toast.pic:SetSize(picW, picH)
@@ -893,7 +938,8 @@ local function NextToast()
     end
     toast.hint:SetText(e.hint or hint and L("Klik for at se fisken", "Click to see the fish") or "")
     ns.Portrait(toast.fish, f.id, style, toast.pic, nil, nil, nil, nil, f.u and ns.Growing(f) or nil)
-    toast.top:SetText(e.top or f.newSpecies and ns.species[f.id].mystery and L("Mystisk fisk", "Mystery fish") or f.newSpecies and L("Ny art i akvariet", "New species in the aquarium") or r > 3 and L("Hold da op!", "Wow!") or L("Den er levende!", "It's alive!"))
+    toast.top:SetText(e.top or f.newSpecies and ns.species[f.id].mystery and L("Mystisk fisk", "Mystery fish") or f.newSpecies and L("En helt ny art!", "A brand new species!") or r > 3 and L("Hold da op!", "Wow!") or L("Den er levende!", "It's alive!"))
+    if f.newSpecies then toast.top:SetTextColor(unpack(C.gold)) else toast.top:SetTextColor(unpack(C.soft)) end
     toast.name:SetText(e.name or ns.FishName(f)); toast.name:SetTextColor(c[2], c[3], c[4])
     toast.sub:SetText(e.sub or ns.SkinName(ns.Worn(f)) .. (r > 1 and " · " .. ns.RarityName(r) or "") .. (f.w and " · " .. ns.Weight(f.w) or "") .. (f.tank and "" or L(" · fuldt, i reserven", " · full, in the reserve")))
     local wide = U(200)
@@ -903,86 +949,167 @@ local function NextToast()
     toast.left = toast.life
     toast:Show()
 end
+-- Cards by importance: 0 a tip, 1 ordinary, 2 trophy, new species, target or reward, 3 the very first fish.
+-- When the queue is full, an important card takes the place of a lesser one and is never the one dropped.
 ns.Toast = function(e)
-    if W.immersive or not ns.db.opts.toast or #queue > 3 then return end
+    if W.immersive or not ns.db.opts.toast then return end
     if ns.db.opts.calm and not e.top and not e.f.newSpecies and ns.FishRank(e.f) < 3 then return end
-    queue[#queue + 1] = e
+    e.prio = e.prio or 1
+    if #queue > 3 then
+        local low
+        for i = #queue, 1, -1 do
+            if queue[i].prio < 2 and (queue[i].prio < e.prio or e.prio >= 2) and (not low or queue[i].prio < queue[low].prio) then low = i end
+        end
+        if low then table.remove(queue, low) elseif e.prio < 2 then return end
+    end
+    local at = #queue + 1
+    while at > 1 and queue[at - 1].prio < e.prio do at = at - 1 end
+    table.insert(queue, at, e)
+    if toast and toast:IsShown() and toast.entry.prio == 0 and e.prio > 0 then -- a catch comes before a tip
+        toast:Hide()
+        queue[#queue + 1] = toast.entry
+    end
     if not toast or not toast:IsShown() then NextToast() end
 end
 
 -- Most catches do not stay. They still count, and a small line says for what.
 local ticker
+function W.Fight(on)
+    fighting = on or nil
+    if not on then if not toast or not toast:IsShown() then NextToast() end return end
+    if ticker then ticker:Hide() end
+    if toast and toast:IsShown() then
+        toast:Hide()
+        if toast.left > 1 then table.insert(queue, 1, toast.entry) end -- it was not read yet, so it comes back
+    end
+end
 local function CatchText(id, n)
     local goal, name = ns.Goals(id)[ns.LookRank(id) + 1], ns.species[id].name
     if not goal then return L("%s +%d · alle udseender er dine", "%s +%d · all looks are yours"):format(name, n) end
     local l = ns.LOOKS[ns.LookRank(id) + 1]
     return L("%s +%d · %s af %s point til %s", "%s +%d · %s of %s points to %s"):format(name, n, ns.Num(ns.Points(id)), ns.Num(goal), L(l[1], l[2]))
 end
-local function Answer(id, n, pearls)
-    local o = ns.db.opts
-    if not o.ticker then return end
-    local text = CatchText(id, n)
-    if pearls and pearls > 0 then text = text .. (pearls == 1 and L(" · +1 perle", " · +1 pearl") or L(" · +%d perler", " · +%d pearls"):format(pearls)) end
-    if W.IsShown() then
-        if not ns.guest and not W.immersive and not W.photo and not W.resting then
-            S.Splash()
-            Say(text .. L(" · +%d foder", " · +%d food"):format(n))
-        end
-        return
-    end
-    -- Live Pond already shows every catch
-    if o.calm or toast and toast:IsShown() or GillMatesLivePond and GillMatesLivePond:IsShown() or GillMatesMegaAquarium and GillMatesMegaAquarium:IsShown() then return end
+-- The Megaquarium and the immersive view cover the cards, so a catch is told there with the small line on top
+local function Full() return W.immersive ~= nil or GillMatesMegaAquarium and GillMatesMegaAquarium:IsShown() end
+local function Line(text)
     if not ticker then
         ticker = CreateFrame("Frame", nil, UIParent)
         ticker:SetIgnoreParentScale(true)
         ticker:SetScale(768 / physH)
-        ticker:SetFrameStrata("HIGH")
         ticker:SetPoint("TOP", UIParent, "TOP", 0, -U(120))
         ticker.box = ns.Box(ticker, C.deep, C.woodLight, C.woodDark, 3)
         ticker.text = ns.Text(ticker, 13)
         ticker.text:SetPoint("CENTER")
         ticker:SetScript("OnUpdate", function(_, dt)
             ticker.left = ticker.left - dt
-            ticker:SetAlpha(ns.Clamp(min(ticker.left, 3 - ticker.left) * 4, 0, 1))
-            if ticker.left <= 0 or toast and toast:IsShown() then ticker:Hide() end
+            ticker:SetAlpha(ns.Clamp(min(ticker.left, ticker.life - ticker.left) * 4, 0, 1))
+            if ticker.left <= 0 or not Full() and toast and toast:IsShown() then ticker:Hide() end
         end)
     end
+    ticker:SetFrameStrata(Full() and "TOOLTIP" or "HIGH")
     ticker.text:SetText(text)
     ticker:SetSize(ceil(ticker.text:GetStringWidth()) + U(28), U(30))
-    ticker.left = 3
+    ticker.life = Full() and 5 or 3
+    ticker.left = ticker.life
     ticker:Show()
+end
+local function Answer(id, n, pearls, food, where)
+    local o = ns.db.opts
+    if not o.ticker then return end
+    local text = CatchText(id, n)
+    if pearls and pearls > 0 then text = text .. (pearls == 1 and L(" · +1 perle", " · +1 pearl") or L(" · +%d perler", " · +%d pearls"):format(pearls)) end
+    text = text .. (where or "")
+    local full = Full()
+    if not full and W.IsShown() then
+        if not ns.guest and not W.photo and not W.resting then
+            S.Splash()
+            Say((food or n) > 0 and text .. L(" · +%d foder", " · +%d food"):format(food or n) or text)
+        end
+        return
+    end
+    -- Live Pond already shows every catch
+    if o.calm or fighting or not full and (toast and toast:IsShown() or GillMatesLivePond and GillMatesLivePond:IsShown()) then return end
+    Line(text)
 end
 
 -- The most special thing about a catch gives the card its heading and the sound
 local function Special(news)
     if news.target then return L("Målfisk fanget!", "Target fish caught!"), "trophy"
     elseif news.trophy then return L("Et trofæ!", "A trophy!"), "trophy"
-    elseif news.species then return nil, "goal"
+    elseif news.species then return nil, "level"
     elseif news.skin then return L("Nyt skin fundet!", "New skin found!"), "skin"
     elseif news.record then return L("Ny rekord!", "New record!"), "record" end
 end
+
+-- What to do when the new fish had to wait in the reserve
+local function NextStep(f)
+    local t = ns.Fits(f, ns.db.view) and ns.db.view or ns.db.view == "F" and "S" or "F"
+    local q = ns.SIZES[ns.Tank(t).size + 1]
+    local swap = ns.SwapFor(t) and L("Tryk Byt ind på fiskens kort.", "Press Swap in on the fish card.")
+        or L("Flyt en fisk til reserven for at få plads.", "Move a fish to the reserve to make room.")
+    if not q then return swap end
+    return swap .. " " .. (ns.db.level < q.level and L("Et større akvarie kan købes fra niveau %d.", "A larger aquarium can be bought from level %d."):format(q.level)
+        or L("Eller udvid akvariet i butikken.", "Or expand the aquarium in the shop."))
+end
+
+local toldFull -- the full aquarium is explained once a session; after that ordinary fish for the reserve pass quietly
 ns.On("catch", function(id, n, zone, w, f, _, news)
     news = news or {}
     local top, sound = Special(news)
+    local full = Full()
     if not f then
-        Answer(id, n, news.pearls)
+        Answer(id, n, news.pearls, news.food)
         if news.target then
-            ns.Toast({ f = { id = id, sk = "nat" }, top = top, sub = L("Vælg den næste i albummet.", "Choose the next one in the album.") })
+            if not full then ns.Toast({ f = { id = id, sk = "nat" }, top = top, prio = 2, sub = L("Vælg den næste i albummet.", "Choose the next one in the album.") })
+            elseif ns.db.opts.ticker then Line(top .. " " .. ns.species[id].name) end
             ns.Fire("sound", sound)
         end
+        return
     end
-    if f then
-        if f.tank == ns.db.view and not ns.guest then S.Arrive(f) end
-        ns.Toast({ f = f, top = top })
-        if W.IsShown() or not ns.db.opts.toast then ns.Say((f.tank and L("%s er flyttet ind: %s.", "%s moved in: %s.") or L("Akvariet er fuldt. %s venter i reserven: %s.", "The aquarium is full. %s is waiting in the reserve: %s.")):format(ns.species[id].name, ns.SkinName(f.sk))) end
-        ns.Fire("sound", sound or ns.FishRank(f) > 3 and "level" or "goal")
+    if f.tank == ns.db.view and not ns.guest then S.Arrive(f) end
+    local plain = not top and not f.newSpecies and ns.FishRank(f) < 3
+    if not f.tank and plain and toldFull then Answer(id, n, news.pearls, news.food, L(" · fuldt, i reserven", " · full, in the reserve")) return end
+    local first = ns.db.casts == n -- the very first fish of this collection
+    local prio = first and 3 or (news.target or news.trophy or f.newSpecies) and 2 or 1
+    local moved = (f.tank and L("%s er flyttet ind: %s.", "%s moved in: %s.") or L("Akvariet er fuldt. %s venter i reserven: %s.", "The aquarium is full. %s is waiting in the reserve: %s.")):format(ns.species[id].name, ns.SkinName(f.sk))
+    if first then print("|cff5cbfe0GillMates|r: " .. moved) end
+    if full then
+        local reason = top or f.newSpecies and L("En helt ny art!", "A brand new species!")
+        if ns.db.opts.ticker and (reason or not ns.db.opts.calm) then
+            Line((reason and reason .. " " or "") .. ns.FishName(f) .. " · " .. ns.SkinName(f.sk))
+        end
+    else
+        local hint
+        if not f.tank then
+            toldFull = true
+            moved = moved .. " " .. NextStep(f)
+            if ns.SwapFor(ns.Fits(f, ns.db.view) and ns.db.view or ns.db.view == "F" and "S" or "F") then hint = L("Klik for at bytte den ind", "Click to swap it in") end
+        end
+        ns.Toast({ f = f, top = top, prio = prio, hint = hint, life = first and 15 or nil })
+        if W.IsShown() or not ns.db.opts.toast then ns.Say(moved) end
     end
+    ns.Fire("sound", sound or ns.FishRank(f) > 3 and "level" or "goal")
 end)
 ns.On("look", function(id, rank)
     local l = ns.LOOKS[rank]
     local text = L("Nyt udseende låst op", "New look unlocked")
-    ns.Say(("%s: %s, %s."):format(text, ns.species[id].name, L(l[1], l[2])))
+    ns.Say(("%s: %s, %s."):format(text, ns.species[id].name, L(l[1], l[2])), true)
     ns.Toast({ f = { id = id, sk = "nat", look = rank }, top = text, sub = L(l[1], l[2]) })
+end)
+
+-- A reward that can be used straight from its card. Cards wait out a fight when "Hide in combat" is on.
+ns.On("reward", function(kind, key, t, id)
+    local th = kind == "theme" and ns.themeBy[key]
+    if th and not id then for _, f in ipairs(ns.InTank(t)) do if ns.Zone(f.z) == th.zone then id = f.id end end end
+    ns.Toast({ f = { id = id or 6303, sk = "nat" }, prio = 2, life = 12, top = L("En ny belønning!", "A new reward!"), name = ns.Named(th or ns.decorBy[key]),
+        sub = th and L("Ny baggrund · %s", "New background · %s"):format(ns.WaterName(t)) or L("Ny pynt på lageret", "New decoration in storage"),
+        hint = th and L("Klik for at bruge den", "Click to use it") or L("Klik for at sætte den ind", "Click to place it"),
+        click = function()
+            if not th and (ns.db.store[key] or 0) < 1 then return end -- already placed: never buy another one
+            ns.guest = nil
+            if th then ns.UseTheme(key, t) else ns.PlaceDecor(key, ns.db.view) end
+            if not W.photo and not W.immersive and not InCombatLockdown() then W.Show("big"); ns.Fire("size") end
+        end })
 end)
 
 ---------------------------------------------------------------- building
@@ -1038,6 +1165,7 @@ local function Build()
     Explain(head.pearlIcon, head.pearls, function() return L("Perler", "Pearls") end, function()
         return L("Glade fisk laver perler. Hver femte fangst, dagens opgaver, din samling og fisk, du sætter fri, giver også perler. Brug dem i butikken.",
             "Happy fish make pearls. Every fifth catch, daily jobs, your collection and fish you set free give pearls too. Spend them in the shop.")
+            .. "\n" .. L("Der kan højst ligge %d perler på sandet i hvert akvarium.", "The sand in each aquarium holds at most %d pearls."):format(ns.MAX_SAND)
     end)
     Explain(head.foodIcon, head.food, function() return L("Foder", "Food") end, function()
         return L("Hver fangst giver 1 foder, og du kan have %d. Mætte fisk koster ikke foder.", "Every catch gives 1 food, and you can hold %d. Full fish cost no food."):format(ns.MAX_FOOD)
@@ -1085,7 +1213,7 @@ local function Build()
     local wait, slow = 0, 0
     win:SetScript("OnUpdate", function(_, dt)
         wait, slow = wait + dt, slow + dt
-        if wait < 0.3 or not dirty and slow < 5 then return end
+        if wait < 0.3 or not dirty and slow < 5 and not Due() then return end
         local pressed = IsMouseButtonDown and IsMouseButtonDown("LeftButton")
         if pressed then return end -- never swap a button under the finger
         if slow >= 5 or dirty then slow = 0 end
@@ -1094,10 +1222,7 @@ local function Build()
         if strip and strip:IsShown() then Strip() end
         if W.toolWide and not W.photo and not W.immersive then DrawTools(); Plate(); DrawFishingTarget() end
         if dirtyPage or W.card or W.tab == "log" or W.tab == "butik" then dirtyPage = false; DrawPage(true) end
-        if message and GetTime() - messageAt > (unseen[1] and 6 or 14) then
-            message = nil
-            if unseen[1] then Say(table.remove(unseen, 1)) else cabinet.say:SetText("") end
-        end
+        if Due() then Following() end
     end)
     win:SetScript("OnHide", function()
         if ns.extras then ns.extras.HideEditor(); ns.extras.CloseComparison() end
@@ -1105,21 +1230,28 @@ local function Build()
         if W.resting then Rested() elseif W.photoOptions then EndPhoto(false) elseif W.immersive then EndImmersive(false) end
         if naming then naming:Hide() end
         W.DropKeys()
+        if ns.guest and not win:IsShown() and not fighting then ns.guest, W.card = nil, nil; S.Select(nil); ns.Fire("size") end
     end)
     tinsert(UISpecialFrames, "GillMatesWindow")
 end
 
 -- Larger text makes everything around it larger too, as long as the window still has room on the screen
 local TEXT = { 1, 1.18, 1.38 }
-local function Unit(h)
-    local plain = max(1, h / 1080)
-    return max(plain, min(plain * (TEXT[ns.textNow] or 1), h / 760))
+-- The most the screen has room for: the large window is about 560 units high and 920 wide
+local function Room(w, h)
+    local tight = min(h / 640, w / (520 + PANEL)) -- only worth it if "Large" then gets its full size
+    return max(h / 760, tight >= TEXT[2] and tight or 0)
 end
-function W.TextRoom() return max(1, physH / 1080) * TEXT[2] <= physH / 760 end -- a small screen has no room for larger text
+local function Unit(w, h)
+    local plain = max(1, h / 1080)
+    return max(plain, min(plain * (TEXT[ns.textNow] or 1), Room(w, h)))
+end
+function W.TextRoom() return max(1, physH / 1080) * TEXT[2] <= Room(physW, physH) end -- a very small screen has no room for larger text
+function W.Scale() return 768 / physH end -- for boxes of their own: one unit is one pixel, like the window
 function W.Start()
     physW, physH = GetPhysicalScreenSize()
     ns.textNow = ns.db.opts.text or 1
-    ns.unit = Unit(physH)
+    ns.unit = Unit(physW, physH)
     W.screen = physW .. "x" .. physH
 end
 
@@ -1129,7 +1261,7 @@ function W.NewScreen()
     local w, h = GetPhysicalScreenSize()
     if W.screen == w .. "x" .. h or w < 1 or h < 1 then return end
     W.screen = w .. "x" .. h
-    local fit = ns.unit / Unit(h)
+    local fit = ns.unit / Unit(w, h)
     physW, physH = w * fit, h * fit
     for _, f in pairs({ win or false, toast or false, ticker or false }) do if f then f:SetScale(768 / physH) end end
     if not win or not win:IsShown() then return end
@@ -1155,8 +1287,9 @@ function W.Show(mode)
         win:Show()
         W.Layout()
         PlaceSaved()
-        message, W.hello = nil, ns.Greeting()
-        Say(#ns.db.fish > 0 and table.remove(unseen, 1) or W.hello)
+        message, held, later, W.hello = nil, nil, nil, ns.Greeting()
+        local first = #ns.db.fish > 0 and table.remove(unseen, 1)
+        Say(first or W.hello, first and kept[first])
     elseif mode then W.SetMode(mode) end
 end
 function W.Hide() if win then win:Hide() end end

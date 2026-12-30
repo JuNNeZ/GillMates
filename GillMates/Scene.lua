@@ -289,7 +289,7 @@ end
 -- Breathing, as the real relatives do it. Most fish pump: a small opening of the mouth, then the gill covers. The mouth barely moves.
 -- Above a certain speed the pump stops, and the water runs in by itself through a mouth held ajar.
 local KIND = setmetatable({}, { __index = function(t, look) local k = look:match("^%d+") or look; t[look] = k; return k end }) -- bloated fish and trophies are the same animal
-local function Kind(f) return KIND[ns.LookOf(f)] end
+local function Kind(f) local s = ns.species[f.id]; return s.trophy and s.kin and tostring(s.kin) or KIND[ns.LookOf(f)] end
 local RAM = { ["6361"] = true, ["16967"] = true, ["16969"] = true } -- tuna and sailfish always breathe that way, and can never lie still
 local EARLY = { ["6303"] = true, ["16970"] = true, ["19803"] = true, ["4603"] = true } -- mackerel and other fast swimmers change over early
 local GAPE = { ["13422"] = true, ["13757"] = true } -- morays have no gill covers and must open and close the mouth, slowly, all the time
@@ -564,13 +564,32 @@ local function Share()
     end
 end
 
-function S.Feed(x)
+-- A click in the water always answers, also when no food goes in
+local function Ripple(x, y)
+    for i = 1, 8 do local v = i * 0.785; Part(x, y, cos(v) * 16, sin(v) * 16, 0.4, { 0.9, 1, 1 }) end
+end
+local function Look(x, y) -- a few come to see what that was
+    local n = 0
+    for i = 1, #list do
+        local f = list[(i + floor(clock)) % #list + 1]
+        local a = Body(f).act
+        if n < 3 and ns.Trait(f) ~= "sky" and Free(f) and not (a and a.k == "flee") then
+            n = n + 1
+            Body(f).act = { k = "see", t = 2.5 + random(), x = x, y = y }
+        end
+    end
+end
+
+function S.Feed(x, y)
     local db = ns.db
+    local rx, ry = x or AnyX(40), y or view.y + 14
     if #list == 0 then
+        Ripple(rx, ry)
         ns.Say(L("Her bor ingen fisk endnu.", "No fish live here yet."))
         return false
     elseif ns.guest then -- a treat for a friend's fish costs nothing and gives nothing
     elseif db.food < 1 then
+        Ripple(rx, ry)
         ns.Say(L("Foderet er sluppet op. Du får mere, hver gang du fanger en fisk.", "You are out of food. Every fish you catch gives more."))
         return false
     end
@@ -579,9 +598,14 @@ function S.Feed(x)
     for _, p in ipairs(pellets) do if not p.live then room = true; break end end
     if not hungry then
         for _, f in ipairs(list) do local q, m = Body(f), Dim(f); Part(q.x + q.dir * m.mouth, q.y, q.dir * 3, -14, 2, nil, true) end
-        ns.Say(L("Alle er mætte. Foderet er gemt til senere.", "Everyone is full. The food is saved for later."))
+        Ripple(rx, ry)
+        Look(rx, ry)
+        if clock >= (S.fullAt or 0) then -- said once in a while, not on every click
+            S.fullAt = clock + 45
+            ns.Say(L("Alle er mætte. Foderet er gemt til senere.", "Everyone is full. The food is saved for later."))
+        end
         return false
-    elseif not room then return false end -- there is plenty in the water already
+    elseif not room then Ripple(rx, ry); return false end -- there is plenty in the water already
     if not ns.guest then db.food = db.food - 1 end
     S.fedAt = x or S.fedAt
     local n = 0
@@ -1487,8 +1511,29 @@ local function Newcomer(f) -- falls in through the surface
     local r = ns.RANKS[ns.FishRank(f)]
     for _ = 1, 22 do Part(body[f.u].x, view.y + 9, (random() - 0.5) * 60, random() * 18, 1.1, { r[2], r[3], r[4] }) end
     for _ = 1, 6 do Part(body[f.u].x + random(-8, 8), view.y + 30, 0, -14, 3, nil, true) end
-    S.Select(f.u, 6)
+    if not (sel and not S.selTime) then S.Select(f.u, 6) end -- an open card stays
     Welcome(f)
+end
+
+-- Fish that were caught while the aquarium was closed: the newest few make their entrance when it is seen again
+local late = {}
+ns.On("catch", function(_, _, _, _, f)
+    if not f or water and water:IsVisible() then return end
+    late[#late + 1] = f.u
+    if #late > 3 then table.remove(late, 1) end
+end)
+local function LateArrivals()
+    if not late[1] or ns.guest or PhotoOptions() or ns.window.photo or clock < (S.lateAt or 0) then return end
+    for i, u in ipairs(late) do
+        local f = ns.FishBy(u)
+        if not f or not f.tank then table.remove(late, i); return end
+        if f.tank == t0 then
+            table.remove(late, i)
+            S.lateAt = clock + 1.2
+            Newcomer(f)
+            return
+        end
+    end
 end
 
 local function DrawFish()
@@ -1647,7 +1692,7 @@ function S.Select(u, time)
             if f.fd > 60 then Body(f).heart = 1.4 end
             Greet(f)
         end
-        if not ns.guest then ns.Did("look", 1) end
+        if not ns.guest then ns.Did("look", 1, u) end
     end
     ns.Fire("select", f, time)
 end
@@ -1688,12 +1733,20 @@ local function DecorHint()
     local db = ns.db
     if ns.guest or ns.window.immersive or (db.decorHints or 0) >= 4 or S.hintAt and clock - S.hintAt < 60 then return end
     S.hintAt, db.decorHints = clock, (db.decorHints or 0) + 1
-    ns.Say(L("Vil du flytte pynten? Tryk på Flyt pynt, og træk den derhen, hvor den skal stå.", "Want to move decorations? Press Arrange and drag them to where they should stand."))
+    ns.Say(S.small and L("Vil du flytte pynten? Tryk på + for det store vindue, og tryk på Flyt pynt der.", "Want to move decorations? Press + for the large window, then press Arrange there.")
+        or L("Vil du flytte pynten? Tryk på Flyt pynt, og træk den derhen, hvor den skal stå.", "Want to move decorations? Press Arrange and drag them to where they should stand."))
+end
+-- The same for somebody who drags in the sand: once per session, and only a few times in all
+local function SandHint()
+    local db = ns.db
+    if S.sandHinted or ns.guest or S.small or ns.window.immersive or (db.intro or 1) ~= 0 or (db.sandHints or 0) >= 3 then return end
+    S.sandHinted, db.sandHints = true, (db.sandHints or 0) + 1
+    ns.Say(L("Vil du forme sandet? Tryk på Flyt pynt, og træk i sandet.", "Want to shape the sand? Press Arrange and drag in the sand."))
 end
 
 local function Down()
     local x, y = Point()
-    press = { x = x, y = y, on = not S.edit and DecorAt(x, y) ~= nil }
+    press = { x = x, y = y, on = not S.edit and DecorAt(x, y) ~= nil, sand = not S.edit and y >= ns.sand.Floor(x) - 4 }
     if S.edit then
         S.chosen = DecorAt(x, y)
         local d = S.chosen and ns.Tank(t0).decor[S.chosen]
@@ -1708,8 +1761,20 @@ local function Up()
     local p = press
     press = nil
     if p.held then ns.sand.Drop(p.held) end
-    if S.edit then if p.moved then DrawDecor(); ns.CheckThemes(); ns.Fire("stats"); ns.Fire("chosen") end return end
-    if p.moved then ns.Fire("stats"); if p.on and not p.wiped then DecorHint() end return end
+    if S.edit then
+        if p.moved then DrawDecor(); ns.CheckThemes(); ns.Fire("stats"); ns.Fire("chosen")
+        elseif hypot(x - p.x, y - p.y) <= 3 then -- a click, not the end of a drag: finds and the filter answer here too
+            if not ns.sand.Take(x, y) and not p.d and ns.sand.OnFilter(x, y) then ns.sand.TurnFlow() end
+        end
+        return
+    end
+    if p.moved then
+        ns.Fire("stats")
+        if not p.wiped then
+            if p.on then DecorHint() elseif p.sand and hypot(x - p.x, y - p.y) > 12 then SandHint() end
+        end
+        return
+    end
     if S.pickedAt and clock - S.pickedAt < 0.4 then return end -- the second half of a double-click
     if ns.Eggs.Click(x, y) then return end
     if not ns.guest and ns.sand.Take(x, y) then return end
@@ -1724,7 +1789,7 @@ local function Up()
             S.pickedAt = not again and clock or nil
         end
     else
-        if not ns.guest and (ns.db.intro or 1) == 0 and ns.sand.OnFilter(x, y) then ns.sand.TurnFlow(); return end
+        if not ns.guest and ns.sand.OnFilter(x, y) then ns.sand.TurnFlow(); return end
         for _, n in ipairs(ns.Tank(t0).snails) do
             if hypot(n.x - x, n.y - y) < 11 then
                 Boop(n)
@@ -1733,9 +1798,9 @@ local function Up()
                 return
             end
         end
-        if sel and not S.selTime then S.Select(nil)
-        elseif p.on and (ns.guest or (ns.db.intro or 1) == 0) then Poke(DecorAt(x, y)); DecorHint()
-        else S.Feed(x) end
+        if sel and not S.selTime then S.Select(nil) end -- the same click closes the card and does what it does
+        if p.on and (ns.guest or (ns.db.intro or 1) == 0) then Poke(DecorAt(x, y)); DecorHint()
+        else S.Feed(x, y) end
     end
 end
 
@@ -1796,14 +1861,67 @@ local function UpdateMouse(dt)
     hoverFish = not press and not S.edit and FishAt(x, y) or nil
 end
 
+-- What answers a click under the pointer: something to remember it by, its name and what the click does
+local function Thing(x, y)
+    local d = ns.sand
+    local find = d.FindAt(x, y)
+    if find then return find, find.k == "perle" and L("Perle", "Pearl") or d.ShellName(find.s), L("klik for at samle op", "click to pick up") end
+    local i = DecorAt(x, y)
+    if not ns.guest and d.OnFilter(x, y) and not (S.edit and i) then return "filter", L("Filter", "Filter"), L("klik for at dreje strømmen", "click to turn the current") end
+    if S.edit then return end -- a click there chooses the piece
+    for _, n in ipairs(ns.Tank(t0).snails) do
+        if hypot(n.x - x, n.y - y) < 11 then return n, L("Snegl", "Snail"), L("klik for at sige hej", "click to say hello") end
+    end
+    if not i or not (ns.guest or (ns.db.intro or 1) == 0) then return end
+    local t = ns.Tank(t0).decor[i]
+    local spec = ns.decorBy[t.k]
+    return t, ns.Named(spec), t.k == "kiste" and L("klik for at åbne", "click to open")
+        or t.k == "kompas" and not ns.guest and ns.GearLevel("filter") > 0 and L("klik for at dreje strømmen", "click to turn the current")
+        or spec.plant and L("klik for at ryste den", "click to shake it") or L("klik for at røre ved den", "click to touch it")
+end
+
+-- The name of a thing, above the pointer, or of the chosen piece while arranging
+local function ThingLabel()
+    local w = ns.window
+    if w.photo or w.immersive or w.resting or press then return false end
+    local key, name, does, x, above, below
+    if not hoverFish and mouse and mouse.idle > 0.25 then
+        key, name, does = Thing(mouse.x, mouse.y)
+        if key then x, above, below = mouse.x, mouse.y - 6, mouse.y + 14 end
+    end
+    local d = not key and S.edit and S.chosen and ns.Tank(t0).decor[S.chosen]
+    if d then
+        local p, spec = ns.sand.Pose(d), ns.decorBy[d.k]
+        key, name, x, above, below = d, ns.Named(spec), p.x, p.y - spec.h - 3, p.y + 4
+    end
+    if not key then return false end
+    if S.label.u ~= key or S.label.does ~= does then
+        S.label.u, S.label.does = key, does
+        S.label.text:SetText(does and name .. "|cffa9c4cc · " .. does .. "|r" or name)
+        S.label.text:SetTextColor(ns.COLOR.text[1], ns.COLOR.text[2], ns.COLOR.text[3])
+    end
+    local wide = S.label.text:GetStringWidth() + 12
+    S.label:SetSize(wide, S.label.high)
+    S.label:ClearAllPoints()
+    local lx = Clamp((x - view.x) * S.k - wide / 2, 2, max(2, view.w * S.k - wide - 2))
+    local ly = (above - view.y) * S.k - S.label.high
+    if ly < 2 then ly = (below - view.y) * S.k end
+    S.label:SetPoint("TOPLEFT", water, "TOPLEFT", round(lx), -round(ly))
+    S.label:Show()
+    return true
+end
+
 local function UpdateLabel()
+    if ThingLabel() then return end
     local f = (not ns.window.immersive and hoverFish) or (sel and ns.FishBy(sel))
     if not f or f.tank ~= t0 or S.edit or ns.window.photo then S.label:Hide(); return end
     local q, m, c = Body(f), Dim(f), ns.RANKS[ns.FishRank(f)]
-    if S.label.u ~= f.u then
-        S.label.u = f.u
+    local dress = f.look or ns.Worn(f)
+    if S.label.u ~= f.u or S.label.dress ~= dress then
+        S.label.u, S.label.dress = f.u, dress
         local _, trait = ns.Trait(f)
-        S.label.text:SetText(ns.FishName(f) .. "|cffa9c4cc · " .. (ns.Species(f) and ns.Species(f) .. " · " or "") .. L(trait[2], trait[3]) .. "|r")
+        local skin = f.look and L(unpack(ns.LOOKS[f.look])) or ns.Worn(f) ~= "nat" and ns.SkinName(ns.Worn(f)) -- its colours are not the species' own
+        S.label.text:SetText(ns.FishName(f) .. "|cffa9c4cc · " .. (ns.Species(f) and ns.Species(f) .. " · " or "") .. (skin and skin .. " · " or "") .. L(trait[2], trait[3]) .. "|r")
         S.label.text:SetTextColor(c[2], c[3], c[4])
     end
     local w = S.label.text:GetStringWidth() + 12
@@ -1837,6 +1955,7 @@ local function Update(_, elapsed)
     if S.selTime then S.selTime = S.selTime - dt; if S.selTime <= 0 then S.Select(nil) end end
     UpdateLight(dt)
     UpdateMouse(dt)
+    LateArrivals()
     Share()
     ChoosePairs()
     for i, f in ipairs(list) do Swim(f, shown[i], dt) end

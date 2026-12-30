@@ -140,7 +140,7 @@ local function Jobs(jobs)
     if type(jobs) ~= "table" or type(jobs.day) ~= "string" then return false end
     for i = 1, 3 do
         local job = jobs[i]
-        if not Numbers(job, { "j", "n" }) then return false end
+        if not Numbers(job, { "j", "n" }) or not Numbers(job, { "goal" }, true) or job.seen ~= nil and type(job.seen) ~= "table" then return false end
         local definition = ns.JOBS[job.j]
         if not definition or job.k ~= definition[1] or job.n < 0 then return false end
     end
@@ -243,58 +243,93 @@ function M.Load(text)
     if ok then return db end
 end
 
--- Puts another collection in place of this one, which can be taken back.
-function M.Replace(db)
+-- Puts another collection in place of this one, which can be taken back. The ones replaced earlier wait behind it, in
+-- before.older, so a second copy never throws the first collection away: undoing goes through them one at a time.
+local WAITING = 3
+local function Fresh(b, now)
+    if type(b) ~= "table" or type(b.db) ~= "table" or not Finite(b.at) then return false end
+    local age = now - b.at
+    return age >= 0 and age <= KEEP
+end
+function M.Replace(db, back)
     local old, now = ns.db, GetServerTime()
     if db == old or not Sound(db) then return false end
+    local waiting = {}
+    local function Add(b) if #waiting < WAITING + 1 and Fresh(b, now) and b.db ~= db and b.db ~= old then waiting[#waiting + 1] = { db = b.db, at = b.at } end end
+    if type(old.before) == "table" then
+        Add(old.before)
+        if type(old.before.older) == "table" then for _, b in ipairs(old.before.older) do Add(b) end end
+    end
+    -- When there are too many, the oldest copy goes. A collection that did not come from a copy stays.
+    while #waiting >= WAITING do
+        local out
+        for i, b in ipairs(waiting) do
+            local o = waiting[out]
+            if not o or (b.db.copied and 1 or 0) > (o.db.copied and 1 or 0) or b.db.copied == o.db.copied and b.at < o.at then out = i end
+        end
+        table.remove(waiting, out)
+    end
+    if not back then db.copied = true end
     old.before, old.time = nil, now
-    db.before, db.time = { db = old, at = now }, now
+    waiting[#waiting + 1] = { db = old, at = now }
+    if not back then table.insert(waiting, 1, table.remove(waiting)) end -- going back, the one put aside now is the last in line
+    local first = table.remove(waiting, 1)
+    first.older = waiting[1] and waiting or nil
+    db.before, db.time = first, now
     GillMatesDB = db
     ReloadUI()
     return true
 end
 function M.Tidy()
-    local b = ns.db.before
-    if type(b) == "table" and type(b.db) == "table" and Finite(b.at) then
-        local age = GetServerTime() - b.at
-        if age >= 0 and age <= KEEP then return b end
+    local b, now, older = ns.db.before, GetServerTime(), {}
+    if type(b) == "table" and type(b.older) == "table" then
+        for _, o in ipairs(b.older) do if Fresh(o, now) then older[#older + 1] = o end end
     end
-    ns.db.before = nil
+    if not Fresh(b, now) then b = table.remove(older, 1) end
+    if b then b.older = older[1] and older or nil end
+    ns.db.before = b
+    return b
 end
 
 ---------------------------------------------------------------- the box with the text
 local box
+local U = ns.U
+local function Say(text) -- the box grows with the text above the field
+    box.label:SetText(text)
+    box:SetSize(U(460), math.max(U(150), math.ceil(box.label:GetStringHeight()) + U(90)))
+end
 local function Open(title, text, word, done)
     if not box then
         local p = CreateFrame("Frame", nil, UIParent)
         box = p
+        p:SetIgnoreParentScale(true)
         p:SetFrameStrata("DIALOG")
         p:EnableMouse(true)
         p:SetPoint("CENTER")
-        p:SetSize(460, 150)
         ns.Box(p, C.deep, C.gold, C.woodDark)
         p.label = ns.Text(p, 14)
-        p.label:SetPoint("TOPLEFT", 12, -10)
-        p.label:SetWidth(436)
+        p.label:SetPoint("TOPLEFT", U(12), -U(10))
+        p.label:SetWidth(U(436))
         p.edit = CreateFrame("EditBox", nil, p)
         ns.SetFont(p.edit, 14)
         p.edit:SetTextColor(1, 1, 1)
         p.edit:SetAutoFocus(false)
         p.edit:SetMaxLetters(0)
-        p.edit:SetPoint("BOTTOMLEFT", 12, 46)
-        p.edit:SetSize(436, 26)
+        p.edit:SetPoint("BOTTOMLEFT", U(12), U(46))
+        p.edit:SetSize(U(436), U(26))
         ns.Fill(p.edit, C.ink):SetAllPoints()
         p.ok, p.close = ns.Button(p), ns.Button(p)
-        p.close:SetPoint("BOTTOMLEFT", 12, 12)
-        p.ok:SetPoint("LEFT", p.close, "RIGHT", 6, 0)
+        p.close:SetPoint("BOTTOMLEFT", U(12), U(12))
+        p.ok:SetPoint("LEFT", p.close, "RIGHT", U(6), 0)
         p.edit:SetScript("OnEscapePressed", function() p:Hide() end)
         p:SetScript("OnHide", function() p.edit:ClearFocus(); p.edit:SetText("") end)
     end
-    box.label:SetText(title)
+    box:SetScale(ns.window.Scale())
+    Say(title)
     box.edit:SetText(text or "")
-    box.close:SetSize(box.close.Set(L("Luk", "Close"), function() box:Hide() end), 24)
+    box.close:SetSize(box.close.Set(L("Luk", "Close"), function() box:Hide() end), U(24))
     box.ok:SetShown(done ~= nil)
-    if done then box.ok:SetSize(box.ok.Set(word, function() done(box.edit:GetText()) end, { lit = true }), 24) end
+    if done then box.ok:SetSize(box.ok.Set(word, function() done(box.edit:GetText()) end, { lit = true }), U(24)) end
     box:Show()
     box.edit:SetFocus()
     if text then box.edit:HighlightText() end
@@ -305,7 +340,7 @@ local function Paste()
     Open(L("Sæt teksten fra din kopi ind her.", "Paste the text of your copy here."), nil, L("Læs kopien", "Read the copy"), function(text)
         local db = M.Load(text)
         if not db then
-            box.label:SetText(L("Teksten kan ikke læses. Har du fået det hele med?", "This text cannot be read. Is all of it there?"))
+            Say(L("Teksten kan ikke læses. Har du fået det hele med?", "This text cannot be read. Is all of it there?"))
             return
         end
         Open(L("Kopien har %d fisk og %s fangster. Den erstatter alt, hvad du har her. Du kan fortryde i to uger.", "The copy holds %d fish and %s catches. It replaces everything you have here. You can undo for two weeks."):format(#db.fish, ns.Num(db.casts)),
@@ -329,7 +364,7 @@ function M.Rows()
             if M.Tidy() ~= before then sure = nil; ns.Fire("page") return end
             if not sure then sure = true; ns.Fire("page") return end
             sure = nil
-            M.Replace(before.db)
+            M.Replace(before.db, true)
         end, { lit = sure } }
     else
         sure = nil

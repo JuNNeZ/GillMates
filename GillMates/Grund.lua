@@ -2,7 +2,7 @@
 local _, ns = ...
 
 ns.MEDIA = "Interface\\AddOns\\GillMates\\Media\\"
-ns.VERSION = "1.15.1"
+ns.VERSION = "1.16.0"
 
 ---------------------------------------------------------------- languages
 -- Danish and English stand side by side in the code: ns.L("dansk", "english").
@@ -61,7 +61,7 @@ function ns.Fire(event, ...)
     for i = 1, #list do list[i](...) end
 end
 
-function ns.Say(text) ns.Fire("say", text) end
+function ns.Say(text, keep) ns.Fire("say", text, keep) end -- keep: worth reading, not to be talked over
 
 ---------------------------------------------------------------- numbers
 function ns.Clamp(v, a, b)

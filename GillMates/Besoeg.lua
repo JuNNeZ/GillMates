@@ -284,6 +284,28 @@ function V.Rows()
     return items
 end
 
+---------------------------------------------------------------- what friends get to see
+-- Every sharing choice in one place, on the Visit page
+function V.Sharing()
+    local o = ns.db.opts
+    local layout, label = nil, nil
+    if ns.layouts then layout, label = ns.layouts.ForVisit(ns.db.view) end
+    local text = L("Det kan venner se", "What friends can see") .. "\n"
+        .. L("Det akvarie, du har fremme: fisk, pynt, sand, hjerter og hvilke arter du har fanget. Resten vælger du her.",
+            "The aquarium you have open: fish, decorations, sand, hearts and which species you have caught. The rest you choose here.")
+    if label then text = text .. "\n" .. L("Delt indretning: %s", "Shared layout: %s"):format(label) end
+    local buttons = { { o.visitNames and L("Skjul navne og venner", "Hide names and friends") or L("Del navne og venner", "Share names and friends"),
+        function() o.visitNames = not o.visitNames or nil; ns.Fire("page") end, { lit = o.visitNames } } }
+    local count, shared = ns.extras.ExhibitShare()
+    if count > 0 then
+        buttons[#buttons + 1] = { shared and L("Udstillingen deles", "Exhibit is shared") or L("Del udstillingen", "Share the exhibit"),
+            function() ns.extras.ExhibitShare(true); ns.Fire("page") end, { lit = shared } }
+    else buttons[#buttons + 1] = { L("Udstilling", "Exhibit"), function() ns.window.OpenTab("udstilling") end } end
+    buttons[#buttons + 1] = { L("Indretninger", "Layouts"), function() ns.window.OpenTab("tema") end,
+        { tip = L("Under Temaer kan du dele en gemt indretning.", "Under Themes you can share a saved layout.") } }
+    return { text = text, color = ns.COLOR.text, buttons = buttons }
+end
+
 ---------------------------------------------------------------- who may look
 local function Short(name) return Ambiguate and Ambiguate(name, "none") or name end
 local function Known(name)
@@ -313,8 +335,20 @@ local function Entry(name)
     while #db.guests > 30 do table.remove(db.guests) end
     return e
 end
+-- Visits not seen yet are counted on the Visit button until the guest book has been on screen
+function V.Unseen()
+    local n = 0
+    for _, e in ipairs(ns.db.guests or {}) do if e.new then n = n + 1 end end
+    return n
+end
+local sure -- the entry that is about to be deleted
+ns.On("tab", function() sure = nil end)
 function V.BookRows()
     local db, rows = ns.db, {}
+    if V.Unseen() > 0 and ns.window.IsShown() and ns.window.mode == "big" and db.opts.panel then
+        for _, e in ipairs(db.guests) do e.new = nil end
+        ns.Fire("stats")
+    end
     local book = db.guests or {}
     rows[1] = { head = L("Gæstebog", "Guest book") }
     rows[2] = { text = #book == 0 and L("Ingen gæster endnu. Når en ven besøger dig, står det her.", "No guests yet. When a friend visits you, it shows here.")
@@ -322,10 +356,13 @@ function V.BookRows()
     for _, entry in ipairs(book) do
         local e = entry
         local sub = ns.albumPlus.FormatDay(e.d) .. (e.h and " · " .. L("gav et hjerte", "gave a heart") or "")
-        rows[#rows + 1] = { title = e.n, sub = e.t and sub .. "\n" .. e.t or sub, buttons = { { L("Slet", "Delete"), function()
-            for i, o in ipairs(db.guests) do if o == e then table.remove(db.guests, i) break end end
+        rows[#rows + 1] = { title = e.n, sub = e.t and sub .. "\n" .. e.t or sub, buttons = { { sure == e and L("Slet nu?", "Delete now?") or L("Slet", "Delete"), function()
+            if sure == e then
+                sure = nil
+                for i, o in ipairs(db.guests) do if o == e then table.remove(db.guests, i) break end end
+            else sure = e end
             ns.Fire("page")
-        end } } }
+        end, { lit = sure == e } } } }
     end
     return rows
 end
@@ -337,7 +374,7 @@ function V.Heart()
     guest.liked = true
     Send("HEART", guest.from or guest.name)
     ns.scene.Splash()
-    ns.Say(L("Dit hjerte er sendt til %s.", "Your heart was sent to %s."):format(guest.name))
+    ns.Say(L("Du har sendt et hjerte til %s. Det når kun frem, mens I begge er på.", "You sent %s a heart. It only arrives while you are both online."):format(guest.name))
     ns.Fire("chosen")
 end
 function V.Write()
@@ -346,7 +383,7 @@ function V.Write()
     ns.extras.EditText(L("Skriv i gæstebogen", "Write in the guest book"), "", 40, function(text)
         if not text or ns.guest ~= guest then return end
         Send("BOOK," .. Encode(text), guest.from or guest.name)
-        ns.Say(L("Din hilsen er sendt til %s.", "Your greeting was sent to %s."):format(guest.name))
+        ns.Say(L("Du har sendt en hilsen til %s. Den når kun frem, mens I begge er på.", "You sent %s a greeting. It only arrives while you are both online."):format(guest.name))
     end)
 end
 local wrote = {}
@@ -357,17 +394,19 @@ local function FromGuest(text, sender) -- only from someone who may visit and ha
     if text == "HEART" then
         local e = Entry(name)
         if e.h then return end
-        e.h, ns.db.hearts = 1, (ns.db.hearts or 0) + 1
+        e.h, e.new, ns.db.hearts = 1, true, (ns.db.hearts or 0) + 1
         ns.Say(L("%s gav dit akvarie et hjerte.", "%s gave your aquarium a heart."):format(name))
         ns.Fire("sound", "goal")
     else
         local line = Decode(text:match("^BOOK,(.+)$"))
         if not line or wrote[sender] and now - wrote[sender] < 20 then return end
         wrote[sender] = now
-        Entry(name).t = line
+        local e = Entry(name)
+        e.t, e.new = line, true
         ns.Say(L("%s har skrevet i din gæstebog.", "%s wrote in your guest book."):format(name))
     end
     ns.Fire("page")
+    ns.Fire("stats")
 end
 
 local REASON = {
@@ -415,7 +454,8 @@ function V.OnMessage(prefix, text, _, sender)
         if not Known(sender) then Refuse("known", sender) return end
         if answered[sender] and now - answered[sender] < 15 then Refuse("wait", sender) return end
         answered[sender] = now
-        Entry(Short(sender))
+        Entry(Short(sender)).new = true
+        ns.Fire("stats")
         local pack = V.Pack(ns.db.view)
         local n = math.ceil(#pack / MAX_CHUNK)
         for i = 1, n do

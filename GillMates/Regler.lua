@@ -35,7 +35,7 @@ ns.GEAR = {
     { key = "snegl", da = "Sneglesalat", en = "Snail salad", price = { 50, 150, 400, 900, 1900 }, value = { [0] = 0, 25, 50, 75, 100, 125 },
         text = function(v) return L("Snegle spiser %d %% hurtigere", "Snails eat %d%% faster"):format(v) end },
     { key = "krebs", da = "Eremitkrebs", en = "Hermit crab", price = { 100, 300, 800, 1600, 3300 }, value = { [0] = 0, 2, 5, 10, 20, 40 },
-        text = function(v) return L("Samler %d perler i timen", "Gathers %d pearls an hour"):format(v) end },
+        text = function(v) return L("Samler op til %d perler i timen", "Gathers up to %d pearls an hour"):format(v) end },
     { key = "fod", da = "Foderautomat", en = "Feeder", price = { 60, 180, 500, 1100, 2200 }, value = { [0] = 0, 50, 60, 70, 75, 80 },
         text = function(v) return L("Holder fiskene mindst %d %% mætte med dit foder", "Keeps fish at least %d%% full with your food"):format(v) end },
     { key = "ur", da = "Vandur", en = "Water clock", price = { 70, 200, 550, 1200, 2500 }, value = { [0] = 12, 16, 20, 24, 36, 48 },
@@ -88,6 +88,9 @@ function ns.SureIn() return max(1, PITY + 1 - ns.db.dry) end
 local SNAIL_RATE = 7.5                      -- algae steps an hour and snail
 ns.THEME_FISH, ns.THEME_DECOR = 3, 2
 ns.MAX_FOOD = 200
+ns.MAX_SAND = 15 -- pearls on the sand in one aquarium
+ns.PEARL_RATE = PEARL_RATE
+local RECORD_AFTER = 5 -- earlier catches of a species in one water before beating the weight counts as a record
 
 ---------------------------------------------------------------- saved data
 local function NewTank(theme)
@@ -313,7 +316,7 @@ function ns.Gain(n)
                 extra = L(" Akvarierne kan nu udvides til størrelsen %s.", " The aquariums can now grow to size %s."):format(L(s.da, s.en))
             end
         end
-        ns.Say(L("Du er nu akvarieniveau %d.%s", "You reached aquarium level %d.%s"):format(db.level, extra))
+        ns.Say(L("Du er nu akvarieniveau %d.%s", "You reached aquarium level %d.%s"):format(db.level, extra), true)
         ns.Fire("sound", "level")
     end
 end
@@ -582,7 +585,7 @@ function ns.Style(id, skin, look)
     end
     st.colors[5] = Mix(st.colors[1], INK, 0.62)
     if st.colors2 then st.colors2[5] = Mix(st.colors2[1], INK, 0.62) end
-    st.keep = not st.natural and not st.shape and st.pattern ~= "own" and st.pattern ~= s.own and (KEEP[s.own] or NAMED[id]) or nil
+    st.keep = not st.natural and not st.shape and st.pattern ~= "own" and st.pattern ~= s.own and (KEEP[s.own] or NAMED[id] or s.trophy and NAMED[s.kin]) or nil
     st.colors[6] = s.own == "clown" and Mix(st.colors[2], WHITE, 0.45) or s.name:find("Redgill", 1, true) and GILL or st.colors[3]
     if st.colors2 then st.colors2[6] = s.own == "clown" and Mix(st.colors2[2], WHITE, 0.45) or s.name:find("Redgill", 1, true) and GILL or st.colors2[3] end
     styles[key] = st
@@ -711,7 +714,7 @@ function ns.CheckPrizes()
     end
     if pearls == 0 then return 0 end
     db.pearls = db.pearls + pearls
-    ns.Say(L("Din samling: %d arter og %d skins. +%d perler.", "Your collection: %d species and %d skins. +%d pearls."):format(ns.Collected("species"), ns.Collected("skins"), pearls))
+    ns.Say(L("Din samling: %d arter og %d skins. +%d perler.", "Your collection: %d species and %d skins. +%d pearls."):format(ns.Collected("species"), ns.Collected("skins"), pearls), true)
     ns.Fire("sound", "goal")
     ns.Fire("stats")
     return pearls
@@ -760,12 +763,17 @@ function ns.Catch(id, n, zone, w, spec)
     local before = ns.LookRank(id)
     local old = db.seen[id] and db.seen[id][zone]
     local record = w > (old and old[2] or 0) + 0.001
+    local proven = record and old and old[2] > 0 and (spec or old[1] >= RECORD_AFTER)
+    local food = db.food
     for i = 1, n do
         local e = db.seen[id] and db.seen[id][zone]
         local rec = i == 1 and w > 0 and w > (e and e[2] or 0) + 0.001
         local gift = i == 1 and ns.JunnezDay() -- the first catch of the 23rd of July
         if gift and db.eggs.jz == gift then gift = nil end
-        local f = Roll(id, zone, w, spec, rec, nil, gift)
+        -- the first few of a species beat each other all the time: the log keeps the weight, but the fish is an ordinary one
+        local counts = rec and (spec or (e and e[1] or 0) >= RECORD_AFTER)
+        local f = Roll(id, zone, w, spec, counts, nil, gift)
+        if f and rec and not counts then f.w = floor(w * 100 + 0.5) / 100 end
         if gift then f.name, db.eggs.jz = "JuNNeZ", gift; if ns.Eggs then ns.Eggs.Found(1) end end
         if rec then db.seen[id][zone][2] = w end
         if f then
@@ -780,6 +788,7 @@ function ns.Catch(id, n, zone, w, spec)
             if not best or ns.FishRank(f) > ns.FishRank(best) then best = f end
         end
     end
+    food = db.food - food -- what was really added: none when the food is full
     Remember(id, zone, n, w, spec, best)
     ns.Did("catch", n)
     local today = ns.Jobs()
@@ -787,7 +796,7 @@ function ns.Catch(id, n, zone, w, spec)
     if not today.kinds[id] then today.kinds[id] = true; ns.Did("kinds", 1) end
     ns.MonthCatch(n, zone)
     -- What was special about it, for the card and the sound
-    local news = { record = record and old and old[2] > 0, skin = best and best.newSkin, trophy = ns.species[id].trophy and best and true, species = best and best.newSpecies }
+    local news = { food = food, record = proven, skin = best and best.newSkin, trophy = ns.species[id].trophy and best and true, species = best and best.newSpecies }
     if best then best.newSkin = nil end
     if db.fishingTarget == id and not db.targetHit then db.targetHit, news.target = true, true end
     -- Every fifth catch brings a pearl along
@@ -802,9 +811,20 @@ function ns.Catch(id, n, zone, w, spec)
     return best
 end
 
+-- A fair place to begin for someone who has fished for years: levels only, no pearls and no prizes. Level 8 at the most.
+local function StartLevel(total)
+    local db, species = ns.db, 0
+    for _ in pairs(db.album) do species = species + 1 end
+    local xp, was = db.xp + min(1120, species * 10 + floor(total / 10)), db.level
+    while xp >= ns.NeedXP(db.level) do xp, db.level = xp - ns.NeedXP(db.level), db.level + 1 end
+    db.xp = xp
+    if db.level > was then ns.Say(L("Dine gamle fangster giver dig akvarieniveau %d.", "Your old catches put you at aquarium level %d."):format(db.level), true) end
+end
+
 -- Old catches from a log: rows of { id, zone, count, best weight, specimen weight }. No XP, no pearls.
 function ns.Import(rows)
     local db, list, total = ns.db, {}, 0
+    local first = db.casts == 0 and #db.fish == 0 and db.level == 1 and db.xp == 0 -- an old log read into a new collection
     local kept = {}
     for _, f in ipairs(db.fish) do local k = f.id .. f.sk; kept[k] = (kept[k] or 0) + 1 end
     for _, r in ipairs(rows) do
@@ -855,7 +875,8 @@ function ns.Import(rows)
             end
         end
     end
-    ns.CheckThemes()
+    ns.CheckThemes(true)
+    if first and total > 0 then StartLevel(total) end
     return total, list
 end
 
@@ -914,18 +935,22 @@ function ns.Duplicates()
     return out
 end
 
--- The last fish set free can come back for five minutes, for the pearls and points they gave
-local freed
+-- Fish set free can come back for five minutes, for the pearls and points they gave. The last ones come back first.
+local freed = {}
 local REGRET = 300
-function ns.Freed() return freed and GetTime() - freed.at < REGRET and #freed.list or 0, freed and freed.pearls or 0 end
+function ns.Freed()
+    while freed[1] and GetTime() - freed[1].at >= REGRET do table.remove(freed, 1) end
+    local last = freed[#freed]
+    return last and #last.list or 0, last and last.pearls or 0
+end
 function ns.UndoFree()
-    local db, last = ns.db, freed
     if ns.Freed() == 0 then return false end
+    local db, last = ns.db, freed[#freed]
     if db.pearls < last.pearls then
         ns.Say(L("Det koster %d perler at fortryde, og du har brugt dem.", "Undoing this costs %d pearls, and you have spent them."):format(last.pearls))
         return false
     end
-    freed = nil
+    table.remove(freed)
     db.pearls = db.pearls - last.pearls
     for _, f in ipairs(last.list) do
         local left = (db.free[f.id] or 0) - FREE_POINTS[ns.FishRank(f)]
@@ -952,7 +977,7 @@ function ns.SetFree(wanted)
     end
     for i = #db.fish, 1, -1 do if gone[db.fish[i].u] then table.remove(db.fish, i) end end
     db.pearls = db.pearls + pearls
-    freed = { list = list, pearls = pearls, at = GetTime() }
+    freed[#freed + 1] = { list = list, pearls = pearls, at = GetTime() }
     ns.Say(#list == 1 and L("%s blev sat fri. +%d artspoint og +%d perler.", "%s was set free. +%d species points and +%d pearls."):format(ns.FishName(list[1]), points, pearls)
         or L("%d fisk blev sat fri. +%d artspoint og +%d perler.", "%d fish were set free. +%d species points and +%d pearls."):format(#list, points, pearls))
     for id, r in pairs(before) do
@@ -982,22 +1007,23 @@ function ns.ActiveTheme(t)
 end
 
 function ns.NewSnail(kind) return random(500) == 1 and "guld" or kind end -- one in 500 is made of gold and eats like five
-function ns.CheckThemes()
+function ns.CheckThemes(quiet)
     local db = ns.db
     for _, t in ipairs({ "F", "S" }) do
         for _, th in ipairs(ns.themes) do
             if th.zone and (db.themeGoals[th.key] or 0) < 2 and ns.ThemeFish(th, t) >= ns.THEME_FISH then
                 if not db.themeGoals[th.key] then
                     db.themeGoals[th.key], db.ownThemes[th.key] = 1, 1
-                    ns.Say(L("Mål nået: tre fisk fra %s. Baggrunden %s er din.", "Goal reached: three fish from %s. The background %s is yours."):format(ns.Places(th.zone), ns.Named(th)))
+                    ns.Say(L("Mål nået: tre fisk fra %s. Baggrunden %s er din.", "Goal reached: three fish from %s. The background %s is yours."):format(ns.Places(th.zone), ns.Named(th)), true)
                     ns.Fire("sound", "goal")
+                    if not quiet then ns.Fire("reward", "theme", th.key, t) end
                 end
                 if ns.ThemeDecor(th, t) >= ns.THEME_DECOR then
                     db.themeGoals[th.key] = 2
                     local z = ns.Size(t)
                     table.insert(ns.Tank(t).snails, { k = ns.NewSnail(th.id), x = random() < 0.5 and z.x + 14 or z.r - 14, y = 150 })
                     ns.Gain(15)
-                    ns.Say(L("Mål nået: %s er indrettet. En snegl er flyttet ind (%s).", "Goal reached: %s is furnished. A snail moved in (%s)."):format(ns.Named(th), ns.WaterName(t)))
+                    ns.Say(L("Mål nået: %s er indrettet. En snegl er flyttet ind (%s).", "Goal reached: %s is furnished. A snail moved in (%s)."):format(ns.Named(th), ns.WaterName(t)), true)
                     ns.Fire("sound", "goal")
                     ns.Fire("decor")
                 end
@@ -1103,6 +1129,7 @@ function ns.PlaceDecor(key, t)
         return false
     end
     if (db.store[key] or 0) > 0 then
+        if t == db.view and ns.sand then ns.sand.Remember() end -- a purchase cannot be undone, but a piece from storage can go back
         db.store[key] = db.store[key] > 1 and db.store[key] - 1 or nil
     elseif d.souvenir or db.level < d.level or db.pearls < d.price then return false
     else db.pearls = db.pearls - d.price end
@@ -1150,6 +1177,31 @@ local JOBS = {
 ns.JOBS = JOBS
 ns.JOB_PEARLS, ns.JOB_BONUS = 8, 12
 
+-- The goal that can be reached with what the player has now, or nothing when the job cannot be done at all.
+-- Catching and digging always can, so there are always three jobs to draw from.
+local function Doable(kind, goal)
+    local db = ns.db
+    if kind == "kinds" then
+        local n = 0
+        for _ in pairs(db.album) do n = n + 1 end
+        return min(goal, n < 3 and 2 or 3)
+    elseif kind == "feed" then -- a fish eats about two pellets before it is full
+        local n = ns.CountIn("F") + ns.CountIn("S")
+        return n > 0 and min(goal, n * 2) or nil
+    elseif kind == "scrub" then
+        local n = 0
+        for _, t in ipairs({ "F", "S" }) do for _, v in ipairs(db.tanks[t].algae) do if v > 0 then n = n + 1 end end end
+        return n >= 5 and min(goal, n) or nil
+    elseif kind == "pearl" then -- those on the sand, and what the fish can make in a little while
+        local n = #db.tanks.F.pearls + #db.tanks.S.pearls
+        for _, f in ipairs(db.fish) do if f.tank then n = n + PEARL_RATE[ns.FishRank(f)] * 1.5 end end
+        return n >= 2 and min(goal, floor(n)) or nil
+    elseif kind == "look" then
+        return #db.fish > 0 and min(goal, #db.fish) or nil
+    end
+    return goal
+end
+
 function ns.Jobs()
     local db, day = ns.db, date("%Y%m%d")
     if not db.jobs or db.jobs.day ~= day then
@@ -1157,29 +1209,39 @@ function ns.Jobs()
         for i = 1, #JOBS do order[i] = i end
         table.sort(order, function(a, b) return Hash(day, a, "j") < Hash(day, b, "j") end)
         db.jobs = { day = day }
-        for i = 1, 3 do db.jobs[i] = { k = JOBS[order[i]][1], j = order[i], n = 0 } end
+        local i = 0
+        for _, j in ipairs(order) do
+            local goal = i < 3 and Doable(JOBS[j][1], JOBS[j][2])
+            if goal then
+                i = i + 1
+                db.jobs[i] = { k = JOBS[j][1], j = j, n = 0, goal = goal ~= JOBS[j][2] and goal or nil }
+            end
+        end
     end
     return db.jobs
 end
 
 function ns.JobText(job)
     local j = JOBS[job.j]
-    return L(j[3], j[4]):format(j[2]), min(job.n, j[2]), j[2]
+    local goal = job.goal or j[2] -- jobs from an older save have the fixed goal
+    return L(j[3], j[4]):format(goal), min(job.n, goal), goal
 end
 
-function ns.Did(kind, n)
+function ns.Did(kind, n, what) -- what: the fish looked at, so each counts once
     ns.Fire("did", kind)
     local db, jobs, all = ns.db, ns.Jobs(), true
     for i = 1, 3 do
         local job = jobs[i]
-        local goal = JOBS[job.j][2]
-        if job.k == kind and not job.done then
+        local goal = job.goal or JOBS[job.j][2]
+        local again = what and job.seen and job.seen[what]
+        if job.k == kind and not job.done and not again then
+            if what then job.seen = job.seen or {}; job.seen[what] = true end
             job.n = job.n + n
             if job.n >= goal then
                 job.done = true
                 db.pearls = db.pearls + ns.JOB_PEARLS
                 ns.Gain(10)
-                ns.Say(L("Dagens opgave klaret: %s. +%d perler.", "Daily job done: %s. +%d pearls."):format(ns.JobText(job), ns.JOB_PEARLS))
+                ns.Say(L("Dagens opgave klaret: %s. +%d perler.", "Daily job done: %s. +%d pearls."):format(ns.JobText(job), ns.JOB_PEARLS), true)
                 ns.Fire("sound", "goal")
             end
             ns.Fire("jobs")
@@ -1189,7 +1251,7 @@ function ns.Did(kind, n)
     if all and not jobs.bonus then
         jobs.bonus = true
         db.pearls, db.food = db.pearls + ns.JOB_BONUS, min(ns.MAX_FOOD, db.food + 20)
-        ns.Say(L("Alle dagens opgaver er klaret. +%d perler og 20 foder ekstra.", "All daily jobs done. +%d pearls and 20 extra food."):format(ns.JOB_BONUS))
+        ns.Say(L("Alle dagens opgaver er klaret. +%d perler og 20 foder ekstra.", "All daily jobs done. +%d pearls and 20 extra food."):format(ns.JOB_BONUS), true)
     end
 end
 
@@ -1217,7 +1279,7 @@ function ns.MonthCatch(n, zone)
     m.n, m.done = ns.MONTH_CATCH, true
     db.pearls = db.pearls + ns.MONTH_PEARLS
     ns.Gain(20)
-    ns.Say(L("Månedens farvand er klaret: %s. +%d perler.", "Water of the month done: %s. +%d pearls."):format(ns.Named(ns.themeBy[m.k]), ns.MONTH_PEARLS))
+    ns.Say(L("Månedens farvand er klaret: %s. +%d perler.", "Water of the month done: %s. +%d pearls."):format(ns.Named(ns.themeBy[m.k]), ns.MONTH_PEARLS), true)
     ns.Fire("sound", "goal")
 end
 
@@ -1308,7 +1370,8 @@ local function Machines(t, h, fish)
         end
     end
     if ns.GearLevel("krebs") > 0 then
-        tank.crab = min(3, (tank.crab or 0) + ns.GearValue("krebs") * h)
+        local speed = ns.GearValue("krebs") -- it can always take a quarter of an hour's work at a time
+        tank.crab = min(max(3, speed / 4), (tank.crab or 0) + speed * h)
         while tank.crab >= 1 and #tank.pearls > 0 do
             tank.crab = tank.crab - 1
             table.remove(tank.pearls, 1)
@@ -1333,7 +1396,7 @@ local function StepTank(t, h)
                 if f.lv == 3 or f.lv == 6 then ns.Fire("grown", f) end
             end
         end
-        if f.pa >= 1 and #tank.pearls < 15 then
+        if f.pa >= 1 and #tank.pearls < ns.MAX_SAND then
             f.pa = f.pa - 1
             local x, y = random(z.x + 20, z.r - 20), 120
             if ns.Where then local fx, fy = ns.Where(f); if fx then x, y = Clamp(fx, z.x + 8, z.r - 8), fy end end
@@ -1347,6 +1410,13 @@ local function StepTank(t, h)
     while tank.growth >= 1 do tank.growth = tank.growth - 1; Grow(t) end
     Snails(t, h)
     Machines(t, h, fish)
+    -- Told once when the sand fills up, and again only after most of them have been gathered
+    if #tank.pearls >= ns.MAX_SAND then
+        if not tank.full then
+            tank.full = true
+            ns.Say(L("%s: sandet er fuldt med %d perler. Saml dem, så fiskene kan lave flere.", "%s: the sand is full with %d pearls. Gather them so the fish can make more."):format(ns.WaterName(t), ns.MAX_SAND))
+        end
+    elseif #tank.pearls < ns.MAX_SAND / 2 then tank.full = nil end
 end
 
 -- h hours pass

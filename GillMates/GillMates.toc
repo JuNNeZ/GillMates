@@ -5,7 +5,7 @@
 ## Author: JuNNeZ
 ## Category-enUS: Professions
 ## X-License: All Rights Reserved
-## Version: 1.15.1
+## Version: 1.16.0
 ## SavedVariables: GillMatesDB
 ## OptionalDeps: TheFishingLog, OneCast, SBF, FishingBuddy, BetterFishing, Angleur, AnglerAtlas, ForeverFishing, FishFry, FishMate
 ## IconTexture: Interface\AddOns\GillMates\Media\Ikon.tga

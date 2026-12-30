@@ -37,7 +37,6 @@ Omitir
 Las algas crecen un %d%% más despacio
 Raspa una quinta parte del cristal cada %d horas
 Los caracoles comen un %d%% más rápido
-Recoge %d perlas por hora
 Mantiene a los peces saciados al %d%% como mínimo con tu comida
 El acuario funciona hasta %d horas sin ti
 Agua dulce
@@ -58,8 +57,8 @@ Tarea diaria cumplida: %s. +%d perlas.
 Todas las tareas diarias cumplidas. +%d perlas y 20 de comida extra.
 Has encontrado un recuerdo en %s: %s. Está en el almacén de la tienda.
 Has aterrizado y has encontrado 3 perlas para el acuario.
-#60
 Aquí aún no vive ningún pez.
+#60
 Se acabó la comida. Cada pez que pescas da más.
 Ahora no hay perlas en la arena. Los peces felices hacen más.
 %d perlas recogidas.
@@ -89,8 +88,8 @@ agua dulce y salada
 Deseo cumplido: %s.
 Desea %s.
 Poner nombre
-#90
 Cambiar aspecto
+#90
 ¿Seguro? Liberar
 Liberar
 Si lo liberas, da %d puntos de especie y %d perlas.
@@ -120,8 +119,8 @@ Aguas
 Otros fondos
 Acuarios
 Siguiente: %s, %d peces y %d adornos.\n%s
-#120
 %s perlas
+#120
 Tamaño máximo, 14 peces y 16 adornos
 Ampliar
 Equipo, %d de 30 pasos
@@ -151,8 +150,8 @@ Tus especies
 %d de %d puntos para %s
 Los tres aspectos son tuyos
 Faltan %d especies
-#150
 Aún no pescado
+#150
 Tareas diarias
 %d de %d, da %d perlas
 Todo hecho por hoy. Mañana habrá nuevas tareas.
@@ -182,8 +181,8 @@ Salvapantallas cuando estés AUS
 Peces por toda la pantalla hasta que vuelvas.
 Opacidad del agua en el salvapantallas:
 Mostrar capturas
-#180
 Una pequeña tarjeta cuando se muda un pez vivo.
+#180
 Bajo
 Mediano
 Alto
@@ -213,8 +212,8 @@ Aspectos
 Mientras juegas
 La ventana se encoge mientras pescas y se oculta en combate. Clic derecho en el botón del minimapa para la ventana pequeña.
 Salvapantallas
-#210
 Para viajes largos y esperas: llena la pantalla de peces y mira el mundo detrás. Usa el botón o escribe /gillmates screensaver. Termina con Escape o en combate.
+#210
 Probar
 Amigos
 Pulsa Visitar para ver el acuario de un amigo. Los dos necesitáis GillMates. También puedes escribir /gillmates visit Nombre
@@ -244,15 +243,14 @@ Peces por toda la pantalla con el mundo detrás. El ratón pasa a través. Cierr
 Ocultar panel
 Mostrar panel
 De visita en casa de %s
-#240
 Ventana grande
+#240
 Ventana pequeña
 La imagen está en la carpeta Screenshots.
 Cerrar el salvapantallas
 ¿Cómo se llama este pez?
 Guardar
 Cancelar
-Nueva especie en el acuario
 ¡Vaya!
 ¡Está vivo!
  · lleno, en la reserva
@@ -275,9 +273,9 @@ Ensalada de caracol
 Cangrejo ermitaño
 Comedero
 Reloj de agua
-#270
 Roble
 Leño marino
+#270
 Caoba
 Madera de elfo de la noche
 Bloques de hielo
@@ -306,9 +304,9 @@ Farol lunar
 Setas del pantano
 Lago del bosque
 Laguna
-#300
 Agua helada
 Manglar
+#300
 Abismo volcánico
 Ruinas de la selva
 Costa a la luz de la luna
@@ -337,9 +335,9 @@ Magma
 Azerita
 Fantasma
 Fundido en oro
-#330
 Cielo estrellado
 JuNNeZ
+#330
 Escarba en la arena buscando comida.
 Nada libremente.
 Se esconde de día y caza de noche.
@@ -368,9 +366,9 @@ El Anciano
 El truco del nombre
 El caracol dorado
 Viernes 13
-#360
 El pez disco
 Dibujo
+#360
 Joya
 Maestro
 Pesca %d peces
@@ -401,6 +399,7 @@ Juguetón
 Valiente
 Sociable
 Travieso
+#390
 Tiene que verlo todo de cerca.
 Se esconde de los movimientos bruscos y los golpes en el cristal.
 Es el primero en comer y pide más.
@@ -431,9 +430,9 @@ Puntos de especie: %d de %d. Después consigues el aspecto %s.
 Tiempo en el acuario
 Sigue el tiempo que hace donde estás en el juego.
 Tiempo
+#420
 La lluvia, la nieve y las tormentas de arena de donde estás también se ven en el acuario. Algunos peces miran la lluvia, la nieve los vuelve lentos y los rayos los sobresaltan.
 Si lo liberas, da %d puntos de especie y 1 perla.
-#424
 Fecha no registrada
 Especie desconocida
 Historia del pez
@@ -454,7 +453,6 @@ Tu registro aún no tiene capturas de esta especie.
 \nÚltima captura con fecha: %s
 Zona desconocida
 Lugares para probar
-#444
 Referencia de Classic. Los lugares y requisitos pueden ser distintos en WoW Forever. Tu propio registro aparece arriba.
 Misión de pesca de Nat Pagle
 Concurso de pesca de Tuercespina
@@ -463,6 +461,7 @@ Da la bienvenida al caracol: %s
 Desbloquea %s
 %s · %s\nPeces en este acuario: %d/%d
 \nAdornos a juego: %d/%d
+#450
 %s/%s puntos de especie · faltan %s
 Soltar objetivo
 Fijar objetivo
@@ -475,7 +474,6 @@ Ver tema
 Especies a juego
 Adornos y recuerdos
 Ver especie
-#464
 Objetivo de colección fijado
 Metas
 %s capturas en tu registro
@@ -494,9 +492,9 @@ Exposición del anfitrión
 %s · nivel %d
 Ver pez
 Decoración %d
+#480
 Decoraciones guardadas
 Guardar actual
-#484
 Ocultar nombres y amigos
 Compartir nombres y amigos
 Guarda el tema, la arena y los adornos como están ahora. Mira una decoración antes de usarla.
@@ -517,7 +515,6 @@ Todavía no hay peces vivos.
 Haz clic en un pez para ver tu captura y dónde vive.
 Total pescado: %s
 Vivos: %s
-#504
 Dulce: %d · Mar: %d · Reserva: %d
 Récord: %s
 Sin peso registrado
@@ -526,6 +523,7 @@ Pez de una vista semanal guardada
 Captura del registro, mostrada con un pez de ejemplo
 Dejar de seguir
 Seguir a este pez
+#510
 Acuario entero
 Primer plano
 %s pescados · %s%% del registro · %s aquí
@@ -538,7 +536,6 @@ Los totales y récords necesitan dos vistas semanales con historial de capturas.
 Una vista antigua solo guardó una muestra. Los cambios por especie no se pueden comparar aquí.
 En la vista: %s a %s
 Especie nueva en el registro
-#524
 +%s pescados
 Nuevo récord: %s
 Sin cambios en los totales comparables.
@@ -557,9 +554,9 @@ Seguir la hora del día
 Crepúsculo
 Vista semanal del %s · %d peces
 Se ven %s de %s capturas · pedidas %s · límite %d
+#540
 %s peces vivos · %d especies · haz clic en el agua para dar de comer o en un pez para ver sus capturas
 Elige una vista. El límite se aplica a las capturas del registro.
-#544
 Todas las capturas
 Peces vivos
 Los sitios se reparten según la parte de cada especie en tus capturas.
@@ -580,7 +577,6 @@ Mes siguiente
 Buscar especie
 Buscar una especie
 Quitar filtro
-#564
 No hay capturas registradas para esta vista.
 Más en un lugar conocido: %s (%s)
 Más durante %s (%s)
@@ -589,19 +585,17 @@ Nota personal
 Editar nota
 Nota del pez
 Quitar de la exposición
+#570
 Añadir a la exposición
 Tu exposición
 Elige hasta cinco peces desde sus fichas.
 Editar texto
 Texto de la exposición
-Compartida con visitas
-Compartir con visitas
 Quitar
 Notas
 Buscar notas
 No se encontraron notas.
 Guía de campo y pasaporte de pesca
-#584
 %s capturas · %d/%d especies para un sello
 Elegir zona
 Soltar zona
@@ -619,11 +613,10 @@ El lugar puede ser distinto en WoW Forever
 Última salida de pesca
 Salida de pesca anterior
 %s · %s capturas · %d récords de zona nuevos
-Mapa de capturas
 Buscar en el Megaquarium
 Pesca un pez para empezar tu primer informe.
-#604
 Quitar de la ruta
+#600
 Añadir a la ruta
 Ruta de pesca
 Añade hasta tres zonas desde la guía de campo.
@@ -643,7 +636,6 @@ Filtrar la colección
 Pescado en la zona
 Buscar nombre de zona
 Guardar filtro
-#624
 Nombre del filtro
 Restablecer
 Ningún pez coincide con estos filtros.
@@ -655,6 +647,7 @@ Añadidos: %d
 Capturas de la salida: %s
 Esperando tu primera captura
 %s desbloqueado · mira el almacén
+#630
 %s · %d/%d especies en estas aguas
 Live Pond: %s se ha desbloqueado y está en el almacén.
 Quitar favorito
@@ -664,7 +657,6 @@ Se quedan los favoritos, los peces con nombre, los récords, los raros y los de 
 Vista tranquila
 Suaviza la luz y los rayos, y muestra menos partículas y fichas de capturas comunes.
 Los diseños se guardan mientras los acuarios muestran los colores propios de cada especie.
-#644
 Próxima parada: %s
 Aguas fijadas: %s
 %s/%s puntos para el próximo aspecto
@@ -677,7 +669,6 @@ Objetivo
 Parada visitada
 Inmersión
 Solo el acuario. Haz clic en un pez para saludarlo o en el agua para dar de comer. Sal con Escape.
-Megaquarium
 Acuario entero
 Cuadrado
 Encuadre de la foto
@@ -685,9 +676,9 @@ Guardada en Screenshots
 Pez siguiente
 Centrar
 Congelar
-#664
 Efectos
 Hacer foto
+#660
 WoW no puede hacer una captura de pantalla aquí.
 Cerrar ficha
 Borrar búsqueda
@@ -706,7 +697,6 @@ Vista anterior
 Vista siguiente
 Cargar
 Nombre
-#684
 Un nombre ya usado reemplaza esa vista guardada.
 Vista y semanas
 Con nota
@@ -719,6 +709,7 @@ Capturas documentadas
 Pendiente de confirmación
 Referencia de pesca
 Zonas de pesca
+#690
 Aún no se han documentado especies aquí.
 Tus capturas: %s
 Aún no se han documentado lugares de pesca.
@@ -749,6 +740,7 @@ Actualizar
 Cambiar
 Cambiar a agua dulce
 Cambiar a agua salada
+#720
 El acuario está lleno. Cambia su sitio con %s.
 Los números de arriba
 Trofeos, %d de %d
@@ -779,6 +771,7 @@ Poner %s por %d perlas
 %d especies dan %d perlas
 %d diseños dan %d perlas
 Línea diaria en el chat
+#750
 Las tareas diarias y las perlas del fondo, la primera vez que entras cada día.
  · +1 perla
  · +%d perlas
@@ -809,6 +802,7 @@ Texto en los peces de tus bolsas
 Muestra capturas y puntos de especie al señalar un pez.
 Atajos
 Gira la rueda del ratón sobre el agua para cambiar el tamaño. Escape retrocede un paso. En las opciones del juego, en Atajos de teclado, puedes elegir una tecla que abra el acuario.
+#780
 Un consejo para la pesca
 Aquí se reúnen las capturas de hoy
 Haz clic para abrirlo
@@ -839,14 +833,13 @@ Aún no hay visitas. Cuando un amigo te visite, aparecerá aquí.
 Los peces de aquí
 Este acuario tiene %d corazones.
 Este acuario tiene 1 corazón.
-Tu saludo se ha enviado a %s.
+#810
 Vuestras colecciones
 Escribir un saludo
 pescado en %s
 Tienes %d especies y %d diseños. %s tiene %d especies y %d diseños. Coincidís en %d especies.
 nivel %d
 Libro de visitas
-Tu corazón se ha enviado a %s.
 Corazón enviado
 Fíjate también en:
 Comportamientos que has visto: %d de %d
@@ -871,6 +864,7 @@ Nada en banco
 Tres peces de banco en un acuario
 Está en su cueva
 Anguilas y algo con huecos
+#840
 Escarba en la arena
 Peces gato y otros que viven en el fondo
 Boquea en la superficie
@@ -901,6 +895,7 @@ Un barco en una botella en el agua
 El cofre del tesoro se abre
 Un cofre del tesoro que esté derecho
 Construye un nido en la arena
+#870
 Peces de fondo y un trozo de arena libre
 Algo escondido en la arena
 Cava en la arena mientras decoras
@@ -931,6 +926,7 @@ Aguas del mes
 Aguas del mes completadas: %s. +%d perlas.
 Normal
 Máximo
+#900
 Recargar ahora
 El juego recarga sus ventanas. Tarda un momento.
 Texto y botones. El cambio llega cuando el juego se recarga.
@@ -961,6 +957,7 @@ Rareza
 Más recientes
 Nivel
 Ánimo
+#930
 Mostrar todo
 Buscar
 Escribe un nombre, una especie o un aspecto
@@ -976,3 +973,58 @@ Pulsa Colocar adornos. Arrastra en la arena para darle forma y arrastra los ador
 Un paso atrás: adornos, arena y almacén
 Desentierra %d cosas de la arena
 Pesca %d especies distintas
+clic para girar la corriente
+clic para recoger
+clic para saludar
+clic para abrir
+clic para agitar
+clic para tocar
+Perla
+Caracol
+¿Quieres dar forma a la arena? Pulsa Colocar adornos y arrastra por la arena.
+¿Quieres mover la decoración? Pulsa + para la ventana grande y allí pulsa Colocar adornos.
+Ahora: %s
+Crea una corriente que giras haciendo clic en el filtro.
+Tuyos: %s
+Pesca: %s
+El acuario que tienes abierto: peces, decoración, arena, corazones y qué especies has pescado. Lo demás lo eliges aquí.
+#960
+Has pescado %d de %d. Los oscuros aún te faltan.
+Más páginas
+Menos páginas
+No tienes ningún pez vivo de esta especie que pueda llevar el aspecto %s.
+Has enviado un saludo a %s. Solo llega mientras los dos estéis conectados.
+Has enviado un corazón a %s. Solo llega mientras los dos estéis conectados.
+Compartir la exposición
+Lo que ven tus amigos
+Exposición compartida
+En Temas puedes compartir una decoración guardada.
+Disposiciones
+Cartas de las botellas
+Pon el aspecto %s a uno de tus peces:
+Libro de pesca
+Aún no se sabe nada sobre los peces de %s.
+Megaquarium
+Lo que puedes pescar en %s
+Anterior
+Pulsa de nuevo para quitar el aspecto.
+Hace %s veces más perlas que un pez común.
+%s: la arena está llena con %d perlas. Recógelas para que los peces puedan hacer más.
+Mueve un pez a la reserva para hacer sitio.
+Recoge hasta %d perlas por hora
+Los aspectos más raros dan más perlas, hasta %d veces más.
+Haz clic para cambiarlo
+La arena de cada acuario admite como máximo %d perlas.
+Haz clic para colocarlo
+Haz clic para usarlo
+Nuevo fondo · %s
+¡Una nueva recompensa!
+#990
+O amplía el acuario en la tienda.
+Puedes comprar un acuario más grande a partir del nivel %d.
+Pulsa Cambiar en la ficha del pez.
+¡Una especie totalmente nueva!
+Nuevo adorno en el almacén
+La arena admite como máximo %d perlas. Recógelas para que puedan salir más.
+Recoger %d perlas (lleno)
+Tus capturas antiguas te ponen en el nivel de acuario %d.

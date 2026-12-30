@@ -36,7 +36,6 @@ Skip
 Algae grow %d%% slower
 Scrapes a fifth of the glass every %d hours
 Snails eat %d%% faster
-Gathers %d pearls an hour
 Keeps fish at least %d%% full with your food
 The aquarium runs up to %d hours without you
 Freshwater
@@ -244,7 +243,6 @@ Close the screensaver
 What is this fish called?
 Save
 Cancel
-New species in the aquarium
 Wow!
 It's alive!
  · full, in the reserve
@@ -574,8 +572,6 @@ Your exhibit
 Choose up to five fish from their fish cards.
 Edit caption
 Exhibit caption
-Shared with visitors
-Share with visitors
 Remove
 Notes
 Search notes
@@ -598,7 +594,6 @@ Catch location may differ in WoW Forever
 Latest fishing trip
 Previous fishing trip
 %s · %s catches · %d new zone records
-Catch map
 Find in Megaquarium
 Catch a fish to start your first report.
 Remove from route
@@ -653,7 +648,6 @@ Target
 Stop visited
 Immersive
 Just the aquarium. Click a fish to greet it or the water to feed. Exit with Escape.
-Mega Aquarium
 Full tank
 Square
 Photo composition
@@ -813,14 +807,12 @@ No guests yet. When a friend visits you, it shows here.
 The fish here
 This aquarium has %d hearts.
 This aquarium has 1 heart.
-Your greeting was sent to %s.
 Your collections
 Write a greeting
 caught in %s
 You have %d species and %d skins. %s has %d species and %d skins. You both have %d of the species.
 level %d
 Guest book
-Your heart was sent to %s.
 Heart sent
 Also look out for:
 Behaviour you have seen: %d of %d
@@ -950,3 +942,56 @@ Press Arrange. Drag in the sand to shape it, and drag decorations into place. He
 One step back: decorations, sand and storage
 Dig %d things out of the sand
 Catch %d different species
+click to turn the current
+click to pick up
+click to say hello
+click to open
+click to shake it
+click to touch it
+Pearl
+Snail
+Want to shape the sand? Press Arrange and drag in the sand.
+Want to move decorations? Press + for the large window, then press Arrange there.
+Now: %s
+Makes a current that you turn by clicking the filter.
+Yours: %s
+Catch: %s
+The aquarium you have open: fish, decorations, sand, hearts and which species you have caught. The rest you choose here.
+You have caught %d of %d. The dark ones are still missing.
+More pages
+Fewer pages
+You have no living fish of this species to wear the look %s.
+You sent %s a greeting. It only arrives while you are both online.
+You sent %s a heart. It only arrives while you are both online.
+Share the exhibit
+What friends can see
+Exhibit is shared
+Under Themes you can share a saved layout.
+Layouts
+Letters from bottles
+Give one of your fish the look %s:
+Fishing book
+Nothing is known yet about the fish in %s.
+Megaquarium
+What you can catch in %s
+Previous
+Press again to take the look off.
+It makes %s times as many pearls as a common fish.
+%s: the sand is full with %d pearls. Gather them so the fish can make more.
+Move a fish to the reserve to make room.
+Gathers up to %d pearls an hour
+Rarer skins make more pearls, up to %d times as many.
+Click to swap it in
+The sand in each aquarium holds at most %d pearls.
+Click to place it
+Click to use it
+New background · %s
+A new reward!
+Or expand the aquarium in the shop.
+A larger aquarium can be bought from level %d.
+Press Swap in on the fish card.
+A brand new species!
+New decoration in storage
+The sand holds at most %d pearls. Gather them so more can come.
+Gather %d pearls (full)
+Your old catches put you at aquarium level %d.

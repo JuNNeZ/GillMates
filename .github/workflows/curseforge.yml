@@ -77,6 +77,14 @@ jobs:
           lua5.1 tests/waiting-list.lua da 1280 720
           lua5.1 tests/together.lua
           lua5.1 tests/together.lua da 1280 720
+          lua5.1 tests/safety.lua
+          lua5.1 tests/safety.lua da 1280 720
+          lua5.1 tests/touch.lua
+          lua5.1 tests/touch.lua da 1280 720
+          lua5.1 tests/catching.lua
+          lua5.1 tests/catching.lua da 1280 720
+          lua5.1 tests/pages.lua
+          lua5.1 tests/pages.lua da 1280 720
 
       - name: Package the beta
         id: package

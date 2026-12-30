@@ -57,6 +57,7 @@ assert(W.card, "the card did not open the fish")
 db.intro = 0
 
 -- Every further catch gets an answer, in the window and outside it
+Tick(200) -- a finished job is read first
 assert(GillMates.AddCatch(CAT, 1, "Darkshore", 1) and #db.fish == 1)
 assert(Shows(ns.species[CAT].name .. " +1"), "a catch that does not stay is silent")
 W.Hide()
@@ -71,6 +72,7 @@ assert(not Shows(ns.species[CAT].name .. " +1"))
 db.opts.ticker = true
 
 -- A beaten record and a trophy arrive grown; a lucky ordinary one is young; an old log keeps its rule
+db.seen[CAT].Darkshore[1] = 5 -- beating the weight counts as a record after a few of the species
 assert(GillMates.AddCatch(CAT, 1, "Darkshore", 3))
 assert(#db.fish == 2 and db.fish[2].lv == 6, "a record should be large")
 assert(Lucky().lv == 1, "an ordinary catch should be young")

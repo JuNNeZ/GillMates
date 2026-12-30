@@ -190,9 +190,10 @@ local function OpenTab(tab)
     ns.window.OpenTab(tab)
 end
 
-function A.Open(id)
+function A.Open(id, look) -- look: one just unlocked, chosen in the preview
     if not ns.species[id] then return end
     if A.selected ~= id then A.preview = { stage = 3, skin = "nat" } end
+    if look then A.preview.look = look end
     A.selected, A.suggest = id, nil
     OpenTab("album")
 end
@@ -342,6 +343,38 @@ function A.GoalRows()
     return rows
 end
 
+-- An unlocked look can be put on your own fish straight from the species page
+function A.WearRows(id, look)
+    local mine, names = {}, {}
+    for _, f in ipairs(ns.db.fish) do
+        if f.id == id then
+            mine[#mine + 1] = f
+            names[ns.FishName(f)] = (names[ns.FishName(f)] or 0) + 1
+        end
+    end
+    local name = L(ns.LOOKS[look][1], ns.LOOKS[look][2])
+    if #mine == 0 then return { { text = L("Du har ingen levende fisk af arten, der kan få udseendet %s på.", "You have no living fish of this species to wear the look %s."):format(name) } } end
+    table.sort(mine, function(a, b) if not a.tank ~= not b.tank then return not b.tank end return a.u < b.u end)
+    local buttons = {}
+    for i = 1, min(#mine, 8) do
+        local f = mine[i]
+        local label, on = ns.FishName(f), f.look == look
+        if names[label] > 1 then label = label .. " · " .. L("Niveau %d", "Level %d"):format(f.lv) end
+        buttons[i] = { label, function()
+            f.look = not on and look or nil
+            A.ChangedLook(f)
+            ns.Fire("fish")
+            ns.Fire("page")
+        end, { lit = on, tip = on and L("Tryk igen for at tage udseendet af.", "Press again to take the look off.") or nil } }
+    end
+    local rows = { { text = L("Giv en af dine fisk udseendet %s:", "Give one of your fish the look %s:"):format(name), color = ns.COLOR.text, buttons = buttons } }
+    if ns.db.opts.naturals then
+        rows[2] = { text = L("Kun naturfarver er slået til, så akvariet viser ikke skins og udseender.", "Natural colours only is on, so the aquarium does not show skins and looks."),
+            buttons = { { L("Vis skins", "Show skins"), function() ns.db.opts.naturals = nil; ns.Fire("fish"); ns.Fire("page") end } } }
+    end
+    return rows
+end
+
 function A.SpeciesRows(id)
     local db, preview = ns.db, A.preview
     local look = preview.look and ns.LookRank(id) >= preview.look and preview.look or nil
@@ -393,6 +426,7 @@ function A.SpeciesRows(id)
     end
     rows[#rows + 1] = { text = L("Prøv dine skins og udseender her. Det ændrer ikke fiskene i akvariet.", "Try your skins and looks here. It does not change the fish in the aquarium."), buttons = skinButtons }
     for _, row in ipairs(A.CatchRows(id)) do rows[#rows + 1] = row end
+    for i, row in ipairs(rank > 0 and A.WearRows(id, look or rank) or {}) do table.insert(rows, 2 + i, row) end
     return rows
 end
 
@@ -445,10 +479,36 @@ function ns.SightCount()
     for key in pairs(ns.db.sights or {}) do if by[key] then n = n + 1 end end
     return n
 end
+-- Who can do it: a personality or a way of swimming
+local WHO = {
+    beg = { trait = "graadig" }, play = { trait = "legesyg" }, tease = { trait = "drillesyg" }, brave = { trait = "modig" },
+    curious = { trait = "nysgerrig" }, hide = { trait = "sky" }, rest = { trait = "doven" },
+    school = { way = "stime" }, cave = { way = "hule" }, dig = { way = "bund" }, nest = { way = "bund" }, gulp = { way = "top" }, jet = { way = "puls" },
+}
+-- Your own fish that can, or else which fish to catch
+local function Who(key)
+    local w, names = WHO[key], {}
+    if not w then return "" end
+    for _, f in ipairs(ns.db.fish) do
+        if #names < 3 and f.tank and ns.species[f.id] and (w.trait and ns.Trait(f) == w.trait or w.way and ns.Way(f) == w.way) then
+            names[#names + 1] = ns.FishName(f)
+        end
+    end
+    if #names > 0 then return "\n   " .. L("Dine: %s", "Yours: %s"):format(table.concat(names, ", ")) end
+    if not w.way then return "" end -- any fish can turn out that way
+    local ids = {}
+    for id, s in pairs(ns.species) do if s.way == w.way and not s.trophy and not s.mystery then ids[#ids + 1] = id end end
+    table.sort(ids)
+    for i = 1, math.min(3, #ids) do
+        local s = ns.species[ids[i]]
+        names[i] = s.water == "B" and s.name or ("%s (%s)"):format(s.name, ns.WaterName(s.water))
+    end
+    return #names > 0 and "\n   " .. L("Fang: %s", "Catch: %s"):format(table.concat(names, ", ")) or ""
+end
 function ns.SightRows()
     local seen, had, missing = ns.db.sights or {}, {}, {}
     for _, s in ipairs(SIGHTS) do
-        if seen[s[1]] then had[#had + 1] = L(unpack(s.title)) else missing[#missing + 1] = L(unpack(s.label)) end
+        if seen[s[1]] then had[#had + 1] = L(unpack(s.title)) else missing[#missing + 1] = L(unpack(s.label)) .. Who(s[1]) end
     end
     local rows = { { head = L("Adfærd, du har set: %d af %d", "Behaviour you have seen: %d of %d"):format(#had, #SIGHTS) } }
     if #had > 0 then rows[#rows + 1] = { text = table.concat(had, "\n"), color = ns.COLOR.text } end

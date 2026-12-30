@@ -89,6 +89,7 @@ function M.Apply(t, slot)
     local reserve = Inventory(t, layout)
     if not reserve then return false end
     local tank = ns.Tank(t)
+    if t == ns.db.view then ns.sand.Remember(layout) end
     ns.db.store, tank.decor, tank.theme = reserve, layout.decor, layout.theme
     if layout.bed then
         tank.bed, tank.flow = layout.bed ~= "" and layout.bed or nil, layout.flow
@@ -138,6 +139,10 @@ function M.Rows(t)
             ns.Fire("page")
         end
     end } end
+    if t == ns.db.view and ns.sand.LayoutUsed() then
+        actions[#actions + 1] = { L("Fortryd", "Undo"), function() ns.sand.Undo(); ns.Fire("page") end,
+            { lit = true, tip = L("Ét skridt tilbage: pynt, sand og lager", "One step back: decorations, sand and storage") } }
+    end
     actions[#actions + 1] = { ns.db.opts.visitNames and L("Skjul navne og venner", "Hide names and friends") or L("Del navne og venner", "Share names and friends"),
         function()
             ns.db.opts.visitNames = not ns.db.opts.visitNames or nil
@@ -158,7 +163,7 @@ function M.Rows(t)
                     seen[t] = not preview and slot or nil; confirm[t] = nil; ns.Fire("page")
                 end, { lit = preview } },
                 { L("Brug", "Use"), function()
-                    if M.Apply(t, slot) then ns.Say(L("Indretningen er lagt ind.", "The layout is now in use.")) end
+                    if M.Apply(t, slot) then ns.Say(L("Indretningen er lagt ind.", "The layout is now in use.")); ns.Fire("page") end
                 end, { off = not preview or not available } },
                 { state.shared == slot and L("Stop deling", "Stop sharing") or L("Del med gæster", "Share with guests"), function()
                     if M.ToggleShared(t, slot) then ns.Fire("page") end
