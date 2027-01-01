@@ -136,6 +136,36 @@ local function Write(x, y, w, size, color, text, side)
     Busy(side == "CENTER" and x + (w - wide) / 2 or x, y, wide, high)
     return high, fs
 end
+-- A line that should stand on one line gets smaller letters until it does. It is the text written last, at y
+local function OneLine(fs, y, size)
+    while fs:GetStringHeight() > 20 and size >= 10 do
+        ns.SetFont(fs, size, true); busy[#busy][4] = y + ceil(fs:GetStringHeight())
+        size = size - 1
+    end
+end
+-- A name under a small picture: one or two lines, broken here and not by the game, which cuts a long name short with dots.
+-- The text has room to spare on both sides, and a name still too wide for its place gets smaller letters
+local function Label(x, y, w, size, color, text)
+    local _, fs = Write(x - 80, y, w + 160, size, color, text, "CENTER")
+    fs:SetSpacing(0)
+    if fs:GetStringWidth() > w then
+        local best, wide = text, fs:GetStringWidth()
+        for at in text:gmatch("() ") do
+            local try = text:sub(1, at - 1) .. "\n" .. text:sub(at + 1)
+            fs:SetText(try)
+            if fs:GetStringWidth() < wide then best, wide = try, fs:GetStringWidth() end
+        end
+        fs:SetText(best)
+        while wide > w and size > 8 do
+            size = size - 1
+            ns.SetFont(fs, size, true)
+            wide = fs:GetStringWidth()
+        end
+    end
+    wide = fs:GetStringWidth() + 4
+    busy[#busy] = { x + (w - wide) / 2, y, x + (w + wide) / 2, y + ceil(fs:GetStringHeight()) }
+    return fs
+end
 -- Handwriting. Five people have written in the book, each with a hand and an ink of their own. Every word is set down by itself,
 -- a little up or down and never quite straight, as in the notebooks of the old naturalists. Only the letters of the west
 -- (up to ÿ, œ and the long dashes) have these hands; a text with others is printed
@@ -458,8 +488,7 @@ local function Contents()
             local x, y = x0 + (i - 1) % per * cw, y0 + floor((i - 1) / per) * cellH
             local s = ns.species[id]
             Sprite(x + 2, y, cw - 4, cellH - 30, id, nil, not has, function() Turn(id) end, s.name, has and L("%s fanget", "%s caught"):format(ns.Num((Book.Notes(id)))) or L("Ikke fanget endnu", "Not caught yet"), 1)
-            local _, fs = Write(x, y + cellH - 30, cw - 4, 11, has and INK.text or INK.faint, s.name, "CENTER")
-            fs:SetSpacing(0)
+            Label(x, y + cellH - 30, cw - 4, 11, has and INK.text or INK.faint, s.name)
         end
         return y0 + ceil(#ids / per) * cellH
     end
@@ -472,9 +501,13 @@ local function Contents()
     Write(640, 66, 330, 16, INK.head, L(CHAPTERS[3][2], CHAPTERS[3][3]))
     y = Cells(636, 90, 490, 5, { unpack(o.S, 1, 3) }, 100)
     y = Cells(636, y, 490, 5, { unpack(o.S, 4) }, 100)
-    Write(640, y + 10, 290, 13, INK.faint, L("De latinske navne er bogens egne. Steder, opgaver og opskrifter kommer fra spillet. Særkender og slægtninge kommer fra rigtige dyr.",
+    local _, foot = Write(640, y + 10, 290, 13, INK.faint, L("De latinske navne er bogens egne. Steder, opgaver og opskrifter kommer fra spillet. Særkender og slægtninge kommer fra rigtige dyr.",
         "The Latin names are the book's own. Places, quests and recipes come from the game. Peculiarities and relatives come from real animals.")
         .. "\n|cff1f3d85" .. L("Det farvede blæk er kommet til senere, fra flere hænder. Alt i det er ikke bevist. Blyantsnoterne passer.", "The coloured ink was added later, by more than one hand. Not all of it is proven. The notes in pencil are true.") .. "|r")
+    for size = 12, 10, -1 do -- it ends above the way to the next page
+        if y + 10 + foot:GetStringHeight() <= 734 then break end
+        ns.SetFont(foot, size, true); busy[#busy][4] = y + 10 + ceil(foot:GetStringHeight())
+    end
 end
 
 -- The marks of the drawing that lies on top, in two rows: what sits high on the fish is written above it, the rest below.
@@ -579,7 +612,7 @@ local function Head(id, page, has)
     Write(120, 100, 440, 15, INK.faint, lore.facts[id].latin, "CENTER")
     if has and page.kin then
         local _, kin = Write(120, 121, 440, 13, INK.faint, L("Ligner i virkeligheden: %s", "Resembles in real life: %s"):format(page.kin), "CENTER")
-        if kin:GetStringHeight() > 20 then ns.SetFont(kin, 12, true); busy[#busy][4] = 121 + ceil(kin:GetStringHeight()) end -- on one line
+        OneLine(kin, 121, 12)
     end
 end
 
@@ -615,7 +648,8 @@ local function PageOne(id, page, has, total)
             low = min(low, k)
         end
         for st, p in ipairs(ages) do ns.Portrait(p.fish, id, ns.Style(id, "nat"), p, nil, low, 0, st) end
-        Write(150, 652, 410, 13, INK.faint, L("Sådan ser den ud i dit akvarie: unge, halvvoksen og voksen.", "This is how it looks in your aquarium: young, half grown and adult."))
+        local _, line = Write(150, 652, 410, 13, INK.faint, L("Sådan ser den ud i dit akvarie: unge, halvvoksen og voksen.", "This is how it looks in your aquarium: young, half grown and adult."))
+        OneLine(line, 652, 12)
     else
         Write(120, 560, 440, 15, INK.text, L("Fang den første, så bliver siden tegnet færdig.", "Catch the first one and the page will be finished."), "CENTER")
     end

@@ -462,6 +462,25 @@ local function Measure(o, w)
     o.pw, o.ph, o.bw = pw, ph, bw
     o.tx = U(PAD) + (kind and pw + U(9) or U(3))
     o.tw = w - o.tx - U(PAD) - (bw > 0 and bw + U(8) or 0)
+    o.below = nil
+    if bw > 0 and o.title and not o.thin and not o.bar then -- a button that would cut the title short stands under the text, and so does one in a row that asks for it
+        ns.SetFont(measure, 14)
+        measure:SetWidth(0)
+        measure:SetText(o.title)
+        if o.under or ceil(measure:GetStringWidth()) > o.tw then
+            o.tw = w - o.tx - U(PAD)
+            o.sh = o.sub and High(o.sub, 12, o.tw) or 0
+            o.below = max(U(17) + (o.sub and o.sh + U(2) or 0), ph) + U(6)
+            local x, lines = 0, 1
+            for _, b in ipairs(o.buttons) do
+                local want = Want(b)
+                if x > 0 and x + want > o.tw then x, lines = 0, lines + 1 end
+                x = x + want + U(GAP)
+            end
+            o.h2 = o.below + lines * U(BTN + GAP) - U(GAP)
+            return o.h2 + pad * 2 + U(GAP)
+        end
+    end
     o.sh = o.sub and High(o.sub, 12, o.tw) or 0
     local th = U(17) + (o.sub and o.sh + U(2) or 0) + (o.bar and U(o.thin and 6 or 11) or 0)
     o.h2 = max(th, ph, o.buttons and #o.buttons * U(BTN + 3) - U(3) or 0)
@@ -522,7 +541,7 @@ local function DrawRow(r, o, w)
         b:Show()
         if o.search then
             b:ClearAllPoints(); b:SetSize(b.want, U(28)); b:SetPoint("TOPRIGHT")
-        elseif not o.text then
+        elseif not o.text and not o.below then
             b:ClearAllPoints()
             b:SetSize(o.bw, U(BTN))
             b:SetPoint("TOPRIGHT", -U(PAD), -(pad + (i - 1) * U(BTN + 3)))
@@ -546,6 +565,7 @@ local function DrawRow(r, o, w)
         end
         return
     end
+    if o.below then ns.Flow(r.buttons, r, o.tx, pad + o.below, o.tw, U(BTN), U(GAP)) end
     r.high = o.thin and o.h - U(GAP) or o.ph + pad * 2 -- a low row has its picture in the middle
     if Kind(o) then
         DrawPic(r.pic, o, o.pw, o.ph)

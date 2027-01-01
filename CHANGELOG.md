@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.18.1
+
+- Long fish names are no longer cut short in the contents of The Book of Fishes.
+- The line under the three ages of a fish stays on one line.
+- Buttons in the lists no longer cover the heading or squeeze the text. The fishing passport has its button below.
+
 ## 1.18.0
 
 **The Book of Fishes**

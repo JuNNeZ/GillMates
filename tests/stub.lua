@@ -92,8 +92,9 @@ function R:SetAutoFocus() end function R:SetMaxLetters() end function R:SetFocus
 local function Chars(s) return s:gmatch("[%z\1-\127\194-\244][\128-\191]*") end
 local function Code(c) local b, d, e = c:byte(1, 3); if b < 128 then return b elseif b < 224 then return (b - 192) * 64 + d - 128 else return (b - 224) * 4096 + (d - 128) * 64 + e - 128 end end
 local function Plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+local BROAD = tonumber(os.getenv("GM_BROAD") or 1) -- letters broader than usual, as some players' fonts are
 local WIDE = {} -- measured before
-local function Wide(s, z) if WIDE[s] then return WIDE[s] * z end local w = 0; for c in Chars(Plain(s)) do local a = ADV[Code(c)]; assert(a, "tegn uden bredde: " .. c); w = w + a end WIDE[s] = w; return w * z end
+local function Wide(s, z) if WIDE[s] then return WIDE[s] * z end local w = 0; for c in Chars(Plain(s)) do local a = ADV[Code(c)]; assert(a, "tegn uden bredde: " .. c); w = w + a end w = w * BROAD WIDE[s] = w; return w * z end
 local function Lines(o)
     local out = {}
     for para in (o.text .. "\n"):gmatch("(.-)\n") do

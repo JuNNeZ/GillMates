@@ -630,7 +630,7 @@ local function ZoneRows()
     AddWaterList(rows, place, player)
     local prize = Prize(zone)
     local icon = ns.decorBy[prize].plant and "p_" .. prize .. "Lav" or "d_" .. prize
-    Add(rows, { art = icon, title = L("Fangstpas", "Fishing passport"),
+    Add(rows, { art = icon, under = true, title = L("Fangstpas", "Fishing passport"),
         sub = L("Første daterede fangst: %s\nRekord: %s · særlige fangster: %s", "First dated catch: %s\nRecord: %s · special catches: %s")
             :format(ns.albumPlus.FormatDay(p.first), ns.Weight(best) or "—", p.special and ns.Num(p.special) or L("Ingen nye registreret", "None newly recorded")),
         buttons = { { p.claimed and L("Pynt modtaget", "Decoration collected") or L("Hent zonepynt", "Claim zone decoration"),
