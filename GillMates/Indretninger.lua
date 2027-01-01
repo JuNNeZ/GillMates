@@ -141,7 +141,7 @@ function M.Rows(t)
     end } end
     if t == ns.db.view and ns.sand.LayoutUsed() then
         actions[#actions + 1] = { L("Fortryd", "Undo"), function() ns.sand.Undo(); ns.Fire("page") end,
-            { lit = true, tip = L("Ét skridt tilbage: pynt, sand og lager", "One step back: decorations, sand and storage") } }
+            { kind = "main", tip = L("Ét skridt tilbage: pynt, sand og lager", "One step back: decorations, sand and storage") } }
     end
     actions[#actions + 1] = { ns.db.opts.visitNames and L("Skjul navne og venner", "Hide names and friends") or L("Del navne og venner", "Share names and friends"),
         function()
@@ -162,9 +162,7 @@ function M.Rows(t)
                 { preview and L("Luk visning", "Close preview") or L("Se indretning", "Preview layout"), function()
                     seen[t] = not preview and slot or nil; confirm[t] = nil; ns.Fire("page")
                 end, { lit = preview } },
-                { L("Brug", "Use"), function()
-                    if M.Apply(t, slot) then ns.Say(L("Indretningen er lagt ind.", "The layout is now in use.")); ns.Fire("page") end
-                end, { off = not preview or not available } },
+                ns.MenuButton("···", function() return {
                 { state.shared == slot and L("Stop deling", "Stop sharing") or L("Del med gæster", "Share with guests"), function()
                     if M.ToggleShared(t, slot) then ns.Fire("page") end
                 end, { off = state.shared ~= slot and not available } },
@@ -173,14 +171,20 @@ function M.Rows(t)
                         M.Rename(t, slot, name); ns.Fire("page")
                     end)
                 end },
-                { confirm[t] == slot and L("Slet nu?", "Delete now?") or L("Slet", "Delete"), function()
-                    if confirm[t] == slot then M.Delete(t, slot); confirm[t], seen[t] = nil, nil else confirm[t] = slot end
-                    ns.Fire("page")
-                end, { lit = confirm[t] == slot } },
+                { L("Slet", "Delete"), function() confirm[t] = slot; ns.Fire("page") end },
+                } end, { more = false }),
             } }
+            if confirm[t] == slot then
+                rows[#rows + 1] = { text = L("Slet %s?", "Delete %s?"):format(M.Name(layout, slot)), color = ns.COLOR.text, buttons = {
+                    { L("Slet nu", "Delete now"), function() M.Delete(t, slot); confirm[t], seen[t] = nil, nil; ns.Fire("page") end, { kind = "danger" } },
+                    { L("Fortryd", "Cancel"), function() confirm[t] = nil; ns.Fire("page") end } } }
+            end
             if preview then
                 rows[#rows + 1] = { hero = true, bag = layout.theme, layout = layout, title = L("Forhåndsvisning", "Preview"),
                     sub = L("Din nuværende indretning ændres først, når du trykker Brug.", "Your current layout changes when you select Use.") }
+                rows[#rows + 1] = { text = "", buttons = { { L("Brug", "Use"), function()
+                    if M.Apply(t, slot) then ns.Say(L("Indretningen er lagt ind.", "The layout is now in use.")); ns.Fire("page") end
+                end, { lit = available, off = not available } } } }
             end
         end
     end

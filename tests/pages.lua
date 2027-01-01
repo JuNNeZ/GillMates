@@ -7,6 +7,7 @@ end
 LANG = arg[1] or "en"
 SW, SH = tonumber(arg[2]) or 1920, tonumber(arg[3]) or 1080
 dofile("demo.lua")
+local global = { Press = Press }
 setmetatable(ADV, { __index = function(_, c) return c >= 0x2E80 and 1 or nil end })
 Start()
 local db, W, S, V, A, J, L = ns.db, ns.window, ns.scene, ns.visit, ns.albumPlus, ns.extras, ns.L
@@ -24,9 +25,13 @@ W.Show("big"); ns.Fire("size"); Tick(30)
 assert(#db.fish == 0)
 local visit, hide = L("Besøg", "Visit"), L("Skjul panel", "Hide panel")
 assert(Tool(visit) and Tool(hide))
-for _, t in ipairs({ L("Fodr", "Feed"), L("Foto", "Photo"), L("Fordybelse", "Immersive"), L("Pausefisk", "Screensaver"), L("Megaakvarium", "Megaquarium"), L("Flyt pynt", "Arrange") }) do
-    assert(not Tool(t), t)
-end
+local dig = false
+for i = 1, 3 do dig = dig or ns.Jobs()[i].k == "dig" end
+for _, t in ipairs({ L("Fodr", "Feed"), L("Flyt pynt", "Arrange") }) do if t == L("Fodr", "Feed") or not dig then assert(not Tool(t), t) else assert(Tool(t), "a job to dig needs " .. t) end end
+local VIEWS = { L("Foto", "Photo"), L("Fordybelse", "Immersive"), L("Megaakvarium", "Megaquarium"), "Live Pond", L("Pausefisk", "Screensaver") }
+global.Press(L("Vis som", "View as"))
+for _, t in ipairs(VIEWS) do assert((Tool(t) ~= nil) == (t == "Live Pond"), t) end
+ns.CloseMenu()
 local rows = ns.pages.fisk()
 local here = L("Det kan du fange i %s", "What you can catch in %s"):format(ns.ZoneLabel("Darkshore"))
 local _, at = Head(rows, here)
@@ -47,11 +52,17 @@ assert(GillMates.AddCatch(6289, 1, "Darkshore", 2))
 Tick(30)
 local f = assert(db.fish[1])
 db.view = f.tank; ns.Fire("size"); Tick(30)
-for _, t in ipairs({ L("Fodr", "Feed"), L("Foto", "Photo"), L("Megaakvarium", "Megaquarium"), L("Flyt pynt", "Arrange"), visit }) do assert(Tool(t), t) end
+for _, t in ipairs({ L("Fodr", "Feed"), L("Flyt pynt", "Arrange"), visit }) do assert(Tool(t), t) end
+global.Press(L("Vis som", "View as"))
+for _, t in ipairs(VIEWS) do assert(Tool(t), t) end
+ns.CloseMenu()
 rows = ns.pages.fisk()
 local row
 for _, r in ipairs(rows) do if r.fish and r.fish[1] == f.id and r.click then row = r end end
-assert(row and row.buttons[1][1] == L("Giv navn", "Name it") and row.buttons[2][1] == L("Til reserven", "To the reserve"))
+assert(row and #row.buttons == 1)
+global.Press("···")
+for _, t in ipairs({ L("Giv navn", "Name it"), L("Til reserven", "To the reserve"), L("Favorit", "Favourite") }) do assert(Tool(t), t) end
+ns.CloseMenu()
 
 ---------------------------------------------------------------- what bites here: missing first, caught ones marked
 rows = J.HereRows()
@@ -139,25 +150,23 @@ db.eggs.letter = 2 -- an old save: two bottles opened
 db.eggs.read = { [7] = true }
 assert(#ns.Eggs.ReadLetters() == 3 and Head(ns.pages.album(), L("Breve fra flasker", "Letters from bottles")))
 
----------------------------------------------------------------- the fishing book: folded, and everything still there
-W.OpenTab("fisk")
-local more, fewer = L("Flere sider", "More pages"), L("Færre sider", "Fewer pages")
+---------------------------------------------------------------- the collection: album, book and field guide in one row, and every page of the guide in its menu
 local all = { L("Feltguide", "Field guide"), L("Fisketure", "Trips"), L("Fangstkalender", "Catch calendar"), L("Udstilling", "Exhibit"), L("Noter", "Notes"),
     L("Fiskerute", "Route"), L("Sammenlign", "Compare"), L("Filtrér fisk", "Fish filters"), L("Fangstdiagnostik", "Catch diagnostics") }
-assert(not db.opts.book)
-for _, page in ipairs({ "fisk", "album", "log" }) do
+local keys = { "felt", "tur", "kalender", "udstilling", "noter", "rute", "sammenlign", "filtre", "diagnostik" }
+for i, page in ipairs(keys) do
+    W.OpenTab("album"); Tick(2)
+    global.Press(all[1])
+    for _, t in ipairs(all) do assert(Tool(t), t) end
+    if i > 1 then global.Press(all[i]) else ns.CloseMenu(); W.OpenTab("felt") end
+    Tick(2)
+    assert(W.tab == page and ns.TabOf(page) == "album", page)
     rows = ns.pages[page]()
-    local b, r = Button(rows, more)
-    assert(b and r.text == L("Fiskebogen", "Fishing book") and #r.buttons < 5, page)
-    assert(Button(rows, all[1]) and not Button(rows, all[9]))
+    assert(#rows[1].buttons == 3 and rows[1].buttons[3][1] == all[i] and rows[1].buttons[3][3].lit, page)
 end
-Press(ns.pages.fisk(), more)
-rows = ns.pages.fisk()
-for _, t in ipairs(all) do assert(Button(rows, t), t) end
-Press(rows, fewer); assert(not db.opts.book)
-rows = ns.pages.rute()
-for _, t in ipairs(all) do assert(Button(rows, t), t) end
-assert(Button(rows, L("Fiskerute", "Route"))[3].lit and not Button(rows, more))
+assert(ns.TabOf("guide") == nil and ns.TabOf("besoeg") == "besoeg")
+Press(rows, L("Album", "Album")); assert(W.tab == "album")
+Press(ns.pages.album(), L("Fiskenes bog", "The Book of Fishes")); assert(ns.book.IsShown()); ns.book.Hide()
 
 ---------------------------------------------------------------- visits: one place for sharing, unseen guests counted, delete asks first
 assert(db.opts.visits and not db.opts.visitNames and select(2, J.ExhibitShare()) == false, "the defaults moved")

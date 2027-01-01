@@ -152,7 +152,9 @@ end)
 
 local function Add(rows, row) rows[#rows + 1] = row end
 
+local held -- what was being written when a fight began
 local function EditText(title, value, limit, save, strata)
+    held = nil
     if not editor then
         local p = CreateFrame("Frame", nil, UIParent)
         editor = p
@@ -177,6 +179,7 @@ local function EditText(title, value, limit, save, strata)
         p.edit:SetScript("OnEnterPressed", function() p.ok.click() end)
         p:SetScript("OnHide", function() p.edit:ClearFocus() end)
     end
+    editor.job = { title, limit, save, strata }
     editor:SetFrameStrata(strata or "DIALOG")
     editor:SetScale(ns.window.Scale())
     editor.label:SetText(title)
@@ -201,6 +204,14 @@ end
 J.EditText = EditText
 
 function J.HideEditor() if editor then editor:Hide() end end
+-- A fight shuts the windows. What was being written is put aside and comes back afterwards
+function J.PauseEditor()
+    if not editor or not editor:IsShown() then return end
+    local job, text = editor.job, editor.edit:GetText()
+    editor:Hide()
+    held = { job[1], text, job[2], job[3], job[4] }
+end
+function J.ResumeEditor() if held then EditText(unpack(held, 1, 5)) end end
 
 local function CalendarSpecies()
     if not calendarQuery then return end
@@ -940,22 +951,19 @@ local sections = {
     { key = "diagnostik", title = { "Fangstdiagnostik", "Catch diagnostics" }, rows = J.DiagnosticRows },
 }
 function J.Navigation(active)
-    local buttons = {}
-    -- Folded up: the field guide, the trips once there is one, and the rest behind one button. The book's own pages show everything.
-    local own = active and ns.pages[active] and active ~= "log"
-    local open = own or ns.db.opts.book
-    for _, v in ipairs(sections) do
-        local section = v
-        if open or section.key == "felt" or section.key == "tur" and State().trip then
-            buttons[#buttons + 1] = { L(unpack(section.title)), function() ns.window.OpenTab(section.key) end, { lit = active == section.key } }
-        end
-    end
-    if not own then
-        buttons[#buttons + 1] = { open and L("Færre sider", "Fewer pages") or L("Flere sider", "More pages"),
-            function() ns.db.opts.book = not ns.db.opts.book or nil; Again() end }
-    end
-    if active then buttons[#buttons + 1] = { L("Album", "Album"), function() ns.albumPlus.Close(); ns.window.OpenTab("album") end } end
-    return { text = L("Fiskebogen", "Fishing book"), color = ns.COLOR.gold, buttons = buttons }
+    local now = sections[1]
+    for _, section in ipairs(sections) do if section.key == active then now = section end end
+    return { text = "", buttons = {
+        { L("Album", "Album"), function() ns.albumPlus.Close(); ns.window.OpenTab("album") end, { lit = active == "album" } },
+        { L("Fiskenes bog", "The Book of Fishes"), function() ns.book.Open() end, { icon = "samling" } },
+        ns.MenuButton(L(unpack(now.title)), function()
+            local rows = {}
+            for i, section in ipairs(sections) do
+                rows[i] = { L(unpack(section.title)), function() ns.window.OpenTab(section.key) end, { lit = active == section.key } }
+            end
+            return rows
+        end, { lit = active == now.key }),
+    } }
 end
 for _, v in ipairs(sections) do
     local section = v

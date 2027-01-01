@@ -75,7 +75,7 @@ function R:Hide() if self.shown then local v = self:IsVisible(); self.shown = fa
 function R:IsShown() return self.shown end
 function R:IsVisible() local o = self; while o and o ~= UIParent do if not o.shown then return false end o = o.parent end return true end
 function R:SetAlpha(a) assert(a >= 0 and a <= 1.0001, "alpha " .. a); self.alpha = a end
-function R:SetFont(f, s) assert(f and s > 0); self.fsz = s end
+FONTS, HANDS = {}, { [""] = 1, Skrift_blyant = 0.74, Skrift_alkymist = 0.67, Skrift_kok = 0.82, Skrift_biolog = 0.86, Skrift_magiker = 0.81 } function R:SetFont(f, s) assert(f and s > 0); self.fsz = s; self.hand = f:match("Skrift_%a+"); if self.hand and not FONTS[f] then assert(io.open("GillMates/Media/" .. f:match("[^\\]+$"), "rb")):close(); FONTS[f] = true end end function R:SetRotation(a) self.turn = a end -- handwriting: narrower letters, taller lines
 function R:SetText(t) assert(t ~= nil); self.text = tostring(t) end function R:GetText() return self.text end
 function R:SetTextColor(r, g, b) assert(type(b) == "number"); self.tcol = { r, g, b } end
 function R:SetShadowOffset() end function R:SetShadowColor() end function R:SetSpacing(s) self.sp = s end function R:SetJustifyH(j) self.just = j end function R:SetWordWrap(b) self.nowrap = not b end
@@ -92,17 +92,18 @@ function R:SetAutoFocus() end function R:SetMaxLetters() end function R:SetFocus
 local function Chars(s) return s:gmatch("[%z\1-\127\194-\244][\128-\191]*") end
 local function Code(c) local b, d, e = c:byte(1, 3); if b < 128 then return b elseif b < 224 then return (b - 192) * 64 + d - 128 else return (b - 224) * 4096 + (d - 128) * 64 + e - 128 end end
 local function Plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
-local function Wide(s, z) local w = 0; for c in Chars(Plain(s)) do local a = ADV[Code(c)]; assert(a, "tegn uden bredde: " .. c); w = w + a end return w * z end
+local WIDE = {} -- measured before
+local function Wide(s, z) if WIDE[s] then return WIDE[s] * z end local w = 0; for c in Chars(Plain(s)) do local a = ADV[Code(c)]; assert(a, "tegn uden bredde: " .. c); w = w + a end WIDE[s] = w; return w * z end
 local function Lines(o)
     local out = {}
     for para in (o.text .. "\n"):gmatch("(.-)\n") do
         local line = ""
         if o._w > 0 and not o.nowrap then
             if o.tight then
-                for c in Chars(para) do local try = line .. c if line ~= "" and Wide(try, o.fsz) > o._w then out[#out + 1] = line; line = c else line = try end end
+                for c in Chars(para) do local try = line .. c if line ~= "" and Wide(try, o.fsz * (HANDS[o.hand or ""])) > o._w then out[#out + 1] = line; line = c else line = try end end
             else for word in para:gmatch("%S+") do
                 local try = line == "" and word or line .. " " .. word
-                if line ~= "" and Wide(try, o.fsz) > o._w then out[#out + 1] = line; line = word else line = try end
+                if line ~= "" and Wide(try, o.fsz * (HANDS[o.hand or ""])) > o._w then out[#out + 1] = line; line = word else line = try end
             end end
         else line = para end
         out[#out + 1] = line
@@ -110,8 +111,8 @@ local function Lines(o)
     return out
 end
 function R:SetNonSpaceWrap(b) self.tight = b end
-function R:GetStringWidth() local m = 0; for _, l in ipairs(Lines(self)) do m = math.max(m, Wide(l, self.fsz)) end return m end
-function R:GetStringHeight() if self.text == "" then return 0 end local n = #Lines(self); return n * self.fsz * 1.17 + (n - 1) * (self.sp or 0) end
+function R:GetStringWidth() local m = 0; for _, l in ipairs(Lines(self)) do m = math.max(m, Wide(l, self.fsz * (HANDS[self.hand or ""]))) end return m end
+function R:GetStringHeight() if self.text == "" then return 0 end local n = #Lines(self); return n * self.fsz * (self.hand and 1.26 or 1.17) + (n - 1) * (self.sp or 0) end
 -- places
 local AX = { TOPLEFT = { 0, 0 }, TOP = { .5, 0 }, TOPRIGHT = { 1, 0 }, LEFT = { 0, .5 }, CENTER = { .5, .5 }, RIGHT = { 1, .5 }, BOTTOMLEFT = { 0, 1 }, BOTTOM = { .5, 1 }, BOTTOMRIGHT = { 1, 1 } }
 function rect(o)
@@ -129,7 +130,7 @@ function rect(o)
     local x, y = At(p); local a = AX[p[1]]
     return x - w * a[1], y - h * a[2], w, h
 end
-function R:GetLeft() if #self.pts == 0 then return nil end return (rect(self)) end function R:GetTop() local _, y = rect(self); return SH - y end
+function R:GetLeft() if #self.pts == 0 then return nil end return (rect(self)) end function R:GetTop() local _, y = rect(self); return SH - y end function R:GetBottom() local _, y, _, h = rect(self); return SH - y - h end
 function R:GetWidth() local _, _, w = rect(self) return w end function R:GetHeight() local _, _, _, h = rect(self) return h end function R:GetSize() if #self.pts == 0 then return self._w, self._h end local _, _, w, h = rect(self) return w, h end
 function R:GetCenter() local x, y, w, h = rect(self) return x + w / 2, SH - y - h / 2 end
 function R:IsMouseOver() local x, y, w, h = rect(self); local my = SH - CY; return self:IsVisible() and CX >= x and CX < x + w and my >= y and my < y + h end

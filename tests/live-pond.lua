@@ -310,8 +310,8 @@ end
 assert(db.livePondPosition.x == 100 and db.livePondPosition.y == 670)
 
 command("")
-Press("Live Pond")
+Choose(ns.L("Vis som", "View as"), "Live Pond")
 assert(not room:IsShown())
-Press("Live Pond")
+Choose(ns.L("Vis som", "View as"), "Live Pond")
 assert(room:IsShown() and ns.window.IsShown())
 print(("OK: Live Pond (%s), live catches, distinct scene rewards, shop stock, subzone layouts, saved position and fallback."):format(LANG))

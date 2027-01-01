@@ -16,5 +16,9 @@ function Start(rich)
 end
 function Go(sec) Tick(math.floor(sec * 30)) end
 function Press(name) for _, o in ipairs(objs) do if rawget(o, "Set") and o.text and type(o.text) == "table" and o:IsVisible() and o.text.text:find(name, 1, true) then assert(not o.off, "slukket: " .. name); o.scr.OnClick(o); return end end error("ingen knap " .. name) end
+-- Opens the menu behind a button and presses a line in it
+function Choose(button, line) Press(button); assert(ns.MenuShown(), "no menu behind " .. button); Press(line); assert(not ns.MenuShown(), "the menu stays open") end
+-- Types in the search field of the page
+function Type(text) local f = assert(ns.window.list.Field(), "no search field"); assert(f:IsVisible()); f.edit:SetText(text); f.edit.scr.OnTextChanged(f.edit, true) end
 function Mouse(x, y) local l, t = rect(ns.scene.water); local z = ns.Size(ns.View()); CX, CY = l + (x - z.x) * ns.scene.k + 1, SH - (t + (y - z.y) * ns.scene.k + 1) end
 function Click(x, y) Mouse(x, y); Tick(2); local w = ns.scene.water; w.scr.OnMouseDown(w, "LeftButton"); Tick(1); w.scr.OnMouseUp(w, "LeftButton"); Tick(1) end

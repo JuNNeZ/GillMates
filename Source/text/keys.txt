@@ -95,11 +95,9 @@ All
 Fresh
 Salt
 Set %d duplicates free
-Named fish, records, rare ones and those in the aquariums stay.
 Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks.
 In the reserve
 Level %d
-mood %d
 %s is complete. The fish here make 25%% more pearls.
 Gather three fish from the same water and the background is yours. Add two matching decorations and a snail moves in to keep the glass clean.
 %s\nFish: %d/%d, you have %d\nDecor: %s%s
@@ -115,7 +113,6 @@ Buy
 Waters
 Other backgrounds
 Aquariums
-Next: %s, %d fish and %d decorations.\n%s
 %s pearls
 Largest size, 14 fish and 16 decorations
 Expand
@@ -215,7 +212,6 @@ Everything has already been read.
 Merry Winter Veil! A tree for the aquarium is in storage in the shop.
 Your Catch Comes Alive
 %d fish, water %d%%, %d pearls on the sand\nClick: open. Right-click: small window.
-/gillmates opens and closes. You can also add screensaver, guide, small, big, photo, night or visit Name.
 While you were away, %d pearls have gathered on the sand.
 Water %d%%
 Give a treat
@@ -731,7 +727,6 @@ Click to see the fish
 Every catch gives 1 food, and you can hold %d. Full fish cost no food.
 Food
 Happy fish make pearls. Every fifth catch, daily jobs, your collection and fish you set free give pearls too. Spend them in the shop.
-Look at a friend's aquarium
 Visit
 Who do you want to visit?
 Natural colours only is on, so the aquarium does not show skins and looks.
@@ -925,11 +920,6 @@ Rarity
 Newest
 Level
 Mood
-Show all
-Search
-Type a name, a species or a skin
-Showing fish with: %s
-Find and sort your fish
 No fish match.
 Found: %d
 Shells, %d of %d
@@ -938,7 +928,6 @@ They lie in the sand, new ones every day. Press Arrange, dig them out and click 
 Sand and decorations
 Press Arrange. Drag in the sand to shape it, and drag decorations into place. Heavy ones sink in, and some can tip over. Undo goes one step back. Click the filter to turn the current. Under Themes you can save up to six layouts.
 One step back: decorations, sand and storage
-Dig %d things out of the sand
 Catch %d different species
 click to turn the current
 click to pick up
@@ -955,8 +944,6 @@ Makes a current that you turn by clicking the filter.
 Yours: %s
 Catch: %s
 You have caught %d of %d. The dark ones are still missing.
-More pages
-Fewer pages
 You have no living fish of this species to wear the look %s.
 You sent %s a greeting. It only arrives while you are both online.
 You sent %s a heart. It only arrives while you are both online.
@@ -967,7 +954,6 @@ Under Themes you can share a saved layout.
 Layouts
 Letters from bottles
 Give one of your fish the look %s:
-Fishing book
 Nothing is known yet about the fish in %s.
 Megaquarium
 What you can catch in %s
@@ -1004,8 +990,6 @@ It did not reach %s. Visit again in a moment and try once more.
 Walking over to the other aquarium ...
 %s at %s's place: %d fish and %d decorations.
 Battle.net friend
-Showing species with: %s
-Type a species or a place
 No species match. Try part of the name or a place.
 Pick someone who is online, or type a name. Those with GillMates are at the top. The rest may not have it, or have an older version.
 Applies to friends, also on Battle.net, your guild and group.
@@ -1047,3 +1031,865 @@ Next prize at number %d.
 Every prize has been won.
 Found on the hook, %s
 Junk, clams, plants and chests can give pearls, food or decorations. Number 1, 10, 50 and 100 of the same thing always give pearls.
+Spotted sunfish, Lepomis punctatus
+Fresh water in the Redridge Mountains. Fished in Lake Everstill, and the murlocs by the lake carry it too.
+Schools in shallow water among the plants and picks off insects and small crustaceans.
+Dockmaster Baren in Lakeshire wants ten of them for the quest Selling Fish.
+The male sunfish sweeps a round nest in the gravel with his tail and guards the eggs all alone.
+Loch Frenzy is just as round, but yellow with brown spots and sharp teeth.
+Dark round spots over the whole body
+Small mouth with no visible teeth
+Golden tail and fins
+Garfish, Belone belone
+Hangs quite still just below the surface, then shoots forward after small fish.
+Also goes into the Specklefin Feast, twelve at a time.
+The bones of a garfish are green. The colour is harmless and stays when the fish is cooked.
+Slitherskin Mackerel has waves on its back and no long snout.
+Long, thin beak
+Yellow spots in rows
+The dorsal fin sits far back
+Deeply forked yellow tail
+Mudskipper, Periophthalmus
+Quiet fresh water in many zones, among them The Barrens, Ashenvale, Darkshore, Elwynn Forest and the Redridge Mountains.
+Keeps with the other small fish and props itself on its pectoral fins when it rests.
+Mudskippers can walk on land on their pectoral fins and breathe through their skin as long as it is wet.
+Zulian Mudskunk has the same eyes, but is brown and streaked with mud and lives only in Zul'Gurub.
+The eyes sit on top of the head
+Very long, wide jaw
+Sturdy pectoral fin to lean on
+The tail tapers to a point
+Bleak, Alburnus alburnus
+Fresh water where new anglers begin: Elwynn Forest, Dun Morogh, Durotar, Teldrassil, The Barrens and Darkshore.
+Lives in dense schools near the surface, where its sides flash in the light.
+In France, imitation pearls were once made with the shining silver from the scales of the bleak.
+Slitherskin Mackerel is longer, has waves on its back and lives in salt water.
+Very large, dark eye
+Shiny silver-blue scales
+Salmon-pink fins
+Could be any fish that is unwell
+Keeps to the bottom and searches slowly for food with its barbels.
+Can be eaten raw, but no recipe wants it.
+A sunken belly, clamped fins and dull eyes are the signs an aquarium keeper looks for in a sick fish.
+Bristle Whisker Catfish has barbels too, but is stout and healthy with a pink belly.
+Large, dull eye
+Wasted, thin body
+Ragged dorsal fin
+Short barbels at the mouth
+Atlantic mackerel, Scomber scombrus
+Swims in fast schools that turn all at once.
+The mackerel has no swim bladder. It must swim all its life so as not to sink.
+Rainbow Fin Albacore has the same finlets before the tail, but its fins hold every colour of the rainbow.
+Dark waves along the back
+Pink stripe along the side
+A row of finlets before the tail
+Wels catfish, Silurus glanis
+Digs in the sand for worms and snails and finds them with its barbels.
+Sickly Looking Fish has barbels too, but is thin and dull in colour.
+Long barbels to feel and taste with
+Small eye
+Smooth pink belly without scales
+Tall, serrated dorsal fin
+Red-bellied piranha, Pygocentrus nattereri
+Known only from The Loch and the other waters of Loch Modan. The living Loch Frenzy in the lake carry it too.
+Swims in a school and attacks its food together.
+A piranha school is mostly for protection. Every fish fears being the outermost one.
+Small, sharp teeth
+Brown spots, largest on the back
+Large eye with a pale ring
+Humpback anglerfish, Melanocetus johnsonii
+Salt water along the coasts of some twenty zones. Easiest to find in the schools off Dustwallow Marsh, Stranglethorn Vale and the Wetlands.
+Rests by day and hunts at night with its mouth ajar.
+Oil Covered Fish has the oil on the outside, has red eyes and lacks the hook on its forehead.
+Black, glossy mouth. This is where the oil is
+Hook on the forehead
+Large yellow eye that sees well in the dark
+Jagged fins
+Red snapper, Lutjanus campechanus
+Salt water in fourteen zones, mostly in schools off Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh and Tanaris.
+Curious and easily tempted. It swims up to anything new in the water.
+Red light does not reach far down in the sea. Twenty metres down a red snapper looks grey and is hard to spot.
+Redgill is red too, but lives in fresh water and has no yellow belly.
+Flame-red dorsal fin
+The red ends in flames against the yellow belly
+Eye with a broad blue ring
+Common carp, Cyprinus carpio
+Very rare. Known from the coasts of the Wetlands, Hillsbrad Foothills and Ashenvale.
+Stays close to rocks and caves and moves only reluctantly.
+Can be swung as a one-hand mace from level 20: 22-42 damage and +4 Strength.
+Fish scales grow in rings like a tree. On a carp you can count them and learn its age.
+Plated Armorfish has plates instead of scales and is green and angular.
+Large scales like roof tiles of steel
+Orange tail and fins
+Small, closed mouth
+Albacore, Thunnus alalunga
+Salt water along northern coasts: Wetlands, Silverpine Forest, Hillsbrad Foothills, The Barrens, Westfall, Ashenvale and Darkshore.
+Cruises restlessly back and forth and hunts in open water.
+Tuna keep their muscles warmer than the water. That is why they can hunt fast in cold seas.
+Slitherskin Mackerel has finlets before the tail too, but is green with waves on its back.
+Very long pectoral fin, the mark of the albacore
+Tail and fins in the colours of the rainbow
+Dark bars behind the mouth
+Atlantic cod, Gadus morhua
+Salt water along rocky coasts in eleven zones, among them Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh and Tanaris.
+Stays close to rocks and caves, where its scales blend in with the stone.
+Also goes into the Specklefin Feast.
+A large cod can lay several million eggs at once. Almost none of them grow up.
+Bristle Whisker Catfish has many barbels and only one tall dorsal fin.
+Three dorsal fins in a row
+A single barbel under the chin
+Moss-green scales like wet stone
+Pale line along the side
+Bluefish, Pomatomus saltatrix
+Swims in a school, but more heavily than the others because the oil clings.
+Can be eaten raw. The oil is no use in alchemy.
+Oil on the water is most dangerous to eggs and fry. The adult fish can often swim away.
+Oily Blackmouth has its oil in its mouth, is purple and has a hook on its forehead.
+Black oil running down the side
+Dark red eye
+Strong, broad teeth
+The clean teal belly shows its true colour
+Sheepshead, Archosargus probatocephalus
+Only in the oases of The Barrens and in the Wailing Caverns below.
+Curious and entirely without fear. It swims up to anything that moves.
+The dish turns you into a pirate or a ninja. Raw, it can put you to sleep or make you dance.
+The druid Naralex sleeps in the Wailing Caverns. His nightmare has changed every living thing around him, the fish included.
+Whimsyfin has the same silly teeth, but is golden with light blue fins.
+Crooked teeth that look human
+Far too large eye with a blue ring
+Red bars without order
+Brown trout, Salmo trutta
+Clear fresh water in over twenty zones, among them Feralas, Stranglethorn Vale, The Hinterlands, Azshara and Thousand Needles.
+Holds high in the water with its head to the current and takes what falls in.
+A trout can change colour to match the bottom it lives over. Two from the same stream can look quite different.
+Whitescale Salmon is slimmer, has few spots and no shining head.
+Head that shines like mithril
+Dark spots on a teal back
+Small adipose fin before the tail, as all salmon kin have
+Golden tail
+Grouper, Epinephelus
+Only along the coast of Darkshore.
+Guards its own territory and sucks in its prey with one great gulp.
+Gubber Blump in Auberdine wants six of them. You get the family fishing pole for it.
+Many groupers begin life as females. The largest become males when they are old enough.
+Large Mightfish is larger, bright blue and has a closed mouth with even teeth.
+Enormous mouth with sharp teeth
+Dark clouds on the side
+Rounded tail, built for short bursts
+Moray eel, Muraena helena
+Salt water off Azshara, Tanaris, Feralas, Stranglethorn Vale and The Hinterlands, both in schools and alone.
+Hides in holes by day with only its head out and hunts at night.
+The moray has a second set of jaws in its throat. They shoot forward and drag the prey down.
+Lightning Eel is thicker, violet and covered in glowing spots.
+Mouth always open. That is how it breathes
+One long fin all the way along the back
+Skin like stone, brown and streaked
+Bigeye, Priacanthus
+Salt water off Azshara, Tanaris, Feralas, The Hinterlands and Jaguero Isle in Stranglethorn Vale.
+Rests by day and hunts at night with its great eyes.
+The eye of the bigeye has a mirror at the back that sends the light through the retina twice.
+Large Mightfish is blue and turquoise and has a red ring around its eye.
+Enormous eye with a blue ring
+Straight row of even teeth
+Glossy, emerald green scales
+European squid, Loligo vulgaris
+Salt water off Azshara, Feralas, Tanaris, The Hinterlands and Jaguero Isle. By the players' own counts only from late September to March.
+Moves in pulses by jetting out water, and mostly at night.
+A squid has three hearts and blue blood.
+No other species in the book has arms. Darkclaw Lobster has legs and claws instead.
+Two long tentacles with clubs at the end
+Large eye on each side
+Triangular fins for steering
+European bass, Dicentrarchus labrax
+Salt water off Azshara, Feralas, Tanaris, The Hinterlands and Jaguero Isle. By the players' own counts it is there only in the warm half of the year.
+Guards a fixed spot by day and chases off whatever comes too close.
+Can be eaten raw. No recipe is known.
+European bass move to warm, shallow water in summer and out to deep water when it turns cold.
+Sunscale Salmon is golden too, but has rounded fins and can live in fresh water.
+Golden body
+Olive, forked tail
+The mouth hangs slightly open
+Electric eel, Electrophorus
+Lakes and rivers in fifteen zones for the experienced, among them Feralas, Azshara, Felwood, Moonglade and both Plaguelands.
+The Argent Dawn orders it through a Craftsman's Writ. No recipe is known.
+The electric eel is not an eel at all, but a knifefish. The strongest ever measured gave 860 volts.
+Stonescale Eel is thinner, brown as stone and does not glow.
+Glowing blue spots
+Curled electric filaments along the back
+Sharp teeth
+European perch, Perca fluviatilis
+Fresh water in seventeen zones, among them The Hinterlands, Feralas, Felwood, Un'Goro Crater and both Plaguelands.
+The female perch lays her eggs in a long ribbon of jelly that she winds around the plants.
+Firefin Snapper has a yellow belly and a blue ring around its eye and lives in salt water.
+Bright red gill slit that gave it its name
+Dorsal fin with sharp spines
+Dark red, forked tail
+Grey snapper, Lutjanus griseus
+Lakes and rivers in nineteen zones, among them Feralas, Azshara, Moonglade, Felwood and the Eastern Plaguelands.
+Rests by day and wakes at night. It bites best after midnight and hardly ever in the afternoon.
+The grey snapper is one of the few snappers that swim up rivers and can live in fresh water.
+Greater Sagefish is blue too, but has a tall, pointed dorsal fin and a green stripe.
+Tall dorsal fin, dark as night
+Cream stripe low on the side
+Lavender head
+Golden trout, Oncorhynchus aguabonita
+Lakes and rivers in sixteen zones, among them Feralas, Azshara, The Hinterlands, Un'Goro Crater and the Western Plaguelands.
+Hovers among the plants in daylight. It bites best in the afternoon and hardly ever at night.
+The golden trout comes from cold streams high in the mountains of California.
+Summer Bass is golden too, but has olive fins and lives in the sea.
+Fine scales the colour of the sun
+Rounded, golden fins
+Pale belly
+European lobster, Homarus gammarus
+Walks along the bottom and shows its claws to anything that comes too close.
+Also goes into the Grand Lobster Banquet, twelve at a time.
+A lobster must climb out of its shell to grow. Afterwards it hides until the new one is hard.
+Winter Squid has no backbone either, but has soft arms and no shell.
+Almost black claws: one crushes, the other cuts
+Long antennae
+Jointed abdomen
+Tail fan for swimming backwards
+Atlantic salmon, Salmo salar
+Cold water in thirteen zones, among them Winterspring, the Eastern Plaguelands, Silithus and the Burning Steppes.
+Hovers among the plants and saves its strength for the journey upstream.
+A salmon finds its way home from the sea to the stream where it was born, partly by smell.
+Mithril Head Trout has a shining head, golden fins and many more spots.
+White scales on the belly
+Steel-blue back with small specks
+Powerful, forked tail
+Boxfish, Ostracion
+Known from nine zones for the experienced, among them Winterspring, Silithus, the Eastern Plaguelands, the Burning Steppes and Stratholme.
+Stays close to rocks and caves and trusts its armour.
+The Argent Dawn also orders it raw through a Craftsman's Writ.
+The scales of the boxfish have grown together into a stiff box. Only its fins, eyes and mouth can move.
+Steelscale Crushfish has round scales and is grey with orange fins.
+Thick, green bony plates
+Pointed snout
+Orange tail
+Goliath grouper, Epinephelus itajara
+Rests by day and wakes at night. Few other fish dare come near.
+The goliath grouper can weigh over 300 kilos. It scares strangers with a deep boom from its swim bladder.
+Glossy Mightfish is smaller, green all over and has a blue ring around its eye.
+Turquoise patches on a royal blue body
+Eye with a red ring
+Wide mouth with even teeth
+Yellowfin tuna, Thunnus albacares
+Only in the Verdantis River in Feralas.
+Rests by day and hunts at night.
+Nat Pagle wants it for the quest Nat Pagle, Angler Extreme, one of four rare fish.
+Sar'theris Striker is grey-blue with camouflage bands and has a blunt head.
+Bright cyan streaks on a deep blue body
+Thin, forked tail for speed
+Long, stiff fins
+Striped bass, Morone saxatilis
+Only off Sar'theris Strand in Desolace.
+Hangs still in the water, then darts off after its prey.
+American anglers call the striped bass a striper. It lives in the sea, but breeds in rivers.
+Feralas Ahi is a deeper blue with bright streaks and has a thin tail.
+Dark camouflage bands on the back
+Blunt head
+Pale blue belly
+Sailfish, Istiophorus platypterus
+Only off the Savage Coast in Stranglethorn Vale.
+Cruises restlessly in open water and folds down its sail when it speeds up.
+Sailfish hunt in groups. They raise their sails to herd the small fish into a tight ball.
+Misty Reed Mahi Mahi has a long dorsal fin too, but no bill.
+Enormous salmon-pink sail
+Long, thin bill
+Pink, forked tail
+Mahi-mahi, Coryphaena hippurus
+Only off the Misty Reed Strand in the Swamp of Sorrows.
+Cruises restlessly back and forth just below the surface.
+Mahi-mahi means very strong in Hawaiian. Only the male has the high, steep forehead.
+Savage Coast Blue Sailfin has a long bill and a much taller sail.
+High, steep forehead
+One dorsal fin along the whole back
+Deeply forked tail
+Wahoo, Acanthocybium solandri
+Only off the coast of Stranglethorn Vale during the Sunday fishing contest, in schools of Speckled Tastyfish.
+Cruises restlessly back and forth and is the fastest of them all.
+Can be traded in Booty Bay for Nat Pagle's Extreme Anglin' Boots. It keeps for only four hours.
+The wahoo can pass 70 kilometres an hour in short bursts.
+Dezian Queenfish has white bands too, but is orange and far less streamlined.
+Broad pale bands with black edges
+Violet, forked tail
+Freshwater angelfish, Pterophyllum scalare
+Glides calmly through the water, trailing its long fins.
+Can be traded in Booty Bay for the Lucky Fishing Hat. It keeps for only four hours.
+Angelfish tend their eggs together. The parents fan fresh water over them with their fins.
+Sagefish has a tall dorsal fin too, but is long and blue, not flat like a diamond.
+Flat body, shaped like a diamond
+Long, salmon-pink fins
+Thin fin that trails like a thread
+Clownfish, Amphiprion
+Curious and bold for its size. It swims over to have a look.
+Can be traded in Booty Bay for High Test Eternium Fishing Line. It keeps for only four hours.
+Among clownfish the largest female rules. If she dies, her mate changes sex and becomes the new queen.
+Brownell's Blue Striped Racer has the same kind of bands, but is blue and slim.
+Broad white bands with black edges
+Rounded, orange tail
+Jewel damselfish, Plectroglyphidodon lacrymatus
+In schools along the coast of Stranglethorn Vale, only during the Sunday fishing contest from 2 pm.
+Hovers among the plants and keeps to the others from its school.
+The first to hand in forty in Booty Bay wins the contest. It keeps for only four hours.
+The jewel damselfish grows its own garden of algae and weeds out the plants it does not like.
+Greater Sagefish is violet too, but longer and without the pale speckles.
+Tiny, cream-yellow speckles
+Tall, rounded dorsal fin
+Forked tail
+Stonefish, Synanceia verrucosa
+Very rare. Reported from the coast of Stranglethorn Vale.
+Rests by day, so still that it is taken for a rock.
+Can be swung as a one-hand mace from level 40: 46-87 damage and +8 Stamina.
+Steelscale Crushfish is a mace too, but round, grey and with orange fins.
+Hide as rough as rock
+Wide open mouth
+Magenta fins and tail
+Four-eyed fish, Anableps anableps
+Only in Zul'Gurub, in patches of muddy, churning water.
+Five of them on a Mudskunk Lure draw out the lake monster Gahz'ranka at Pagle's Point.
+The four-eyed fish has divided eyes. It sees above and below the water at the same time.
+Longjaw Mud Snapper has the same eyes, but is blue-grey and lives in many zones.
+Eyes on top of the head
+Skin streaked with mud and ochre
+Sturdy pectoral fin
+Grayling, Thymallus thymallus
+Hovers among the plants and raises its dorsal fin when it meets another.
+It gives mana, even when eaten raw.
+The grayling's Latin name comes from thyme. A fresh grayling was said to smell of the herb.
+Greater Sagefish is larger and violet and has sharp spines in its dorsal fin.
+Tall, rounded dorsal fin like a sail
+Sage-green stripe low on the side
+Arctic grayling, Thymallus arcticus
+In schools in lakes and rivers. Reported from Stranglethorn Vale, the Alterac Mountains and the Riverglades.
+Hovers among the plants and keeps the smaller sagefish at a distance.
+The male grayling folds his tall dorsal fin over the female when they spawn.
+Sagefish is smaller and light blue and has a rounded dorsal fin without spines.
+Tall dorsal fin with sharp spines
+Violet-blue body
+Goldfish, Carassius auratus
+Only in the Redridge Mountains, in the waters east of Lake Everstill and at Stonewatch Falls.
+Curious and playful. It follows anything that moves.
+The dish turns you into a pirate or a ninja for an hour, this time as an orc.
+The goldfish was bred in China more than a thousand years ago and can remember for months.
+Deviate Fish has the same kind of teeth, but has red bars and comes from The Barrens.
+Silly buck teeth
+Large eye with an orange ring
+Light blue tail like a fan
+%d of %d species are described. Catch a species and it gets its page.
++%d Armor for 15 minutes
++%d Attack Power for 15 minutes
++%d Fishing for 15 minutes
++%d Spell Damage for 15 minutes
++%d%% critical strike chance for 15 minutes
+Alchemy %d. Takes %d fish.
+Alchemy. The fish is used as it is.
+Around the clock
+Bait
+Bait does not choose the fish. It makes you more skilled, so fewer get away.
+Behaviour
+Can be mistaken for
+Catch the first one and the page will be finished.
+Contents
+Cooking %d.
+Edit the note
+Expert
+Find it here
+Fresh and salt water
+Fresh water
+Habitat
+Is written once you have caught %d.
+Latest %s
+Made with %s.
+Near record
+No recipe with it is known.
+None caught yet.
+Open in the field guide
+Prize specimens
+Resembles in real life: %s
+Salt water
+Skilled
+The Book of Fishes
+The Latin names are the book's own. Places, quests and recipes come from the game. Peculiarities and relatives come from real animals.
+The book knows %d fishing spots in %d zones.
+This is how it looks in your aquarium: young, half grown and adult.
+Turn to its page
+Used in %s.
+Uses and bait
+Uses and field notes
+Worth knowing
+Write a note
+Your field notes
+Your own note
+caught
+heaviest %s
+Delete %s?
+Delete now
+%d duplicates …
+%d of %d
+1 duplicate …
+Choose the order
+Collection
+Find a fish
+Find a species or a place
+Look up in The Book of Fishes
+Next: %s, %d fish and %d decorations.
+Guide
+View as
+Every species has a page with an engraving, marks to know it by, where it lives and what it is good for. The page opens with your first catch and grows at 10 and 50. Find the book under Collection, or type /gillmates book.
+The coloured ink was added later, by more than one hand. Not all of it is proven. The notes in pencil are true.
+Organs
+Bones
+The sample was nothing but oil.
+The arrows and texts on the drawing
+Under the skin
+Down to the bone
+Gills
+Take oxygen out of the water. The blood makes them red.
+Heart
+Has just one atrium and one ventricle and sends the blood straight to the gills.
+Liver
+Stores energy for lean times and cleans the blood.
+Stomach
+Can stretch when the prey is large.
+Gut
+Blind pouches
+Small pouches behind the stomach that help take up the food.
+Swim bladder
+A bag of gas that lets the fish keep its depth without swimming.
+Kidney
+The dark red stripe below the backbone. It makes blood and keeps the salt in balance.
+Red muscle
+For long journeys. It is full of blood and does not tire easily.
+Gut without a stomach
+Fish of the carp family have no stomach at all. The food goes straight into the long gut.
+Swim bladder with many chambers
+The swim bladder of a sailfish is divided into many small bubbles.
+Venom glands
+Sit by the spines of the dorsal fin. Pressure on the spine forces the venom up.
+The main electric organ
+Thousands of flat cells in a row, like a battery. It gives the strong shocks.
+The smaller electric organs
+Ink sac
+Squirts out a black cloud while the squid escapes.
+Brain
+Shaped like a ring. The gullet runs straight through it.
+One of three hearts
+Two pump blood to the gills and one to the rest of the body.
+Digestive gland
+The green mass does the work of both liver and pancreas.
+Stomach with teeth
+The lobster finishes chewing with three teeth in its stomach.
+Claw muscle
+Fills nearly the whole claw and gives it its power.
+Runs straight through the abdomen to the tail.
+Heart in the back
+Lies right under the shield. The blood of a lobster is bluish.
+Skull
+Put together from many small bones, far more than in a human one.
+Jaws
+The shape of jaws and teeth tells what the fish lives on.
+Backbone
+A chain of vertebrae. It bends from side to side as the tail beats.
+Ribs
+Protect the organs. They do not meet in front the way yours do.
+Fin rays
+Keep the fin spread and can be folded like a fan.
+Tail plate
+The last vertebrae have grown into a fan that carries the tail fin.
+Gill cover
+Bony plates that protect the gills and pump the water through.
+Pectoral fin
+It sits on an arch of bone behind the head and matches your arm.
+Pelvic fin
+Matches your legs, but steers and brakes.
+Fishing rod
+A fin ray that has moved forward to the forehead.
+Bill
+The lengthened upper jaw. The fish strikes at small fish with it.
+Beak of long jaws
+Both jaws are drawn out into narrow tweezers full of teeth.
+Green bones
+The colour comes from a bile pigment and is quite harmless.
+Armour of plates
+Six-sided bony plates that lock together like a honeycomb.
+Venom spines
+Stiff and sharp. A groove leads the venom to the tip.
+The organs sit here
+The ribs cover only a short stretch. The rest is tail.
+Pen
+Beak
+Hard and curved like a parrot's. It sits in the middle of the arms.
+No bones
+Arms and body are pure muscle.
+Shield
+One large plate over head and chest.
+Rings
+Six joints that can snap together for a quick dash backwards.
+Claw
+Only one of the two fingers can move.
+Walking legs
+The lobster has ten legs. The front two have become the claws.
+Tail fan
+Five plates that fold out like a paddle.
+The pectoral fin steers and brakes
+Spot 41. Dark pigment, not dirt
+The flesh contains small amounts of vitamin B. Needs 62 degrees for four minutes.
+Only in Lake Everstill! The murlocs have it in their pockets. Do they have pockets?
+Eight nests on 12 m² of sand. The male chases everything, my boot included.
+Faint reading on the mana gauge, only in sunlight. The spots read zero.
+Very little fat round the gut. The flavour sits in the liver.
+The ribs dissolve in vinegar in two days. The rest is lime.
+The eye sits close to the beak
+Tip: hard layer of enamel
+The flesh conducts mana better than copper. After a meal the current runs faster through the fingers.
+In schools at times. Cast to the south, where the sea is warm.
+Leaps at dawn, 2 m at most. Always towards the sun.
+The beak gathers mana at its tip. Measured: 22 units above normal.
+The gut is straight and short. Food passes through in three hours.
+The green pigment is biliverdin. It survives boiling and is not toxic.
+Small dorsal fin like a sail
+Slime layer. Keeps it moist on land
+Rich in iron from the mud. The muscles get more oxygen, and the grip grows stronger.
+Everywhere in quiet fresh water. Try the nearest pond!
+Seen on land for 11 minutes. Tracks in the mud follow the bank.
+Draws faint earth magic up through the pectoral fins when it rests on land.
+Rinse three times. There is mud all the way into the stomach.
+The bones of the pectoral fin are denser than the rest. They carry its weight.
+The mouth points up towards the insects
+Guanine crystals. They reflect light
+Contains traces of neoadrenaline, 0.2 mg per fish. The effect can be measured but is hardly felt.
+Good to start with! Bites in Elwynn Forest, Durotar and Teldrassil.
+School of about 300. All turn together within 0.1 seconds.
+The scales reflect weak spells. A school can dazzle an apprentice.
+Eaten whole. The organs give a slightly bitter taste.
+Ash left after burning: under one gram. Almost pure calcium phosphate.
+Frayed tail
+Anaemia. The gills are pale
+Almost no protein. High in water and in an unknown substance that dulls the appetite.
+Life force reads 11 out of 100. It has been at 11 for three weeks.
+Liver without fat. Not recommended, not even in soup.
+Low in lime. The vertebrae can be bent with the fingers.
+Crescent tail for speed
+Mucus with low friction
+The fat is liquid at 4 degrees. It oils the joints and gives the arm a longer swing.
+Salt water only! Not one bite in the stream.
+The school runs 4 m below the surface. Gulls show the way.
+Binding spells slide off. Seven attempts, no hits.
+The oil separates at 70 degrees. Never mix it with butter.
+The bones are soaked in oil and burn with a clear flame.
+Sturdy tail for calm swimming
+Taste buds here too, 20 per mm²
+The barbels contain a substance that stops the hands from shaking. Lasts about 15 minutes.
+More than thirty zones! Where is it NOT?
+Active from dusk. Feels its way along the bottom, backwards when in danger.
+The barbels pick up mana in the water from two metres away.
+Tastes of the riverbed. Best left in milk overnight.
+No lime in the barbels. Only cartilage and nerves.
+Tall dorsal fin that keeps it upright
+Bite force: 90 newtons
+High in a hormone that sharpens the sense of smell. You find the fish before the float does.
+Only in Loch Modan!! Keep your fingers inside the boat.
+A crayfish was gone in 40 seconds. About 25 fish took part.
+Grows restless at full moon. The mana gauge swings in time with its bites.
+Strong stomach acid. Fry it fast over high heat.
+The teeth are replaced every 20 days. The enamel scratches glass.
+Ragged tail fin
+Hidden teeth behind the lip
+The oil lowers friction by 80 percent. On the skin it keeps ropes and nets from getting hold.
+Look for schools along the coast. Far more at once!
+Schools along the coast, 5 to 8 m down. The water feels greasy afterwards.
+The oil blocks mana. The gauge goes dark beside it.
+The jaw is soaked in black oil. It cannot be washed clean.
+Skin temperature: 41 degrees
+The oil ignites at 60 degrees and gives off heat slowly. Strengthens solutions based on fire.
+Nearly always in schools. Stranglethorn Vale, Azshara, Tanaris ...
+The water round the school is 2 degrees warmer than the rest.
+Traces of fire magic in the glands. They last four days after the catch.
+Cooks itself at 60 degrees. Do not use a pan.
+The bones withstand 900 degrees without cracking.
+Small pectoral fin for a slow pace
+Iron content: 31 percent
+The scales do not soften when boiled. After 14 hours it was the pot that gave way.
+VERY rare. Wetlands? Ashenvale? Bring lunch.
+Lies on the bottom. Snails on its back, seven species counted.
+Drawn to magnets. The compass needle turns ten degrees on board.
+Two knives ruined. The organs are normal and mild in taste.
+Density of cast iron. Floats in no known liquid.
+Finlets that keep the water smooth
+The colour shifts with the angle
+Each colour matches a wavelength of mana. They nearly cancel out, so the effect is small.
+Follow the northern coasts. Westfall gave bites too!
+Moves north in small groups. Its colour shows from 30 m away.
+Seven colours, seven readings. Violet is the strongest.
+Pale flesh, 24 percent protein. Turns dry above 50 degrees.
+No pigment in the bones. The colours sit in the skin only.
+Broad, almost straight tail
+Algae and silica between the scales
+The flesh uses little oxygen. Eaten warm it lowers the pulse, so you can stand still longer.
+Off rocky coasts. Cast close to the rocks!
+Mistaken for a stone twice today. A crab made the same error.
+Gives off the same faint earth magic as the rock it lies on.
+Pebbles in the stomach, 40 grams. Strain before serving.
+Silica in the bones. Strikes sparks against steel.
+Broad tail with a straight edge
+Film of oil, 0.1 mm
+The oil comes from the water, not from the fish. It contains sulphur and traces of rocket fuel.
+Only where the water has a film of oil. No other species seen.
+No magic in the oil. Very little in the fish.
+Tastes of lamp. Open fire is not advised.
+Black coating on the vertebrae. Comes off with soap and sand.
+Red tail with yellow streaks
+Enlarged frontal lobe
+Unstable magic in the flesh. Changes the shape of the body for up to an hour. The result cannot be predicted.
+Only in the oases of The Barrens and inside Wailing Caverns!!? A wizard's experiment?
+Follows my hand along the bank. Shows no flight behaviour.
+The gauge showed dream magic. Same pattern as in a sleeping druid.
+One extra gut with no known function. Cut it away.
+The number of ribs varies from sample to sample: 22, 25 and 31.
+Slanting mouth that snaps up insects
+Scale hardness: 6 on the scale
+High in neoadrenaline, with traces of mithril. Increases the force of a blow for about 15 minutes.
+Clear water, preferably high up. Feralas and The Hinterlands are good.
+Keeps the same place in the current all day. Territory: about 3 m.
+The head reflects mana. The body absorbs it as usual.
+The head cannot be boiled. The flesh behind it is firm and nutty.
+The skull holds 4 percent mithril. Not worth extracting.
+Dorsal fin with stiff spines
+Mouth volume: 11 litres
+Large amounts of collagen. Six hours at 90 degrees gives jelly, not fillet.
+Only along the coast of Darkshore. Ask in Auberdine!
+Lives in a cave 9 m down. Only the head is seen.
+Creates a suction that also pulls in loose mana.
+The stomach can stretch to four times its size.
+The jaw opens 110 degrees. The joint is oiled with fatty acids.
+Tiny tail at the very end
+Skin hardens under pressure
+The oil contains dissolved lime that gathers in the skin and hardens it. Flexibility drops a little.
+Both in schools and alone. Looks like a stone until it bites!
+The tail sticks out of one crevice, the head out of another.
+The earth magic follows the spine in one long wave. It takes eleven seconds.
+Slow digestion: 30 hours. The flesh is fatty and needs salt.
+140 vertebrae counted. Alternating layers of lime and silica.
+Tall dorsal fin with spines
+Layer of wax. Repels water
+Contains a lot of neoadrenaline, mostly in the jaw muscle. Suited for attack and strength potions.
+Azshara, Tanaris, Feralas. Off Jaguero Isle too!
+Faces the current by the reef. Does not blink. Cannot blink.
+The eye gathers light and mana in the same focal point.
+The jaw muscle is the best part. Eight minutes over embers.
+The eye socket makes up 18 percent of the skull.
+The skin can change colour in an instant
+Eight arms, 200 suckers on each
+The nerve fibres carry impulses faster than a human's. Eaten grilled they shorten reaction time.
+Rises to the lantern at midnight. The group changes colour in waves.
+The skin changes colour 0.2 seconds before a spell lands.
+Two minutes or two hours. Anything in between turns tough.
+The pen is pure chitin. The ink contains melanin and iron.
+Two dorsal fins, the front one with spines
+Yellow pigment: carotene
+High in vitamin D. Best kept by steaming, 8 minutes.
+Only in the warm half of the year? Gone when it turns cold!
+Seen from March to September. Seeks the warmest 50 cm of water.
+Mana rises with the sun. Highest reading at noon in July.
+The fat layer is thickest in August. So is the flavour.
+Vitamin D makes dense bones. No fractures found.
+Very small eyes
+Voltage measured here: 600 volts
+The flesh keeps its charge for two days. Touch the sample only with rubber gloves.
+Lakes and rivers, not the sea! Keep your feet dry.
+Small fish lie stunned within 1 m. Keep your distance.
+Electricity and mana run in the same tracks. They disturb each other.
+Discharge in salt water for two hours before using a knife.
+The minerals are arranged in layers, as in a battery.
+The eye sits high
+Rich in blood vessels. Gas exchange
+The gills contain a substance that lowers the pulse by eight beats. The hand on the rod grows steadier.
+Fresh water in seventeen zones. Un'Goro Crater, if you dare?
+The gills darken in water low in oxygen. A good gauge for the lake.
+The blood carries both oxygen and mana. The ratio is 40 to 1.
+Remove the gills at once. They give a taste of iron.
+The gill arches are of soft bone. Iron stains in the surface.
+Large, forked tail
+Square pupil. Wide night vision
+The organs store mana in the dark. A soup releases all of it at once and strengthens spells.
+Only appears at night? Best after midnight!
+First bite at 00:10. Last at 05:50. Nothing after that.
+Reading at midnight: high. Reading at noon: none.
+Simmer over low heat in a dark pot. Light ruins the flavour.
+The bones glow faintly after four hours in the dark. Phosphorus.
+Small adipose fin
+The scales take up heat, +3 degrees
+Rich in neoadrenaline and omega-3. The muscles work warmer and stronger.
+In the afternoon! At night I got nothing.
+Leaps mostly between noon and 6 pm. Counted: 31 leaps.
+Stores sun magic in its back by day and spends it by night.
+Poach at 65 degrees. The fat melts at 28.
+Traces of gold in the spine: 0.003 percent.
+Eyes on stalks
+Chitin shell in four layers
+The shell insulates mana. Only when boiled does it pass into the flesh, and from there into the eater.
+Walks in line across the sand. Spacing: one antenna.
+The claw reads higher than the rest of the animal put together.
+Eleven minutes in sea water. Boil the shell for stock.
+The pigment of the shell is astaxanthin. Turns red at 70 degrees.
+Small adipose fin before the tail
+Magnetite in the snout. An inner compass
+The flesh contains pure, filtered mana without bitter compounds. Almost fully absorbed.
+Cold water. Winterspring! My tea froze.
+Leaps up a fall of 1.8 m. Succeeds on every sixth attempt.
+Follows the magic currents in the sea floor. Deviation: under one degree.
+Empty stomach. It does not eat on its way up the river.
+The lime came from the sea. That of the river is softer.
+Small eye in a gap in the armour
+Plate thickness: 9 mm
+The minerals seep out during slow cooking. They protect the skin against cuts for fifteen minutes.
+Winterspring, Silithus ... and Stratholme?! Who fishes in Stratholme?
+Moves slowly, 0.3 m per second. No natural enemies.
+The plates spread a spell, so that no single plate is hit hard.
+Opens most easily at the belly. Clean the saw with lemon.
+The plates are bone with a layer of enamel. Acid does not bite.
+Large, broad tail
+Fat store. Energy for 40 days
+The book's highest reading of neoadrenaline: 38 mg per 100 g. Should not be taken before bed.
+The largest drives small fish into the cave. The others wait behind.
+The muscles store power, not mana. The gauge shows zero.
+The stomach holds three litres. Its wall is thick enough for a roast.
+Broad muscle attachments on every vertebra. High density.
+Long pectoral fin for gliding
+The eye has no lid
+The muscles stay at 28 degrees in cold water. The surplus heat turns into speed.
+Only in the Verdantis River in Feralas! Nat Pagle wants it.
+Passed the bank 14 times in an hour. Did not rest.
+Trails mana behind it. Visible for four seconds.
+High in blood. Cool at once, or the flesh turns grey.
+A lot of myoglobin in the muscle near the spine. Hence the red colour.
+Colour cells. Change in 2 seconds
+The skin bends light around itself. The sample was lost on the table and found again after 40 minutes.
+Day 6: still none seen. Found by its shadow alone.
+Weak illusion magic. Ends when it notices that it is being watched.
+The flesh is striped too. The stripes vanish at 55 degrees.
+The bones have no colour cells and are therefore fully visible.
+Slender body with no drag
+The sail cools the blood
+The membrane of the sail contains elastin. An extract makes rope more supple.
+The sail is raised when two males meet. The lower one swims away.
+The sail catches wind magic. Strongest in a gale from the west.
+Lean flesh, 1 percent fat. Needs a marinade.
+The fin rays are hollow. Weight per metre: 3 grams.
+Dark spots on the side
+Corner of the mouth turned down from birth
+The flesh does not react with acid, base or spirits. The sample is unchanged after seven days.
+Returns to the same stone every day. Removed three times.
+Resists mind control. Twelve attempts without effect.
+Firm flesh. Takes 40 percent longer than other fish.
+Cavity in the forehead, filled with air. Dampens blows.
+Pectoral fin that folds in at speed
+Smooth zone. Reduces drag
+Only during the Sunday contest! Hides in the schools.
+Speed estimated at 60 km/h. The watch did not keep up.
+Two watches were placed on the fish. One ran four minutes ahead.
+Must be eaten the same day. Decay sets in after four hours.
+Pointed mouth for picking small things
+Thread fin with sensory nerves
+Faint holy magic in the fins. Gone after four hours, however it is stored.
+Only on Sundays! Four hours and it spoils. RUN to Booty Bay.
+Swims in pairs, always at the same depth. Avoids cloudy water.
+Glows at 2 lumens during prayer. Otherwise no reading.
+Thin as a plate. One minute on each side.
+The crest on the skull is cartilage and dissolves in vinegar.
+Small, dark eye
+Largest female. Sets the rank of the group
+The mucus protects against stinging cells. Rinse it off in lukewarm water, not hot.
+Only during the Sunday contest! She keeps you waiting.
+Hides among stinging tentacles. Strays 30 cm from them at most.
+Other fish keep 30 cm away. No magic can be detected.
+The roe is orange and slightly salty. The eggs measure 2 mm.
+The sex cannot be read from the skeleton. It changes.
+The eye sits close to the mouth
+Cream-coloured cells holding fat
+Natural sugar content of 3 percent. The skin caramelises at 160 degrees.
+Sunday from 2 pm! Only in schools. Need FORTY!
+Grazes algae on the reef, 5 bites a minute. Mostly after noon.
+The speckles form a constellation. It matches no known sky.
+Long gut for plant food. Tastes mild and sweet.
+The marrow is fatty and sweet. Unusual for a fish.
+Narrow fin right behind the head
+Venom gland under each ray
+VERY rare. The coast of Stranglethorn Vale? Or was that a rock?
+Lies motionless at 6 m. Only the eye follows.
+Registers as stone to every seeking spell.
+Prey is swallowed whole. One crab found, still alive.
+The venom is a protein. It runs in a groove along the ray.
+The dorsal fin sits close to the head
+Gas bubbles in the layer of mud
+Only in Zul'Gurub, where the water churns! Five of them call SOMETHING BIG.
+Stirs up the bottom. Visibility: 4 cm. Found by the smell.
+The smell passes through a magic shield. The mechanism is unknown.
+Rinse in running water for two days. Smell it again.
+Sulphur in the bones. Silver turns black on contact.
+Blue back with large scales
+Scent glands. The same oil as sage
+The flesh raises the body's own production of mana. The effect is even and lasts fifteen minutes.
+Only in schools. Loch Modan and Hillsbrad Foothills. Look for splashes!
+Rings on the water every 20 seconds. The school feeds near the bank.
+The mana flows calmly, without swings. Well suited for calibrating the gauge.
+Eats herbs. Seasoning is therefore unnecessary.
+Essential oils found deep inside the marrow.
+Slender, forked tail
+The eye sees in two directions
+Twice as much of the mana-forming substance as in the small Sagefish. The effect is stronger to match.
+Only in schools. Alterac Mountains, cold but worth it.
+Goes deeper than the small species, 7 to 10 m. Prefers shade.
+The brain gives off mana in its sleep. About 6 units a minute.
+Fry in its own oil. If that falls short, add one herb.
+Denser marrow than in the small species. 9 percent oil.
+Large, golden scales
+Sensitive area. Responds to touch
+The flesh contains magic that loosens the body's fixed shape. The shape returns by itself.
+Only in the Redridge Mountains, east of Lake Everstill! Why only there??
+Plays with a leaf for 12 minutes. No purpose found.
+The reading jumps between three kinds of magic with no pattern.
+Gives off laughing gas when fried. Air the room.
+The front teeth grow for life, 2 mm a month.
+The most widespread fish in the book: fresh water in over thirty zones, from the Redridge Mountains and The Barrens to Stranglethorn Vale.
+In schools in lakes and rivers. Reported from Loch Modan, Silverpine Forest, Hillsbrad Foothills, Ashenvale and the Stonetalon Mountains.
+Caught where oil lies on the water. Try the Stonetalon Mountains and The Barrens. Gahz'ranka in Zul'Gurub can carry one too.
+Only where oil lies on the water? Yes! Stonetalon Mountains and The Barrens.
+Salt water off the beginners' coasts: Durotar, Teldrassil, Tirisfal Glades, Westfall, Silverpine Forest, The Barrens and Darkshore.
+Only in winter?! No bites from April until late September.
+Azshara. Bay of Storms!! Wear gloves.
+Azshara. Scalebeard's Cave! It pulled first.
+Only off Sar'theris Strand in Desolace! Patience.
+Only off the Savage Coast in Stranglethorn Vale! Hold the rod tight.
+Only off the Misty Reed Strand in the Swamp of Sorrows! Bring a mosquito net.
+Fresh water in Undercity, Tirisfal Glades and Silverpine Forest. The lake monster Gahz'ranka in Zul'Gurub can carry one too.
+Undercity and Tirisfal Glades! Hold your nose. Maybe in the belly of Gahz'ranka too!
+Every fifth fish in Tirisfal Glades is sick. They stand still under roots.
+A catfish can taste with its whole body. The taste buds sit thickest on the barbels.
+Spotted Sunfish is just as round, but teal with black spots and a small mouth with no visible teeth.
+Among humpback anglerfish only the female wears a fishing rod on her forehead. The male grows to only about three centimetres.
+Ahi is the Hawaiian name for tuna. A tuna is never quite still. It must swim to get oxygen, even when it rests.
+Salt water in Azshara: Hetaera's Clutch, Bay of Storms and Scalebeard's Cave. Also reported from the coast of the Eastern Plaguelands.
+Time passes measurably faster in the flesh. Four hours outside equal two days in here.
+The venom cannot stand heat and breaks down in boiling. Use tongs until the pot boils.
+The smell consists of 212 substances. Most of it is hydrogen sulphide and ammonia.
+The growth rings show nine years. The fish was two years old when caught.
+Short in predators, long in those that eat plants too.
+/gillmates opens and closes. You can also add book, screensaver, guide, small, big, photo, night or visit Name.
+Salt water along the coasts, among them Azshara, Stranglethorn Vale, Desolace, Dustwallow Marsh and Tanaris.
+Can also be smoked at Cooking 300.
+The stonefish is the most venomous fish in the world. The venom sits in its fin spines, mostly on the back, and it looks like a rock on the bottom.
+Stays near the surface and snaps at insects.
+Stays at the surface with its eyes up.
+The fish
+Show arrows
+Hide arrows
+Your fish have a book now
+Your fish have a book now. Type /gillmates book.
+Every species gets its own page
+New text in The Book of Fishes
+Click to read the page
+Click to read its page in the book
+One gives weak pulses that help the eel find its way in muddy water. The other helps with the strong ones.
+A stiff, clear blade that braces the body. There is cartilage round the brain too.
+Press Arrange and dig %d things out of the sand

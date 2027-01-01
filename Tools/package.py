@@ -36,7 +36,7 @@ def build(output, build_id, release_candidate=None):
     files["GillMates.toc"] = toc.replace(f"## Version: {version}", f"## Version: {version_label}").encode()
     files["Grund.lua"] = core.replace(f'ns.VERSION = "{version}"', f'ns.VERSION = "{version_label}"').encode()
     for asset in (ADDON / "Media").rglob("*"):
-        if asset.is_file() and asset.suffix.lower() in {".ogg", ".tga"}:
+        if asset.is_file() and asset.suffix.lower() in {".ogg", ".tga", ".ttf", ".txt"}:
             files[asset.relative_to(ADDON).as_posix()] = asset.read_bytes()
     if "Media/Ikon.tga" not in files or "Mega.lua" not in files:
         raise SystemExit("Required media or Megaquarium code is missing.")

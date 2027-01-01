@@ -7,7 +7,7 @@ local catalogue = {
         { name = "", evidence = "lead" },
     },
     ["Alterac Mountains"] = {
-        { name = "", evidence = "regional", fish = { 8365, 6308 } },
+        { name = "", evidence = "regional", fish = { 8365, 6308, 21153 } },
         { name = "Lordamere Lake", fish = { 6291, 6289 } },
         { name = "Misty Shore", fish = { 8365, 6291, 6308, 6289 } },
         access = {
@@ -38,6 +38,7 @@ local catalogue = {
         },
     },
     ["Ashenvale"] = {
+        { name = "", evidence = "regional", fish = { 21071 } },
         { name = "Ashenvale pond", fish = { 6308, 6289 }, coords = "35.90, 60.50" },
         { name = "The Zoram Strand", fish = { 6361, 6358, 6359, 6360 }, coords = "13.00, 21.40" },
         { name = "Falfarren River", fish = { 6308, 6289 }, coords = "67.30, 63.90" },
@@ -162,7 +163,7 @@ local catalogue = {
         },
     },
     ["Eastern Plaguelands"] = {
-        { name = "Eastern Plaguelands", evidence = "regional", fish = { 13889, 13759, 13890, 13760, 13757, 13758 } },
+        { name = "Eastern Plaguelands", evidence = "regional", fish = { 13889, 13759, 13890, 13760, 13757, 13758, 13888, 13422, 13755, 13893 } },
         { name = "Lake Mereldar", fish = { 13889, 13759, 13890, 13760, 13757, 13758 } },
         { name = "Blackwood Lake", fish = { 13889, 13760, 13757, 13890, 13759, 13758 } },
         { name = "Thondroril River", fish = { 13758, 13759, 13889 } },
@@ -202,7 +203,7 @@ local catalogue = {
         },
     },
     ["Hillsbrad Foothills"] = {
-        { name = "", evidence = "regional", fish = { 6308, 6289 } },
+        { name = "", evidence = "regional", fish = { 21071, 6308, 6289 } },
         { name = "Southshore waters", fish = { 6361, 6358, 6359, 6360 }, coords = "55.10, 60.70" },
         { name = "Eastern Strand", fish = { 6361, 6358, 6359, 6360 }, coords = "62.20, 77.80" },
         { name = "Western Strand", fish = { 6361, 6358, 6359, 6360 }, coords = "26.60, 72.50" },
@@ -234,7 +235,7 @@ local catalogue = {
         { name = "", evidence = "lead" },
     },
     ["Loch Modan"] = {
-        { name = "", evidence = "regional", fish = { 6317 } },
+        { name = "", evidence = "regional", fish = { 6317, 21071 } },
         { name = "The Loch", fish = { 6289, 6317, 6308, 6291 }, coords = "41.43, 38.79" },
         { name = "Stonewrought Dam", evidence = "reference" },
         access = {
@@ -313,7 +314,7 @@ local catalogue = {
         { name = "Hive'Regal waters", fish = { 13889, 13759, 13890, 13760, 13757, 13758 }, coords = "59.00, 84.30" },
     },
     ["Silverpine Forest"] = {
-        { name = "", evidence = "regional", fish = { 6289 } },
+        { name = "", evidence = "regional", fish = { 6289, 21071, 6299 } },
         { name = "The Skittering Dark", fish = { 6361, 6303, 6358 } },
         { name = "North Tide's Run", fish = { 6361, 6303, 6358 } },
         { name = "South Tide's Run", fish = { 6361, 6303, 6358 } },
@@ -328,7 +329,7 @@ local catalogue = {
         },
     },
     ["Stonetalon Mountains"] = {
-        { name = "", evidence = "regional", fish = { 6308, 6289 } },
+        { name = "", evidence = "regional", fish = { 6308, 6289, 21071, 6458 } },
         { name = "Cragpool Lake", fish = { 6289, 6308, 6291 }, coords = "64.38, 43.68" },
         { name = "Blackwolf River", fish = { 6289, 6308, 6291 } },
         { name = "Mirkfallon Lake", fish = { 6308, 6289 }, coords = "46.75, 41.98" },
@@ -340,7 +341,7 @@ local catalogue = {
         { name = "Stormwind Harbor", evidence = "reference", aliases = { "Stormwind Harbour" }, coords = "26.14, 47.26" },
     },
     ["Stranglethorn Vale"] = {
-        { name = "", evidence = "regional", fish = { 8365, 6308 } },
+        { name = "", evidence = "regional", fish = { 8365, 6308, 21153 } },
         { name = "Jaguero Isle waters", fish = { 4603, 6362, 6359, 13754, 13422, 13756, 13755 }, coords = "36.20, 82.00" },
         { name = "The Savage Coast", fish = { 6362, 4603, 6359, 6308, 8365 }, coords = "17.80, 23.10" },
         { name = "Southern Savage Coast", fish = { 6362, 4603, 6359, 6308, 8365 }, coords = "23.00, 57.50" },
@@ -385,6 +386,7 @@ local catalogue = {
         { name = "", evidence = "lead" },
     },
     ["The Barrens"] = {
+        { name = "", evidence = "regional", fish = { 6458 } },
         { name = "Ratchet coast", fish = { 6361, 6303, 6358 } },
         { name = "The Merchant Coast", fish = { 6361, 6303, 6358 } },
         { name = "The Sludge Fen", fish = { 6289, 6308, 6291 } },
@@ -430,7 +432,7 @@ local catalogue = {
         },
     },
     ["Tirisfal Glades"] = {
-        { name = "", evidence = "regional", fish = { 6289 } },
+        { name = "", evidence = "regional", fish = { 6289, 6299 } },
         { name = "The North Coast", fish = { 6303 } },
         { name = "Whispering Shore", fish = { 6303 } },
         { name = "Brightwater Lake", fish = { 6291, 6289 }, coords = "68.80, 37.70 · 68.59, 53.07" },
@@ -441,7 +443,7 @@ local catalogue = {
         { name = "Golakka Hot Springs", fish = { 13758, 13759, 13760, 8365, 13757 }, coords = "30.20, 48.30" },
     },
     ["Undercity"] = {
-        { name = "", evidence = "regional", fish = { 6289, 6308, 6291 } },
+        { name = "", evidence = "regional", fish = { 6289, 6308, 6299, 6291 } },
         { name = "Magic Quarter", evidence = "reference" },
     },
     ["Wailing Caverns"] = {

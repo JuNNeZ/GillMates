@@ -83,6 +83,8 @@ jobs:
           lua5.1 tests/touch.lua da 1280 720
           lua5.1 tests/catching.lua
           lua5.1 tests/catching.lua da 1280 720
+          lua5.1 tests/book.lua
+          lua5.1 tests/book.lua da 1280 720
           lua5.1 tests/pages.lua
           lua5.1 tests/pages.lua da 1280 720
           lua5.1 tests/friendly.lua

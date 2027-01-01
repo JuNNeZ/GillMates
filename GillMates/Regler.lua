@@ -1185,7 +1185,7 @@ local JOBS = {
     { "catch", 12, "Fang %d fisk", "Catch %d fish" }, { "feed", 12, "Få fiskene til at spise %d foderpiller", "Let the fish eat %d pellets" },
     { "scrub", 15, "Skrub %d alger af ruden", "Scrub %d patches of algae" }, { "pearl", 6, "Saml %d perler", "Gather %d pearls" },
     { "look", 5, "Kig til %d af dine fisk", "Look in on %d of your fish" },
-    { "dig", 2, "Grav %d ting fri af sandet", "Dig %d things out of the sand" }, { "kinds", 3, "Fang %d forskellige arter", "Catch %d different species" },
+    { "dig", 2, "Tryk på Flyt pynt, og grav %d ting fri af sandet", "Press Arrange and dig %d things out of the sand" }, { "kinds", 3, "Fang %d forskellige arter", "Catch %d different species" },
 }
 ns.JOBS = JOBS
 ns.JOB_PEARLS, ns.JOB_BONUS = 8, 12

@@ -172,6 +172,7 @@ local function Options(opts, defaults)
         and (opts.small == nil or Integer(opts.small, 1, 4))
         and (opts.bigAt == nil or Numbers(opts.bigAt, { 1, 2 }))
         and (opts.smallAt == nil or Numbers(opts.smallAt, { 1, 2 }))
+        and (opts.bookAt == nil or Numbers(opts.bookAt, { 1, 2 }))
 end
 local function Journal(book)
     return type(book) == "table" and type(book.passes) == "table" and type(book.fish) == "table" and type(book.places) == "table"
@@ -329,7 +330,7 @@ local function Open(title, text, word, done)
     box.edit:SetText(text or "")
     box.close:SetSize(box.close.Set(L("Luk", "Close"), function() box:Hide() end), U(24))
     box.ok:SetShown(done ~= nil)
-    if done then box.ok:SetSize(box.ok.Set(word, function() done(box.edit:GetText()) end, { lit = true }), U(24)) end
+    if done then box.ok:SetSize(box.ok.Set(word, function() done(box.edit:GetText()) end, { kind = "main" }), U(24)) end
     box:Show()
     box.edit:SetFocus()
     if text then box.edit:HighlightText() end

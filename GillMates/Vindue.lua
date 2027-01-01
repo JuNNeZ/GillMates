@@ -146,6 +146,12 @@ local function Stats()
     head.food:SetText(ns.Num(db.food))
     local clean = ns.WaterClean(t)
     head.clean:SetText(L("Vand %d %%", "Water %d%%"):format(clean))
+    if W.mode ~= "small" and not ns.guest then -- a shorter bar when the numbers would run in under the buttons
+        local used = max(U(120), ceil(head.title:GetStringWidth()) + U(28)) + U(8 + 14 + 5 + 14 + 5 + 14 + 8)
+            + head.pearlIcon:GetWidth() + head.foodIcon:GetWidth() + 3 * (U(36) - U(10)) + U(14)
+        for _, text in ipairs({ head.level, head.pearls, head.food, head.clean }) do used = used + ceil(text:GetStringWidth()) end
+        head.bar.Set(db.xp / ns.NeedXP(db.level), ns.Clamp((W.headWide or U(520)) - used, U(24), U(90)), U(9), C.gold)
+    end
     local c = clean < 55 and C.bad or clean < 80 and C.gold or C.good
     head.clean:SetTextColor(c[1], c[2], c[3])
     if W.mode == "small" then
@@ -243,6 +249,7 @@ end
 
 local function DrawTools()
     local db, small, list = ns.db, W.mode == "small", {}
+    local side
     local function Add(key, text, click, o)
         local b = TOOLS[key]
         if not b then b = ns.Button(tools); TOOLS[key] = b end
@@ -259,10 +266,10 @@ local function DrawTools()
         if ns.guest.both then
             for _, t in ipairs({ "F", "S" }) do Add(t, ns.WaterName(t), function() ns.visit.Look(t) end, { lit = ns.guest.water == t }) end
         end
-        Add("home", L("Gå hjem", "Go home"), function() ns.guest = nil; ns.Fire("size") end, { lit = true })
+        Add("home", L("Gå hjem", "Go home"), function() ns.guest = nil; ns.Fire("size") end, { kind = "main" })
     elseif S.edit then
         local d = S.chosen and ns.Tank().decor[S.chosen]
-        Add("done", L("Færdig", "Done"), function() S.edit, S.chosen = false, nil; DrawTools() end, { lit = true })
+        Add("done", L("Færdig", "Done"), function() S.edit, S.chosen = false, nil; DrawTools() end, { kind = "main" })
         if ns.sand.Steps() > 0 then Add("undo", L("Fortryd", "Undo"), function() ns.sand.Undo(); DrawTools() end, { tip = L("Ét skridt tilbage: pynt, sand og lager", "One step back: decorations, sand and storage") }) end
         if d then
             Add("flip", L("Vend", "Flip"), function() ns.sand.Remember(); d.f = not d.f or nil; local c = S.chosen; ns.Fire("decor"); S.chosen = c; DrawTools() end)
@@ -275,55 +282,86 @@ local function DrawTools()
         end
     else
         local none = #db.fish == 0 -- before the first fish most buttons have nothing to do
-        if not none then Add("feed", L("Fodr", "Feed"), function() S.Feed() end, { tip = L("Eller klik i vandet", "Or click the water") }) end
+        if not none then Add("feed", L("Fodr", "Feed"), function() S.Feed() end, { icon = not small and "fodr" or nil, tip = L("Eller klik i vandet", "Or click the water") }) end
         local n = #ns.Tank().pearls
         local full = n >= ns.MAX_SAND
-        if not none or n > 0 then Add("pearls", n == 1 and L("Saml 1 perle", "Gather 1 pearl") or full and L("Saml %d perler (fuldt)", "Gather %d pearls (full)"):format(n) or n > 0 and L("Saml %d perler", "Gather %d pearls"):format(n) or L("Ingen perler", "No pearls"), S.Gather,
+        local function Pearls() Add("pearls", n == 1 and L("Saml 1 perle", "Gather 1 pearl") or full and L("Saml %d perler (fuldt)", "Gather %d pearls (full)"):format(n) or n > 0 and L("Saml %d perler", "Gather %d pearls"):format(n) or L("Ingen perler", "No pearls"), S.Gather,
             { off = n == 0, tip = full and L("Der kan højst ligge %d perler på sandet. Saml dem, så der kan komme flere.", "The sand holds at most %d pearls. Gather them so more can come."):format(ns.MAX_SAND) or L("Eller før musen hen over dem", "Or move the mouse over them") }) end
+        local dig = false -- a job to dig needs the button, also before the first fish
+        for i = 1, 3 do local job = ns.Jobs()[i]; if job.k == "dig" and not job.done then dig = true end end
+        local arrange = not small and (not none or db.casts > 0 or dig)
+        if arrange then Add("edit", L("Flyt pynt", "Arrange"), function() S.edit = true; S.Select(nil); ns.Say(L("Træk pynten på plads, eller træk i sandet for at forme det. Klik på et stykke pynt for at vende det eller lægge det væk.", "Drag decorations into place, or drag in the sand to shape it. Click a decoration to flip it or put it away.")); DrawTools() end, { icon = "flyt" }) end
+        if small and (not none or n > 0) then Pearls() end
         for _, t in ipairs({ "F", "S" }) do
             Add(t, ("%s %d/%d"):format(small and (t == "F" and L("Fersk", "Fresh") or L("Salt", "Salt")) or ns.WaterName(t), ns.CountIn(t), ns.Size(t).fish), function() db.view = t; S.Select(nil); ns.Fire("size") end, { lit = db.view == t })
         end
-        Add("pond", "Live Pond", ns.pond.Toggle, { tip = L("Et lille vindue, hvor dagens fangster samler sig, mens du fisker", "A small window that fills with the catches of this trip while you fish") })
+        local pondTip = L("Et lille vindue, hvor dagens fangster samler sig, mens du fisker", "A small window that fills with the catches of this trip while you fish")
         if small then
+            Add("pond", "Live Pond", ns.pond.Toggle, { tip = pondTip })
             Add("target", L("Målfisk", "Target"), function() W.OpenTab("album") end, { lit = FishingTarget() ~= nil })
             local nextPlace = RouteStop()
             if nextPlace then Add("routeDone", L("Stop besøgt", "Stop visited"), function() ns.extras.MarkStop(nextPlace) end) end
         else
-            if not none or db.casts > 0 then Add("edit", L("Flyt pynt", "Arrange"), function() S.edit = true; S.Select(nil); ns.Say(L("Træk pynten på plads, eller træk i sandet for at forme det. Klik på et stykke pynt for at vende det eller lægge det væk.", "Drag decorations into place, or drag in the sand to shape it. Click a decoration to flip it or put it away.")); DrawTools() end) end
-            if not none then Add("photo", L("Foto", "Photo"), function() W.Photo() end, { tip = L("Tag et billede uden knapper", "Take a picture without buttons") }) end
-            local new = ns.visit.Unseen()
-            Add("visit", L("Besøg", "Visit") .. (new > 0 and " (" .. new .. ")" or ""), function() W.OpenTab("besoeg") end, { tip = L("Kig på en vens akvarie", "Look at a friend's aquarium") })
-            if not none then
-            Add("immerse", L("Fordybelse", "Immersive"), function() W.Immerse(true) end, { tip = L("Kun akvariet. Klik på en fisk for at hilse, eller i vandet for at fodre. Luk med Escape.", "Just the aquarium. Click a fish to greet it or the water to feed. Exit with Escape.") })
-            Add("mega", L("Megaakvarium", "Megaquarium"), function() ns.mega.Show() end)
-            Add("rest", L("Pausefisk", "Screensaver"), function() W.Rest(true) end, { tip = L("Fisk over hele skærmen med verden bagved. Musen går lige igennem. Luk med Escape.", "Fish across the whole screen with the world behind them. The mouse goes straight through. Close with Escape.") })
-            end
+            Add("show", L("Vis som", "View as"), function(b)
+                local views = {}
+                if not none then
+                    views[1] = { L("Foto", "Photo"), function() W.Photo() end, { tip = L("Tag et billede uden knapper", "Take a picture without buttons") } }
+                    views[2] = { L("Fordybelse", "Immersive"), function() W.Immerse(true) end, { tip = L("Kun akvariet. Klik på en fisk for at hilse, eller i vandet for at fodre. Luk med Escape.", "Just the aquarium. Click a fish to greet it or the water to feed. Exit with Escape.") } }
+                    views[3] = { L("Megaakvarium", "Megaquarium"), function() ns.mega.Show() end }
+                end
+                views[#views + 1] = { "Live Pond", ns.pond.Toggle, { tip = pondTip } }
+                if not none then views[#views + 1] = { L("Pausefisk", "Screensaver"), function() W.Rest(true) end, { tip = L("Fisk over hele skærmen med verden bagved. Musen går lige igennem. Luk med Escape.", "Fish across the whole screen with the world behind them. The mouse goes straight through. Close with Escape.") } } end
+                ns.Menu(b, views, true)
+            end, { icon = "vis", more = "op" })
+            if n > 0 then Pearls() end -- last, so nothing moves when pearls come and go
             Add("panel", db.opts.panel and L("Skjul panel", "Hide panel") or L("Vis panel", "Show panel"), function() db.opts.panel = not db.opts.panel; W.Layout() end)
+            side = table.remove(list)
         end
     end
     W.Keys()
-    W.toolHigh = ns.Flow(list, tools, 0, 0, W.toolWide or 500, U(small and 22 or 26), U(5))
+    -- One row, with the button for the panel at the far right. Long words may need a second row.
+    local room, high = W.toolWide or 500, U(small and 22 or 26)
+    W.toolHigh = ns.Flow(list, tools, 0, 0, room - (side and side.want + U(5) or 0), high, U(5))
+    if side then side:ClearAllPoints(); side:SetSize(side.want, high); side:SetPoint("TOPRIGHT", tools, "TOPLEFT", room, 0) end
+    if S.edit ~= W.arranging then W.arranging = S.edit; W.Strip() end
     return W.toolHigh
 end
 
--- The small window has no room for a line below the tank, so there the message lies on the water for a while.
+-- Messages lie on the water for a while: across the top of the small window, in the lower left corner of the large one.
+-- While you arrange, they leave the water: onto the wood under the buttons, or outside the window when there is no room.
 local strip
 local function Strip()
-    local on = win and message and W.mode == "small" and not W.photo and not W.resting and GetTime() - messageAt < 7 and message ~= W.hello
+    local small = W.mode == "small"
+    local on = win and message and message ~= "" and not W.photo and not W.resting and not W.immersive
+        and (not small or GetTime() - messageAt < 7 and message ~= W.hello)
     if not on then if strip then strip:Hide() end return end
     if not strip then
-        strip = CreateFrame("Frame", nil, water)
+        strip = CreateFrame("Frame", nil, win) -- not on the water itself, which cuts off what lies outside it
         strip:SetFrameLevel(water:GetFrameLevel() + 88)
         strip.box = ns.Box(strip, C.deep, C.woodLight, C.woodDark)
-        strip.text = ns.Text(strip, 12)
+        strip.text = ns.Text(strip, 13)
+        strip.text:SetSpacing(2)
         strip.text:SetPoint("TOPLEFT", U(8), -U(6))
     end
-    local z = ns.Size(ns.View())
-    strip.text:SetWidth(z.w * S.k - U(28)); strip.text:SetText(message)
-    strip:ClearAllPoints(); strip:SetPoint("TOP", water, "TOP", 0, -U(6))
-    strip:SetSize(z.w * S.k - U(12), ceil(strip.text:GetStringHeight()) + U(12))
+    local wide = ns.Size(ns.View()).w * S.k
+    ns.SetFont(strip.text, small and 12 or 13)
+    strip.text:SetWidth(0); strip.text:SetText(message)
+    local want = small and wide - U(28) or min(ceil(strip.text:GetStringWidth()) + 2, floor(wide * 0.62))
+    strip.text:SetWidth(want)
+    strip:ClearAllPoints()
+    local high = ceil(strip.text:GetStringHeight()) + U(12)
+    strip:SetSize(want + U(16), high)
+    if small then strip:SetPoint("TOP", water, "TOP", 0, -U(6))
+    elseif not S.edit then strip:SetPoint("BOTTOMLEFT", water, "BOTTOMLEFT", U(8), U(8))
+    else
+        local wood = (W.under or 0) - (cabinet.plate and cabinet.plate:IsShown() and U(102) or 0)
+        if wood >= high + U(4) then strip:SetPoint("TOPLEFT", tools, "TOPLEFT", 0, -((W.toolHigh or 0) + U(8)))
+        elseif (win:GetBottom() or 0) > high + U(6) then strip:SetPoint("TOPLEFT", win, "BOTTOMLEFT", U(8), -U(4))
+        else strip:SetPoint("BOTTOMLEFT", win, "TOPLEFT", U(8), U(4)) end
+    end
     strip:Show()
 end
+W.Strip = Strip
 -- While the window is closed the last few wait, and are shown one after another the next time it opens.
 -- A message worth reading (a finished job, a prize, a new look) is not talked over: what comes meanwhile waits its turn.
 local unseen, kept = {}, {}
@@ -346,7 +384,7 @@ local function Say(text, keep)
         return
     end
     message, messageAt, held = text, GetTime(), keep
-    cabinet.say:SetText(text); Strip()
+    Strip()
 end
 local function Due() return message and GetTime() - messageAt > ((unseen[1] or later) and (held and HOLD or 6) or 14) end
 local function Following()
@@ -354,13 +392,14 @@ local function Following()
     local text = table.remove(unseen, 1)
     if text then Say(text, kept[text]) return end
     text, later = later, nil
-    if text then Say(text) else cabinet.say:SetText("") end
+    if text then Say(text) else Strip() end
 end
 ns.On("say", Say)
 
 ---------------------------------------------------------------- one step back
 -- Escape first leaves what was opened inside the window: arranging, a fish card, a species, a visit. Then it closes the window.
 local function Step()
+    if ns.MenuShown() then return ns.CloseMenu end
     if not W.IsShown() or W.photo or W.resting then return end
     if S.edit and S.chosen then return function() S.chosen = nil; DrawTools() end end
     if S.edit then return function() S.edit, S.chosen = false, nil; W.Layout() end end
@@ -390,20 +429,23 @@ function W.DropKeys() if win and W.catching then W.catching = nil; ns.CatchEscap
 ---------------------------------------------------------------- panel
 local function DrawPage(keep)
     if not panel or not panel:IsShown() then return end
+    local wide, now = 0, ns.TabOf(W.tab)
     for _, t in ipairs(ns.TABS) do
         local b = panel.tabs[t[1]]
         b:SetShown(not ns.guest)
-        b.want = b.Set(L(t[2], t[3]), function() S.Select(nil); W.tab = t[1]; ns.Fire("tab", t[1]); DrawPage() end, { lit = W.tab == t[1] and not W.card })
+        local new = t[1] == "besoeg" and ns.visit.Unseen() or 0
+        b.want = b.Set(L(t[2], t[3]) .. (new > 0 and " (" .. new .. ")" or ""), function() S.Select(nil); W.tab = t[1]; ns.Fire("tab", t[1]); DrawPage() end,
+            { lit = now == t[1] and not W.card, icon = t[4], stack = true })
+        wide = wide + b.want
+        if t[1] == "besoeg" then W.newGuests = new end
     end
-    local wide = 0
-    for _, t in ipairs(ns.TABS) do wide = wide + panel.tabs[t[1]].want end
     local inner = panel:GetWidth() - U(20)
     local gap, x = U(3), U(10)
     local extra = (inner - wide - gap * (#ns.TABS - 1)) / #ns.TABS
     for i, t in ipairs(ns.TABS) do
         local b = panel.tabs[t[1]]
         local w = i == #ns.TABS and U(10) + inner - x or floor(b.want + extra)
-        b:ClearAllPoints(); b:SetSize(w, U(27)); b:SetPoint("TOPLEFT", x, -U(10))
+        b:ClearAllPoints(); b:SetSize(w, U(44)); b:SetPoint("TOPLEFT", x, -U(10))
         x = x + w + gap
     end
     local f = W.card and ns.FishBy(W.card)
@@ -416,6 +458,7 @@ local function DrawPage(keep)
         rows = W.card and not ns.guest and ns.Card(f) or ns.pages[W.tab]()
     end
     list.Set(rows, keep and W.shownPage == key)
+    if head.help.click then head.help.Set("?", head.help.click, { tip = head.help.tip, lit = W.tab == "guide" and not W.card and not ns.guest }) end
     W.shownPage = key
     W.Keys()
 end
@@ -472,10 +515,9 @@ function W.Layout()
     head:SetShown(not bare); tools:SetShown(not bare); panel:SetShown(show); cabinet:SetShown(not bare)
     local th = DrawTools()
     local hh = U(small and 26 or 36)
-    cabinet.say:SetShown(not small)
     cabinet.care:SetShown(small and Care() ~= nil)
     Strip()
-    local under = th + U(small and (Care() and 28 or 12) or 60) + (FishingTarget() and U(66) or 0) + (PinnedZone() and U(22) or 0)
+    local under = th + U(small and (Care() and 28 or 12) or 22) + (FishingTarget() and U(66) or 0) + (PinnedZone() and U(22) or 0)
     local height = hh + wh + edge * 2 + under
     if show then height = max(height, U(560)) end
     if bare then height, left, hh, edge = wh, ww, 0, 0 end
@@ -497,6 +539,9 @@ function W.Layout()
     local bs = max(1, hh - U(10))
     head.shut:SetSize(bs, bs); head.shut:ClearAllPoints(); head.shut:SetPoint("RIGHT", -U(6), 0)
     head.grow:SetSize(bs, bs); head.grow:ClearAllPoints(); head.grow:SetPoint("RIGHT", head.shut, "LEFT", -U(4), 0)
+    head.help:SetShown(not small and not ns.guest)
+    head.help.Set("?", function() if W.tab == "guide" and db.opts.panel and not W.card then W.OpenTab("fisk") else W.OpenTab("guide") end end, { tip = L("Guide", "Guide"), lit = show and W.tab == "guide" and not W.card })
+    head.help:SetSize(bs, bs); head.help:ClearAllPoints(); head.help:SetPoint("RIGHT", head.grow, "LEFT", -U(4), 0)
 
     rim:ClearAllPoints(); rim:SetSize(ww + edge * 2, wh + edge * 2)
     rim:SetPoint("TOPLEFT", floor((left - ww - edge * 2) / 2), -hh)
@@ -508,12 +553,11 @@ function W.Layout()
         cabinet:ClearAllPoints(); cabinet:SetPoint("TOPLEFT", 0, -(hh + wh + edge * 2)); cabinet:SetSize(left, under)
         DrawCabinet(left, under, max(2, floor(k * 0.7)))
         tools:ClearAllPoints(); tools:SetPoint("TOPLEFT", cabinet, "TOPLEFT", U(8), -U(small and 7 or 11)); tools:SetSize(W.toolWide, th)
-        cabinet.say:ClearAllPoints(); cabinet.say:SetPoint("TOPLEFT", cabinet, "TOPLEFT", U(10), -(U(17) + th)); cabinet.say:SetWidth(left - U(20))
     end
     if small then cabinet.care:ClearAllPoints(); cabinet.care:SetPoint("TOPLEFT", cabinet, "TOPLEFT", U(10), -(U(9) + th)) end
     if show then
         panel:ClearAllPoints(); panel:SetPoint("TOPLEFT", left, 0); panel:SetSize(U(PANEL), height)
-        local top = U(ns.guest and 10 or 46)
+        local top = U(ns.guest and 10 or 62)
         list:ClearAllPoints(); list:SetPoint("TOPLEFT", U(10), -top); list.Resize(U(PANEL) - U(20), height - top - U(10))
     end
     if W.resting then
@@ -524,8 +568,9 @@ function W.Layout()
         win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", round((physW - left) / 2), round((physH + height) / 2))
     end
     S.label.high = U(18)
-    W.under = not small and not bare and under - th - U(44) or 0
+    W.under = not small and not bare and under - th - U(16) or 0
     Plate()
+    if S.edit then Strip() end
     DrawFishingTarget()
     S.Draw()
     if ns.Intro then ns.Intro.Draw() end
@@ -673,7 +718,7 @@ local function DrawPhotoTools()
     Add("particles", L("Effekter", "Effects"), function() Toggle("particles") end, { lit = options.particles })
     Add("weather", L("Vejr", "Weather"), function() Toggle("weather") end, { lit = options.weather })
     Add("text", L("Tekst", "Caption"), W.PhotoText, { lit = options.text ~= nil })
-    Add("capture", L("Tag foto", "Take photo"), W.TakePhoto, { lit = true })
+    Add("capture", L("Tag foto", "Take photo"), W.TakePhoto, { kind = "main" })
     Add("close", L("Luk", "Close"), function() EndPhoto(true) end)
     local width = min(physW - U(24), U(560))
     photoTools.status:SetWidth(width - U(16))
@@ -855,7 +900,7 @@ local function Ask(question, value, letters, done, word)
         naming:Hide()
         done(name)
     end
-    local a = naming.ok.Set(word or L("Gem", "Save"), Done, { lit = true })
+    local a = naming.ok.Set(word or L("Gem", "Save"), Done, { kind = "main" })
     local b = naming.no.Set(L("Fortryd", "Cancel"), function() naming:Hide() end)
     naming.ok:ClearAllPoints(); naming.ok:SetSize(a, U(24)); naming.ok:SetPoint("TOPLEFT", U(12), -U(64))
     naming.no:ClearAllPoints(); naming.no:SetSize(b, U(24)); naming.no:SetPoint("LEFT", naming.ok, "RIGHT", U(6), 0)
@@ -874,7 +919,7 @@ ns.On("rename", function(f)
 end)
 ns.On("askvisit", function()
     Ask(L("Hvem vil du besøge?", "Who do you want to visit?"), "", 60, function(name) if name ~= "" then ns.visit.Ask(name) end end)
-    naming.ok.want = naming.ok.Set(L("Besøg", "Visit"), naming.ok.click, { lit = true })
+    naming.ok.want = naming.ok.Set(L("Besøg", "Visit"), naming.ok.click, { kind = "main" })
     naming.ok:SetWidth(naming.ok.want)
 end)
 
@@ -1099,7 +1144,11 @@ ns.On("catch", function(id, n, zone, w, f, _, news)
             moved = moved .. " " .. NextStep(f)
             if ns.SwapFor(ns.Fits(f, ns.db.view) and ns.db.view or ns.db.view == "F" and "S" or "F") then hint = L("Klik for at bytte den ind", "Click to swap it in") end
         end
-        ns.Toast({ f = f, top = top, prio = prio, hint = hint, life = first and 15 or nil })
+        local read -- a new species has a page: the card leads there, once the first few have shown that it leads to the fish
+        if not hint and f.newSpecies and #ns.db.fish > 3 and ns.book.PageOf(id) then
+            hint, read = L("Klik for at læse dens side i bogen", "Click to read its page in the book"), function() ns.book.Open(id) end
+        end
+        ns.Toast({ f = f, top = top, prio = prio, hint = hint, click = read, life = first and 15 or nil })
         if W.IsShown() or not ns.db.opts.toast then ns.Say(moved) end
     end
     ns.Fire("sound", sound or ns.FishRank(f) > 3 and "level" or "goal")
@@ -1162,7 +1211,7 @@ local function Build()
     head.foodIcon:SetPoint("LEFT", head.pearls, "RIGHT", U(14), 0)
     head.food:SetPoint("LEFT", head.foodIcon, "RIGHT", U(5), 0)
     head.clean:SetPoint("LEFT", head.food, "RIGHT", U(14), 0)
-    head.grow, head.shut = ns.Button(head, 14), ns.Button(head, 14)
+    head.grow, head.shut, head.help = ns.Button(head, 14), ns.Button(head, 14), ns.Button(head, 14)
     local function Explain(from, to, title, text)
         local spot = CreateFrame("Frame", nil, head)
         Drag(spot)
@@ -1190,8 +1239,6 @@ local function Build()
 
     cabinet = CreateFrame("Frame", nil, win)
     Drag(cabinet)
-    cabinet.say = ns.Text(cabinet, 13, { 1, 0.95, 0.84 })
-    cabinet.say:SetSpacing(2)
     cabinet.care = ns.Text(cabinet, 12)
     tools = CreateFrame("Frame", nil, win)
     tools:SetFrameLevel(cabinet:GetFrameLevel() + 2)
@@ -1220,7 +1267,7 @@ local function Build()
     panel:EnableMouse(true)
     panel.box = ns.Box(panel, C.ink, C.woodLight, C.woodDark, 4)
     panel.tabs = {}
-    for _, t in ipairs(ns.TABS) do panel.tabs[t[1]] = ns.Button(panel, 13) end
+    for _, t in ipairs(ns.TABS) do panel.tabs[t[1]] = ns.Button(panel, 11) end
     list = ns.List(panel)
     W.list = list
 
@@ -1233,9 +1280,9 @@ local function Build()
         if slow >= 5 or dirty then slow = 0 end
         wait, dirty = 0, false
         Stats()
-        if strip and strip:IsShown() then Strip() end
+        Strip()
         if W.toolWide and not W.photo and not W.immersive then DrawTools(); Plate(); DrawFishingTarget() end
-        if dirtyPage or W.card or W.tab == "log" or W.tab == "butik" then dirtyPage = false; DrawPage(true) end
+        if dirtyPage or W.card or not ns.guest and W.newGuests ~= ns.visit.Unseen() or W.tab == "log" or W.tab == "butik" then dirtyPage = false; DrawPage(true) end
         if Due() then Following() end
     end)
     win:SetScript("OnHide", function()

@@ -66,7 +66,7 @@ local function Daily()
 end
 
 ---------------------------------------------------------------- fishing, flying and fighting
-local rest, hidden, pond, flying = nil, nil, nil, nil
+local rest, hidden, pond, flying, book = nil, nil, nil, nil, nil
 ns.On("fishing", function(on)
     rest = nil
     if on then
@@ -189,10 +189,11 @@ local function Command(text)
     elseif word == "pond" or word == "livepond" or word == "dam" then ns.pond.Toggle()
     elseif (word == "prøv" or word == "try") and tonumber(more) then W.Show("big"); ns.Eggs.Try(tonumber(more))
     elseif word == "felt" or word == "field" then if more ~= "" then ns.extras.OpenZone(more) else W.OpenTab("felt") end
+    elseif word == "bog" or word == "book" then ns.book.Toggle()
     elseif word == "tur" or word == "trip" then W.OpenTab("tur")
     elseif word == "guide" then W.Show("big"); ns.db.opts.panel = true; ns.scene.Select(nil); W.tab = "guide"; ns.Fire("size")
     else
-        print("|cff5cbfe0GillMates|r: " .. L("/gillmates åbner og lukker. Du kan også skrive pause, guide, lille, stor, foto, nat eller besøg Navn.", "/gillmates opens and closes. You can also add screensaver, guide, small, big, photo, night or visit Name."))
+        print("|cff5cbfe0GillMates|r: " .. L("/gillmates åbner og lukker. Du kan også skrive bog, pause, guide, lille, stor, foto, nat eller besøg Navn.", "/gillmates opens and closes. You can also add book, screensaver, guide, small, big, photo, night or visit Name."))
     end
 end
 
@@ -240,6 +241,7 @@ function E.PLAYER_LOGIN()
         Present()
         ns.CheckPrizes()
         Daily()
+        ns.book.Offer()
         if away > 1 and #ns.db.fish > 0 then
             local n = #ns.db.tanks.F.pearls + #ns.db.tanks.S.pearls
             if n > 0 then ns.Say(L("Mens du var væk, er der kommet %d perler på bunden.", "While you were away, %d pearls have gathered on the sand."):format(n)) end
@@ -255,20 +257,27 @@ function E.PLAYER_FLAGS_CHANGED(unit)
 end
 function E.PLAYER_REGEN_DISABLED()
     W.DropKeys()
+    ns.book.Keys(true)
+    if ns.typing then ns.typing:ClearFocus(); ns.typing = nil end -- the search field
     ns.copy.Hide() -- its text field would keep the keyboard
     ns.mega.Close(false)
     if W.resting then W.Rest(false) end
     if W.immersive then W.Immerse(false) end
     if not (ns.db and ns.db.opts.combat) then return end
     W.Fight(true)
+    ns.extras.PauseEditor()
+    if ns.book.IsShown() then book = true; ns.book.Hide() end
     if ns.pond.IsShown() then pond = true; ns.pond.Close() end
     if W.IsShown() then hidden = true; W.Hide() end
 end
 function E.PLAYER_REGEN_ENABLED()
     W.Keys()
+    ns.book.Keys()
     W.Fight(false)
     if hidden then hidden = nil; W.Show() end
     if pond then pond = nil; if not ns.pond.IsShown() then ns.pond.Toggle() end end
+    if book then book = nil; ns.book.Open() end
+    ns.extras.ResumeEditor()
 end
 function E.DISPLAY_SIZE_CHANGED() if ns.db then W.NewScreen() end end
 E.UI_SCALE_CHANGED = E.DISPLAY_SIZE_CHANGED

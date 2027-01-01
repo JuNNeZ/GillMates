@@ -98,11 +98,9 @@ Alle
 Süß
 Salz
 %d doppelte freilassen
-Benannte, Rekorde, seltene und Fische in den Aquarien bleiben.
 Jeder Fang gibt der Art 1 Punkt. Freigelassene Fische geben mehr. Punkte schalten neue Aussehen frei.
 In der Reserve
 Stufe %d
-Laune %d
 %s ist vollendet. Die Fische hier machen 25%% mehr Perlen.
 Sammle drei Fische aus demselben Gewässer und der Hintergrund gehört dir. Stelle zwei passende Dekorationen auf, dann zieht eine Schnecke ein und hält die Scheibe sauber.
 %s\nFische: %d/%d, du hast %d\nDeko: %s%s
@@ -118,12 +116,11 @@ Kaufen
 Gewässer
 Andere Hintergründe
 Aquarien
-Nächste: %s, %d Fische und %d Dekorationen.\n%s
 %s Perlen
-#120
 Maximale Größe, 14 Fische und 16 Dekorationen
 Erweitern
 Ausrüstung, %d von 30 Stufen
+#120
 Die Ausrüstung dient beiden Aquarien. Jede Stufe nimmt dir etwas mehr ab, und die letzten verlangen Tausende echter Fänge.
 Noch nicht gekauft
 Nächste: 
@@ -151,10 +148,10 @@ Deine Arten
 Alle drei Aussehen gehören dir
 Es fehlen %d Arten
 Noch nicht gefangen
-#150
 Tagesaufgaben
 %d von %d, bringt %d Perlen
 Für heute alles erledigt. Morgen gibt es neue Aufgaben.
+#150
 Erledige alle drei für %d weitere Perlen und 20 Futter.
 Letzte Fänge
 Noch keine neuen Fänge.
@@ -182,10 +179,10 @@ Fische über den ganzen Bildschirm, bis du zurück bist.
 So deutlich ist das Wasser im Bildschirmschoner:
 Fänge anzeigen
 Eine kleine Karte, wenn ein lebender Fisch einzieht.
-#180
 Leise
 Mittel
 Laut
+#180
 Blasen
 Glocken
 Vom Spiel
@@ -213,16 +210,15 @@ Das Fenster wird beim Angeln klein und verschwindet im Kampf. Rechtsklick auf de
 Bildschirmschoner
 Für lange Ritte und Wartezeiten: Fülle den ganzen Bildschirm mit Fischen und sieh die Welt dahinter. Nutze den Knopf oder gib /gillmates screensaver ein. Es endet mit Escape oder im Kampf.
 Ausprobieren
-#210
 Freunde
 Drücke auf Besuchen, um das Aquarium eines Freundes zu sehen. Ihr braucht beide GillMates. Du kannst auch /gillmates visit Name eingeben
 %s Fänge wurden aus deinem Log gelesen und %d Fische sind eingezogen.
+#210
 %s Fänge gelesen. Gib /gillmates ein, um deine %d Fische zu sehen.
 Alles wurde schon eingelesen.
 Fröhliches Winterhauchfest! Ein Baum für das Aquarium liegt im Lager im Laden.
 Dein Fang wird lebendig
 %d Fische, Wasser %d%%, %d Perlen im Sand\nKlick: öffnen. Rechtsklick: kleines Fenster.
-/gillmates öffnet und schließt. Du kannst auch screensaver, guide, small, big, photo, night oder visit Name anhängen.
 Während du weg warst, haben sich %d Perlen im Sand gesammelt.
 Wasser %d%%
 Leckerbissen geben
@@ -244,11 +240,11 @@ Leiste zeigen
 Zu Besuch bei %s
 Großes Fenster
 Kleines Fenster
-#240
 Das Bild liegt im Ordner Screenshots.
 Bildschirmschoner schließen
 Wie soll der Fisch heißen?
 Speichern
+#240
 Abbrechen
 Wahnsinn!
 Er lebt!
@@ -275,11 +271,11 @@ Wasseruhr
 Eiche
 Treibholz
 Mahagoni
-#270
 Nachtelfenholz
 Eisblöcke
 Goblingold
 Seegras
+#270
 Rotalgen
 Steinbogen
 Koralle
@@ -306,11 +302,11 @@ Lagune
 Eiswasser
 Mangrove
 Vulkantiefe
-#300
 Dschungelruinen
 Mondscheinküste
 Die Oase
 Unter dem Eis
+#300
 Brücke von Seenhain
 Der Burggraben
 Der Damm
@@ -337,11 +333,11 @@ In Gold gegossen
 Sternenhimmel
 JuNNeZ
 Gräbt im Sand nach Futter.
-#330
 Schwimmt frei umher.
 Versteckt sich am Tag und jagt bei Nacht.
 ein Wrack, ein Schloss, einen Schädel, Rippen oder einen Steinbogen
 Zieht rastlos hin und her.
+#330
 Wandert über den Grund.
 Steht still und schießt dann davon.
 Ruht am Tag und erwacht bei Nacht.
@@ -368,11 +364,11 @@ Freitag der 13.
 Der Discofisch
 Zeichnung
 Juwel
-#360
 Meister
 Fange %d Fische
 Lass die Fische %d Futterkugeln fressen
 Schrubbe %d Algen ab
+#360
 Schau nach %d deiner Fische
 Gewöhnlich
 Ungewöhnlich
@@ -399,11 +395,11 @@ Mutig
 Gesellig
 Frech
 Muss alles aus der Nähe sehen.
-#390
 Versteckt sich bei hastigen Bewegungen und Klopfen an der Scheibe.
 Ist als Erster beim Futter und bettelt um mehr.
 Lässt es ruhig angehen und ruht am Boden.
 Schwimmt aus lauter Freude im Kreis.
+#390
 Schwimmt direkt zu den größten Fischen.
 Mag Gesellschaft und findet leicht Freunde.
 Schleicht sich an andere heran und zwickt sie in den Schwanz.
@@ -430,11 +426,11 @@ Wetter im Aquarium
 Folgt dem Wetter, wo du im Spiel gerade bist.
 Wetter
 Regen, Schnee und Sandstürme an deinem Ort sind auch im Aquarium zu sehen. Manche Fische schauen zum Regen hinauf, Schnee macht sie langsamer, und Blitze lassen sie zusammenfahren.
-#420
 Freigelassen bringt er %d Artpunkte und 1 Perle.
 Datum nicht erfasst
 Unbekannte Art
 Geschichte des Fisches
+#420
 Fangort nicht erfasst
 Fang
 Wachstum: %s
@@ -461,11 +457,11 @@ Begrüße die Schnecke in %s
 %s · %s\nFische in diesem Aquarium: %d/%d
 \nPassende Dekorationen: %d/%d
 %s/%s Artpunkte · noch %s
-#450
 Ziel lösen
 Ziel anheften
 Zurück zum Album
 Noch keine passende Art in deinem Logbuch oder der Classic-Referenz.
+#450
 Deine eigenen Fänge stehen zuerst. Classic-Hinweise können in WoW Forever abweichen.
 Dein Logbuch
 Classic-Hinweis
@@ -492,11 +488,11 @@ Ausstellung des Gastgebers
 Fisch ansehen
 Einrichtung %d
 Gespeicherte Einrichtungen
-#480
 Aktuelle speichern
 Namen und Freunde verbergen
 Namen und Freunde teilen
 Speichere Thema, Sand und Dekoration, wie sie jetzt sind. Sieh dir eine Einrichtung an, bevor du sie benutzt.
+#480
 %d Dekorationen
 Mit Gästen geteilt
 Braucht freie Dekorationen, ein freigeschaltetes Thema oder ein größeres Aquarium.
@@ -523,11 +519,11 @@ Fang aus dem Logbuch, als Beispielfisch gezeigt
 Nicht mehr folgen
 Diesem Fisch folgen
 Ganzes Aquarium
-#510
 Nahaufnahme
 %s gefangen · %s%% des Logbuchs · %s hier
 Keine Arten in dieser Ansicht.
 %s Fische
+#510
 Keine Treffer
 %s zu %s
 Fische in der Ansicht: %s zu %s
@@ -554,11 +550,11 @@ Dämmerung
 Wochenbild vom %s · %d Fische
 Zeigt %s von %s Fängen · gewünscht %s · Grenze %d
 %s lebende Fische · %d Arten · Klick ins Wasser zum Füttern oder auf einen Fisch für die Fangzahlen
-#540
 Wähle eine Ansicht. Die Grenze gilt für Fänge aus dem Logbuch.
 Alle Fänge
 Lebende Fische
 Die Plätze richten sich nach dem Anteil der Arten an deinen Fängen.
+#540
 Nur Naturfarben
 Älteres Bild
 Neueres Bild
@@ -585,11 +581,11 @@ Notiz bearbeiten
 Notiz zum Fisch
 Aus der Ausstellung nehmen
 In die Ausstellung
-#570
 Deine Ausstellung
 Wähle bis zu fünf Fische über ihre Fischkarten.
 Text bearbeiten
 Text der Ausstellung
+#570
 Entfernen
 Notizen
 Notizen durchsuchen
@@ -616,11 +612,11 @@ Im Megaquarium finden
 Fang einen Fisch, um deinen ersten Bericht zu beginnen.
 Aus der Route nehmen
 Zur Route
-#600
 Angelroute
 Füge bis zu drei Zonen aus dem Feldführer hinzu.
 Feldführer
 Halt wieder öffnen
+#600
 Als besucht markieren
 Fehlt dir noch: %s
 Keine weiteren Hinweise im Feldführer.
@@ -647,11 +643,11 @@ Fänge auf dem Ausflug: %s
 Wartet auf deinen ersten Fang
 %s freigeschaltet · siehe Lager
 %s · %d/%d Arten in diesen Gewässern
-#630
 Live Pond: %s wurde freigeschaltet und ins Lager gelegt.
 Favorit entfernen
 Favorit
 Art im Album ansehen
+#630
 Favoriten, benannte Fische, Rekorde, seltene Fische und die in den Aquarien bleiben.
 Ruhige Ansicht
 Dämpft Licht und Blitze und zeigt weniger Partikel und gewöhnliche Fangkarten.
@@ -678,11 +674,11 @@ Einfrieren
 Effekte
 Foto machen
 WoW kann hier keinen Screenshot machen.
-#660
 Artkarte schließen
 Suche löschen
 Verfolgter Fisch
 Pflanzen A
+#660
 Pflanzen B
 Felsbogen
 Schneiden
@@ -709,11 +705,11 @@ Bestätigung ausstehend
 Angelreferenz
 Angelgewässer
 Hier sind noch keine Fischarten dokumentiert.
-#690
 Deine Fänge: %s
 Hier sind noch keine Angelgewässer dokumentiert.
 Zugangspunkte
 Sprite-Vorschau · %d Beispielfische
+#690
 Geheimnisvoller Fisch
 Dieser Fisch ist neuer als diese Version von GillMates und schwimmt in Sternenfarben, bis er eine eigene Zeichnung bekommt. Deine Fänge bleiben erhalten.
 Neu in WoW Forever. Der Ort stammt aus Fängen von Spielern.
@@ -740,11 +736,11 @@ Ins Süßwasser tauschen
 Ins Salzwasser tauschen
 Das Aquarium ist voll. Tauscht den Platz mit %s.
 Die Zahlen oben
-#720
 Trophäen, %d von %d
 Namen eingeben
 Jungfisch. Halbwüchsig auf Stufe 3.
 Dein Aquarium ist bereit. Geh angeln, und dein erster Fang zieht ein. Öffne es mit dem Fisch an der Minikarte oder gib /gillmates ein.
+#720
  · +%d Futter
 %d von %d Erfahrung bis zur nächsten Stufe.\nDu bekommst Erfahrung durch Füttern, Schrubben, Tagesaufgaben und neue Arten und Skins. Stufen öffnen größere Aquarien und mehr Hintergründe.
 %s +%d · %s von %s Punkten bis %s
@@ -755,7 +751,6 @@ Klicke, um den Fisch zu sehen
 Jeder Fang gibt 1 Futter, und du kannst %d haben. Satte Fische kosten kein Futter.
 Futter
 Glückliche Fische machen Perlen. Auch jeder fünfte Fang, Tagesaufgaben, deine Sammlung und freigelassene Fische geben Perlen. Gib sie im Laden aus.
-Sieh dir das Aquarium eines Freundes an
 Besuchen
 Wen möchtest du besuchen?
 „Nur Naturfarben“ ist an, daher zeigt das Aquarium keine Skins und Looks.
@@ -771,12 +766,12 @@ Gib dem Fisch einen Skin, den du gefunden hast. Die Zahl ist der Preis in Perlen
 Tägliche Zeile im Chat
 Die Tagesaufgaben und die Perlen auf dem Grund beim ersten Einloggen des Tages.
  · +1 Perle
-#750
  · +%d Perlen
 Zielfisch gefangen!
 Eine Trophäe!
 Neuer Skin gefunden!
 Neuer Rekord!
+#750
 Wähle den nächsten im Album.
 Willkommen! Für deine alten Fänge bekommst du %d Perlen. Gib sie im Laden aus.
 Perlen auf dem Grund: %d. Tagesaufgaben: %s.
@@ -802,12 +797,12 @@ Kurzbefehle
 Dreh das Mausrad über dem Wasser, um die Größe zu ändern. Escape geht einen Schritt zurück. In den Spieloptionen unter Tastaturbelegung kannst du eine Taste wählen, die das Aquarium öffnet.
 Ein Tipp zum Angeln
 Hier sammeln sich die Fänge von heute
-#780
 Klicke, um es zu öffnen
 Aquarium öffnen oder schließen
 Live Pond öffnen oder schließen
 Artpunkte %d/%d
 %s hat in dein Gästebuch geschrieben.
+#780
 Text auf dem Bild
 Schreibt etwas über den Fisch in den Chat. Du schickst es selbst mit Enter ab.
 %d Arten, die dir fehlen:
@@ -833,12 +828,12 @@ Dieses Aquarium hat %d Herzen.
 Dieses Aquarium hat 1 Herz.
 Eure Sammlungen
 Gruß schreiben
-#810
 gefangen in %s
 Du hast %d Arten und %d Skins. %s hat %d Arten und %d Skins. %d der Arten habt ihr beide.
 Stufe %d
 Gästebuch
 Herz geschickt
+#810
 Achte auch auf:
 Verhalten, das du gesehen hast: %d von %d
 Neues Verhalten gesehen: %s. %d von %d stehen in der Anleitung.
@@ -864,12 +859,12 @@ Liegt in seiner Höhle
 Aale und etwas mit Löchern
 Wühlt im Sand
 Welse und andere, die am Boden leben
-#840
 Schnappt an der Oberfläche
 Fische, die nahe der Oberfläche leben
 Schießt vorwärts
 Kalmare
 Faltet sein Segel
+#840
 Segelfische in voller Fahrt
 Schläft
 Nachtfische am Tag und Tagfische in der Nacht
@@ -895,12 +890,12 @@ Eine Schatztruhe, die aufrecht steht
 Baut ein Nest im Sand
 Bodenfische und eine freie Sandfläche
 Etwas im Sand Verborgenes
-#870
 Grabe im Sand, während du dekorierst
 Die Strömung dreht sich
 Klicke den Filter an
 Kann umkippen
 Richtet sich auf
+#870
 Steht fest
 Wähle, ob es umkippen kann, sich wieder aufrichtet oder fest steht
 Sand glätten
@@ -926,12 +921,12 @@ Normal
 Am größten
 Jetzt neu laden
 Das Spiel lädt seine Fenster neu. Das dauert einen Moment.
-#900
 Text und Knöpfe. Die Änderung kommt, wenn das Spiel neu lädt.
 Wie soll diese Einrichtung heißen?
 Füge hier den Text deiner Kopie ein.
 Kopie lesen
 Dieser Text ist nicht lesbar. Ist er vollständig?
+#900
 Die Kopie enthält %d Fische und %s Fänge. Sie ersetzt alles, was du hier hast. Du kannst es zwei Wochen lang rückgängig machen.
 Meine Sammlung ersetzen
 Kopie erstellen
@@ -955,12 +950,6 @@ Seltenheit
 Neueste
 Stufe
 Laune
-Alle zeigen
-Suchen
-#930
-Gib einen Namen, eine Art oder einen Skin ein
-Fische mit: %s
-Finde und sortiere deine Fische
 Kein Fisch passt.
 Gefunden: %d
 Muscheln, %d von %d
@@ -968,8 +957,8 @@ Die Sammlung ist vollständig.
 Sie liegen im Sand, jeden Tag neue. Drücke Einrichten, grabe sie aus und klicke sie danach an. Die ganze Sammlung gibt %d Perlen.
 Sand und Dekoration
 Drücke Einrichten. Ziehe im Sand, um ihn zu formen, und ziehe die Dekoration an ihren Platz. Schweres sinkt ein, und manches kann umfallen. Rückgängig geht einen Schritt zurück. Klicke auf den Filter, um die Strömung zu drehen. Unter „Themen“ kannst du bis zu sechs Einrichtungen speichern.
+#930
 Einen Schritt zurück: Dekoration, Sand und Lager
-%d Dinge aus dem Sand graben
 %d verschiedene Arten fangen
 klicken, um die Strömung zu drehen
 klicken zum Aufheben
@@ -986,9 +975,6 @@ Erzeugt eine Strömung, die du per Klick auf den Filter drehst.
 Deine: %s
 Fangen: %s
 Du hast %d von %d gefangen. Die dunklen fehlen dir noch.
-Mehr Seiten
-Weniger Seiten
-#960
 Du hast keinen lebenden Fisch dieser Art, der das Aussehen %s tragen kann.
 Du hast %s einen Gruß geschickt. Er kommt nur an, solange ihr beide online seid.
 Du hast %s ein Herz geschickt. Es kommt nur an, solange ihr beide online seid.
@@ -999,10 +985,10 @@ Unter Themen kannst du eine gespeicherte Einrichtung teilen.
 Einrichtungen
 Briefe aus Flaschen
 Gib einem deiner Fische das Aussehen %s:
-Angelbuch
 Über die Fische in %s ist noch nichts bekannt.
 Megaquarium
 Das kannst du in %s fangen
+#960
 Zurück
 Noch einmal drücken, um das Aussehen abzulegen.
 Er macht %s-mal so viele Perlen wie ein gewöhnlicher Fisch.
@@ -1019,7 +1005,6 @@ Eine neue Belohnung!
 Oder vergrößere das Aquarium im Laden.
 Ein größeres Aquarium gibt es ab Stufe %d.
 Drücke auf der Fischkarte auf Eintauschen.
-#990
 Eine ganz neue Art!
 Neue Deko im Lager
 Auf dem Sand liegen höchstens %d Perlen. Sammle sie ein, damit neue kommen können.
@@ -1034,11 +1019,10 @@ Es ist nicht bei %s angekommen. Besuche gleich noch einmal und versuche es erneu
 %s hat deinen Gruß bekommen.
 %s hat deinen Fischen einen Leckerbissen gegeben. +1 Perle.
 %s hat deinen Fischen einen Leckerbissen gegeben.
+#990
 Gehe hinüber zum anderen Aquarium ...
 %s bei %s: %d Fische und %d Dekorationen.
 Battle.net-Freund
-Arten mit: %s
-Gib eine Art oder einen Ort ein
 Keine Art passt. Versuche einen Teil des Namens oder einen Ort.
 Wähle jemanden, der online ist, oder gib einen Namen ein. Wer GillMates hat, steht oben. Die anderen haben es vielleicht nicht oder nutzen eine ältere Version.
 Gilt für Freunde, auch im Battle.net, Gilde und Gruppe.
@@ -1050,7 +1034,6 @@ Tiere zu Besuch, %d von %d
 Sie kommen vorbei, solange das Aquarium offen ist und die Deko ihnen gefällt. Zeige auf ein Tier, um zu sehen, was es anlockt.
 Neues Tier zu Besuch: %s. +%d Perlen.
 Wunsch erfüllt: %s und %d weitere.
-#1020
 Ziel erreicht: %d Arten als Meister und %d Tiere zu Besuch. +%d Perlen.
 %s Fänge! +%d Perlen.
 hat einen Wunsch
@@ -1067,6 +1050,7 @@ Molch
 Eine Höhle im Süßwasser bei Nacht
 Seepferdchen
 Drei Pflanzen im Salzwasser
+#1020
 Krake
 Eine Schatztruhe oder ein Schiffswrack im Salzwasser
 Qualle
@@ -1081,3 +1065,894 @@ Nächster Preis bei Nummer %d.
 Alle Preise sind geholt.
 Am Haken gefunden, %s
 Plunder, Muscheln, Pflanzen und Truhen können Perlen, Futter oder Deko bringen. Nummer 1, 10, 50 und 100 derselben Sache bringen immer Perlen.
+Gefleckter Sonnenbarsch, Lepomis punctatus
+Süßwasser im Redridge Mountains. Man angelt ihn im Lake Everstill, und auch die Murlocs am See tragen ihn bei sich.
+Steht in Schwärmen im flachen Wasser zwischen den Pflanzen und pickt Insekten und kleine Krebse.
+Dockmaster Baren in Lakeshire möchte zehn davon für die Quest Selling Fish.
+Das Männchen des Sonnenbarschs fegt mit dem Schwanz ein rundes Nest in den Kies und bewacht die Eier ganz allein.
+Loch Frenzy ist genauso rund, aber gelb mit braunen Flecken und spitzen Zähnen.
+Dunkle, runde Flecken am ganzen Körper
+Kleines Maul ohne sichtbare Zähne
+Goldener Schwanz und goldene Flossen
+Hornhecht, Belone belone
+Steht ganz still dicht unter der Oberfläche und schießt dann kleinen Fischen nach.
+Kommt auch in das Specklefin Feast, zwölf auf einmal.
+Die Gräten des Hornhechts sind grün. Die Farbe ist harmlos und bleibt auch beim Kochen.
+Slitherskin Mackerel hat Wellen auf dem Rücken und keine lange Schnauze.
+Langer, dünner Schnabel
+Gelbe Punkte in Reihen
+#1050
+Die Rückenflosse sitzt weit hinten
+Tief gegabelter gelber Schwanz
+Schlammspringer, Periophthalmus
+Ruhiges Süßwasser in vielen Zonen, darunter The Barrens, Ashenvale, Darkshore, Elwynn Forest und Redridge Mountains.
+Hält sich an die anderen kleinen Fische und stützt sich beim Ausruhen auf die Brustflossen.
+Schlammspringer können auf ihren Brustflossen an Land laufen und durch die Haut atmen, solange sie nass ist.
+Zulian Mudskunk hat die gleichen Augen, ist aber braun, mit Schlamm gestreift und lebt nur in Zul'Gurub.
+Die Augen sitzen oben auf dem Kopf
+Sehr langer, breiter Kiefer
+Kräftige Brustflosse zum Aufstützen
+Der Schwanz läuft spitz zu
+Ukelei, Alburnus alburnus
+Süßwasser, wo neue Angler anfangen: Elwynn Forest, Dun Morogh, Durotar, Teldrassil, The Barrens und Darkshore.
+Lebt in dichten Schwärmen nahe der Oberfläche, wo seine Seiten im Licht blitzen.
+In Frankreich machte man einst künstliche Perlen aus dem glänzenden Silber der Ukeleischuppen.
+Slitherskin Mackerel ist länger, hat Wellen auf dem Rücken und lebt im Salzwasser.
+Sehr großes, dunkles Auge
+Blanke silberblaue Schuppen
+Lachsrosa Flossen
+Könnte jeder Fisch sein, dem es nicht gut geht
+Bleibt am Grund und sucht langsam mit den Barteln nach Futter.
+Kann roh gegessen werden, aber kein Rezept braucht ihn.
+Ein eingefallener Bauch, angelegte Flossen und trübe Augen verraten Aquarianern einen kranken Fisch.
+Bristle Whisker Catfish hat auch Barteln, ist aber kräftig und gesund und hat einen rosa Bauch.
+Großes, trübes Auge
+Abgemagerter, dünner Körper
+Ausgefranste Rückenflosse
+Kurze Barteln am Maul
+Atlantische Makrele, Scomber scombrus
+Schwimmt in schnellen Schwärmen, die alle auf einmal wenden.
+#1080
+Die Makrele hat keine Schwimmblase. Sie muss ihr Leben lang schwimmen, um nicht zu sinken.
+Rainbow Fin Albacore hat die gleichen Flösschen vor dem Schwanz, aber Flossen in allen Farben des Regenbogens.
+Dunkle Wellen am Rücken
+Rosa Streifen an der Seite
+Eine Reihe Flösschen vor dem Schwanz
+Wels, Silurus glanis
+Wühlt im Sand nach Würmern und Schnecken und findet sie mit den Barteln.
+Sickly Looking Fish hat auch Barteln, ist aber dünn und blass.
+Lange Barteln zum Tasten und Schmecken
+Kleines Auge
+Glatter rosa Bauch ohne Schuppen
+Hohe, gezackte Rückenflosse
+Roter Piranha, Pygocentrus nattereri
+Nur aus The Loch und den anderen Gewässern in Loch Modan bekannt. Auch die lebenden Loch Frenzy im See tragen ihn bei sich.
+Schwimmt im Schwarm und fällt gemeinsam über das Futter her.
+Ein Piranhaschwarm dient vor allem dem Schutz. Jeder Fisch fürchtet, der äußerste zu sein.
+Kleine, spitze Zähne
+Braune Flecken, am größten auf dem Rücken
+Großes Auge mit hellem Ring
+Schwarzer Anglerfisch, Melanocetus johnsonii
+Salzwasser an den Küsten von gut zwanzig Zonen. Am leichtesten in den Schwärmen vor Dustwallow Marsh, Stranglethorn Vale und Wetlands zu finden.
+Ruht am Tag und jagt nachts mit halb offenem Maul.
+Oil Covered Fish hat das Öl außen am Körper, rote Augen und keinen Haken auf der Stirn.
+Schwarzes, blankes Maul. Hier sitzt das Öl
+Haken auf der Stirn
+Großes gelbes Auge, das im Dunkeln gut sieht
+Gezackte Flossen
+Roter Schnapper, Lutjanus campechanus
+Salzwasser in vierzehn Zonen, meist in Schwärmen vor Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh und Tanaris.
+Neugierig und leicht zu locken. Er schwimmt zu allem Neuen im Wasser hin.
+#1110
+Rotes Licht dringt im Meer nicht tief ein. In zwanzig Metern Tiefe sieht ein Roter Schnapper grau aus und ist schwer zu entdecken.
+Redgill ist auch rot, lebt aber im Süßwasser und hat keinen gelben Bauch.
+Flammend rote Rückenflosse
+Das Rot endet in Flammen am gelben Bauch
+Auge mit breitem blauem Ring
+Karpfen, Cyprinus carpio
+Sehr selten. Bekannt von den Küsten von Wetlands, Hillsbrad Foothills und Ashenvale.
+Bleibt dicht an Felsen und Höhlen und bewegt sich nur ungern.
+Kann ab Stufe 20 als Einhandstreitkolben geschwungen werden: 22-42 Schaden und +4 Stärke.
+Fischschuppen wachsen in Ringen wie ein Baum. Beim Karpfen kann man sie zählen und so sein Alter bestimmen.
+Plated Armorfish hat Platten statt Schuppen und ist grün und kantig.
+Große Schuppen wie Dachziegel aus Stahl
+Orangefarbener Schwanz und Flossen
+Kleines, geschlossenes Maul
+Weißer Thun, Thunnus alalunga
+Salzwasser an nördlichen Küsten: Wetlands, Silverpine Forest, Hillsbrad Foothills, The Barrens, Westfall, Ashenvale und Darkshore.
+Zieht rastlos hin und her und jagt im offenen Wasser.
+Thunfische halten ihre Muskeln wärmer als das Wasser. Darum können sie auch in kalten Meeren schnell jagen.
+Slitherskin Mackerel hat auch Flösschen vor dem Schwanz, ist aber grün mit Wellen auf dem Rücken.
+Sehr lange Brustflosse, das Zeichen des Weißen Thuns
+Schwanz und Flossen in den Farben des Regenbogens
+Dunkle Balken hinter dem Maul
+Kabeljau, Gadus morhua
+Salzwasser an felsigen Küsten in elf Zonen, darunter Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh und Tanaris.
+Bleibt dicht an Felsen und Höhlen, wo seine Schuppen mit dem Stein verschmelzen.
+Kommt auch in das Specklefin Feast.
+Ein großer Kabeljau kann mehrere Millionen Eier auf einmal legen. Fast keines davon wird erwachsen.
+Bristle Whisker Catfish hat viele Barteln und nur eine hohe Rückenflosse.
+Drei Rückenflossen in einer Reihe
+Eine einzelne Bartel unter dem Kinn
+#1140
+Moosgrüne Schuppen wie nasser Stein
+Helle Linie an der Seite
+Blaufisch, Pomatomus saltatrix
+Schwimmt im Schwarm, aber schwerfälliger als die anderen, weil das Öl klebt.
+Kann roh gegessen werden. In der Alchemie nützt das Öl nichts.
+Öl auf dem Wasser ist für Eier und Jungfische am gefährlichsten. Erwachsene Fische können oft wegschwimmen.
+Oily Blackmouth hat das Öl im Maul, ist violett und hat einen Haken auf der Stirn.
+Schwarzes Öl, das an der Seite herabläuft
+Dunkelrotes Auge
+Kräftige, breite Zähne
+Der saubere türkise Bauch zeigt die wahre Farbe
+Schafskopf-Brasse, Archosargus probatocephalus
+Nur in den Oasen von The Barrens und in den Wailing Caverns darunter.
+Neugierig und völlig furchtlos. Er schwimmt zu allem hin, was sich bewegt.
+Das Gericht verwandelt dich in einen Piraten oder Ninja. Roh kann er dich einschläfern oder zum Tanzen bringen.
+Der Druide Naralex schläft in den Wailing Caverns. Sein Albtraum hat alles Leben um ihn herum verändert, auch die Fische.
+Whimsyfin hat die gleichen albernen Zähne, ist aber golden mit hellblauen Flossen.
+Schiefe Zähne, die menschlich aussehen
+Viel zu großes Auge mit blauem Ring
+Rote Balken ohne Ordnung
+Forelle, Salmo trutta
+Klares Süßwasser in über zwanzig Zonen, darunter Feralas, Stranglethorn Vale, The Hinterlands, Azshara und Thousand Needles.
+Steht hoch im Wasser mit dem Kopf zur Strömung und nimmt, was hineinfällt.
+Eine Forelle kann ihre Farbe dem Grund anpassen, über dem sie lebt. Zwei aus demselben Bach können ganz verschieden aussehen.
+Whitescale Salmon ist schlanker, hat wenige Flecken und keinen glänzenden Kopf.
+Kopf, der wie Mithril glänzt
+Dunkle Punkte auf türkisem Rücken
+Kleine Fettflosse vor dem Schwanz, wie alle Lachsfische sie haben
+Goldener Schwanz
+Zackenbarsch, Epinephelus
+#1170
+Nur an der Küste von Darkshore.
+Bewacht sein eigenes Revier und saugt die Beute mit einem einzigen Schluck ein.
+Gubber Blump in Auberdine möchte sechs davon. Dafür bekommst du die Angel der Familie.
+Viele Zackenbarsche beginnen ihr Leben als Weibchen. Die größten werden zu Männchen, wenn sie alt genug sind.
+Large Mightfish ist größer, leuchtend blau und hat ein geschlossenes Maul mit gleichmäßigen Zähnen.
+Riesiges Maul mit spitzen Zähnen
+Dunkle Wolken an der Seite
+Runder Schwanz für kurze Spurts
+Muräne, Muraena helena
+Salzwasser vor Azshara, Tanaris, Feralas, Stranglethorn Vale und The Hinterlands, in Schwärmen wie allein.
+Versteckt sich am Tag in Höhlen, nur der Kopf schaut heraus, und jagt nachts.
+Die Muräne hat ein zweites Paar Kiefer im Rachen. Es schießt vor und zieht die Beute hinunter.
+Lightning Eel ist dicker, violett und voller leuchtender Punkte.
+Das Maul steht immer offen. So atmet sie
+Eine lange Flosse über den ganzen Rücken
+Haut wie Stein, braun und gestreift
+Großaugenbarsch, Priacanthus
+Salzwasser vor Azshara, Tanaris, Feralas, The Hinterlands und Jaguero Isle in Stranglethorn Vale.
+Ruht am Tag und jagt nachts mit seinen großen Augen.
+Das Auge des Großaugenbarschs hat hinten einen Spiegel, der das Licht zweimal durch die Netzhaut schickt.
+Large Mightfish ist blau und türkis und hat einen roten Ring um das Auge.
+Riesiges Auge mit blauem Ring
+Gerade Reihe gleichmäßiger Zähne
+Glänzende, smaragdgrüne Schuppen
+Gemeiner Kalmar, Loligo vulgaris
+Salzwasser vor Azshara, Feralas, Tanaris, The Hinterlands und Jaguero Isle. Nach Zählungen der Spieler nur von Ende September bis März.
+Bewegt sich in Stößen, indem er Wasser ausstößt, meist nachts.
+Ein Kalmar hat drei Herzen und blaues Blut.
+Keine andere Art im Buch hat Arme. Darkclaw Lobster hat dafür Beine und Scheren.
+Zwei lange Fangarme mit Keulen am Ende
+#1200
+Großes Auge auf jeder Seite
+Dreieckige Flossen zum Steuern
+Wolfsbarsch, Dicentrarchus labrax
+Salzwasser vor Azshara, Feralas, Tanaris, The Hinterlands und Jaguero Isle. Nach Zählungen der Spieler nur in der warmen Hälfte des Jahres.
+Bewacht am Tag einen festen Platz und verjagt, was zu nahe kommt.
+Kann roh gegessen werden. Kein Rezept bekannt.
+Wolfsbarsche ziehen im Sommer in warmes, flaches Wasser und in die Tiefe, wenn es kalt wird.
+Sunscale Salmon ist auch golden, hat aber runde Flossen und kann im Süßwasser leben.
+Goldener Körper
+Olivgrüner, gegabelter Schwanz
+Das Maul steht ein wenig offen
+Zitteraal, Electrophorus
+Seen und Flüsse in fünfzehn Zonen für Erfahrene, darunter Feralas, Azshara, Felwood, Moonglade und beide Pestländer.
+Die Argentumdämmerung bestellt ihn über einen Handwerkerauftrag. Kein Rezept bekannt.
+Der Zitteraal ist gar kein Aal, sondern ein Messerfisch. Der stärkste je gemessene gab 860 Volt ab.
+Stonescale Eel ist dünner, braun wie Stein und leuchtet nicht.
+Leuchtende blaue Punkte
+Gekräuselte elektrische Fäden am Rücken
+Spitze Zähne
+Flussbarsch, Perca fluviatilis
+Süßwasser in siebzehn Zonen, darunter The Hinterlands, Feralas, Felwood, Un'Goro Crater und beide Pestländer.
+Das Weibchen legt seine Eier in einem langen Gallertband ab, das es um die Pflanzen wickelt.
+Firefin Snapper hat einen gelben Bauch und einen blauen Ring um das Auge und lebt im Salzwasser.
+Leuchtend rote Kiemenspalte, die ihm den Namen gab
+Rückenflosse mit spitzen Stacheln
+Dunkelroter, gegabelter Schwanz
+Grauer Schnapper, Lutjanus griseus
+Seen und Flüsse in neunzehn Zonen, darunter Feralas, Azshara, Moonglade, Felwood und Eastern Plaguelands.
+Ruht am Tag und erwacht nachts. Er beißt am besten nach Mitternacht und am Nachmittag fast nie.
+Der Graue Schnapper ist einer der wenigen Schnapper, die Flüsse hinaufschwimmen und im Süßwasser leben können.
+#1230
+Greater Sagefish ist auch blau, hat aber eine hohe, spitze Rückenflosse und einen grünen Streifen.
+Hohe Rückenflosse, dunkel wie die Nacht
+Cremefarbener Streifen unten an der Seite
+Lavendelfarbener Kopf
+Goldforelle, Oncorhynchus aguabonita
+Seen und Flüsse in sechzehn Zonen, darunter Feralas, Azshara, The Hinterlands, Un'Goro Crater und Western Plaguelands.
+Schwebt bei Tageslicht zwischen den Pflanzen. Er beißt am besten am Nachmittag und nachts fast nie.
+Die Goldforelle stammt aus kalten Bächen hoch in den Bergen Kaliforniens.
+Summer Bass ist auch golden, hat aber olivgrüne Flossen und lebt im Meer.
+Feine Schuppen in der Farbe der Sonne
+Runde, goldene Flossen
+Heller Bauch
+Europäischer Hummer, Homarus gammarus
+Läuft über den Grund und zeigt allem, was zu nahe kommt, seine Scheren.
+Kommt auch in das Grand Lobster Banquet, zwölf auf einmal.
+Ein Hummer muss aus seinem Panzer steigen, um zu wachsen. Danach versteckt er sich, bis der neue hart ist.
+Winter Squid hat auch kein Rückgrat, aber weiche Arme und keinen Panzer.
+Fast schwarze Scheren: eine knackt, die andere schneidet
+Lange Fühler
+Gegliederter Hinterleib
+Schwanzfächer zum Rückwärtsschwimmen
+Atlantischer Lachs, Salmo salar
+Kaltes Wasser in dreizehn Zonen, darunter Winterspring, Eastern Plaguelands, Silithus und Burning Steppes.
+Schwebt zwischen den Pflanzen und spart Kraft für die Reise flussaufwärts.
+Ein Lachs findet vom Meer zurück in den Bach, in dem er geboren wurde, zum Teil am Geruch.
+Mithril Head Trout hat einen glänzenden Kopf, goldene Flossen und viel mehr Flecken.
+Weiße Schuppen am Bauch
+Stahlblauer Rücken mit kleinen Tupfen
+Kräftiger, gegabelter Schwanz
+Kofferfisch, Ostracion
+#1260
+Aus neun Zonen für Erfahrene bekannt, darunter Winterspring, Silithus, Eastern Plaguelands, Burning Steppes und Stratholme.
+Bleibt dicht an Felsen und Höhlen und vertraut auf seinen Panzer.
+Die Argentumdämmerung bestellt ihn auch roh über einen Handwerkerauftrag.
+Die Schuppen des Kofferfischs sind zu einem steifen Kasten verwachsen. Nur Flossen, Augen und Maul sind beweglich.
+Steelscale Crushfish hat runde Schuppen und ist grau mit orangefarbenen Flossen.
+Dicke, grüne Knochenplatten
+Spitze Schnauze
+Orangefarbener Schwanz
+Riesenzackenbarsch, Epinephelus itajara
+Ruht am Tag und erwacht nachts. Kaum ein anderer Fisch traut sich in seine Nähe.
+Der Riesenzackenbarsch kann über 300 Kilo wiegen. Fremde erschreckt er mit einem tiefen Dröhnen aus der Schwimmblase.
+Glossy Mightfish ist kleiner, ganz grün und hat einen blauen Ring um das Auge.
+Türkise Flecken auf königsblauem Körper
+Auge mit rotem Ring
+Breites Maul mit gleichmäßigen Zähnen
+Gelbflossen-Thun, Thunnus albacares
+Nur im Verdantis River in Feralas.
+Ruht am Tag und jagt nachts.
+Nat Pagle möchte ihn für die Quest Nat Pagle, Angler Extreme, einen von vier seltenen Fischen.
+Sar'theris Striker ist graublau mit Tarnstreifen und hat einen stumpfen Kopf.
+Hellblaue Streifen auf tiefblauem Körper
+Dünner, gegabelter Schwanz für Tempo
+Lange, steife Flossen
+Felsenbarsch, Morone saxatilis
+Nur vor dem Sar'theris Strand in Desolace.
+Steht still im Wasser und schießt dann der Beute nach.
+Amerikanische Angler nennen den Felsenbarsch Striper. Er lebt im Meer, laicht aber in Flüssen.
+Feralas Ahi ist tiefer blau mit hellen Streifen und hat einen dünnen Schwanz.
+Dunkle Tarnstreifen auf dem Rücken
+Stumpfer Kopf
+#1290
+Hellblauer Bauch
+Fächerfisch, Istiophorus platypterus
+Nur vor der Savage Coast in Stranglethorn Vale.
+Zieht rastlos durchs offene Wasser und legt das Segel an, wenn er schneller wird.
+Fächerfische jagen in Gruppen. Mit aufgestelltem Segel treiben sie kleine Fische zu einer dichten Kugel zusammen.
+Misty Reed Mahi Mahi hat auch eine lange Rückenflosse, aber keinen Schnabel.
+Riesiges lachsrosa Segel
+Langer, dünner Schnabel
+Rosa, gegabelter Schwanz
+Goldmakrele, Coryphaena hippurus
+Nur vor dem Misty Reed Strand in Swamp of Sorrows.
+Zieht rastlos dicht unter der Oberfläche hin und her.
+Mahi-Mahi heißt auf Hawaiianisch sehr stark. Nur das Männchen hat die hohe, steile Stirn.
+Savage Coast Blue Sailfin hat einen langen Schnabel und ein viel höheres Segel.
+Hohe, steile Stirn
+Eine Rückenflosse über den ganzen Rücken
+Tief gegabelter Schwanz
+Wahoo, Acanthocybium solandri
+Nur vor der Küste von Stranglethorn Vale während des Angelwettbewerbs am Sonntag, in Schwärmen von Speckled Tastyfish.
+Zieht rastlos hin und her und ist der Schnellste von allen.
+Lässt sich in Booty Bay gegen Nat Pagle's Extreme Anglin' Boots tauschen. Er hält nur vier Stunden.
+Der Wahoo schafft auf kurzen Strecken über 70 Kilometer in der Stunde.
+Dezian Queenfish hat auch weiße Bänder, ist aber orange und viel weniger schnittig.
+Breite helle Bänder mit schwarzem Rand
+Violetter, gegabelter Schwanz
+Skalar, Pterophyllum scalare
+Gleitet ruhig durchs Wasser und zieht die langen Flossen hinter sich her.
+Lässt sich in Booty Bay gegen den Lucky Fishing Hat tauschen. Er hält nur vier Stunden.
+Skalare hüten ihre Eier gemeinsam. Die Eltern fächeln mit den Flossen frisches Wasser darüber.
+Sagefish hat auch eine hohe Rückenflosse, ist aber lang und blau und nicht flach wie eine Raute.
+#1320
+Flacher Körper in Rautenform
+Lange, lachsrosa Flossen
+Dünne Flosse, die wie ein Faden nachzieht
+Clownfisch, Amphiprion
+Neugierig und mutig für seine Größe. Er schwimmt herbei und schaut nach.
+Lässt sich in Booty Bay gegen High Test Eternium Fishing Line tauschen. Er hält nur vier Stunden.
+Bei den Clownfischen herrscht das größte Weibchen. Stirbt es, wechselt sein Partner das Geschlecht und wird die neue Königin.
+Brownell's Blue Striped Racer hat die gleiche Art Bänder, ist aber blau und schlank.
+Breite weiße Bänder mit schwarzem Rand
+Runder, orangefarbener Schwanz
+Juwelen-Riffbarsch, Plectroglyphidodon lacrymatus
+In Schwärmen an der Küste von Stranglethorn Vale, nur während des Angelwettbewerbs am Sonntag ab 14 Uhr.
+Schwebt zwischen den Pflanzen und hält sich an die anderen aus dem Schwarm.
+Wer in Booty Bay als Erster vierzig abgibt, gewinnt den Wettbewerb. Er hält nur vier Stunden.
+Dieser Riffbarsch legt sich einen eigenen Algengarten an und jätet die Pflanzen, die er nicht mag.
+Greater Sagefish ist auch violett, aber länger und ohne die hellen Punkte.
+Winzige, cremegelbe Punkte
+Hohe, runde Rückenflosse
+Gegabelter Schwanz
+Steinfisch, Synanceia verrucosa
+Sehr selten. Von der Küste von Stranglethorn Vale gemeldet.
+Ruht am Tag, so still, dass man ihn für einen Stein hält.
+Kann ab Stufe 40 als Einhandstreitkolben geschwungen werden: 46-87 Schaden und +8 Ausdauer.
+Steelscale Crushfish ist auch ein Streitkolben, aber rund, grau und mit orangefarbenen Flossen.
+Haut so rau wie Fels
+Weit offenes Maul
+Magentafarbene Flossen und Schwanz
+Vieraugenfisch, Anableps anableps
+Nur in Zul'Gurub, an Stellen mit schlammigem, brodelndem Wasser.
+Fünf davon an einem Mudskunk Lure locken das Seeungeheuer Gahz'ranka am Pagle's Point hervor.
+#1350
+Der Vieraugenfisch hat geteilte Augen. Er sieht gleichzeitig über und unter Wasser.
+Longjaw Mud Snapper hat die gleichen Augen, ist aber blaugrau und lebt in vielen Zonen.
+Augen oben auf dem Kopf
+Mit Schlamm und Ocker gestreifte Haut
+Kräftige Brustflosse
+Äsche, Thymallus thymallus
+Schwebt zwischen den Pflanzen und stellt die Rückenflosse auf, wenn er einem anderen begegnet.
+Er gibt Mana, sogar roh gegessen.
+Der lateinische Name der Äsche kommt vom Thymian. Eine frische Äsche soll nach dem Kraut geduftet haben.
+Greater Sagefish ist größer und violett und hat spitze Stacheln in der Rückenflosse.
+Hohe, runde Rückenflosse wie ein Segel
+Salbeigrüner Streifen unten an der Seite
+Arktische Äsche, Thymallus arcticus
+In Schwärmen in Seen und Flüssen. Gemeldet aus Stranglethorn Vale, Alterac Mountains und Riverglades.
+Schwebt zwischen den Pflanzen und hält die kleineren Salbeifische auf Abstand.
+Das Männchen der Äsche legt beim Laichen seine hohe Rückenflosse über das Weibchen.
+Sagefish ist kleiner und hellblau und hat eine runde Rückenflosse ohne Stacheln.
+Hohe Rückenflosse mit spitzen Stacheln
+Violettblauer Körper
+Goldfisch, Carassius auratus
+Nur in Redridge Mountains, in den Gewässern östlich von Lake Everstill und bei Stonewatch Falls.
+Neugierig und verspielt. Er folgt allem, was sich bewegt.
+Das Gericht verwandelt dich für eine Stunde in einen Piraten oder Ninja, diesmal als Orc.
+Der Goldfisch wurde vor mehr als tausend Jahren in China gezüchtet und kann sich monatelang erinnern.
+Deviate Fish hat die gleiche Art Zähne, aber rote Balken und stammt aus The Barrens.
+Alberne Hasenzähne
+Großes Auge mit orangefarbenem Ring
+Hellblauer Schwanz wie ein Fächer
+%d von %d Arten sind beschrieben. Fange eine Art, dann bekommt sie ihre Seite.
++%d Rüstung für 15 Minuten
+#1380
++%d Angriffskraft für 15 Minuten
++%d Angeln für 15 Minuten
++%d Zauberschaden für 15 Minuten
++%d %% kritische Trefferchance für 15 Minuten
+Alchemie %d. Braucht %d Fische.
+Alchemie. Der Fisch wird so verwendet, wie er ist.
+Rund um die Uhr
+Köder
+Der Köder bestimmt nicht den Fisch. Er macht dich geschickter, sodass weniger entkommen.
+Verhalten
+Leicht zu verwechseln mit
+Fange den ersten, dann wird die Seite fertig gezeichnet.
+Inhalt
+Kochkunst %d.
+Notiz ändern
+Kenner
+Hier zu finden
+Süß- und Salzwasser
+Süßwasser
+Lebensraum
+Wird geschrieben, wenn du %d gefangen hast.
+Zuletzt %s
+Dazu kommt: %s.
+Fast Rekord
+Kein Rezept damit bekannt.
+Noch keiner gefangen.
+Im Feldführer öffnen
+Prachtexemplare
+Ähnelt in Wirklichkeit: %s
+Salzwasser
+#1410
+Geübt
+Das Buch der Fische
+Die lateinischen Namen sind vom Buch erfunden. Orte, Quests und Rezepte stammen aus dem Spiel. Besonderheiten und Verwandte stammen von echten Tieren.
+Das Buch kennt %d Angelstellen in %d Zonen.
+So sieht er in deinem Aquarium aus: jung, halbwüchsig und ausgewachsen.
+Seite aufschlagen
+Verwendet in: %s.
+Nutzen und Köder
+Nutzen und Feldnotizen
+Wissenswertes
+Notiz schreiben
+Deine Feldnotizen
+Deine eigene Notiz
+gefangen
+schwerster %s
+%s löschen?
+Jetzt löschen
+%d Doppelte …
+%d von %d
+1 Doppelter …
+Reihenfolge wählen
+Sammlung
+Fisch suchen
+Art oder Ort suchen
+Im Buch der Fische nachschlagen
+Als Nächstes: %s, %d Fische und %d Dekorationen.
+Anleitung
+Ansicht
+Jede Art hat eine Seite mit Kupferstich, Merkmalen, Lebensraum und Nutzen. Die Seite öffnet sich mit dem ersten Fang und wächst bei 10 und 50. Du findest das Buch unter Sammlung, oder tippe /gillmates book.
+Die farbige Tinte kam später dazu, von mehr als einer Hand. Nicht alles davon ist bewiesen. Die Notizen mit Bleistift stimmen.
+#1440
+Organe
+Knochen
+Die Probe war nichts als Öl.
+Die Pfeile und Texte auf der Zeichnung
+Unter der Haut
+Bis auf die Knochen
+Kiemen
+Holen Sauerstoff aus dem Wasser. Das Blut färbt sie rot.
+Herz
+Hat nur einen Vorhof und eine Kammer und schickt das Blut direkt zu den Kiemen.
+Leber
+Speichert Energie für magere Zeiten und reinigt das Blut.
+Magen
+Kann sich dehnen, wenn die Beute groß ist.
+Darm
+Blindsäcke
+Kleine Taschen hinter dem Magen, die helfen, die Nahrung aufzunehmen.
+Schwimmblase
+Ein Gasbeutel, mit dem der Fisch seine Tiefe hält, ohne zu schwimmen.
+Niere
+Der dunkelrote Streifen unter der Wirbelsäule. Sie bildet Blut und hält das Salz im Gleichgewicht.
+Roter Muskel
+Für lange Reisen. Er ist voller Blut und ermüdet kaum.
+Darm ohne Magen
+Karpfenfische haben gar keinen Magen. Die Nahrung geht direkt in den langen Darm.
+Schwimmblase mit vielen Kammern
+Die Schwimmblase eines Fächerfischs ist in viele kleine Blasen geteilt.
+Giftdrüsen
+Sitzen an den Stacheln der Rückenflosse. Druck auf den Stachel presst das Gift nach oben.
+Das elektrische Hauptorgan
+#1470
+Tausende flache Zellen in Reihe, wie eine Batterie. Es gibt die starken Schläge.
+Die kleineren elektrischen Organe
+Tintenbeutel
+Stößt eine schwarze Wolke aus, während der Kalmar flieht.
+Gehirn
+Geformt wie ein Ring. Die Speiseröhre läuft mitten hindurch.
+Eines von drei Herzen
+Zwei pumpen Blut zu den Kiemen und eines in den übrigen Körper.
+Mitteldarmdrüse
+Die grüne Masse erledigt die Arbeit von Leber und Bauchspeicheldrüse.
+Magen mit Zähnen
+Der Hummer kaut mit drei Zähnen im Magen zu Ende.
+Scherenmuskel
+Füllt fast die ganze Schere und gibt ihr die Kraft.
+Läuft gerade durch den Hinterleib bis zum Schwanz.
+Herz im Rücken
+Liegt direkt unter dem Schild. Das Blut eines Hummers ist bläulich.
+Schädel
+Aus vielen kleinen Knochen zusammengesetzt, weit mehr als beim Menschen.
+Kiefer
+Die Form von Kiefern und Zähnen verrät, wovon der Fisch lebt.
+Wirbelsäule
+Eine Kette von Wirbeln. Sie biegt sich hin und her, wenn der Schwanz schlägt.
+Rippen
+Schützen die Organe. Sie treffen sich vorn nicht wie deine.
+Flossenstrahlen
+Halten die Flosse gespannt und lassen sich wie ein Fächer falten.
+Schwanzplatte
+Die letzten Wirbel sind zu einem Fächer verwachsen, der die Schwanzflosse trägt.
+Kiemendeckel
+#1500
+Knochenplatten, die die Kiemen schützen und das Wasser hindurchpumpen.
+Brustflosse
+Sie sitzt an einem Knochenbogen hinter dem Kopf und entspricht deinem Arm.
+Bauchflosse
+Entspricht deinen Beinen, steuert und bremst aber.
+Angelrute
+Ein Flossenstrahl, der nach vorn auf die Stirn gewandert ist.
+Speer
+Der verlängerte Oberkiefer. Damit schlägt der Fisch nach kleinen Fischen.
+Schnabel aus langen Kiefern
+Beide Kiefer sind zu einer schmalen Pinzette voller Zähne ausgezogen.
+Grüne Knochen
+Die Farbe stammt von einem Gallenfarbstoff und ist ganz harmlos.
+Panzer aus Platten
+Sechseckige Knochenplatten, die wie Waben ineinandergreifen.
+Giftstacheln
+Steif und spitz. Eine Rinne führt das Gift zur Spitze.
+Hier sitzen die Organe
+Die Rippen decken nur ein kurzes Stück. Der Rest ist Schwanz.
+Feder
+Schnabel
+Hart und krumm wie der eines Papageis. Er sitzt mitten zwischen den Armen.
+Keine Knochen
+Arme und Körper sind reiner Muskel.
+Schild
+Eine große Platte über Kopf und Brust.
+Ringe
+Sechs Glieder, die für einen schnellen Satz rückwärts zusammenklappen.
+Schere
+Nur einer der beiden Finger ist beweglich.
+#1530
+Laufbeine
+Der Hummer hat zehn Beine. Die vorderen zwei sind zu Scheren geworden.
+Schwanzfächer
+Fünf Platten, die sich wie ein Paddel auffalten.
+Die Brustflosse steuert und bremst
+Fleck 41. Dunkles Pigment, kein Schmutz
+Das Fleisch enthält geringe Mengen Vitamin B. Braucht 62 Grad für vier Minuten.
+Nur im Lake Everstill! Die Murlocs haben ihn in der Tasche. Haben die denn Taschen?
+Acht Nester auf 12 m² Sand. Das Männchen jagt alles, auch meinen Stiefel.
+Schwacher Ausschlag am Manamessgerät, nur bei Sonnenlicht. Die Flecken zeigen null.
+Sehr wenig Fett am Darm. Der Geschmack sitzt in der Leber.
+Die Rippen lösen sich in Essig in zwei Tagen auf. Der Rest ist Kalk.
+Das Auge sitzt nah am Schnabel
+Spitze: harte Schicht Zahnschmelz
+Das Fleisch leitet Mana besser als Kupfer. Nach dem Essen fließt der Strom schneller durch die Finger.
+Manchmal in Schwärmen. Nach Süden auswerfen, wo das Meer warm ist.
+Springt im Morgengrauen, höchstens 2 m. Immer zur Sonne hin.
+Der Schnabel sammelt Mana an der Spitze. Gemessen: 22 Einheiten über normal.
+Der Darm ist gerade und kurz. Nahrung ist in drei Stunden durch.
+Das grüne Pigment ist Biliverdin. Es übersteht Kochen und ist ungiftig.
+Kleine Rückenflosse wie ein Segel
+Schleimschicht. Hält ihn an Land feucht
+Reich an Eisen aus dem Schlamm. Die Muskeln bekommen mehr Sauerstoff, der Griff wird kräftiger.
+Überall in ruhigem Süßwasser. Versuch den nächsten Teich!
+11 Minuten lang an Land gesehen. Spuren im Schlamm folgen dem Ufer.
+Zieht schwache Erdmagie durch die Brustflossen hoch, wenn er an Land ruht.
+Dreimal spülen. Der Schlamm reicht bis in den Magen.
+Die Knochen der Brustflosse sind dichter als der Rest. Sie tragen sein Gewicht.
+Das Maul zeigt nach oben zu den Insekten
+Guaninkristalle. Sie spiegeln das Licht
+#1560
+Enthält Spuren von Neoadrenalin, 0,2 mg pro Fisch. Die Wirkung ist messbar, aber kaum spürbar.
+Gut für den Anfang! Beißt in Elwynn Forest, Durotar und Teldrassil.
+Schwarm von etwa 300. Alle wenden gleichzeitig, in 0,1 Sekunden.
+Die Schuppen werfen schwache Zauber zurück. Ein Schwarm kann einen Lehrling blenden.
+Wird ganz gegessen. Die Organe schmecken leicht bitter.
+Asche nach dem Verbrennen: unter einem Gramm. Fast reines Kalziumphosphat.
+Ausgefranster Schwanz
+Blutarmut. Die Kiemen sind blass
+Fast kein Eiweiß. Viel Wasser und ein unbekannter Stoff, der den Appetit dämpft.
+Lebenskraft: 11 von 100. Steht seit drei Wochen auf 11.
+Leber ohne Fett. Nicht zu empfehlen, auch nicht in Suppe.
+Wenig Kalk. Die Wirbel lassen sich mit den Fingern biegen.
+Sichelförmiger Schwanz für Tempo
+Schleim mit geringer Reibung
+Das Fett ist bei 4 Grad flüssig. Es schmiert die Gelenke und gibt dem Arm mehr Schwung.
+Nur Salzwasser! Kein einziger Biss im Bach.
+Der Schwarm zieht 4 m unter der Oberfläche. Möwen zeigen den Weg.
+Bindende Zauber gleiten ab. Sieben Versuche, kein Treffer.
+Das Öl trennt sich bei 70 Grad. Nie mit Butter mischen.
+Die Knochen sind mit Öl getränkt und brennen mit klarer Flamme.
+Kräftiger Schwanz für ruhiges Schwimmen
+Auch hier Geschmacksknospen, 20 pro mm²
+Die Barteln enthalten einen Stoff, der zitternde Hände beruhigt. Wirkt etwa 15 Minuten.
+Über dreißig Zonen! Wo ist er NICHT?
+Aktiv ab der Dämmerung. Tastet sich am Grund entlang, bei Gefahr rückwärts.
+Die Barteln spüren Mana im Wasser auf zwei Meter Entfernung.
+Schmeckt nach Grund. Am besten über Nacht in Milch legen.
+Kein Kalk in den Barteln. Nur Knorpel und Nerven.
+Hohe Rückenflosse, die ihn aufrecht hält
+Bisskraft: 90 Newton
+#1590
+Viel von einem Hormon, das den Geruchssinn schärft. Man findet den Fisch vor dem Schwimmer.
+Nur in Loch Modan!! Finger im Boot lassen.
+Ein Krebs war in 40 Sekunden weg. Rund 25 Fische waren beteiligt.
+Wird bei Vollmond unruhig. Das Manamessgerät schlägt im Takt der Bisse aus.
+Starke Magensäure. Schnell bei großer Hitze braten.
+Die Zähne erneuern sich alle 20 Tage. Der Schmelz ritzt Glas.
+Zerzauste Schwanzflosse
+Verborgene Zähne hinter der Lippe
+Das Öl senkt die Reibung um 80 Prozent. Auf der Haut finden Seile und Netze keinen Halt.
+An der Küste nach Schwärmen suchen. Viel mehr auf einmal!
+Schwärme an der Küste, 5 bis 8 m tief. Das Wasser fühlt sich danach fettig an.
+Das Öl schirmt Mana ab. Das Messgerät wird daneben dunkel.
+Der Kiefer ist mit schwarzem Öl getränkt. Er lässt sich nicht reinwaschen.
+Hauttemperatur: 41 Grad
+Das Öl entzündet sich bei 60 Grad und gibt langsam Wärme ab. Verstärkt Lösungen auf Feuerbasis.
+Fast immer in Schwärmen. Stranglethorn Vale, Azshara, Tanaris ...
+Das Wasser um den Schwarm ist 2 Grad wärmer als der Rest.
+Spuren von Feuermagie in den Drüsen. Halten nach dem Fang vier Tage.
+Gart sich bei 60 Grad selbst. Keine Pfanne benutzen.
+Die Knochen halten 900 Grad aus, ohne zu springen.
+Kleine Brustflosse für gemächliches Tempo
+Eisengehalt: 31 Prozent
+Die Schuppen werden beim Kochen nicht weich. Nach 14 Stunden gab der Topf nach.
+SEHR selten. Wetlands? Ashenvale? Proviant mitnehmen.
+Liegt am Grund. Schnecken auf dem Rücken, sieben Arten gezählt.
+Wird von Magneten angezogen. Die Kompassnadel dreht sich an Bord um zehn Grad.
+Zwei Messer ruiniert. Die Organe sind normal und mild im Geschmack.
+Dichte wie Gusseisen. Schwimmt in keiner bekannten Flüssigkeit.
+Flössel, die das Wasser glätten
+Die Farbe wechselt mit dem Blickwinkel
+#1620
+Jede Farbe entspricht einer Wellenlänge von Mana. Sie heben sich fast auf, daher die kleine Wirkung.
+Den nördlichen Küsten folgen. Auch Westfall brachte Bisse!
+Zieht in kleinen Gruppen nach Norden. Die Farbe sieht man auf 30 m.
+Sieben Farben, sieben Ausschläge. Violett ist am stärksten.
+Helles Fleisch, 24 Prozent Eiweiß. Wird über 50 Grad trocken.
+Kein Pigment in den Knochen. Die Farben sitzen nur in der Haut.
+Breiter, fast gerader Schwanz
+Algen und Kieselsäure zwischen den Schuppen
+Das Fleisch braucht wenig Sauerstoff. Warm gegessen senkt es den Puls, man steht länger still.
+Vor felsigen Küsten. Dicht an die Felsen werfen!
+Heute zweimal mit einem Stein verwechselt. Einer Krabbe ging es ebenso.
+Gibt dieselbe schwache Erdmagie ab wie der Fels, auf dem er liegt.
+Kiesel im Magen, 40 Gramm. Vor dem Servieren absieben.
+Kieselsäure in den Knochen. Schlägt Funken an Stahl.
+Breiter Schwanz mit gerader Kante
+Ölfilm, 0,1 mm
+Das Öl stammt aus dem Wasser, nicht vom Fisch. Es enthält Schwefel und Spuren von Raketentreibstoff.
+Nur wo das Wasser einen Ölfilm hat. Keine anderen Arten gesehen.
+Keine Magie im Öl. Sehr wenig im Fisch.
+Schmeckt nach Lampe. Von offenem Feuer wird abgeraten.
+Schwarzer Belag auf den Wirbeln. Geht mit Seife und Sand ab.
+Roter Schwanz mit gelben Streifen
+Vergrößerter Stirnlappen
+Instabile Magie im Fleisch. Ändert die Körperform für bis zu eine Stunde. Ergebnis nicht vorhersehbar.
+Nur in den Oasen von The Barrens und in den Wailing Caverns!!? Ein Zaubererexperiment?
+Folgt meiner Hand am Ufer entlang. Zeigt kein Fluchtverhalten.
+Das Messgerät zeigte Traummagie. Gleiches Muster wie bei einem schlafenden Druiden.
+Ein zusätzlicher Darm ohne bekannte Funktion. Wegschneiden.
+Die Zahl der Rippen schwankt von Probe zu Probe: 22, 25 und 31.
+Schräges Maul, das nach Insekten schnappt
+#1650
+Schuppenhärte: 6 auf der Skala
+Viel Neoadrenalin, Spuren von Mithril. Erhöht die Schlagkraft für etwa 15 Minuten.
+Klares Wasser, am liebsten hoch oben. Feralas und The Hinterlands sind gut.
+Hält den ganzen Tag denselben Platz in der Strömung. Revier: etwa 3 m.
+Der Kopf wirft Mana zurück. Der Körper nimmt es normal auf.
+Der Kopf lässt sich nicht kochen. Das Fleisch dahinter ist fest und nussig.
+Der Schädel enthält 4 Prozent Mithril. Der Abbau lohnt sich nicht.
+Rückenflosse mit steifen Stacheln
+Maulvolumen: 11 Liter
+Viel Kollagen. Sechs Stunden bei 90 Grad ergeben Gelee, kein Filet.
+Nur an der Küste von Darkshore. In Auberdine fragen!
+Lebt in einer Höhle in 9 m Tiefe. Nur der Kopf ist zu sehen.
+Erzeugt einen Sog, der auch loses Mana ansaugt.
+Der Magen kann sich auf das Vierfache dehnen.
+Der Kiefer öffnet sich um 110 Grad. Das Gelenk ist mit Fettsäuren geschmiert.
+Winziger Schwanz ganz am Ende
+Haut härtet unter Druck aus
+Das Öl enthält gelösten Kalk, der sich in der Haut sammelt und sie härtet. Die Beweglichkeit sinkt etwas.
+In Schwärmen und allein. Sieht aus wie ein Stein, bis er beißt!
+Der Schwanz ragt aus einer Spalte, der Kopf aus einer anderen.
+Die Erdmagie folgt der Wirbelsäule in einer langen Welle. Sie braucht elf Sekunden.
+Langsame Verdauung: 30 Stunden. Das Fleisch ist fett und braucht Salz.
+140 Wirbel gezählt. Abwechselnd Schichten aus Kalk und Kieselsäure.
+Hohe Rückenflosse mit Stacheln
+Wachsschicht. Weist Wasser ab
+Enthält viel Neoadrenalin, vor allem im Kiefermuskel. Geeignet für Angriffs- und Stärketränke.
+Azshara, Tanaris, Feralas. Auch vor Jaguero Isle!
+Steht am Riff gegen die Strömung. Blinzelt nicht. Kann nicht blinzeln.
+Das Auge bündelt Licht und Mana im selben Brennpunkt.
+Der Kiefermuskel ist das beste Stück. Acht Minuten über Glut.
+#1680
+Die Augenhöhle macht 18 Prozent des Schädels aus.
+Die Haut kann im Nu die Farbe wechseln
+Acht Arme, je 200 Saugnäpfe
+Die Nervenfasern leiten Impulse schneller als beim Menschen. Gegrillt verkürzen sie die Reaktionszeit.
+Steigt um Mitternacht zur Laterne auf. Die Gruppe wechselt die Farbe in Wellen.
+Die Haut wechselt die Farbe 0,2 Sekunden, bevor ein Zauber trifft.
+Zwei Minuten oder zwei Stunden. Alles dazwischen wird zäh.
+Die Feder ist reines Chitin. Die Tinte enthält Melanin und Eisen.
+Zwei Rückenflossen, die vordere mit Stacheln
+Gelbes Pigment: Karotin
+Viel Vitamin D. Bleibt beim Dämpfen am besten erhalten, 8 Minuten.
+Nur in der warmen Jahreshälfte? Weg, sobald es kalt wird!
+Von März bis September gesehen. Sucht die wärmsten 50 cm des Wassers.
+Das Mana steigt mit der Sonne. Höchster Wert mittags im Juli.
+Die Fettschicht ist im August am dicksten. Der Geschmack auch.
+Vitamin D macht dichte Knochen. Keine Brüche gefunden.
+Sehr kleine Augen
+Hier gemessene Spannung: 600 Volt
+Das Fleisch hält die Ladung zwei Tage. Probe nur mit Gummihandschuhen anfassen.
+Seen und Flüsse, nicht das Meer! Füße trocken halten.
+Kleine Fische liegen im Umkreis von 1 m betäubt. Abstand halten.
+Strom und Mana laufen in denselben Bahnen. Sie stören sich.
+Zwei Stunden in Salzwasser entladen, bevor das Messer drankommt.
+Die Minerale liegen in Schichten wie in einer Batterie.
+Das Auge sitzt hoch
+Reich an Blutgefäßen. Gasaustausch
+Die Kiemen enthalten einen Stoff, der den Puls um acht Schläge senkt. Die Hand an der Rute wird ruhiger.
+Süßwasser in siebzehn Zonen. Un'Goro Crater, wenn du dich traust?
+Die Kiemen werden in sauerstoffarmem Wasser dunkler. Ein guter Gradmesser für den See.
+Das Blut trägt Sauerstoff und Mana. Verhältnis 40 zu 1.
+#1710
+Kiemen sofort entfernen. Sie schmecken nach Eisen.
+Die Kiemenbögen sind aus weichem Knochen. Eisenflecken an der Oberfläche.
+Großer, gegabelter Schwanz
+Eckige Pupille. Weite Nachtsicht
+Die Organe speichern Mana im Dunkeln. Eine Suppe setzt alles auf einmal frei und stärkt Zauber.
+Nur nachts zu sehen? Am besten nach Mitternacht!
+Erster Biss um 00:10. Letzter um 05:50. Danach nichts.
+Messung um Mitternacht: hoch. Messung um zwölf Uhr mittags: nichts.
+Bei schwacher Hitze im dunklen Topf ziehen lassen. Licht verdirbt den Geschmack.
+Die Knochen glimmen nach vier Stunden im Dunkeln schwach. Phosphor.
+Kleine Fettflosse
+Die Schuppen nehmen Wärme auf, +3 Grad
+Reich an Neoadrenalin und Omega-3. Die Muskeln arbeiten wärmer und stärker.
+Am Nachmittag! Nachts bekam ich nichts.
+Springt meist zwischen 12 und 18 Uhr. Gezählt: 31 Sprünge.
+Speichert tagsüber Sonnenmagie im Rücken und verbraucht sie nachts.
+Bei 65 Grad pochieren. Das Fett schmilzt bei 28.
+Spuren von Gold in der Wirbelsäule: 0,003 Prozent.
+Augen auf Stielen
+Chitinpanzer in vier Schichten
+Der Panzer isoliert Mana. Erst beim Kochen zieht es ins Fleisch und von dort in den, der isst.
+Wandert in Reihe über den Sand. Abstand: eine Antenne.
+Die Schere zeigt mehr an als der Rest des Tieres zusammen.
+Elf Minuten in Meerwasser. Den Panzer zu Fond auskochen.
+Das Pigment des Panzers ist Astaxanthin. Wird bei 70 Grad rot.
+Kleine Fettflosse vor dem Schwanz
+Magnetit in der Schnauze. Ein innerer Kompass
+Das Fleisch enthält reines, gefiltertes Mana ohne Bitterstoffe. Wird fast ganz aufgenommen.
+Kaltes Wasser. Winterspring! Mein Tee ist gefroren.
+Springt einen 1,8 m hohen Wasserfall hinauf. Jeder sechste Versuch gelingt.
+#1740
+Folgt den magischen Strömen im Meeresboden. Abweichung: unter einem Grad.
+Leerer Magen. Auf dem Weg flussaufwärts frisst er nicht.
+Der Kalk stammt aus dem Meer. Der aus dem Fluss ist weicher.
+Kleines Auge in einer Lücke im Panzer
+Plattendicke: 9 mm
+Beim langsamen Kochen treten die Minerale aus. Sie schützen die Haut eine Viertelstunde vor Schnitten.
+Winterspring, Silithus ... und Stratholme?! Wer angelt in Stratholme?
+Bewegt sich langsam, 0,3 m pro Sekunde. Keine natürlichen Feinde.
+Die Platten verteilen einen Zauber, sodass keine einzelne hart getroffen wird.
+Lässt sich am Bauch am leichtesten öffnen. Säge mit Zitrone reinigen.
+Die Platten sind Knochen mit einer Schicht Schmelz. Säure greift nicht an.
+Großer, breiter Schwanz
+Fettspeicher. Energie für 40 Tage
+Der höchste Neoadrenalinwert im Buch: 38 mg pro 100 g. Nicht vor dem Schlafengehen einnehmen.
+Der größte treibt kleine Fische in die Höhle. Die anderen warten dahinter.
+Die Muskeln speichern Kraft, kein Mana. Das Messgerät zeigt null.
+Der Magen fasst drei Liter. Seine Wand ist dick genug für einen Braten.
+Breite Muskelansätze an jedem Wirbel. Hohe Dichte.
+Lange Brustflosse zum Gleiten
+Das Auge hat kein Lid
+Die Muskeln halten in kaltem Wasser 28 Grad. Die überschüssige Wärme wird zu Tempo.
+Nur im Verdantis River in Feralas! Nat Pagle will ihn.
+Zog in einer Stunde 14-mal am Ufer vorbei. Ruhte nicht.
+Zieht eine Spur aus Mana hinter sich her. Vier Sekunden sichtbar.
+Viel Blut. Sofort kühlen, sonst wird das Fleisch grau.
+Viel Myoglobin im Muskel nahe der Wirbelsäule. Daher die rote Farbe.
+Farbzellen. Wechseln in 2 Sekunden
+Die Haut lenkt Licht um sich herum. Die Probe ging auf dem Tisch verloren und fand sich nach 40 Minuten.
+Tag 6: immer noch keiner gesehen. Nur am Schatten gefunden.
+Schwache Illusionsmagie. Endet, sobald er merkt, dass er beobachtet wird.
+#1770
+Auch das Fleisch ist gestreift. Die Streifen verschwinden bei 55 Grad.
+Die Knochen haben keine Farbzellen und sind daher voll sichtbar.
+Schlanker Körper ohne Widerstand
+Das Segel kühlt das Blut
+Die Haut des Segels enthält Elastin. Ein Auszug macht Seile geschmeidiger.
+Das Segel wird gehisst, wenn sich zwei Männchen treffen. Das niedrigere schwimmt davon.
+Das Segel fängt Windmagie. Am stärksten bei Sturm aus Westen.
+Mageres Fleisch, 1 Prozent Fett. Braucht eine Marinade.
+Die Flossenstrahlen sind hohl. Gewicht pro Meter: 3 Gramm.
+Dunkle Flecken an der Seite
+Mundwinkel von Geburt an nach unten
+Das Fleisch reagiert nicht auf Säure, Lauge oder Alkohol. Die Probe ist nach sieben Tagen unverändert.
+Kehrt jeden Tag zum selben Stein zurück. Dreimal entfernt.
+Widersteht Gedankenkontrolle. Zwölf Versuche ohne Wirkung.
+Festes Fleisch. Braucht 40 Prozent länger als andere Fische.
+Hohlraum in der Stirn, mit Luft gefüllt. Dämpft Stöße.
+Brustflosse, die sich bei hohem Tempo anlegt
+Glatte Zone. Senkt den Widerstand
+Nur beim Wettbewerb am Sonntag! Versteckt sich in den Schwärmen.
+Tempo auf 60 km/h geschätzt. Die Uhr kam nicht mit.
+Zwei Uhren auf den Fisch gelegt. Eine ging vier Minuten vor.
+Am selben Tag essen. Nach vier Stunden beginnt der Verfall.
+Spitzes Maul zum Picken kleiner Dinge
+Fadenflosse mit Tastnerven
+Schwache heilige Magie in den Flossen. Nach vier Stunden weg, egal wie gelagert.
+Nur sonntags! Vier Stunden, dann verdirbt er. RENN nach Booty Bay.
+Schwimmt paarweise, immer in gleicher Tiefe. Meidet trübes Wasser.
+Leuchtet beim Gebet mit 2 Lumen. Sonst kein Ausschlag.
+Dünn wie ein Teller. Eine Minute pro Seite.
+Der Kamm auf dem Schädel ist Knorpel und löst sich in Essig auf.
+#1800
+Kleines, dunkles Auge
+Größtes Weibchen. Bestimmt den Rang der Gruppe
+Der Schleim schützt vor Nesselzellen. In lauwarmem Wasser abspülen, nicht in heißem.
+Nur beim Wettbewerb am Sonntag! Sie lässt einen warten.
+Versteckt sich zwischen Nesselarmen. Entfernt sich höchstens 30 cm.
+Andere Fische halten 30 cm Abstand. Keine Magie nachweisbar.
+Der Rogen ist orange und leicht salzig. Die Eier messen 2 mm.
+Das Geschlecht ist am Skelett nicht abzulesen. Es wechselt.
+Das Auge sitzt nah am Maul
+Cremefarbene Zellen mit Fett
+Natürlicher Zuckergehalt von 3 Prozent. Die Haut karamellisiert bei 160 Grad.
+Sonntag ab 14 Uhr! Nur in Schwärmen. Brauche VIERZIG!
+Weidet Algen am Riff, 5 Bisse pro Minute. Meist nach Mittag.
+Die Sprenkel bilden ein Sternbild. Es passt zu keinem bekannten Himmel.
+Langer Darm für Pflanzenkost. Schmeckt mild und süß.
+Das Mark ist fett und süß. Ungewöhnlich für einen Fisch.
+Schmale Flosse direkt hinter dem Kopf
+Giftdrüse unter jedem Strahl
+SEHR selten. Die Küste von Stranglethorn Vale? Oder war das ein Stein?
+Liegt reglos in 6 m Tiefe. Nur das Auge folgt.
+Jeder Suchzauber erkennt ihn als Stein.
+Beute wird ganz verschluckt. Eine Krabbe gefunden, noch lebendig.
+Das Gift ist ein Protein. Es läuft in einer Rinne am Strahl entlang.
+Die Rückenflosse sitzt nah am Kopf
+Gasblasen in der Schlammschicht
+Nur in Zul'Gurub, wo das Wasser brodelt! Fünf davon rufen ETWAS GROSSES.
+Wühlt den Grund auf. Sicht: 4 cm. Am Geruch gefunden.
+Der Geruch dringt durch einen magischen Schild. Mechanismus unbekannt.
+Zwei Tage in fließendem Wasser spülen. Noch einmal riechen.
+Schwefel in den Knochen. Silber wird bei Berührung schwarz.
+#1830
+Blauer Rücken mit großen Schuppen
+Duftdrüsen. Dasselbe Öl wie Salbei
+Das Fleisch steigert die eigene Manabildung des Körpers. Die Wirkung ist gleichmäßig und hält eine Viertelstunde.
+Nur in Schwärmen. Loch Modan und Hillsbrad Foothills. Achte auf Spritzer!
+Alle 20 Sekunden Ringe auf dem Wasser. Der Schwarm frisst nahe am Ufer.
+Das Mana fließt ruhig, ohne Schwankung. Gut geeignet, um das Messgerät zu eichen.
+Frisst Kräuter. Würzen ist daher überflüssig.
+Ätherische Öle bis tief ins Mark gefunden.
+Schlanker, gegabelter Schwanz
+Das Auge sieht in zwei Richtungen
+Doppelt so viel manabildender Stoff wie im kleinen Sagefish. Die Wirkung ist entsprechend stärker.
+Nur in Schwärmen. Alterac Mountains, kalt, aber lohnend.
+Geht tiefer als die kleine Art, 7 bis 10 m. Mag Schatten.
+Das Gehirn gibt im Schlaf Mana ab. Etwa 6 Einheiten pro Minute.
+Im eigenen Öl braten. Reicht das nicht, ein Kraut dazugeben.
+Dichteres Mark als bei der kleinen Art. 9 Prozent Öl.
+Große, goldene Schuppen
+Empfindliche Stelle. Reagiert auf Berührung
+Das Fleisch enthält Magie, die die feste Form des Körpers löst. Die Form kehrt von selbst zurück.
+Nur in den Redridge Mountains, östlich vom Lake Everstill! Warum nur dort??
+Spielt 12 Minuten lang mit einem Blatt. Kein Zweck gefunden.
+Der Ausschlag springt ohne Muster zwischen drei Arten von Magie.
+Gibt beim Braten Lachgas ab. Gut lüften.
+Die Vorderzähne wachsen ein Leben lang, 2 mm im Monat.
+Der am weitesten verbreitete Fisch im Buch: Süßwasser in über dreißig Zonen, von Redridge Mountains und The Barrens bis Stranglethorn Vale.
+In Schwärmen in Seen und Flüssen. Gemeldet aus Loch Modan, Silverpine Forest, Hillsbrad Foothills, Ashenvale und Stonetalon Mountains.
+Wird gefangen, wo Öl auf dem Wasser liegt. Versuche es in Stonetalon Mountains und The Barrens. Auch Gahz'ranka in Zul'Gurub kann einen bei sich haben.
+Nur wo Öl auf dem Wasser liegt? Ja! Stonetalon Mountains und The Barrens.
+Salzwasser an den ersten Küsten: Durotar, Teldrassil, Tirisfal Glades, Westfall, Silverpine Forest, The Barrens und Darkshore.
+Nur im Winter?! Keine Bisse von April bis Ende September.
+#1860
+Azshara. Bay of Storms!! Handschuhe tragen.
+Azshara. Scalebeard's Cave! Er hat zuerst gezogen.
+Nur vor Sar'theris Strand in Desolace! Geduld.
+Nur vor der Savage Coast in Stranglethorn Vale! Die Rute gut festhalten.
+Nur vor dem Misty Reed Strand in Swamp of Sorrows! Mückennetz mitnehmen.
+Süßwasser in Undercity, Tirisfal Glades und Silverpine Forest. Auch das Seeungeheuer Gahz'ranka in Zul'Gurub kann einen bei sich haben.
+Undercity und Tirisfal Glades! Nase zuhalten. Vielleicht auch im Bauch von Gahz'ranka!
+In Tirisfal Glades ist jeder fünfte Fisch krank. Sie stehen still unter Wurzeln.
+Ein Wels kann mit dem ganzen Körper schmecken. Am dichtesten sitzen die Geschmacksknospen auf den Barteln.
+Spotted Sunfish ist genauso rund, aber türkis mit schwarzen Flecken und einem kleinen Maul ohne sichtbare Zähne.
+Bei diesem Anglerfisch trägt nur das Weibchen eine Angel auf der Stirn. Das Männchen wird nur etwa drei Zentimeter lang.
+Ahi ist das hawaiianische Wort für Thunfisch. Ein Thunfisch steht nie ganz still. Er muss schwimmen, um Sauerstoff zu bekommen, auch wenn er ruht.
+Salzwasser in Azshara: Hetaera's Clutch, Bay of Storms und Scalebeard's Cave. Auch von der Küste der Eastern Plaguelands gemeldet.
+Die Zeit vergeht im Fleisch messbar schneller. Vier Stunden draußen sind hier drinnen zwei Tage.
+Das Gift verträgt keine Hitze und zerfällt beim Kochen. Zange benutzen, bis der Topf kocht.
+Der Geruch besteht aus 212 Stoffen. Schwefelwasserstoff und Ammoniak machen das meiste aus.
+Die Wachstumsringe zeigen neun Jahre. Gefangen wurde er mit zwei.
+Kurz bei Raubfischen, lang bei denen, die auch Pflanzen fressen.
+/gillmates öffnet und schließt. Du kannst auch book, screensaver, guide, small, big, photo, night oder visit Name anhängen.
+Salzwasser an den Küsten, unter anderem in Azshara, Stranglethorn Vale, Desolace, Dustwallow Marsh und Tanaris.
+Kann mit Kochkunst 300 auch geräuchert werden.
+Der Steinfisch ist der giftigste Fisch der Welt. Das Gift sitzt in den Flossenstacheln, meist am Rücken, und am Grund sieht er aus wie ein Stein.
+Bleibt nahe der Oberfläche und schnappt nach Insekten.
+Bleibt mit den Augen nach oben an der Oberfläche.
+Fisch
+Pfeile zeigen
+Pfeile ausblenden
+Deine Fische haben jetzt ein Buch
+Deine Fische haben jetzt ein Buch. Gib /gillmates book ein.
+Jede Art bekommt eine eigene Seite
+#1890
+Neuer Text im Buch der Fische
+Klicke, um die Seite zu lesen
+Klicke, um seine Seite im Buch zu lesen
+Das eine gibt schwache Impulse, mit denen sich der Aal in trübem Wasser zurechtfindet. Das andere hilft bei den starken.
+Ein steifes, klares Blatt, das den Körper stützt. Auch um das Gehirn liegt Knorpel.
+Drücke Einrichten und grabe %d Dinge aus dem Sand

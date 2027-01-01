@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.18.0
+
+**The Book of Fishes**
+- A new book in the style of an old nature book, with an engraving of every species and marks that show how to know it.
+- Every species tells where it lives, how it behaves, what it can be mistaken for, what it is used for and which real animal it resembles.
+- A page opens with your first catch and gets more text at 10 and 50. Species you miss are shown as silhouettes.
+- See what is inside: switch between Fish, Organs and Bones under the name. Arrows point at every part, and the right page explains it.
+- Notes in coloured ink, set down wherever there was room: observations, measurements and findings about what each fish does to you. Different hands wrote them, and you have to work out who.
+- Pencil is true: where, when and how to catch the species. Something from each one is taped to its page, and there are small sketches of places and sea monsters.
+- The notes are written by hand like in an old naturalist's journal: up the margin, with loops, blots and words crossed out. Your own note is too.
+- Hide the arrows with one click if you want to see the drawing alone.
+- Your own field notes are there too: number, heaviest, places and time of day. You can write a note of your own for each species.
+- Find it under Collection, on a fish's card, or type /gillmates book. A card tells you when there is something new to read.
+- The book stays where you put it, closes with Escape in a fight too, and comes back after the fight. So does a note you were writing.
+- The hints about where a missing fish lives were wrong for ten species. They are corrected, in the album and the field guide too.
+
+**A tidier window**
+- Gold marks only what is chosen. The button to press next is green, and one that sets fish free is red.
+- Fewer buttons under the aquarium. Photo, Immersive, Megaquarium, Live Pond and Screensaver are gathered under View as.
+- The tabs have icons. The album is now under Collection, Visit has its own tab, and the guide is the ? at the top.
+- Messages are shown on the water, and pearls on the sand no longer get in the way of them.
+- While you arrange, messages keep away from the water, so you can reach all decorations and the sand.
+- The water quality no longer hides behind the buttons at the top.
+
+**Pages**
+- Fish: a search field, a menu for the order, and smaller cards, so you see more fish at once. The rest is under the three dots.
+- Setting duplicates free is kept apart from the filters and asks you first.
+- Collection: the field guide's pages are gathered in one menu.
+- Shop: the price or what you need stands right under the name.
+- Themes: preview a saved layout first. Sharing, name and delete are under the three dots.
+- Options: the language is chosen from one menu.
+
 ## 1.17.5
 
 **Visiting animals**

@@ -98,11 +98,9 @@ Al
 Frisk
 Salt
 Set %d dubbels fri
-Named fisks, rekords, selden ond dem in akvarsen bliva.
 Ever fang giva arten 1 punkt. Fisks, thu setta fri, giva mor. Punktsen opna ny looks.
 In reserven
 Nivel %d
-mod %d
 %s ar ful. Fisksen her maka 25%% mor perls.
 Saml tre fisks fram de sam vatteren, so ar bakgrunden thin. Set to passend pynts til, so flita en snegel ind ond holda glasen klen.
 %s\nFisks: %d/%d, thu hav %d\nPynt: %s%s
@@ -118,12 +116,11 @@ Kob
 Vatters
 Ander bakgrunds
 Akvars
-Nekst: %s, %d fisks ond %d pynts.\n%s
 %s perls
-#120
 Storst storels, 14 fisks ond 16 pynts
 Groa
 Gear, %d av 30 staps
+#120
 Gearen hjelpa bade akvars. Ever stap maka dem litt mor selfkorend, ond de last neda tusends av rigtig fangs.
 Nit kobed endnu
 Nekst: 
@@ -151,10 +148,10 @@ Thin arts
 Al tre looks ar thin
 Mangla, %d arts
 Nit fanged endnu
-#150
 Dagens werk
 %d av %d, giva %d perls
 Al ar klared idag. Ny werk koma imorgen.
+#150
 Klar al tre for %d mor perls ond 20 fodder.
 Nyest fangs
 Nen ny fangs endnu.
@@ -182,10 +179,10 @@ Fisks over de hel skermen, til thu ar bak.
 So tet ar vatteren in pausfisk:
 Vis fangs
 En smal kort, hwen en livend fisk flita ind.
-#180
 Lag
 Middel
 Hog
+#180
 Bobbels
 Bells
 Gamens
@@ -213,16 +210,15 @@ Vinduen krympa, hwen thu fiska, ond hida sig in kamp. Hogerklik on minimapknopen
 Pausfisk
 Til lang rids ond waitetid: ful de hel skermen mid fisks ond se verlden bak dem. Bruk knopen eller skriv /gillmates pause. It stoppa mid Escape eller in kamp.
 Prov it
-#210
 Frends
 Trykka po Visit for at se en frends akvarie. Thu bod skal hav GillMates. Thu kan ogso skriva /gillmates visit Nam
 %s fangs ar redd fram thin log, ond %d fisks ar flited ind.
+#210
 %s fangs redd. Skriv /gillmates for at se thin %d fisks.
 Al ar alredi redd.
 Glad Winterfest! En tre til akvaren ligga on lageren in kobhusen.
 Thin fangst bliva livend
 %d fisks, vatter %d%%, %d perls on sanden\nKlik: opna. Hogerklik: smal vindu.
-/gillmates opna ond luka. Thu kan ogso skriva pause, guide, small, big, photo, night eller visit Nam.
 Mens thu war weg, ar %d perls samled on sanden.
 Vatter %d%%
 Giv en godbit
@@ -244,11 +240,11 @@ Vis panel
 On visit hos %s
 Grot vindu
 Smal vindu
-#240
 Bilden ligga in mappen Screenshots.
 Luk pausfisk
 Hwat skal fisken heta?
 Gem
+#240
 Fortryd
 Wau!
 It liva!
@@ -275,11 +271,11 @@ Vatterklok
 Ek
 Drivtimmer
 Mahogni
-#270
 Nigtelfentre
 Isbloks
 Goblingold
 Segras
+#270
 Rod tang
 Stenbog
 Koral
@@ -306,11 +302,11 @@ Lagun
 Isvatter
 Mangrov
 Vulkandyb
-#300
 Jungleruins
 Manskinkust
 De oasen
 Under isen
+#300
 Lakeshirebroen
 Voldgraven
 Dammuren
@@ -337,11 +333,11 @@ Stoped in gold
 Sternhimmel
 JuNNeZ
 Dug in sanden after fodder.
-#330
 Swimma fri omkring.
 Hida om dagen ond jaga om nigten.
 en vrak, slot, skul, ribs eller stenbog
 Krysa restles frem ond bak.
+#330
 Walka on botten.
 Hanga stil, ond skyda so avsted.
 Hvila om dagen ond waka om nigten.
@@ -368,11 +364,11 @@ Fredag de 13.
 Diskofisken
 Marks
 Juvel
-#360
 Mester
 Fang %d fisks
 Lat fisksen eta %d pillers
 Skrub %d algs av
+#360
 Kik til %d av thin fisks
 Almen
 Usedvanlik
@@ -399,11 +395,11 @@ Modig
 Selskablig
 Drilsk
 Skal se al ting tet on.
-#390
 Hida sig fram brat movs ond bank on glasen.
 Ar first til fodderen ond tigga om mor.
 Taka it slow ond resta on bunden.
 Swimma in rings, kun for sjov.
+#390
 Swimma lik op til de storest fisksen.
 Lika selskab ond finda let en frend.
 Snika sig bagafter de andersen ond nippa dem in halen.
@@ -430,11 +426,11 @@ Wether in akvariet
 Folga wetheren, hwar thu ar in spillen.
 Wether
 Rain, snow og sandstorms hvor du er kan sees in akvaren og. Som fisks kigga op on rainen, snow maka dem slow, og lightning maka dem jumpa.
-#420
 Setta thu it fri, giva it %d artpunkts ond 1 perl.
 Dato nit gemmed
 Ukend art
 Fiskens saga
+#420
 Fangstad nit gemmed
 Fang
 Groing: %s
@@ -461,11 +457,11 @@ Opna %s
 %s · %s\nFisks in dis akvar: %d/%d
 \nPassend pynts: %d/%d
 %s/%s artpunkts · %s mangla
-#450
 Losna mal
 Pinna mal
 Bak til albumen
 Nen art in thin log eller Classic-raden passa endnu.
+#450
 Thin egen fangs koma forst. Classic-rads kan vera anders in WoW Forever.
 Thin log
 Classic-rad
@@ -492,11 +488,11 @@ Hostens show
 Se fisk
 Opset %d
 Gemmed opsets
-#480
 Gem nu
 Hid nams ond frends
 Del nams ond frends
 Gem teman, sanden ond pynten, som the standa nu. Kig pa en opset, for thu bruga en.
+#480
 %d pynts
 Delt mid gests
 Needa fri pynts, en opned tema eller en storer akvar.
@@ -523,11 +519,11 @@ Fang fram logen, vised som prova
 Stop at folga
 Folg dis fisk
 Hel akvaren
-#510
 Ner on
 %s fanged · %s%% av logen · %s her
 Nen arts in dis vis.
 %s fisks
+#510
 Nen finded
 %s til %s
 Fisks in visen: %s til %s
@@ -554,11 +550,11 @@ Skumring
 Ugebild fram %s · %d fisks
 Visa %s av %s fangs · wunsched %s · loft %d
 %s livend fisks · %d arts · klik in vatteren for at fodda eller on en fisk for fangtals
-#540
 Velg en vis. Loften gelda fangs fram logen.
 Al fangs
 Livend fisks
 Pladsen folga, hoe mukel av thin fangs ever art ar.
+#540
 Onli naturlik farvs
 Older bild
 Nyer bild
@@ -585,11 +581,11 @@ Ret not
 Not om fisken
 Tak ud av showen
 Til showen
-#570
 Thin show
 Velg op til fem fisks fram deres kort.
 Ret text
 Showens text
+#570
 Tak weg
 Nots
 Find in nots
@@ -616,11 +612,11 @@ Find in Megaquarium
 Fang en fisk, so starta thin first rapport.
 Tak ud av ruten
 Til ruten
-#600
 Fiskerut
 Tak op til tre zons fram feltbogen.
 Feltbog
 Opna stop agen
+#600
 Hav vered der
 Thu mangla: %s
 Nen mor rads in feltbogen.
@@ -647,11 +643,11 @@ Fanged on tripen: %s
 Venta on thin first fang
 %s ar opned · kik on lageren
 %s · %d/%d arts in dis vatter
-#630
 Live Pond: %s ar opned ond ligga on lageren.
 Tak elsking weg
 Elsked
 Se art in albumen
+#630
 Elsked fisks, dem mid nam, rekords, seldens ond dem in akvarsen bliva.
 Rolig vis
 Dempa ljus ond lyns ond visa ferre bits ond kort for vanlig fangs.
@@ -678,11 +674,11 @@ Frys
 Effekts
 Tak foto
 WoW kan nit taka en bild her.
-#660
 Luk artkort
 Tom find
 Fisk thu folga
 Plants A
+#660
 Plants B
 Stenbog
 Klip
@@ -709,11 +705,11 @@ Venter på bekræft
 Fiskereferens
 Fiskevands
 Ingen arter skrevet her endnu.
-#690
 Dine fangs: %s
 Ingen fiskevands skrevet endnu.
 Adgangssteds
 Spriteprøve · %d prøvefisk
+#690
 Mystisk fisks
 Fisken er nyere end denne GillMates og svømmer i stjernefarves, til den får sin egen tegning. Dine fangs bliver gemt.
 Ny i WoW Forever. Stedet kommer fra spillernes fangs.
@@ -740,11 +736,11 @@ Swap ind in frisk
 Swap ind in salt
 Akvaren ar ful. Swappa plads med %s.
 Tallen overst
-#720
 Trofes, %d av %d
 Skriv en nam
 Jung. Halfgroed po level 3.
 Thin akvarie ar klar. Go ut ond fisk, so flita thin first fang ind. Open det med fisken ved minikorten, eller skriv /gillmates.
+#720
  · +%d fod
 %d av %d erfaring til nast level.\nThu fo erfaring, nar thu foda, skrubba, klara dagens werk ond finda ny arts ond skins. Levels opena groter akvars ond mer bagrunds.
 %s +%d · %s av %s points til %s
@@ -755,7 +751,6 @@ Klik for at se fisken
 Ever fang giva 1 fod, ond thu kan hav %d. Mat fisks kosta ik fod.
 Fod
 Glad fisks maka perls. Evry femte fangst, daglys jobs, din samling og fisks du setta fri giva og perls. Bruka dem in shoppen.
-Kik po en frends akvarie
 Visit
 Hvem vil thu visita?
 Onli naturlik farvs ar on, so akvarsen visa ikk skins og looks.
@@ -771,12 +766,12 @@ Tag %s på for %d perls
 Dagly line in chatten
 Daglys jobs og perlsen på bunden, fyrste gang du logga in.
  · +1 perl
-#750
  · +%d perls
 Målfisk catched!
 En trofæ!
 Ny skin finded!
 Ny rekord!
+#750
 Vælga den næxte in albummen.
 Welkommen! Din gamle catches giva dig %d perls. Bruka dem in shoppen.
 Perls på bunden: %d. Daglys jobs: %s.
@@ -802,12 +797,12 @@ Genways
 Rul med musehjulen ower watren for at changa storrelsen. Escape go en step tilbag. Du kan vælga en key der åbna akvarsen in gamets options under Keybindings.
 En tip til fisketuren
 Dagens fangsts samla sig her
-#780
 Klik for at åbna it
 Åbna eller lukka akvarsen
 Åbna eller lukka Live Pond
 artpunkts %d/%d
 %s hav skrived in din gæstebook.
+#780
 Text på billeden
 Skriva om fisken in chatten. Du senda it self med Enter.
 %d arts du missa:
@@ -833,12 +828,12 @@ Dis akvar hav %d harts.
 Dis akvar hav 1 hart.
 Jeres samlings
 Skriv en hilsen
-#810
 fanged in %s
 Du hav %d arts og %d skins. %s hav %d arts og %d skins. %d arts hav I begge.
 level %d
 Gæstebook
 Hart sended
+#810
 Hold og øje med:
 Adfærd du hav sett: %d af %d
 Ny adfærd sett: %s. %d af %d sta in guiden.
@@ -864,12 +859,12 @@ Ligga in sin hule
 Åls og noget med holes
 Roda in sanden
 Catfisks og andre der bo on bunden
-#840
 Snappa luft
 Fisks der bo near surfacen
 Skyda frem
 Squids
 Folda sit sejl
+#840
 Sejlfisks in fart
 Sova
 Natfisks om dagen og dagfisks om natten
@@ -895,12 +890,12 @@ En skattkist, thet standa up
 Bygga en rede in sanden
 Bundfisk ond en fri plet sand
 Nogt gemt in sanden
-#870
 Grav in sanden, hwen thu flytta pynt
 Strömmen wenda
 Klik on filtren
 Kan welta
 Rejsa sik igen
+#870
 Standa fast
 Welja, om it kan welta, rejsa sik igen eller standa fast
 Glatta sanden
@@ -926,12 +921,12 @@ Normal
 Mega stor
 Genlada nu
 Spillet genlada sine winduer. It taga en smul tid.
-#900
 Text ond knapper. Forandringen komma, hwen spillet genlada.
 Hwat skal thenne opset heta?
 Set texten fra thin kopi in her.
 Lesa kopien
 Thenne text kan nit lesas. Er alt thar?
+#900
 Kopien hafa %d fisk ond %s fangsts. En tager pladsen fra alt, thu hafa her. Thu kan fortryda i to wiker.
 Byt min samling ud
 Lav en kopi
@@ -955,12 +950,6 @@ Seldenhed
 Nyast
 Niwo
 Humör
-Vis alla
-Söka
-#930
-Skriv en nam, en art eller en skin
-Vis fisk mid: %s
-Find ond sorter thin fisk
 Ingen fisk passa.
 Fund: %d
 Skaller, %d af %d
@@ -968,8 +957,8 @@ Samlingen er fuld.
 The ligga in sanden, nya hwer dag. Tryk Flit pynt, grav them ud ond klik on them bagefter. Hela samlingen giva %d perls.
 Sand ond pynt
 Tryk Flit pynt. Trek in sanden for at forma en, ond trek pynten on plads. Tung pynt sinka in, ond nogt kan welta. Fortryda gaar en skrit tilbag. Klik on filtren for at wenda strömmen. Under Tems kan thu gemma op til sex opsets.
+#930
 En skrit tilbag: pynt, sand ond lager
-Grav %d ting ud af sanden
 Fang %d forskellig arts
 klik for at wenda strömmen
 klik for at samla op
@@ -986,9 +975,6 @@ Giver en strøm, som du wender ved at klikke på filtren.
 Dine: %s
 Fang: %s
 Do har fanged %d av %d. Di mørke mangler do ennu.
-Fler sidor
-Færre sidor
-#960
 Do har nen levende fisk av den slags, der kan få æ udseende %s på.
 Do har sendt en hilsen til %s. Den komme kun frem, mens i begge er online.
 Do har sendt et hjert til %s. Det komme kun frem, mens i begge er online.
@@ -999,10 +985,10 @@ Under Temaer kan do dele en gemt indretning.
 Indretninger
 Breve fra flasker
 Giv jen av thin fisk æ udseende %s:
-Æ fiskebog
 Der er ingen, der ved noget om æ fisk i %s ennu.
 Megaquarium
 Det kan do fang i %s
+#960
 Forrige
 Tryk agen for å tå æ udseende av.
 Den laver %s gang so mang perls som en almindelig fisk.
@@ -1019,7 +1005,6 @@ En ny belonning!
 Eller mak akvaren sturre in butikken.
 En sturre akvar kan kobes fra niveau %d.
 Tryk Swap ind po fiskens kort.
-#990
 En helt ny art!
 Ny pynt po lager
 Thar kan hojst ligg %d perls po sandet. Saml dem, so thar kan kom mor.
@@ -1034,11 +1019,10 @@ Det kom ik frem til %s. Besøg agen om lidt, ond try en gang mer.
 %s hav got din hilsen.
 %s gav din fisks en godbit. +1 perl.
 %s gav din fisks en godbit.
+#990
 Ga over til det ander akvarie ...
 %s hos %s: %d fisks ond %d pynts.
 Battle.net-frend
-Vis arter mid: %s
-Skriv en art eller en sted
 Ingen arter passa. Try en del af namen eller en sted.
 Vag en, der ar online, eller skriv en nam. Dem mid GillMates star øverst. Resten hav det måske ik, eller hav en older version.
 Gelda frends, og på Battle.net, gilden ond gruppen.
@@ -1050,7 +1034,6 @@ Dyrs på besøg, %d af %d
 Dem kom forbi, mens æ akvarie ar åben, hvis pynten passa dem. Hold musen over en dyr for at se, hvad der lokka det.
 Nyt dyr på besøg: %s. +%d perls.
 Wisken ar komed: %s ond %d mer.
-#1020
 Mål nåed: %d arts som Mester ond %d dyrs på besøg. +%d perls.
 %s fangster! +%d perls.
 hav en wisk
@@ -1067,6 +1050,7 @@ Salamander
 En hule i frisk vatter om natten
 Søhest
 Tri plants i salt vatter
+#1020
 Blekspruit
 En skattkist eller en skibsvrak i salt vatter
 Vandman
@@ -1081,3 +1065,894 @@ Næste præmie ved nummer %d.
 Alle præmier ar hentet.
 Fundet på krogen, %s
 Skrammel, muslinger, plants og kister kan giva perls, fod eller pynt. Nummer 1, 10, 50 og 100 af den samme ting giva altid perls.
+Spotted sunfisk, Lepomis punctatus
+Ferskvatter in Redridge Mountains. Man fiska den in Lake Everstill, ond murlocen by de lak bera den ogso mid.
+Swimma in stim on lav vatter mellem plantsen ond pikka insekts ond smal krebsdyrs.
+Dockmaster Baren in Lakeshire vil hav ti for questen Selling Fish.
+Sunfiskens hann feja en rund nest in grusen mid sin hale ond vakta eggen al alein.
+Loch Frenzy ar just so rund, men gul mid brun fleks ond sharp tands.
+Dark, rund fleks over de hel krop
+Smal mund uden synlig tands
+Gylden hale ond finns
+Hornfisk, Belone belone
+Henga hel still just under toppen ond skyta so frem after smal fisks.
+Koma ogso in Specklefin Feast, tolv on en gang.
+Hornfiskens bens ar gron. Farven ar uskadlig ond bliva, hwen fisken koka.
+Slitherskin Mackerel hav wavs on ryggen ond nit en lang snut.
+Lang, tynn neb
+Gul prikks in rads
+#1050
+Ryggfinnen sidda lang bak
+Dyb split gul hale
+Mudspringer, Periophthalmus
+Still ferskvatter in mang zones, blandt dem The Barrens, Ashenvale, Darkshore, Elwynn Forest ond Redridge Mountains.
+Holda sig til de ander smal fisks ond stotta sig on brystfinnsen, hwen den hvila.
+Mudspringers kan gao on land mid brystfinnsen ond ande durch huden, so lang den ar vat.
+Zulian Mudskunk hav de sam ojs, men ar brun mid mudderstribs ond leva nur in Zul'Gurub.
+Ojsen sidda on toppen av hoveden
+Mykket lang, bred kjeve
+Sterk brystfinn til at stotta sig on
+Halen enda in en spids
+Loje, Alburnus alburnus
+Ferskvatter, hwar ny fiskers begynna: Elwynn Forest, Dun Morogh, Durotar, Teldrassil, The Barrens ond Darkshore.
+Leva in tet stims by toppen, hwar sidsen blinka in de licht.
+In Frankrig maka man engang falsk perls av de blank silver fram lojens skels.
+Slitherskin Mackerel ar langer, hav wavs on ryggen ond leva in saltvatter.
+Mykket stor, dark oje
+Blank silverblao skels
+Laksrosa finns
+Kan wera ever fisk, der hav det dorlig
+Holda sig on bunden ond sucha langsam after mad mid skeggtrads.
+Kan ita rao, men ingen opskrift vil hav den.
+Hul buk, klemd finns ond matt ojs: so kenna en akvarmand en syk fisk.
+Bristle Whisker Catfish hav ogso skeggtrads, men ar tykk ond sund mid rosa buk.
+Stor, matt oje
+Mager, tynn krop
+Flosset ryggfinn
+Kort skeggtrads by munden
+Makrel, Scomber scombrus
+Swimma in snell stims, der al venda on en gang.
+#1080
+Makrelen hav ingen swimblase. Den muss swimma hel livet for nit at sinka.
+Rainbow Fin Albacore hav de sam smal finns for halen, men finns in al regnbogens farvs.
+Dark wavs lang ryggen
+Rosa strib lang siden
+En rad smal finns for halen
+Malle, Silurus glanis
+Grava in sanden after orms ond snegels ond finda dem mid skeggtrads.
+Sickly Looking Fish hav ogso skeggtrads, men ar tynn ond matt.
+Lang skeggtrads til at fola ond smaga mid
+Smal oje
+Glat rosa buk uden skels
+Hoj, takked ryggfinn
+Rod piraya, Pygocentrus nattereri
+Nur kend fram The Loch ond de ander vatters in Loch Modan. De livend Loch Frenzy in laken bera den ogso.
+Swimma in stim ond angriba maden tosammen.
+En pirayastim ar mest til shutz. Ever fisk frykta at wera de yderst.
+Smal, sharp tands
+Brun fleks, storst on ryggen
+Stor oje mid lys ring
+Dybhavsfisker, Melanocetus johnsonii
+Saltvatter on kystsen in tyve zones eller so. Lettest at finda in stimsen by Dustwallow Marsh, Stranglethorn Vale ond Wetlands.
+Hvila om dagen ond jaga om natten mid munden litt open.
+Oil Covered Fish hav olien uden on kroppen, rod ojs ond ingen krok in panden.
+Sort, blank mund. Her sidda olien
+Krok in panden
+Stor gul oje, der se god in de dark
+Takked finns
+Rod snapper, Lutjanus campechanus
+Saltvatter in fjorten zones, mest in stims by Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh ond Tanaris.
+Nysgirrig ond let at lokka. Den swimma hen til al nyt in vatteren.
+#1110
+Rod licht koma nit lang ned in havet. Tyve meter ned se en rod snapper grao ud ond ar sver at finda.
+Redgill ar ogso rod, men leva in ferskvatter ond hav ingen gul buk.
+Flamrod ryggfinn
+De rod enda in flams mod de gul buk
+Oje mid bred, blao ring
+Karp, Cyprinus carpio
+Mykket rar. Kend fram kystsen by Wetlands, Hillsbrad Foothills ond Ashenvale.
+Holda sig tet by klipps ond huls ond flita sig nit gern.
+Kan svinga som enhandskolv fram nivel 20: 22-42 shade ond +4 styrk.
+Fiskeskels groa in rings som en tre. On en karp kan man telle dem ond finda alderen.
+Plated Armorfish hav plats ond nit skels ond ar gron ond kantet.
+Stor skels som tagsten av stal
+Orange hale ond finns
+Smal, lukked mund
+Hvid tunfisk, Thunnus alalunga
+Saltvatter on de nord kysts: Wetlands, Silverpine Forest, Hillsbrad Foothills, The Barrens, Westfall, Ashenvale ond Darkshore.
+Fara uden ro frem ond tilbak ond jaga in open vatter.
+Tunfisks holda muskelsen warmer den vatteren. Darfor kan de jaga snell in kald havs.
+Slitherskin Mackerel hav ogso smal finns for halen, men ar gron mid wavs on ryggen.
+Mykket lang brystfinn, artens merk
+Hale ond finns in regnbogens farvs
+Dark stribs bak munden
+Torsk, Gadus morhua
+Saltvatter on klippkysts in elv zones, blandt dem Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh ond Tanaris.
+Holda sig tet by klipps ond huls, hwar skelsen gao in en mid stenen.
+Koma ogso in Specklefin Feast.
+En stor torsk kan legga flere millions eggs on en gang. Nesten ingen av dem bliva stor.
+Bristle Whisker Catfish hav mang skeggtrads ond nur en hoj ryggfinn.
+Tre ryggfinns in rad
+En enkelt skeggtrad under hagen
+#1140
+Mosgron skels som vat sten
+Lys linje lang siden
+Blaofisk, Pomatomus saltatrix
+Swimma in stim, men tynger den de ander, for olien klistra.
+Kan ita rao. Olien duga nit til alkymi.
+Olie on vatteren ar farligst for eggs ond yngel. De voksen fisk kan oft swimma veg.
+Oily Blackmouth hav olien in munden, ar lilla ond hav en krok in panden.
+Sort olie, der rinna ned siden
+Darkrod oje
+Sterk, bred tands
+De klen turkis buk visa de rigtig farv
+Shaafhovedfisk, Archosargus probatocephalus
+Nur in oasen in The Barrens ond in Wailing Caverns under dem.
+Nysgirrig ond hel uden frykt. Den swimma hen til al, der rora sig.
+Maden maka thu til pirat eller ninja. Rao kan den fao thu til at slafa eller dansa.
+Druiden Naralex slafa in Wailing Caverns. Hans mardrom hav forandred al livend om ham, ogso fisksen.
+Whimsyfin hav de sam fjollet tands, men ar gylden mid lysblao finns.
+Skev tands, der se mensklig ud
+Alt for stor oje mid blao ring
+Rod stribs uden orden
+Orred, Salmo trutta
+Klar ferskvatter in over tyve zones, blandt dem Feralas, Stranglethorn Vale, The Hinterlands, Azshara ond Thousand Needles.
+Stao hoj in vatteren mid hoveden mod strommen ond taga, hwat der falla in.
+En orred kan skifta farv after bunden. To fram de sam bakk kan se hel forskellig ud.
+Whitescale Salmon ar slanker, hav fao prikks ond ingen blank hoved.
+Hoved, der skinna som mithril
+Dark prikks on turkis rygg
+Smal fedtfinn for halen, som al laksfisks hav
+Gylden hale
+Havbars, Epinephelus
+#1170
+Nur on kysten av Darkshore.
+Vakta sin egen plads ond suga byttet in mid en stor sluk.
+Gubber Blump in Auberdine vil hav seks. For dem fao thu familiens fiskestang.
+Mang av de her havbars begynna livet som hunns. De storst bliva hanns, hwen de ar gamel nok.
+Large Mightfish ar storer, klar blao ond hav lukked mund mid jevn tands.
+Kempestor mund mid sharp tands
+Dark skys on siden
+Rund hale til kort ryks
+Murene, Muraena helena
+Saltvatter by Azshara, Tanaris, Feralas, Stranglethorn Vale ond The Hinterlands, bade in stims ond alein.
+Gemma sig in huls om dagen mid nur hoveden ude ond jaga om natten.
+Murenen hav en ekstra set kjevs in halsen. De skyta frem ond trekka byttet ned.
+Lightning Eel ar tykker, violet ond fuld av lysend prikks.
+Munden ar altid open. So ande den
+En lang finn lang hel ryggen
+Hud som sten, brun mid stribs
+Storoje, Priacanthus
+Saltvatter by Azshara, Tanaris, Feralas, The Hinterlands ond Jaguero Isle in Stranglethorn Vale.
+Hvila om dagen ond jaga om natten mid sin stor ojs.
+Bak in ojet hav den en spejl, der senda lichten durch netthuden to gangs.
+Large Mightfish ar blao ond turkis ond hav en rod ring om ojet.
+Kempestor oje mid blao ring
+Lige rad mid jevn tands
+Blank, smaragdgron skels
+Blekksprut, Loligo vulgaris
+Saltvatter by Azshara, Feralas, Tanaris, The Hinterlands ond Jaguero Isle. After spillersens egen tal nur fram slut september til mars.
+Rora sig in stots ved at sprojta vatter ud, mest om natten.
+En blekksprut hav tre herzen ond blao blod.
+Ingen ander art in bogen hav arms. Darkclaw Lobster hav bens ond klos.
+To lang fangarms mid kolvs on enden
+#1200
+Stor oje on ever side
+Trekantet finns til at styra mid
+Bars, Dicentrarchus labrax
+Saltvatter by Azshara, Feralas, Tanaris, The Hinterlands ond Jaguero Isle. After spillersens egen tal nur in de warm halv av aret.
+Vakta en fast plads om dagen ond jaga al veg, der koma for ner.
+Kan ita rao. Ingen opskrift ar kend.
+Barsen flita til warm, lav vatter om sommeren ond ud on de dyb, hwen det bliva kald.
+Sunscale Salmon ar ogso gylden, men hav rund finns ond kan leva in ferskvatter.
+Gylden krop
+Olivgron, split hale
+Munden stao litt open
+Elektrisk aal, Electrophorus
+Laks ond flods in femten zones for de erfaren, blandt dem Feralas, Azshara, Felwood, Moonglade ond bade Plaguelands.
+Argent Dawn bestilla den mid en Craftsman's Writ. Ingen opskrift ar kend.
+De elektrisk aal ar slet ingen aal, men en knivfisk. De sterkst, man hav malt, gav 860 volt.
+Stonescale Eel ar tynner, brun som sten ond lysa nit.
+Lysend blao prikks
+Krolled elektrisk trads lang ryggen
+Sharp tands
+Aborre, Perca fluviatilis
+Ferskvatter in sytten zones, blandt dem The Hinterlands, Feralas, Felwood, Un'Goro Crater ond bade Plaguelands.
+Aborrens hunn legga eggen in en lang gelebaand, som hun vikla om plantsen.
+Firefin Snapper hav gul buk ond blao ring om ojet ond leva in saltvatter.
+Klar rod gjellespalt, der gav den navnet
+Ryggfinn mid sharp piggs
+Darkrod, split hale
+Grao snapper, Lutjanus griseus
+Laks ond flods in nitten zones, blandt dem Feralas, Azshara, Moonglade, Felwood ond Eastern Plaguelands.
+Hvila om dagen ond vakna om natten. Den bida best after midnat ond nesten nie om aftermiddagen.
+Grao snapper ar en av de fao snappers, der swimma op in flods ond kan leva in ferskvatter.
+#1230
+Greater Sagefish ar ogso blao, men hav hoj, spids ryggfinn ond en gron strib.
+Hoj ryggfinn, dark som natten
+Cremefarved strib lav on siden
+Lavendelfarved hoved
+Gyldenorred, Oncorhynchus aguabonita
+Laks ond flods in seksten zones, blandt dem Feralas, Azshara, The Hinterlands, Un'Goro Crater ond Western Plaguelands.
+Sveva mellem plantsen in daglicht. Den bida best om aftermiddagen ond nesten nie om natten.
+Gyldenorreden koma fram kald bakks hoj in Californiens bergs.
+Summer Bass ar ogso gylden, men hav olivgron finns ond leva in havet.
+Fin skels in sunnens farv
+Rund, gylden finns
+Lys buk
+Hummer, Homarus gammarus
+Gao on bunden ond visa klosen til al, der koma for ner.
+Koma ogso in Grand Lobster Banquet, tolv on en gang.
+En hummer muss kravla ud av sin skal for at groa. So gemma den sig, til de ny ar hard.
+Winter Squid hav ogso ingen ryggrad, men hav blod arms ond ingen skal.
+Nesten sort klos: en knusa, de ander klippa
+Lang antenns
+Ledded bagkrop
+Halevift til at swimma baglens
+Laks, Salmo salar
+Kald vatter in tretten zones, blandt dem Winterspring, Eastern Plaguelands, Silithus ond Burning Steppes.
+Sveva mellem plantsen ond spara kreft til turen op in floden.
+En laks finda hjem fram havet til bakken, hwar den ar foded, dels mid nasen.
+Mithril Head Trout hav blank hoved, gylden finns ond mykket mor prikks.
+Hvid skels on buken
+Stalblao rygg mid smal prikks
+Sterk, split hale
+Koffertfisk, Ostracion
+#1260
+Kend fram ni zones for de erfaren, blandt dem Winterspring, Silithus, Eastern Plaguelands, Burning Steppes ond Stratholme.
+Holda sig tet by klipps ond huls ond stola on sin rustning.
+Argent Dawn bestilla den ogso rao mid en Craftsman's Writ.
+Koffertfiskens skels ar groed tosammen til en stiv boks. Nur finns, ojs ond mund kan rora sig.
+Steelscale Crushfish hav rund skels ond ar grao mid orange finns.
+Tykk, gron benplats
+Spids snut
+Orange hale
+Kempehavbars, Epinephelus itajara
+Hvila om dagen ond vakna om natten. Fao ander fisks tora koma ner.
+Kempehavbarsen kan veja over 300 kilo. Den skremma fremmeds mid en dyb bom fram swimblasen.
+Glossy Mightfish ar smaler, gron over al ond hav en blao ring om ojet.
+Turkis fleks on kongeblao krop
+Oje mid rod ring
+Bred mund mid jevn tands
+Gulfinned tunfisk, Thunnus albacares
+Nur in Verdantis River in Feralas.
+Hvila om dagen ond jaga om natten.
+Nat Pagle vil hav den for questen Nat Pagle, Angler Extreme, en av fir rar fisks.
+Sar'theris Striker ar graoblao mid kamuflagestribs ond hav stump hoved.
+Klar lysblao streks on dybblao krop
+Tynn, split hale til fart
+Lang, stiv finns
+Stribed bars, Morone saxatilis
+Nur by Sar'theris Strand in Desolace.
+Henga still in vatteren ond skyta so after byttet.
+Amerikansk fiskers kalla den striper. Den leva in havet, men yngla in flods.
+Feralas Ahi ar dyber blao mid klar streks ond hav tynn hale.
+Dark kamuflagestribs on ryggen
+Stump hoved
+#1290
+Lysblao buk
+Sejlfisk, Istiophorus platypterus
+Nur by Savage Coast in Stranglethorn Vale.
+Fara uden ro in open vatter ond folda sejlet, hwen den satta farten op.
+Sejlfisks jaga in grupps. De rejsa sejlen for at driva smal fisks tosammen in en tet bal.
+Misty Reed Mahi Mahi hav ogso en lang ryggfinn, men ingen neb.
+Kempestor laksrosa sejl
+Lang, tynn neb
+Rosa, split hale
+Guldmakrel, Coryphaena hippurus
+Nur by Misty Reed Strand in Swamp of Sorrows.
+Fara uden ro frem ond tilbak just under toppen.
+Mahi-mahi betyda mykket sterk on hawaiisk. Nur hannen hav de hoj, stejl pand.
+Savage Coast Blue Sailfin hav en lang neb ond mykket hojer sejl.
+Hoj, stejl pand
+En ryggfinn lang hel ryggen
+Dyb split hale
+Wahoo, Acanthocybium solandri
+Nur by kysten av Stranglethorn Vale under sondagens fiskekamp, in stims av Speckled Tastyfish.
+Fara uden ro frem ond tilbak ond ar de snellst av al.
+Kan bytta in Booty Bay til Nat Pagle's Extreme Anglin' Boots. Den holda nur in fir tims.
+Wahooen kan koma over 70 kilometer in timen in kort ryks.
+Dezian Queenfish hav ogso hvid bands, men ar orange ond mykket minder stromlined.
+Bred lys bands mid sort kants
+Violet, split hale
+Engelfisk, Pterophyllum scalare
+Glida rolig durch vatteren mid de lang finns after sig.
+Kan bytta in Booty Bay til Lucky Fishing Hat. Den holda nur in fir tims.
+Engelfisks passa eggen tosammen. Foreldren vifta frisk vatter over dem mid finnsen.
+Sagefish hav ogso hoj ryggfinn, men ar lang ond blao, nit flad som en ruder.
+#1320
+Flad krop, formed som en ruder
+Lang, laksrosa finns
+Tynn finn, der henga after som en trad
+Klovnfisk, Amphiprion
+Nysgirrig ond modig for sin storels. Den swimma hen for at kika.
+Kan bytta in Booty Bay til High Test Eternium Fishing Line. Den holda nur in fir tims.
+By klovnfisks bestemma de storst hunn. Doa hun, skifta hendes mand kon ond bliva de ny dronning.
+Brownell's Blue Striped Racer hav de sam slags bands, men ar blao ond slank.
+Bred hvid bands mid sort kants
+Rund, orange hale
+Juvelfisk, Plectroglyphidodon lacrymatus
+In stims on kysten av Stranglethorn Vale, nur under sondagens fiskekamp fram klok 14.
+Sveva mellem plantsen ond holda sig til de ander in stimen.
+De forst, der giva fyrre in Booty Bay, vinna kampen. Den holda nur in fir tims.
+Fisken dyrka sin egen have av algs ond luga de plants veg, den nit lika.
+Greater Sagefish ar ogso violet, men langer ond uden de lys prikks.
+Bittesmal, cremegul prikks
+Hoj, rund ryggfinn
+Split hale
+Stenfisk, Synanceia verrucosa
+Mykket rar. Meldt fram kysten av Stranglethorn Vale.
+Hvila om dagen, so still at man tro, den ar en sten.
+Kan svinga som enhandskolv fram nivel 40: 46-87 shade ond +8 udholdenhed.
+Steelscale Crushfish ar ogso en kolv, men rund, grao ond mid orange finns.
+Hud so ru som klippe
+Vidt open mund
+Magenta finns ond hale
+Firojefisk, Anableps anableps
+Nur in Zul'Gurub, on fleks mid mudret, boblend vatter.
+Fem av dem on en Mudskunk Lure lokka lakmonstret Gahz'ranka frem by Pagle's Point.
+#1350
+Firojefisken hav delt ojs. Den se over ond under vatteren on en gang.
+Longjaw Mud Snapper hav de sam ojs, men ar blaograo ond leva in mang zones.
+Ojs on toppen av hoveden
+Hud mid stribs av mudder ond okker
+Sterk brystfinn
+Stalling, Thymallus thymallus
+Sveva mellem plantsen ond rejsa ryggfinnen, hwen den mota en ander.
+Den giva mana, ogso hwen den ita rao.
+Stallingens latinsk navn koma fram timian. En frisk stalling skulle dufta av urten.
+Greater Sagefish ar storer ond violet ond hav sharp piggs in ryggfinnen.
+Hoj, rund ryggfinn som en sejl
+Salviegron strib lav on siden
+Arktisk stalling, Thymallus arcticus
+In stims in laks ond flods. Meldt fram Stranglethorn Vale, Alterac Mountains ond Riverglades.
+Sveva mellem plantsen ond holda de smaler Sagefish on afstand.
+Stallingens hann folda sin hoj ryggfinn over hunnen, hwen de legga eggs.
+Sagefish ar smaler ond lysblao ond hav rund ryggfinn uden piggs.
+Hoj ryggfinn mid sharp piggs
+Violetblao krop
+Guldfisk, Carassius auratus
+Nur in Redridge Mountains, in vattersen ost for Lake Everstill ond by Stonewatch Falls.
+Nysgirrig ond legesyg. Den folga al, der rora sig.
+Maden maka thu til pirat eller ninja in en time, dis gang som orc.
+Guldfisken ar avlet in Kina for over tusend ars siden ond kan huska in monaden.
+Deviate Fish hav de sam slags tands, men hav rod stribs ond koma fram The Barrens.
+Fjollet kanintands
+Stor oje mid orange ring
+Lysblao hale som en vift
+%d av %d arts ar beskriven. Fang en art, so fao den sin side.
++%d rustning in 15 minuts
+#1380
++%d angrepskreft in 15 minuts
++%d fiskeri in 15 minuts
++%d zaubershade in 15 minuts
++%d%% kritisk treff in 15 minuts
+Alkymi %d. Taga %d fisks.
+Alkymi. Fisken bruka, som den ar.
+Dogn rund
+Agn
+Agn velga nit fisken. Det maka thu dygtiger, so minder slippa veg.
+Opforsel
+Kan forveksla mid
+Fang de forst, so bliva siden ferdig tegned.
+Indhold
+Kokkeri %d.
+Enda noten
+Kenner
+Find den her
+Fersk- ond saltvatter
+Ferskvatter
+Hjemsted
+Skriva, hwen thu hav fanged %d.
+Senest %s
+Maka mid %s.
+Nesten rekord
+Ingen opskrift mid den ar kend.
+Ingen fanged endnu.
+Open in feltguiden
+Prakteksemplars
+Ligna in verkligheden: %s
+Saltvatter
+#1410
+Ovet
+Fisksens Bog
+De latinsk namen ar bogens egen. Plads, quests ond opskrifts koma fram spillet. Serheds ond slegt koma fram rigtig dyrs.
+Bogen kenna %d fiskeplads in %d zones.
+So se den ud in thin akvar: ung, halvgroed ond voksen.
+Gao til siden
+Bruka in %s.
+Nytte ond agn
+Nytte ond feltnots
+Vard at vida
+Skriv en not
+Thin feltnots
+Thin egen not
+fanged
+tyngst %s
+Sletta %s?
+Slet nu
+%d dubletts …
+%d av %d
+1 dublett …
+Velg orden
+Samling
+Find en fisk
+Find en art eller en plads
+Slao op in Fisksens Bog
+Nekst: %s, %d fisks ond %d pynts.
+Guide
+Vis som
+Ever art hav en side mid en kobberstik, merks, hjemsted ond hwat den kan bruka til. Siden opna mid thin forst fang ond groa ved 10 ond 50. Find bogen under Samling, eller skriv /gillmates book.
+De farved blekk ar komd til senere, fram mor end en hand. Nit al in det ar bevist. Nots mid blyant ar sand.
+#1440
+Organs
+Knokkels
+Proven var nur olie.
+Pilsen ond texten on tegningen
+Under skinnet
+Hel in til benet
+Gjells
+Taga ilt ut av vatteren. Blodet gora dem rod.
+Herz
+Hav nur en forkammer ond en hjertekammer ond senda blodet lige til gjellsen.
+Lever
+Gemma energi til mager tids ond rensa blodet.
+Mave
+Kan stretcha sig, hwen byttet ar stor.
+Tarm
+Blindsakks
+Smal lommers bak maven, der hjelpa mid at taga maden op.
+Swimmeblase
+En pose mid gas, so fisken kan holda sin dybd uden at swimma.
+Nyre
+Den darkrod strib under ryggraden. Den laga blod ond holda saltet in balans.
+Rod muskel
+Til lang rejs. Den ar full av blod ond bliva nit let trett.
+Tarm uden mave
+Karpefisks hav slet ingen mave. Maden gao lige in en lang tarm.
+Swimmeblase mid mang kammers
+Sejlfiskens swimmeblase ar delt in mang smal bobls.
+Giftkjertels
+Sidda by piggsen in ryggfinnen. Trykk on piggen skubba giften op.
+De stor elektrisk organ
+#1470
+Tusends av flad cells in rad, som en batteri. Det giva de sterk shocks.
+De smaler elektrisk organs
+Blekkpose
+Sprojta en sort sky ut, mens blekkspruten flygta.
+Hjerne
+Formed som en ring. Spiseroret gao lige durch den.
+En av tre herzen
+To pumpa blod til gjellsen ond en til resten av kroppen.
+Fordojelseskjertel
+De gron masse gora arbeiden for bade lever ond bukspytkjertel.
+Mave mid tands
+Hummeren tygga ferdig mid tre tands in maven.
+Klomuskel
+Fylla nesten hele kloen ond giva den kraft.
+Gao lige durch bakkroppen til halen.
+Herz in ryggen
+Ligga lige under skjoldet. Hummerens blod ar blaolig.
+Skalle
+Satt tosammen av mang smal knokkels, mykket mor end by mennesk.
+Kjevs
+Formen on kjevs ond tands visa, hwad fisken leva av.
+Ryggrad
+En kjede av virvels. Den boja sig fram side til side, hwen halen slao.
+Ribbens
+Beskytta organsen. De mota nit hinanden for, som thin gora.
+Finnstrals
+Holda finnen spendt ut ond kan foldes som en vift.
+Haleplat
+De sidst virvels ar groed tosammen til en vift, der bera halefinnen.
+Gjellelaag
+#1500
+Benplats, der beskytta gjellsen ond pumpa vatteren durch.
+Brystfinn
+Den sidda on en knokkelbue bak hoveden ond svara til thin arm.
+Bukfinn
+Svara til thin bens, men styra ond bremsa.
+Fiskestang
+En finnstral, der ar flytted frem on panden.
+Spyd
+De lang overkjev. Fisken slao after smal fisks mid den.
+Nebb av lang kjevs
+Bade kjevs ar trukked ut in en smal pincet full av tands.
+Gron knokkels
+Farven koma fram en galdefarv ond ar hel ufarlig.
+Panser av plats
+Sekskantet benplats, der lasa sig tosammen som en bikage.
+Giftpiggs
+Stiv ond sharp. En rille leda giften til spidsen.
+Her sidda organsen
+Ribbensen dekka nur en kort stykk. Resten ar hale.
+Fjeder
+Nebb
+Hard ond krum som by en papegoj. Den sidda mitt mellem armsen.
+Ingen knokkels
+Arms ond krop ar ren muskel.
+Ryggskjold
+En stor plat over hoved ond bryst.
+Rings
+Seks leds, der kan klappa tosammen til en hurtig hopp baglens.
+Klo
+Nur den ene finger kan rora sig.
+#1530
+Gaobens
+Hummeren hav ti bens. De to forst ar bliven til klos.
+Halevift
+Fem plats, der foldes ut som en paddel.
+Brystfinnen styra ond bremsa
+Prikk 41. Dark farvstof, nit snavs
+Koddet hav smal bits av vitamin B. Det muss hav 62 grads in fir minuts.
+Nur in Lake Everstill! Murlocsen hav den in lommen. Hav de lommers?
+Otte reders on 12 m² sand. Hannen jaga al, ogso min stovle.
+Svak utslag on manamaleren, nur in sunlicht. Prikksen visa nul.
+Mykket lidt fedt om tarmen. Smaken sidda in leveren.
+Ribbensen oplosa sig in edik on to dags. Resten ar kalk.
+Ojet sidda tet by nebben
+Spids: hard lag av emalje
+Koddet leda mana bedre end kobber. After maden rinna strommen hurtiger durch fingersen.
+Somtids in stims. Kasta mod syd, hwar havet ar warm.
+Hoppa by daggry, hojst 2 m. Altid mod sunnen.
+Nebben samla mana in spidsen. Malt: 22 enheds over normal.
+Tarmen ar lige ond kort. Maden ar durch on tre tims.
+De gron farvstof ar biliverdin. Det tala kogen ond ar nit giftig.
+Smal ryggfinn som en sejl
+Lag av slim. Holda den vat on land
+Rik on jern fram mudderet. Musklersen fao mor ilt, ond grebet bliva sterker.
+Overal in stille ferskvatter. Prova den nermest dam!
+Set on land in 11 minuts. Spors in mudderet folga bredden.
+Trekka svak jordmagi op durch brystfinnsen, hwen den hvila on land.
+Skylla tre gangs. Der ar mudder hel in maven.
+Knokkelsen in brystfinnen ar tetter end resten. De bera dens vegt.
+Munden pega op mod insektsen
+Guaninkrystals. De spejla lichten
+#1560
+Hav spors av neoadrenalin, 0,2 mg per fisk. Virkningen kan males, men markes nesten nit.
+God at begynna mid! Bida in Elwynn Forest, Durotar ond Teldrassil.
+Stim on circa 300. Al venda on samme tid, on 0,1 sekund.
+Skelsen kasta svak tryllerier tilbak. En stim kan blenda en lerling.
+Itas hel. Organsen giva en lidt bitter smak.
+Aske after branden: under en gram. Nesten ren kalciumfosfat.
+Flosset hale
+Blodmangel. Gjellsen ar bleg
+Nesten ingen protein. Mykket vatter ond en ukend stof, der taga appetiten.
+Livskraft: 11 av 100. Den hav standed on 11 in tre uks.
+Lever uden fedt. Nit god, ogso nit in suppe.
+Lidt kalk. Virvelsen kan bojas mid fingersen.
+Halvmaanehale til fart
+Slim mid lav gnid
+Fedtet ar flydend by 4 grads. Det smora ledsen ond giva armen en lenger sving.
+Nur saltvatter! Nit en bid in bakken.
+Stimen gao 4 m under toppen. Magersen visa vegen.
+Bindend tryllerier glida av. Syv forsogs, ingen treff.
+Olien skilla sig by 70 grads. Blanda den aldrig mid smor.
+Knokkelsen ar full av olie ond brenna mid klar flamme.
+Sterk hale til rolig swimmen
+Smaksloks her ogso, 20 per mm²
+Skeggtradsen hav en stof, der gora ristend hands rolig. Virka circa 15 minuts.
+Over tretti zones! Hwar ar den NIT?
+Vaken fram skumring. Fola sig frem lang bunden, baglens by fare.
+Skeggtradsen fanga mana in vatteren on to meters avstand.
+Smaka av bund. Ligga best in melk over natten.
+Ingen kalk in skeggtradsen. Nur brusk ond nervs.
+Hoj ryggfinn, der holda den opret
+Bidkraft: 90 newton
+#1590
+Mykket av en hormon, der gora nesen sharper. Man finda fisken for flodet.
+Nur in Loch Modan!! Hold fingersen in baden.
+En krebs var veg on 40 sekunds. Circa 25 fisks var mid.
+Bliva urolig by fuldmaane. Manamaleren svinga in takt mid bidsen.
+Sterk mavesyre. Steg den hurtig on hoj varme.
+Tandsen skifta hver 20. dag. Emaljen ridsa glas.
+Flenset halefinn
+Skjult tands bak leben
+Olien taga 80 procent av gnidet. On skinnet kan rebs ond nets nit fao fat.
+Leda after stims lang kysten. Mykket mor on en gang!
+Stims lang kysten, 5 til 8 m ned. Vatteren folas fedtet bakafter.
+Olien skygga for mana. Maleren gao in sort by siden av den.
+Kjeven ar full av sort olie. Den kan nit vaskas ren.
+Skinnvarme: 41 grads
+Olien tenda by 60 grads ond giva varme langsom. Gora ildblandings sterker.
+Nesten altid in stims. Stranglethorn Vale, Azshara, Tanaris ...
+Vatteren om stimen ar 2 grads warmer end resten.
+Spors av ildmagi in kjertelsen. De holda fir dags after fangsten.
+Stega sig selv by 60 grads. Bruk nit pande.
+Knokkelsen tala 900 grads uden at revna.
+Smal brystfinn til rolig fart
+Jern: 31 procent
+Skelsen bliva nit blod av kogen. After 14 tims var det gryden, der gav op.
+MYKKET rar. Wetlands? Ashenvale? Taga madpakke mid.
+Ligga on bunden. Snegls on ryggen, syv arts talt.
+Trekkas av magnets. Kompasnalen dreja ti grads om bord.
+To knivs odelagt. Organsen ar normal ond mild in smaken.
+Tung som stobejern. Flyda nit in nogen kend vedske.
+Smal finns, der holda vatteren glat
+Farven skifta mid vinkelen
+#1620
+Hver farv ar en bolgelengde av mana. De slao nesten hinanden ut, so virkningen ar smal.
+Folga de nordlig kysts. Westfall gav ogso bids!
+Trekka nordop in smal flokks. Farven ses on 30 m avstand.
+Syv farvs, syv utslags. Violet ar sterkst.
+Lys kodd, 24 procent protein. Bliva torr over 50 grads.
+Ingen farvstof in knokkelsen. Farvsen sidda nur in skinnet.
+Bred, nesten lige hale
+Algs ond kisel mellem skelsen
+Koddet bruka lidt ilt. Ita warm gora det pulsen langsom, so man kan stao still lenger.
+By klippekysts. Kasta tet by klippsen!
+Tagen for en sten to gangs in dag. En krabbe gorde samme fejl.
+Giva samme svak jordmagi som klippen, den ligga on.
+Smalstens in maven, 40 grams. Sigt dem fra, for der serveras.
+Kisel in knokkelsen. Slao gnists mod stal.
+Bred hale mid lige kant
+Oliehinne, 0,1 mm
+Olien koma fram vatteren, nit fram fisken. Den hav svovl ond spors av raketbrendstof.
+Nur hwar vatteren hav en hinne av olie. Ingen ander arts set.
+Ingen magi in olien. Mykket lidt in fisken.
+Smaka av lampe. Open ild ar en darlig ide.
+Sort lag on virvelsen. Gao av mid sebe ond sand.
+Rod hale mid gul stribs
+Forstorret pandelap
+Ustabil magi in koddet. Skifta kroppens form in op til en time. Ingen vida, hwad det bliva.
+Nur in oasersen in The Barrens ond in Wailing Caverns!!? En troldmands forsog?
+Folga min hand lang bredden. Den flygta slet nit.
+Maleren viste drommagi. Samme monster som by en slafend druide.
+En ekstra tarm uden kend job. Sker den veg.
+Tallet on ribbens skifta fram prov til prov: 22, 25 ond 31.
+Skev mund, der snappa insekts
+#1650
+Skelhardhed: 6 on skalaen
+Mykket neoadrenalin ond spors av mithril. Giva hardere slag in circa 15 minuts.
+Klar vatter, helst hoj op. Feralas ond The Hinterlands ar god.
+Holda samme plads in strommen hele dagen. Revir: circa 3 m.
+Hoveden kasta mana tilbak. Kroppen taga den in som normal.
+Hoveden kan nit kogas. Koddet bakved ar fast ond smaka av nodds.
+Skallen hav 4 procent mithril. Det betala sig nit at grava det ut.
+Ryggfinn mid stiv piggs
+Plads in munden: 11 liter
+Mykket kollagen. Seks tims by 90 grads giva gele, nit filet.
+Nur lang kysten av Darkshore. Sporg in Auberdine!
+Bo in en hul 9 m ned. Nur hoveden kan ses.
+Laga en sug, der ogso trekka los mana in.
+Maven kan stretcha sig til fir gangs sin storels.
+Kjeven open 110 grads. Leddet ar smort mid fedtsyrs.
+Bittesmal hale aller bakerst
+Skinnet bliva hard under trykk
+Olien hav oplost kalk, der samla sig in skinnet ond gora det harder. Man bliva lidt minder smidig.
+Bade in stims ond alein. Se ut som en sten, til den bida!
+Halen stikka ut av en sprekk, hoveden av en ander.
+Jordmagien folga ryggraden in en lang bolge. Den bruka elleve sekunds.
+Langsom mave: 30 tims. Koddet ar fedt ond muss hav salt.
+140 virvels talt. Skiftend lags av kalk ond kisel.
+Hoj ryggfinn mid piggs
+Lag av voks. Holda vatter ute
+Hav mykket neoadrenalin, mest in kjevmuskelen. God til angrebsdrikks ond styrkdrikks.
+Azshara, Tanaris, Feralas. By Jaguero Isle ogso!
+Stao mod strommen by revet. Blinka nit. Kan nit blinka.
+Ojet samla licht ond mana in samme punkt.
+Kjevmuskelen ar de best stykk. Otte minuts over glods.
+#1680
+Ojenhulen ar 18 procent av skallen.
+Skinnet kan skifta farv on en ojeblikk
+Otte arms, 200 sugekopps on hver
+Nervsen leda impulses hurtiger end menneskets. Grillet gora de thin reaktion kort.
+Koma op til lygten by midnat. Flokken skifta farv in bolges.
+Skinnet skifta farv 0,2 sekunds for en trylleri ramma.
+To minuts eller to tims. Al mellem bliva sej.
+Fjederen ar ren kitin. Blekket hav melanin ond jern.
+To ryggfinns, den forst mid piggs
+Gul farvstof: karoten
+Mykket vitamin D. Holda best by damp, 8 minuts.
+Nur in de warm halv av aret? Veg, hwen det bliva kald!
+Set fram mars til september. Soka de warmst 50 cm av vatteren.
+Manaen stiga mid sunnen. Hojst utslag by middag in juli.
+Fedtet ar tykkst in august. Smaken ogso.
+Vitamin D giva tet knokkels. Ingen brud funded.
+Mykket smal ojs
+Spending malt her: 600 volt
+Koddet holda on strommen in to dags. Ror nur proven mid gummihandsks.
+Laks ond flods, nit havet! Hold foddsen torr.
+Smal fisks ligga lammet inden for 1 m. Hold avstand.
+Strom ond mana rinna in samme banes. De forstyrra hinanden.
+Lad den ut in saltvatter in to tims, for kniven brukas.
+Mineralsen ligga in lags som in en batteri.
+Ojet sidda hoj
+Rik on blodkars. Her skifta gassen
+Gjellsen hav en stof, der gora pulsen otte slag langsomer. Handen om stangen bliva rolig.
+Ferskvatter in sytten zones. Un'Goro Crater, hwen du tora?
+Gjellsen bliva dark in vatter mid lidt ilt. En god maler for laken.
+Blodet bera bade ilt ond mana. 40 til 1.
+#1710
+Taga gjellsen ut mid det samme. De smaka av jern.
+Gjellebuesen ar av blod knokkel. Jernplets on toppen.
+Stor, split hale
+Firkantet pupil. Bred nattesyn
+Organsen gemma mana in dark. En suppe giva al on en gang ond gora tryllerier sterker.
+Koma den nur om natten? Best after midnat!
+Forst bid kl. 00.10. Sidst kl. 05.50. So ingenting.
+Utslag by midnat: hoj. Utslag by middag: ingen.
+Kog by svak varme in en dark gryde. Licht odelagga smaken.
+Knokkelsen gloda svak after fir tims in dark. Fosfor.
+Smal fedtfinn
+Skelsen taga varme op, +3 grads
+Rik on neoadrenalin ond omega-3. Musklersen arbeida warmer ond sterker.
+Om aftermiddagen! Om natten fik jeg ingenting.
+Hoppa mest mellem kl. 12 ond 18. Talt: 31 hopps.
+Gemma sunmagi in ryggen om dagen ond bruka den om natten.
+Pocher by 65 grads. Fedtet smelta by 28.
+Spors av guld in ryggraden: 0,003 procent.
+Ojs on stilks
+Kitinskal in fir lags
+Skallen holda mana inde. Forst by kogen gao den in koddet, ond so in den, der ita.
+Gao in rad over sanden. Avstand: en antenn.
+Kloen visa mor end hele resten av dyret.
+Elleve minuts in havvatter. Kog skallen til suppe.
+Skallens farvstof ar astaxanthin. Bliva rod by 70 grads.
+Smal fedtfinn for halen
+Magnetit in snuden. En kompass indeni
+Koddet hav ren, filtret mana uden bitter smak. Nesten al tagas op.
+Kald vatter. Winterspring! Min te fros.
+Hoppa op en fald on 1,8 m. Det lykkas hver sjette gang.
+#1740
+Folga de magisk stroms in havbunden. Fejl: under en grad.
+Tom mave. Den ita nit on vegen op in floden.
+Kalken koma fram havet. Den fram floden ar bloder.
+Smal oje in en hul in panseret
+Plattykkels: 9 mm
+Mineralsen koma ut by lang kogen. De beskytta skinnet mod snits in en kvarter.
+Winterspring, Silithus ... ond Stratholme?! Hwem fiska in Stratholme?
+Rora sig langsom, 0,3 m in sekundet. Ingen naturlig fiends.
+Platsen spreda en trylleri, so ingen einzige plat rammas hard.
+Open best by buken. Rens saven mid citron.
+Platsen ar knokkel mid en lag emalje. Syre bida nit.
+Stor, bred hale
+Fedtlager. Energi til 40 dags
+Bogens hojst maling av neoadrenalin: 38 mg per 100 g. Taga det nit for sengetid.
+De storst jaga smal fisks in hulen. De ander venta bakved.
+Musklersen gemma kraft, nit mana. Maleren visa nul.
+Der ar plads til tre liter in maven. Vaggen ar tykk nok til steg.
+Bred muskelfests on hver virvel. Mykket tet.
+Lang brystfinn til at glida mid
+Ojet hav ingen laag
+Musklersen holda 28 grads in kald vatter. Resten av varmen bliva til fart.
+Nur in Verdantis River in Feralas! Nat Pagle vil hav den.
+Kom forbi bredden 14 gangs on en time. Hvilte nit.
+Trekka en spor av mana after sig. Kan ses in fir sekunds.
+Mykket blod. Kol den straks, ellers bliva koddet grao.
+Mykket myoglobin in muskelen by ryggraden. Derfor ar den rod.
+Farvcells. Skifta on 2 sekunds
+Skinnet boja lichten om sig. Proven var veg on bordet ond bliv funded after 40 minuts.
+Dag 6: endnu ingen set. Funded nur on skyggen.
+Svak illusionsmagi. Holda op, hwen den se, at nogen kika.
+#1770
+Koddet hav ogso stribs. De gao veg by 55 grads.
+Knokkelsen hav ingen farvcells, so dem kan man se hel klar.
+Smal krop uden motstand
+Sejlen kola blodet
+Hinnen in sejlen hav elastin. En utrekk gora rebs mor smidig.
+Sejlen gao op, hwen to hanns motas. Den lavest swimma veg.
+Sejlen fanga vindmagi. Sterkst in storm fram vest.
+Mager kodd, 1 procent fedt. Muss marineras.
+Finnstralsen ar hul. Vegt per meter: 3 grams.
+Dark plets on siden
+Mundvik, der henga, fram fodselen
+Koddet gora ingenting mid syre, base eller sprit. Proven ar de samme after syv dags.
+Koma tilbak til samme sten hver dag. Flytted tre gangs.
+Stao imod tankekontrol. Tolv forsogs uden virkning.
+Fast kodd. Taga 40 procent lenger end ander fisks.
+Hul in panden, full av luft. Dempa slag.
+Brystfinn, der foldes in by fart
+Glat plads. Giva minder motstand
+Nur under sondagens fiskekamp! Gemma sig in stimsen.
+Farten gettet til 60 km/t. Uret kunne nit folga mid.
+To urs bliv lagt on fisken. Den ene gik fir minuts for.
+Muss itas samme dag. Den radna after fir tims.
+Spids mund til at pikka smalting
+Tradfinn mid folenervs
+Svak hellig magi in finnsen. Veg after fir tims, ligemeget hwar den ligga.
+Nur om sondagen! Fir tims, so ar den darlig. RINN til Booty Bay.
+Swimma to ond to, altid in samme dybd. Holda sig fra mudret vatter.
+Lysa mid 2 lumen under bon. Ellers ingen utslag.
+Tynn som en tallerk. En minut on hver side.
+Kammen on skallen ar brusk ond oplosa sig in edik.
+#1800
+Smal, dark oje
+Storst hunn. Bestemma flokkens rang
+Slimen beskytta mod nelder. Skylla den av in lun vatter, nit hed.
+Nur under sondagens fiskekamp! Hun lada en venta.
+Gemma sig mellem neldetrads. Gao hojst 30 cm veg.
+Ander fisks holda 30 cm avstand. Ingen magi funded.
+Rognen ar orange ond lidt salt. Eggsen ar 2 mm.
+Konnet kan nit ses on skelettet. Det skifta.
+Ojet sidda tet by munden
+Cremefarved cells mid fedt
+Naturlig sukker: 3 procent. Skinnet bliva karamel by 160 grads.
+Sondag fram kl. 14! Nur in stims. Muss hav FYRTI!
+Grassa algs on revet, 5 bids in minuten. Mest after middag.
+Prikksen laga en stjernebilled. Det passa nit mid nogen kend himmel.
+Lang tarm til plants. Smaka mild ond sod.
+Marven ar fedt ond sod. Rar for en fisk.
+Smal finn lige bak hoveden
+Giftkjertel under hver stral
+MYKKET rar. Kysten av Stranglethorn Vale? Eller var det en sten?
+Ligga hel still on 6 m. Nur ojet folga mid.
+Al sogetryllerier se den som en sten.
+Byttet slukas hel. En krabbe funded, endnu livend.
+Giften ar en protein. Den rinna in en rille lang stralen.
+Ryggfinnen sidda tet by hoveden
+Gasbobls in mudderlaget
+Nur in Zul'Gurub, hwar vatteren bobla! Fem av dem kalla on NOGET STOR.
+Roda op in bunden. Syn: 4 cm. Funded on lugten.
+Lugten gao durch en magisk skjold. Ingen vida hwordan.
+Skylla den in rinnend vatter in to dags. Lugt til den igen.
+Svovl in knokkelsen. Solv bliva sort av at rora dem.
+#1830
+Blao rygg mid stor skels
+Duftkjertels. Samme olie som salvie
+Koddet fao kroppen til at laga mor mana selv. Virkningen ar rolig ond holda en kvarter.
+Nur in stims. Loch Modan ond Hillsbrad Foothills. Kika after plask!
+Rings on vatteren hver 20. sekund. Stimen ita tet by bredden.
+Manaen rinna rolig, uden hopps. God til at stilla maleren.
+Ita urts. Krydderi ar derfor nit nodig.
+Duftolies funded hel inde in marven.
+Smal, split hale
+Ojet se to vegs
+Dobbelt so mykket manastof som in de smal Sagefish. Virkningen ar tilsvarend sterker.
+Nur in stims. Alterac Mountains, kald, men det verd.
+Gao dyber end de smal art, 7 til 10 m. Lika skygge bedst.
+Hjernen giva mana, hwen den slafa. Circa 6 enheds in minuten.
+Steg den in sin egen olie. Ar det nit nok, so tag en urt mid.
+Tetter marv end by de smal art. 9 procent olie.
+Stor, gylden skels
+Folsom plads. Reagera, hwen man rora den
+Koddet hav magi, der losna kroppens fast form. Formen koma tilbak av sig selv.
+Nur in Redridge Mountains, ost for Lake Everstill! Hwarfor nur der??
+Lega mid en blad in 12 minuts. Ingen grund funded.
+Utslaget hoppa mellem tre slags magi uden monster.
+Giva lattergas, hwen den stegas. Luft ut.
+Fortandsen gro hele livet, 2 mm in monaden.
+Bogens mest spredt fisk: ferskvatter in over tretti zones, fram Redridge Mountains ond The Barrens til Stranglethorn Vale.
+In stims in laks ond flods. Meldt fram Loch Modan, Silverpine Forest, Hillsbrad Foothills, Ashenvale ond Stonetalon Mountains.
+Fanges, hwar der ligga olie on vatteren. Prov Stonetalon Mountains ond The Barrens. Gahz'ranka in Zul'Gurub kan ogso bera en.
+Nur hwar der ar olie on vatteren? Ja! Stonetalon Mountains ond The Barrens.
+Saltvatter on de forst kysts: Durotar, Teldrassil, Tirisfal Glades, Westfall, Silverpine Forest, The Barrens ond Darkshore.
+Nur om vinteren?! Ingen bids fram april til lang in september.
+#1860
+Azshara. Bay of Storms!! Bruk handsks.
+Azshara. Scalebeard's Cave! Den trakk forst.
+Nur by Sar'theris Strand in Desolace! Talmodig!
+Nur by Savage Coast in Stranglethorn Vale! Hold fast on stangen.
+Nur by Misty Reed Strand in Swamp of Sorrows! Tag myggenet mid.
+Ferskvatter in Undercity, Tirisfal Glades ond Silverpine Forest. Lakmonstret Gahz'ranka in Zul'Gurub kan ogso bera en.
+Undercity ond Tirisfal Glades! Hold for nesen. Kanske ogso in magen on Gahz'ranka!
+Hwer femte fisk in Tirisfal Glades ar syk. De stao still under rods.
+En malle kan smaga mid hel kroppen. Smaglogsen sidda tettest on skeggtrads.
+Spotted Sunfish ar just so rund, men turkis mid sort prikks ond smal mund uden synlig tands.
+By dis fisk bera nur hunnen en fiskestang in panden. Hannen bliv nur omkring tri centimeter.
+Ahi ar de hawaiisk navn for tunfisk. En tunfisk ar aldrig helt still. Den muss swimma for at fao ilt, ogso hwen den hvila.
+Saltvatter in Azshara: Hetaera's Clutch, Bay of Storms ond Scalebeard's Cave. Ogso meldt fram kysten in Eastern Plaguelands.
+Tiden gao hurtiger in koddet, det kan males. Fir tims udenfor ar to dags herin.
+Giften kan nit klara varme ond gao in stykks, hwen den koka. Bruk tang, til gryden koka.
+Lugten hav 212 stofs. Det mest ar svovlbrint ond ammoniak.
+Vekstringsen visa ni ars. Fisken var to, da den bliv fanged.
+Kort by rovfisk, lang by dem, der ogso ita plants.
+/gillmates opna ond luka. Thu kan ogso skriva book, pause, guide, small, big, photo, night eller visit Nam.
+Saltvatter on kystsen, blandt dem Azshara, Stranglethorn Vale, Desolace, Dustwallow Marsh ond Tanaris.
+Kan ogso roka mid kokkeri 300.
+Stenfisken ar verldens giftigst fisk. Giften sidda in finnsens piggs, mest on ryggen, ond on bunden se den ud som en sten.
+Holda sig by toppen ond snappa insekts.
+Holda sig by toppen mid ojsen op.
+Fisken
+Vis pils
+Skjul pils
+Din fisks hav nu en bog
+Din fisks hav nu en bog. Skriv /gillmates book.
+Hwer art fao sin egen side
+#1890
+Ny tekst in Fisksens Bog
+Klik for at lesa siden
+Klik for at lesa dens side in bogen
+Den ene giva svak pulses, der hjelpa aalen at finda veg in mudret vatter. Den andre hjelpa mid de stark.
+En stiv, klar blad, der stotta kroppen. Ogso omkring hjernen ar der brusk.
+Tryk on Flit pynt ond grav %d ting ud af sanden

@@ -132,11 +132,10 @@ Tick(1200); db.opts.visits = false; sent = {}; Hear("HI", "Aage"); Tick(200); as
 ---------------------------------------------------------------- the album search
 W.OpenTab("album"); Tick(5)
 local function Seek(text)
-    local r = assert(Row(ns.pages.album(), L("Find en art", "Find a species"))); r.buttons[1][2]()
-    for _, o in ipairs(objs) do if o.objectType == "EditBox" and o:IsVisible() then o:SetText(text); o.scr.OnEnterPressed(o) end end
+    Type(text)
     local out = ns.pages.album(); Tick(3); return out
 end
-local function Clear() ns.pages.album()[1].buttons[1][2]() end
+local function Clear() Type("") end
 local function Found(rows) local n = 0; for _, r in ipairs(rows) do if r.fish then n = n + 1 end n = n + (r.cells and #r.cells or 0) end return n end
 local all = Found(ns.pages.album())
 local name = ns.species[6291].name

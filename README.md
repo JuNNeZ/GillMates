@@ -19,6 +19,7 @@ Never edit these files by hand. They are generated:
 
 - `GillMates/Media/*.tga` and `GillMates/Billeder.lua`: draw in `Source/art/index.html`, then run `node Source/art/build.js`.
 - `GillMates/Media/Nyfisk*.tga` and `GillMates/Fiskeformer.lua`: the fish in natural colours. `Farvefisk*.tga` and `Farveformer.lua` hold the same fish as layers the skins colour. Edit the drawing scripts in `Source/pixelfish/drawings`, or the growth, trophies and markings in `Source/pixelfish/grow.py`, then run `python Source/pixelfish/build.py` with Pillow, numpy and Lua 5.1 installed. It starts from the fish in `Billeder.lua`, so run it again when those change.
+- `GillMates/Bog.lua`: The Book of Fishes. Its texts are in `Arter.lua` and `Indre.lua`, and its pictures are `GillMates/Media/Bog_*.tga`, `Skitse_*.tga` and `Haand_*.tga`, packed by the scripts in `Source/bog`. The handwriting fonts are under the SIL Open Font License, see `GillMates/Media/Skrift_OFL.txt`.
 - `Source/comic` holds the comic-style trial from 1.2.0. The addon no longer uses it.
 - `GillMates/Sprog.lua`: a new text needs its English line at the end of `Source/text/keys.txt` and one line at the end of every list in `Source/text/languages`. Then run `python Source/text/build.py`. `traditional.py` makes the Traditional Chinese list from the simplified one on Windows.
 

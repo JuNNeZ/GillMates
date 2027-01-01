@@ -98,11 +98,9 @@ Todos
 Dulce
 Salada
 Liberar %d duplicados
-Se quedan los que tienen nombre, los récords, los raros y los de los acuarios.
 Cada captura da 1 punto a la especie. Los peces que liberas dan más. Los puntos desbloquean nuevos aspectos.
 En la reserva
 Nivel %d
-ánimo %d
 %s está completo. Los peces de aquí hacen un 25%% más de perlas.
 Reúne tres peces de las mismas aguas y el fondo será tuyo. Añade dos adornos a juego y se mudará un caracol que mantendrá limpio el cristal.
 %s\nPeces: %d/%d, tienes %d\nAdornos: %s%s
@@ -118,12 +116,11 @@ Comprar
 Aguas
 Otros fondos
 Acuarios
-Siguiente: %s, %d peces y %d adornos.\n%s
 %s perlas
-#120
 Tamaño máximo, 14 peces y 16 adornos
 Ampliar
 Equipo, %d de 30 pasos
+#120
 El equipo sirve para los dos acuarios. Cada paso los hace un poco más automáticos, y los últimos piden miles de capturas reales.
 Aún sin comprar
 Siguiente: 
@@ -151,10 +148,10 @@ Tus especies
 Los tres aspectos son tuyos
 Faltan %d especies
 Aún no pescado
-#150
 Tareas diarias
 %d de %d, da %d perlas
 Todo hecho por hoy. Mañana habrá nuevas tareas.
+#150
 Completa las tres para ganar %d perlas más y 20 de comida.
 Últimas capturas
 Aún no hay capturas nuevas.
@@ -182,10 +179,10 @@ Peces por toda la pantalla hasta que vuelvas.
 Opacidad del agua en el salvapantallas:
 Mostrar capturas
 Una pequeña tarjeta cuando se muda un pez vivo.
-#180
 Bajo
 Mediano
 Alto
+#180
 Burbujas
 Campanas
 Del juego
@@ -213,16 +210,15 @@ La ventana se encoge mientras pescas y se oculta en combate. Clic derecho en el 
 Salvapantallas
 Para viajes largos y esperas: llena la pantalla de peces y mira el mundo detrás. Usa el botón o escribe /gillmates screensaver. Termina con Escape o en combate.
 Probar
-#210
 Amigos
 Pulsa Visitar para ver el acuario de un amigo. Los dos necesitáis GillMates. También puedes escribir /gillmates visit Nombre
 Se han leído %s capturas de tu registro y se han mudado %d peces.
+#210
 %s capturas leídas. Escribe /gillmates para ver tus %d peces.
 Ya está todo leído.
 ¡Feliz Festival de Invierno! Hay un árbol para el acuario en el almacén de la tienda.
 Tu captura cobra vida
 %d peces, agua %d%%, %d perlas en la arena\nClic: abrir. Clic derecho: ventana pequeña.
-/gillmates abre y cierra. También puedes añadir screensaver, guide, small, big, photo, night o visit Nombre.
 Mientras no estabas, se han juntado %d perlas en la arena.
 Agua %d%%
 Dar una golosina
@@ -244,11 +240,11 @@ Mostrar panel
 De visita en casa de %s
 Ventana grande
 Ventana pequeña
-#240
 La imagen está en la carpeta Screenshots.
 Cerrar el salvapantallas
 ¿Cómo se llama este pez?
 Guardar
+#240
 Cancelar
 ¡Vaya!
 ¡Está vivo!
@@ -275,11 +271,11 @@ Reloj de agua
 Roble
 Leño marino
 Caoba
-#270
 Madera de elfo de la noche
 Bloques de hielo
 Oro goblin
 Hierba marina
+#270
 Alga roja
 Arco de piedra
 Coral
@@ -306,11 +302,11 @@ Laguna
 Agua helada
 Manglar
 Abismo volcánico
-#300
 Ruinas de la selva
 Costa a la luz de la luna
 El oasis
 Bajo el hielo
+#300
 Puente de Villa del Lago
 El foso
 La presa
@@ -337,11 +333,11 @@ Fundido en oro
 Cielo estrellado
 JuNNeZ
 Escarba en la arena buscando comida.
-#330
 Nada libremente.
 Se esconde de día y caza de noche.
 un naufragio, un castillo, un cráneo, costillas o un arco de piedra
 Va y viene sin descanso.
+#330
 Camina por el fondo.
 Se queda quieto y sale disparado.
 Descansa de día y despierta de noche.
@@ -368,11 +364,11 @@ Viernes 13
 El pez disco
 Dibujo
 Joya
-#360
 Maestro
 Pesca %d peces
 Haz que los peces coman %d bolitas
 Frota %d manchas de algas
+#360
 Visita a %d de tus peces
 Común
 Poco común
@@ -399,11 +395,11 @@ Valiente
 Sociable
 Travieso
 Tiene que verlo todo de cerca.
-#390
 Se esconde de los movimientos bruscos y los golpes en el cristal.
 Es el primero en comer y pide más.
 Se lo toma con calma y descansa en el fondo.
 Nada en círculos por pura diversión.
+#390
 Nada directo hacia los peces más grandes.
 Le gusta la compañía y hace amigos con facilidad.
 Se acerca a escondidas y pellizca la cola a los demás.
@@ -430,11 +426,11 @@ Tiempo en el acuario
 Sigue el tiempo que hace donde estás en el juego.
 Tiempo
 La lluvia, la nieve y las tormentas de arena de donde estás también se ven en el acuario. Algunos peces miran la lluvia, la nieve los vuelve lentos y los rayos los sobresaltan.
-#420
 Si lo liberas, da %d puntos de especie y 1 perla.
 Fecha no registrada
 Especie desconocida
 Historia del pez
+#420
 Lugar de captura no registrado
 Captura
 Crecimiento: %s
@@ -461,11 +457,11 @@ Desbloquea %s
 %s · %s\nPeces en este acuario: %d/%d
 \nAdornos a juego: %d/%d
 %s/%s puntos de especie · faltan %s
-#450
 Soltar objetivo
 Fijar objetivo
 Volver al álbum
 Ninguna especie de tu registro o de la referencia de Classic coincide todavía.
+#450
 Tus capturas van primero. Las pistas de Classic pueden ser distintas en WoW Forever.
 Tu registro
 Pista de Classic
@@ -492,11 +488,11 @@ Exposición del anfitrión
 Ver pez
 Decoración %d
 Decoraciones guardadas
-#480
 Guardar actual
 Ocultar nombres y amigos
 Compartir nombres y amigos
 Guarda el tema, la arena y los adornos como están ahora. Mira una decoración antes de usarla.
+#480
 %d adornos
 Compartida con visitantes
 Necesita adornos libres, un tema desbloqueado o un acuario más grande.
@@ -523,11 +519,11 @@ Captura del registro, mostrada con un pez de ejemplo
 Dejar de seguir
 Seguir a este pez
 Acuario entero
-#510
 Primer plano
 %s pescados · %s%% del registro · %s aquí
 No hay especies en esta vista.
 %s peces
+#510
 Sin resultados
 %s a %s
 Peces en la vista: %s a %s
@@ -554,11 +550,11 @@ Crepúsculo
 Vista semanal del %s · %d peces
 Se ven %s de %s capturas · pedidas %s · límite %d
 %s peces vivos · %d especies · haz clic en el agua para dar de comer o en un pez para ver sus capturas
-#540
 Elige una vista. El límite se aplica a las capturas del registro.
 Todas las capturas
 Peces vivos
 Los sitios se reparten según la parte de cada especie en tus capturas.
+#540
 Solo colores naturales
 Más antigua
 Más reciente
@@ -585,11 +581,11 @@ Editar nota
 Nota del pez
 Quitar de la exposición
 Añadir a la exposición
-#570
 Tu exposición
 Elige hasta cinco peces desde sus fichas.
 Editar texto
 Texto de la exposición
+#570
 Quitar
 Notas
 Buscar notas
@@ -616,11 +612,11 @@ Buscar en el Megaquarium
 Pesca un pez para empezar tu primer informe.
 Quitar de la ruta
 Añadir a la ruta
-#600
 Ruta de pesca
 Añade hasta tres zonas desde la guía de campo.
 Guía de campo
 Reabrir parada
+#600
 Marcar visitada
 Te faltan: %s
 No hay más pistas en la guía de campo.
@@ -647,11 +643,11 @@ Capturas de la salida: %s
 Esperando tu primera captura
 %s desbloqueado · mira el almacén
 %s · %d/%d especies en estas aguas
-#630
 Live Pond: %s se ha desbloqueado y está en el almacén.
 Quitar favorito
 Favorito
 Ver especie en el álbum
+#630
 Se quedan los favoritos, los peces con nombre, los récords, los raros y los de los acuarios.
 Vista tranquila
 Suaviza la luz y los rayos, y muestra menos partículas y fichas de capturas comunes.
@@ -678,11 +674,11 @@ Congelar
 Efectos
 Hacer foto
 WoW no puede hacer una captura de pantalla aquí.
-#660
 Cerrar ficha
 Borrar búsqueda
 Pez seguido
 Plantas A
+#660
 Plantas B
 Arco de roca
 Podar
@@ -709,11 +705,11 @@ Pendiente de confirmación
 Referencia de pesca
 Zonas de pesca
 Aún no se han documentado especies aquí.
-#690
 Tus capturas: %s
 Aún no se han documentado lugares de pesca.
 Puntos de acceso
 Vista previa de sprites · %d peces de muestra
+#690
 Pez misterioso
 Este pez es más nuevo que esta versión de GillMates y nada con colores estelares hasta que tenga su propio dibujo. Tus capturas se conservan.
 Nuevo en WoW Forever. El lugar procede de capturas de jugadores.
@@ -740,11 +736,11 @@ Cambiar a agua dulce
 Cambiar a agua salada
 El acuario está lleno. Cambia su sitio con %s.
 Los números de arriba
-#720
 Trofeos, %d de %d
 Escribir un nombre
 Cría. Joven en el nivel 3.
 Tu acuario está listo. Ve a pescar y tu primera captura se mudará. Ábrelo con el pez junto al minimapa o escribe /gillmates.
+#720
  · +%d de comida
 %d de %d de experiencia para el siguiente nivel.\nGanas experiencia al alimentar, frotar, terminar las tareas diarias y encontrar especies y diseños nuevos. Los niveles abren acuarios más grandes y más fondos.
 %s +%d · %s de %s puntos para %s
@@ -755,7 +751,6 @@ Haz clic para ver el pez
 Cada captura da 1 de comida, y puedes tener %d. Los peces llenos no gastan comida.
 Comida
 Los peces felices hacen perlas. Una de cada cinco capturas, las tareas diarias, tu colección y los peces que liberas también dan perlas. Gástalas en la tienda.
-Mira el acuario de un amigo
 Visitar
 ¿A quién quieres visitar?
 «Solo colores naturales» está activado, así que el acuario no muestra diseños ni aspectos.
@@ -771,12 +766,12 @@ Poner %s por %d perlas
 Línea diaria en el chat
 Las tareas diarias y las perlas del fondo, la primera vez que entras cada día.
  · +1 perla
-#750
  · +%d perlas
 ¡Pez objetivo capturado!
 ¡Un trofeo!
 ¡Nuevo diseño encontrado!
 ¡Nuevo récord!
+#750
 Elige el siguiente en el álbum.
 ¡Te damos la bienvenida! Tus capturas antiguas te dan %d perlas. Gástalas en la tienda.
 Perlas en el fondo: %d. Tareas diarias: %s.
@@ -802,12 +797,12 @@ Atajos
 Gira la rueda del ratón sobre el agua para cambiar el tamaño. Escape retrocede un paso. En las opciones del juego, en Atajos de teclado, puedes elegir una tecla que abra el acuario.
 Un consejo para la pesca
 Aquí se reúnen las capturas de hoy
-#780
 Haz clic para abrirlo
 Abrir o cerrar el acuario
 Abrir o cerrar Live Pond
 puntos de especie %d/%d
 %s ha escrito en tu libro de visitas.
+#780
 Texto en la foto
 Escribe sobre el pez en el chat. Tú lo envías con Intro.
 %d especies que te faltan:
@@ -833,12 +828,12 @@ Este acuario tiene %d corazones.
 Este acuario tiene 1 corazón.
 Vuestras colecciones
 Escribir un saludo
-#810
 pescado en %s
 Tienes %d especies y %d diseños. %s tiene %d especies y %d diseños. Coincidís en %d especies.
 nivel %d
 Libro de visitas
 Corazón enviado
+#810
 Fíjate también en:
 Comportamientos que has visto: %d de %d
 Nuevo comportamiento visto: %s. %d de %d están en la guía.
@@ -864,12 +859,12 @@ Está en su cueva
 Anguilas y algo con huecos
 Escarba en la arena
 Peces gato y otros que viven en el fondo
-#840
 Boquea en la superficie
 Peces que viven cerca de la superficie
 Sale disparado
 Calamares
 Pliega su vela
+#840
 Peces vela a toda velocidad
 Duerme
 Peces nocturnos de día y diurnos de noche
@@ -895,12 +890,12 @@ Un cofre del tesoro que esté derecho
 Construye un nido en la arena
 Peces de fondo y un trozo de arena libre
 Algo escondido en la arena
-#870
 Cava en la arena mientras decoras
 La corriente cambia
 Haz clic en el filtro
 Puede volcar
 Se levanta solo
+#870
 Se queda firme
 Elige si puede volcar, se levanta solo o se queda firme
 Alisar la arena
@@ -926,12 +921,12 @@ Normal
 Máximo
 Recargar ahora
 El juego recarga sus ventanas. Tarda un momento.
-#900
 Texto y botones. El cambio llega cuando el juego se recarga.
 ¿Cómo se llama esta decoración?
 Pega aquí el texto de tu copia.
 Leer la copia
 No se puede leer este texto. ¿Está completo?
+#900
 La copia tiene %d peces y %s capturas. Sustituye todo lo que tienes aquí. Puedes deshacerlo durante dos semanas.
 Sustituir mi colección
 Hacer una copia
@@ -955,12 +950,6 @@ Rareza
 Más recientes
 Nivel
 Ánimo
-Mostrar todo
-Buscar
-#930
-Escribe un nombre, una especie o un aspecto
-Peces con: %s
-Busca y ordena tus peces
 Ningún pez coincide.
 Encontradas: %d
 Conchas, %d de %d
@@ -968,8 +957,8 @@ La colección está completa.
 Están en la arena, nuevas cada día. Pulsa Colocar adornos, desentiérralas y haz clic en ellas después. La colección completa da %d perlas.
 Arena y adornos
 Pulsa Colocar adornos. Arrastra en la arena para darle forma y arrastra los adornos a su sitio. Los pesados se hunden y algunos pueden volcar. Deshacer retrocede un paso. Haz clic en el filtro para girar la corriente. En «Temas» puedes guardar hasta seis decoraciones.
+#930
 Un paso atrás: adornos, arena y almacén
-Desentierra %d cosas de la arena
 Pesca %d especies distintas
 clic para girar la corriente
 clic para recoger
@@ -986,9 +975,6 @@ Crea una corriente que giras haciendo clic en el filtro.
 Tuyos: %s
 Pesca: %s
 Has pescado %d de %d. Los oscuros aún te faltan.
-Más páginas
-Menos páginas
-#960
 No tienes ningún pez vivo de esta especie que pueda llevar el aspecto %s.
 Has enviado un saludo a %s. Solo llega mientras los dos estéis conectados.
 Has enviado un corazón a %s. Solo llega mientras los dos estéis conectados.
@@ -999,10 +985,10 @@ En Temas puedes compartir una decoración guardada.
 Disposiciones
 Cartas de las botellas
 Pon el aspecto %s a uno de tus peces:
-Libro de pesca
 Aún no se sabe nada sobre los peces de %s.
 Megaquarium
 Lo que puedes pescar en %s
+#960
 Anterior
 Pulsa de nuevo para quitar el aspecto.
 Hace %s veces más perlas que un pez común.
@@ -1019,7 +1005,6 @@ Nuevo fondo · %s
 O amplía el acuario en la tienda.
 Puedes comprar un acuario más grande a partir del nivel %d.
 Pulsa Cambiar en la ficha del pez.
-#990
 ¡Una especie totalmente nueva!
 Nuevo adorno en el almacén
 La arena admite como máximo %d perlas. Recógelas para que puedan salir más.
@@ -1034,11 +1019,10 @@ No le llegó a %s. Vuelve a visitarle en un momento e inténtalo otra vez.
 %s ha recibido tu saludo.
 %s ha dado una golosina a tus peces. +1 perla.
 %s ha dado una golosina a tus peces.
+#990
 Vamos al otro acuario ...
 %s en casa de %s: %d peces y %d adornos.
 Amigo de Battle.net
-Especies con: %s
-Escribe una especie o un lugar
 Ninguna especie coincide. Prueba con parte del nombre o un lugar.
 Elige a alguien conectado o escribe un nombre. Quienes tienen GillMates aparecen arriba. Los demás quizá no lo tengan o usen una versión anterior.
 Vale para amigos, también de Battle.net, hermandad y grupo.
@@ -1050,7 +1034,6 @@ Animales de visita, %d de %d
 Pasan mientras el acuario está abierto, si les gusta la decoración. Señala un animal para ver qué lo atrae.
 Nuevo animal de visita: %s. +%d perlas.
 Deseo cumplido: %s y %d más.
-#1020
 Meta alcanzada: %d especies como Maestro y %d animales de visita. +%d perlas.
 ¡%s capturas! +%d perlas.
 tiene un deseo
@@ -1067,6 +1050,7 @@ Tritón
 Una cueva en agua dulce de noche
 Caballito de mar
 Tres plantas en agua salada
+#1020
 Pulpo
 Un cofre del tesoro o un naufragio en agua salada
 Medusa
@@ -1081,3 +1065,894 @@ Próximo premio en el número %d.
 Todos los premios conseguidos.
 Hallado en el anzuelo, %s
 La basura, las almejas, las plantas y los cofres pueden dar perlas, comida o decoración. El número 1, 10, 50 y 100 de lo mismo siempre da perlas.
+Pez sol moteado, Lepomis punctatus
+Agua dulce en Redridge Mountains. Se pesca en Lake Everstill, y los murlocs del lago también lo llevan encima.
+Va en bancos por aguas poco profundas entre las plantas y picotea insectos y pequeños crustáceos.
+Dockmaster Baren, en Lakeshire, quiere diez para la misión Selling Fish.
+El macho del pez sol barre con la cola un nido redondo en la grava y cuida los huevos él solo.
+Loch Frenzy es igual de redondo, pero amarillo con manchas marrones y dientes afilados.
+Manchas oscuras y redondas por todo el cuerpo
+Boca pequeña sin dientes visibles
+Cola y aletas doradas
+Aguja, Belone belone
+Se queda inmóvil justo bajo la superficie y se lanza tras los peces pequeños.
+También se usa en Specklefin Feast, doce de una vez.
+Las espinas de la aguja son verdes. El color es inofensivo y no se pierde al cocinarla.
+Slitherskin Mackerel tiene ondas en el lomo y no tiene hocico largo.
+Pico largo y fino
+Puntos amarillos en hileras
+#1050
+La aleta dorsal está muy atrás
+Cola amarilla muy ahorquillada
+Saltarín del fango, Periophthalmus
+Agua dulce tranquila en muchas zonas, entre ellas The Barrens, Ashenvale, Darkshore, Elwynn Forest y Redridge Mountains.
+Va con los otros peces pequeños y se apoya en las aletas pectorales cuando descansa.
+Los saltarines del fango caminan por tierra con las aletas pectorales y respiran por la piel mientras esté mojada.
+Zulian Mudskunk tiene los mismos ojos, pero es marrón con vetas de barro y solo vive en Zul'Gurub.
+Los ojos están en lo alto de la cabeza
+Mandíbula muy larga y ancha
+Aleta pectoral robusta para apoyarse
+La cola termina en punta
+Alburno, Alburnus alburnus
+Agua dulce donde empiezan los nuevos pescadores: Elwynn Forest, Dun Morogh, Durotar, Teldrassil, The Barrens y Darkshore.
+Vive en bancos densos cerca de la superficie, donde sus costados brillan con la luz.
+En Francia se hacían perlas de imitación con la plata brillante de las escamas del alburno.
+Slitherskin Mackerel es más largo, tiene ondas en el lomo y vive en agua salada.
+Ojo muy grande y oscuro
+Escamas brillantes azul plateado
+Aletas de color rosa salmón
+Podría ser cualquier pez que esté enfermo
+Se queda en el fondo y busca comida despacio con los barbillones.
+Se puede comer crudo, pero ninguna receta lo quiere.
+Vientre hundido, aletas pegadas y ojos apagados: así reconoce un acuarista a un pez enfermo.
+Bristle Whisker Catfish también tiene barbillones, pero es robusto y sano, con el vientre rosa.
+Ojo grande y apagado
+Cuerpo flaco y consumido
+Aleta dorsal deshilachada
+Barbillones cortos junto a la boca
+Caballa, Scomber scombrus
+Nada en bancos rápidos que giran todos a la vez.
+#1080
+La caballa no tiene vejiga natatoria. Debe nadar toda la vida para no hundirse.
+Rainbow Fin Albacore tiene las mismas aletillas ante la cola, pero sus aletas lucen todos los colores del arcoíris.
+Ondas oscuras a lo largo del lomo
+Franja rosa en el costado
+Una hilera de aletillas ante la cola
+Siluro, Silurus glanis
+Escarba en la arena buscando gusanos y caracoles y los encuentra con los barbillones.
+Sickly Looking Fish también tiene barbillones, pero es flaco y de color apagado.
+Barbillones largos para palpar y saborear
+Ojo pequeño
+Vientre rosa liso y sin escamas
+Aleta dorsal alta y dentada
+Piraña roja, Pygocentrus nattereri
+Solo se conoce en The Loch y las demás aguas de Loch Modan. Los Loch Frenzy vivos del lago también lo llevan encima.
+Nada en banco y ataca la comida en grupo.
+Un banco de pirañas sirve sobre todo de protección. Cada pez teme ser el que va más afuera.
+Dientes pequeños y afilados
+Manchas marrones, más grandes en el lomo
+Ojo grande con un anillo claro
+Rape abisal, Melanocetus johnsonii
+Agua salada en las costas de unas veinte zonas. Es más fácil hallarlo en los bancos de Dustwallow Marsh, Stranglethorn Vale y Wetlands.
+Descansa de día y caza de noche con la boca entreabierta.
+Oil Covered Fish lleva el aceite por fuera, tiene los ojos rojos y le falta el gancho de la frente.
+Boca negra y brillante. Aquí está el aceite
+Gancho en la frente
+Ojo grande y amarillo que ve bien a oscuras
+Aletas dentadas
+Pargo rojo, Lutjanus campechanus
+Agua salada en catorce zonas, sobre todo en bancos de Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh y Tanaris.
+Curioso y fácil de tentar. Se acerca a todo lo nuevo que hay en el agua.
+#1110
+La luz roja no llega muy hondo en el mar. A veinte metros un pargo rojo parece gris y cuesta verlo.
+Redgill también es rojo, pero vive en agua dulce y no tiene el vientre amarillo.
+Aleta dorsal roja como el fuego
+El rojo acaba en llamas sobre el vientre amarillo
+Ojo con un ancho anillo azul
+Carpa, Cyprinus carpio
+Muy raro. Se conoce en las costas de Wetlands, Hillsbrad Foothills y Ashenvale.
+Se queda cerca de rocas y cuevas y se mueve de mala gana.
+Se puede blandir como maza de una mano desde el nivel 20: 22-42 de daño y +4 de fuerza.
+Las escamas crecen en anillos, como un árbol. En una carpa se pueden contar y saber su edad.
+Plated Armorfish tiene placas en vez de escamas y es verde y anguloso.
+Escamas grandes como tejas de acero
+Cola y aletas naranjas
+Boca pequeña y cerrada
+Atún blanco, Thunnus alalunga
+Agua salada en las costas del norte: Wetlands, Silverpine Forest, Hillsbrad Foothills, The Barrens, Westfall, Ashenvale y Darkshore.
+Va y viene sin descanso y caza en aguas abiertas.
+Los atunes mantienen los músculos más calientes que el agua. Por eso cazan rápido en mares fríos.
+Slitherskin Mackerel también tiene aletillas ante la cola, pero es verde con ondas en el lomo.
+Aleta pectoral muy larga, la marca del atún blanco
+Cola y aletas con los colores del arcoíris
+Barras oscuras detrás de la boca
+Bacalao, Gadus morhua
+Agua salada en costas rocosas de once zonas, entre ellas Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh y Tanaris.
+Se queda cerca de rocas y cuevas, donde sus escamas se confunden con la piedra.
+También se usa en Specklefin Feast.
+Un bacalao grande puede poner varios millones de huevos de una vez. Casi ninguno llega a adulto.
+Bristle Whisker Catfish tiene muchos barbillones y una sola aleta dorsal alta.
+Tres aletas dorsales en fila
+Un solo barbillón bajo la barbilla
+#1140
+Escamas verde musgo como piedra mojada
+Línea clara en el costado
+Anjova, Pomatomus saltatrix
+Nada en banco, pero más pesado que los demás porque el aceite se pega.
+Se puede comer crudo. El aceite no sirve para la alquimia.
+El aceite en el agua es más peligroso para huevos y alevines. El pez adulto suele poder alejarse.
+Oily Blackmouth tiene el aceite en la boca, es morado y lleva un gancho en la frente.
+Aceite negro que corre por el costado
+Ojo rojo oscuro
+Dientes fuertes y anchos
+El vientre turquesa limpio muestra su verdadero color
+Sargo chopa, Archosargus probatocephalus
+Solo en los oasis de The Barrens y en Wailing Caverns, debajo de ellos.
+Curioso y sin ningún miedo. Se acerca a todo lo que se mueve.
+El plato te convierte en pirata o ninja. Crudo puede dormirte o hacerte bailar.
+El druida Naralex duerme en Wailing Caverns. Su pesadilla ha cambiado todo lo vivo a su alrededor, también los peces.
+Whimsyfin tiene los mismos dientes ridículos, pero es dorado con aletas celestes.
+Dientes torcidos que parecen humanos
+Ojo demasiado grande con un anillo azul
+Barras rojas sin orden
+Trucha común, Salmo trutta
+Agua dulce y clara en más de veinte zonas, entre ellas Feralas, Stranglethorn Vale, The Hinterlands, Azshara y Thousand Needles.
+Se mantiene arriba, con la cabeza contra la corriente, y toma lo que cae al agua.
+Una trucha puede cambiar de color según el fondo. Dos del mismo arroyo pueden parecer muy distintas.
+Whitescale Salmon es más esbelto, tiene pocas manchas y no le brilla la cabeza.
+Cabeza que brilla como el mitril
+Puntos oscuros en el lomo turquesa
+Pequeña aleta adiposa ante la cola, como todos los salmónidos
+Cola dorada
+Mero, Epinephelus
+#1170
+Solo en la costa de Darkshore.
+Guarda su propio territorio y aspira a la presa de un solo trago.
+Gubber Blump, en Auberdine, quiere seis. A cambio te da la caña de pescar de la familia.
+Muchos meros empiezan la vida como hembras. Los más grandes se vuelven machos cuando tienen edad suficiente.
+Large Mightfish es más grande, azul vivo y tiene la boca cerrada con dientes parejos.
+Boca enorme con dientes afilados
+Nubes oscuras en el costado
+Cola redonda para arrancadas cortas
+Morena, Muraena helena
+Agua salada en Azshara, Tanaris, Feralas, Stranglethorn Vale y The Hinterlands, en bancos o sola.
+De día se esconde en agujeros con solo la cabeza fuera y caza de noche.
+La morena tiene otro par de mandíbulas en la garganta. Salen disparadas y arrastran a la presa.
+Lightning Eel es más gruesa, violeta y cubierta de puntos luminosos.
+La boca siempre abierta. Así respira
+Una aleta larga por todo el lomo
+Piel como de piedra, marrón y veteada
+Catalufa, Priacanthus
+Agua salada en Azshara, Tanaris, Feralas, The Hinterlands y Jaguero Isle, en Stranglethorn Vale.
+Descansa de día y caza de noche con sus grandes ojos.
+El ojo de la catalufa tiene un espejo al fondo que hace pasar la luz dos veces por la retina.
+Large Mightfish es azul y turquesa y tiene un anillo rojo alrededor del ojo.
+Ojo enorme con un anillo azul
+Hilera recta de dientes parejos
+Escamas brillantes verde esmeralda
+Calamar común, Loligo vulgaris
+Agua salada en Azshara, Feralas, Tanaris, The Hinterlands y Jaguero Isle. Según los recuentos de los jugadores, solo de finales de septiembre a marzo.
+Avanza a impulsos lanzando agua, sobre todo de noche.
+Un calamar tiene tres corazones y sangre azul.
+Ninguna otra especie del libro tiene brazos. Darkclaw Lobster tiene patas y pinzas.
+Dos tentáculos largos con mazas en la punta
+#1200
+Ojo grande a cada lado
+Aletas triangulares para dirigirse
+Lubina, Dicentrarchus labrax
+Agua salada en Azshara, Feralas, Tanaris, The Hinterlands y Jaguero Isle. Según los recuentos de los jugadores, solo en la mitad cálida del año.
+De día guarda un sitio fijo y espanta a todo el que se acerca demasiado.
+Se puede comer crudo. No se conoce ninguna receta.
+La lubina va a aguas cálidas y poco profundas en verano y a lo hondo cuando llega el frío.
+Sunscale Salmon también es dorado, pero tiene aletas redondas y puede vivir en agua dulce.
+Cuerpo dorado
+Cola ahorquillada verde oliva
+La boca queda un poco abierta
+Anguila eléctrica, Electrophorus
+Lagos y ríos de quince zonas para expertos, entre ellas Feralas, Azshara, Felwood, Moonglade y ambas Plaguelands.
+Argent Dawn la encarga con un Craftsman's Writ. No se conoce ninguna receta.
+La anguila eléctrica no es una anguila, sino un pez cuchillo. La más potente que se ha medido dio 860 voltios.
+Stonescale Eel es más fina, marrón como la piedra y no brilla.
+Puntos azules luminosos
+Filamentos eléctricos rizados en el lomo
+Dientes afilados
+Perca, Perca fluviatilis
+Agua dulce en diecisiete zonas, entre ellas The Hinterlands, Feralas, Felwood, Un'Goro Crater y ambas Plaguelands.
+La hembra de la perca pone los huevos en una larga cinta de gelatina que enrolla en las plantas.
+Firefin Snapper tiene el vientre amarillo y un anillo azul en el ojo, y vive en agua salada.
+Abertura de las branquias rojo vivo, que le da el nombre
+Aleta dorsal con espinas afiladas
+Cola ahorquillada rojo oscuro
+Pargo prieto, Lutjanus griseus
+Lagos y ríos de diecinueve zonas, entre ellas Feralas, Azshara, Moonglade, Felwood y Eastern Plaguelands.
+Descansa de día y despierta de noche. Pica mejor tras la medianoche y casi nunca por la tarde.
+El pargo prieto es uno de los pocos pargos que remontan ríos y pueden vivir en agua dulce.
+#1230
+Greater Sagefish también es azul, pero tiene la aleta dorsal alta y puntiaguda y una franja verde.
+Aleta dorsal alta, oscura como la noche
+Franja crema en la parte baja del costado
+Cabeza color lavanda
+Trucha dorada, Oncorhynchus aguabonita
+Lagos y ríos de dieciséis zonas, entre ellas Feralas, Azshara, The Hinterlands, Un'Goro Crater y Western Plaguelands.
+Flota entre las plantas a la luz del día. Pica mejor por la tarde y casi nunca de noche.
+La trucha dorada viene de arroyos fríos en lo alto de las montañas de California.
+Summer Bass también es dorado, pero tiene aletas verde oliva y vive en el mar.
+Escamas finas del color del sol
+Aletas redondas y doradas
+Vientre claro
+Bogavante, Homarus gammarus
+Camina por el fondo y enseña las pinzas a todo el que se acerca demasiado.
+También se usa en Grand Lobster Banquet, doce de una vez.
+Un bogavante debe salir de su caparazón para crecer. Después se esconde hasta que el nuevo está duro.
+Winter Squid tampoco tiene columna, pero tiene brazos blandos y no lleva caparazón.
+Pinzas casi negras: una aplasta, la otra corta
+Antenas largas
+Abdomen articulado
+Abanico en la cola para nadar hacia atrás
+Salmón atlántico, Salmo salar
+Agua fría en trece zonas, entre ellas Winterspring, Eastern Plaguelands, Silithus y Burning Steppes.
+Flota entre las plantas y ahorra fuerzas para el viaje río arriba.
+El salmón vuelve del mar al arroyo donde nació, en parte gracias al olfato.
+Mithril Head Trout tiene la cabeza brillante, las aletas doradas y muchos más puntos.
+Escamas blancas en el vientre
+Lomo azul acero con motas pequeñas
+Cola fuerte y ahorquillada
+Pez cofre, Ostracion
+#1260
+Se conoce en nueve zonas para expertos, entre ellas Winterspring, Silithus, Eastern Plaguelands, Burning Steppes y Stratholme.
+Se queda cerca de rocas y cuevas y confía en su armadura.
+Argent Dawn también lo encarga crudo con un Craftsman's Writ.
+Las escamas del pez cofre están soldadas en una caja rígida. Solo mueve las aletas, los ojos y la boca.
+Steelscale Crushfish tiene escamas redondas y es gris con aletas naranjas.
+Placas de hueso verdes y gruesas
+Hocico puntiagudo
+Cola naranja
+Mero gigante, Epinephelus itajara
+Descansa de día y despierta de noche. Pocos peces se atreven a acercarse.
+El mero gigante puede pesar más de 300 kilos. Asusta a los extraños con un retumbo de su vejiga natatoria.
+Glossy Mightfish es más pequeño, todo verde y con un anillo azul en el ojo.
+Manchas turquesa sobre un cuerpo azul real
+Ojo con un anillo rojo
+Boca ancha con dientes parejos
+Atún de aleta amarilla, Thunnus albacares
+Solo en Verdantis River, en Feralas.
+Descansa de día y caza de noche.
+Nat Pagle lo quiere para la misión Nat Pagle, Angler Extreme: es uno de cuatro peces raros.
+Sar'theris Striker es gris azulado con bandas de camuflaje y tiene la cabeza roma.
+Trazos cian vivos sobre un cuerpo azul intenso
+Cola fina y ahorquillada para ir rápido
+Aletas largas y rígidas
+Lubina estriada, Morone saxatilis
+Solo ante Sar'theris Strand, en Desolace.
+Se queda quieto en el agua y sale disparado tras la presa.
+Los pescadores de Estados Unidos la llaman striper. Vive en el mar, pero cría en los ríos.
+Feralas Ahi es de un azul más intenso con trazos vivos y tiene la cola fina.
+Bandas oscuras de camuflaje en el lomo
+Cabeza roma
+#1290
+Vientre celeste
+Pez vela, Istiophorus platypterus
+Solo ante Savage Coast, en Stranglethorn Vale.
+Recorre sin descanso las aguas abiertas y pliega la vela cuando acelera.
+Los peces vela cazan en grupo. Alzan la vela para juntar a los peces pequeños en una bola apretada.
+Misty Reed Mahi Mahi también tiene la aleta dorsal larga, pero no tiene pico.
+Enorme vela rosa salmón
+Pico largo y fino
+Cola rosa y ahorquillada
+Dorado, Coryphaena hippurus
+Solo ante Misty Reed Strand, en Swamp of Sorrows.
+Va y viene sin descanso justo bajo la superficie.
+Mahi-mahi significa muy fuerte en hawaiano. Solo el macho tiene la frente alta y empinada.
+Savage Coast Blue Sailfin tiene un pico largo y una vela mucho más alta.
+Frente alta y empinada
+Una aleta dorsal por todo el lomo
+Cola muy ahorquillada
+Peto, Acanthocybium solandri
+Solo ante la costa de Stranglethorn Vale durante el concurso de pesca del domingo, en bancos de Speckled Tastyfish.
+Va y viene sin descanso y es el más rápido de todos.
+Se cambia en Booty Bay por Nat Pagle's Extreme Anglin' Boots. Solo dura cuatro horas.
+El peto puede superar los 70 kilómetros por hora en arrancadas cortas.
+Dezian Queenfish también tiene bandas blancas, pero es naranja y mucho menos aerodinámico.
+Bandas claras y anchas con bordes negros
+Cola violeta y ahorquillada
+Pez ángel, Pterophyllum scalare
+Se desliza tranquilo por el agua arrastrando sus largas aletas.
+Se cambia en Booty Bay por Lucky Fishing Hat. Solo dura cuatro horas.
+Los peces ángel cuidan los huevos juntos. Los padres los abanican con agua fresca con las aletas.
+Sagefish también tiene la aleta dorsal alta, pero es largo y azul, no plano como un rombo.
+#1320
+Cuerpo plano en forma de rombo
+Aletas largas de color rosa salmón
+Aleta fina que arrastra como un hilo
+Pez payaso, Amphiprion
+Curioso y valiente para su tamaño. Se acerca a mirar.
+Se cambia en Booty Bay por High Test Eternium Fishing Line. Solo dura cuatro horas.
+Entre los peces payaso manda la hembra más grande. Si muere, su pareja cambia de sexo y es la nueva reina.
+Brownell's Blue Striped Racer tiene bandas parecidas, pero es azul y esbelto.
+Bandas blancas y anchas con bordes negros
+Cola redonda y naranja
+Damisela joya, Plectroglyphidodon lacrymatus
+En bancos por la costa de Stranglethorn Vale, solo durante el concurso de pesca del domingo desde las 14:00.
+Flota entre las plantas y no se separa de su banco.
+El primero que entrega cuarenta en Booty Bay gana el concurso. Solo dura cuatro horas.
+La damisela joya cultiva su propio jardín de algas y arranca las plantas que no le gustan.
+Greater Sagefish también es violeta, pero más largo y sin las motas claras.
+Motas diminutas amarillo crema
+Aleta dorsal alta y redonda
+Cola ahorquillada
+Pez piedra, Synanceia verrucosa
+Muy raro. Se ha visto en la costa de Stranglethorn Vale.
+Descansa de día, tan quieto que lo toman por una roca.
+Se puede blandir como maza de una mano desde el nivel 40: 46-87 de daño y +8 de aguante.
+Steelscale Crushfish también es una maza, pero redonda, gris y con aletas naranjas.
+Piel áspera como la roca
+Boca muy abierta
+Aletas y cola magenta
+Pez cuatro ojos, Anableps anableps
+Solo en Zul'Gurub, en manchas de agua turbia y revuelta.
+Cinco de ellos en un Mudskunk Lure hacen salir al monstruo Gahz'ranka en Pagle's Point.
+#1350
+El pez cuatro ojos tiene los ojos divididos. Ve a la vez por encima y por debajo del agua.
+Longjaw Mud Snapper tiene los mismos ojos, pero es gris azulado y vive en muchas zonas.
+Ojos en lo alto de la cabeza
+Piel con vetas de barro y ocre
+Aleta pectoral robusta
+Tímalo, Thymallus thymallus
+Flota entre las plantas y alza la aleta dorsal cuando se cruza con otro.
+Da maná, incluso si se come crudo.
+El nombre latino del tímalo viene del tomillo. Se decía que un tímalo fresco olía a esa hierba.
+Greater Sagefish es más grande y violeta y tiene espinas afiladas en la aleta dorsal.
+Aleta dorsal alta y redonda como una vela
+Franja verde salvia en la parte baja del costado
+Tímalo ártico, Thymallus arcticus
+En bancos en lagos y ríos. Se ha visto en Stranglethorn Vale, Alterac Mountains y Riverglades.
+Flota entre las plantas y mantiene lejos a los Sagefish más pequeños.
+El macho del tímalo cubre a la hembra con su alta aleta dorsal durante el desove.
+Sagefish es más pequeño y celeste y tiene la aleta dorsal redonda y sin espinas.
+Aleta dorsal alta con espinas afiladas
+Cuerpo azul violeta
+Pez dorado, Carassius auratus
+Solo en Redridge Mountains, en las aguas al este de Lake Everstill y en Stonewatch Falls.
+Curioso y juguetón. Sigue todo lo que se mueve.
+El plato te convierte en pirata o ninja durante una hora, esta vez como orco.
+El pez dorado se crio en China hace más de mil años y puede recordar durante meses.
+Deviate Fish tiene dientes parecidos, pero con barras rojas, y viene de The Barrens.
+Dientes de conejo ridículos
+Ojo grande con un anillo naranja
+Cola celeste como un abanico
+%d de %d especies descritas. Pesca una especie y tendrá su página.
++%d de armadura durante 15 minutos
+#1380
++%d de poder de ataque durante 15 minutos
++%d de pesca durante 15 minutos
++%d de daño con hechizos durante 15 minutos
++%d %% de golpe crítico durante 15 minutos
+Alquimia %d. Gasta %d peces.
+Alquimia. El pez se usa tal cual.
+Todo el día
+Cebo
+El cebo no elige el pez. Te hace más hábil, así que se escapan menos.
+Conducta
+Se confunde con
+Pesca el primero y la página quedará terminada.
+Índice
+Cocina %d.
+Editar la nota
+Experto
+Dónde está
+Agua dulce y salada
+Agua dulce
+Hábitat
+Se escribe cuando hayas pescado %d.
+Último: %s
+Se hace con %s.
+Casi récord
+No se conoce ninguna receta con él.
+Aún no has pescado ninguno.
+Abrir en la guía de campo
+Ejemplares de premio
+Se parece en la vida real a: %s
+Agua salada
+#1410
+Hábil
+El Libro de los Peces
+Los nombres latinos son invención del libro. Lugares, misiones y recetas vienen del juego. Rasgos y parientes vienen de animales reales.
+El libro conoce %d lugares de pesca en %d zonas.
+Así se ve en tu acuario: cría, a medio crecer y adulto.
+Ir a su página
+Se usa en %s.
+Usos y cebo
+Usos y notas de campo
+Vale la pena saberlo
+Escribir una nota
+Tus notas de campo
+Tu propia nota
+pescados
+más pesado %s
+¿Borrar %s?
+Borrar ahora
+%d duplicados …
+%d de %d
+1 duplicado …
+Elegir el orden
+Colección
+Buscar un pez
+Buscar una especie o un lugar
+Buscar en El Libro de los Peces
+Siguiente: %s, %d peces y %d adornos.
+Guía
+Ver como
+Cada especie tiene una página con un grabado, sus rasgos, dónde vive y para qué sirve. La página se abre con tu primera captura y crece con 10 y 50. El libro está en Colección, o escribe /gillmates book.
+La tinta de color se añadió después, de más de una mano. No todo está demostrado. Las notas a lápiz son ciertas.
+#1440
+Órganos
+Huesos
+La muestra era solo aceite.
+Las flechas y los textos del dibujo
+Bajo la piel
+Hasta los huesos
+Branquias
+Sacan oxígeno del agua. La sangre las tiñe de rojo.
+Corazón
+Tiene solo una aurícula y un ventrículo y envía la sangre directa a las branquias.
+Hígado
+Guarda energía para tiempos de escasez y limpia la sangre.
+Estómago
+Puede estirarse cuando la presa es grande.
+Intestino
+Ciegos pilóricos
+Bolsitas tras el estómago que ayudan a absorber el alimento.
+Vejiga natatoria
+Una bolsa de gas que mantiene al pez a su profundidad sin nadar.
+Riñón
+La franja rojo oscuro bajo la columna. Produce sangre y mantiene el equilibrio de la sal.
+Músculo rojo
+Para viajes largos. Está lleno de sangre y no se cansa fácilmente.
+Intestino sin estómago
+Los peces de la familia de la carpa no tienen estómago. El alimento pasa directo al largo intestino.
+Vejiga natatoria con muchas cámaras
+La vejiga natatoria del pez vela está dividida en muchas burbujas pequeñas.
+Glándulas de veneno
+Están junto a las espinas de la aleta dorsal. Al presionar la espina, sube el veneno.
+El órgano eléctrico principal
+#1470
+Miles de células planas en fila, como una pila. Da las descargas fuertes.
+Los órganos eléctricos menores
+Bolsa de tinta
+Lanza una nube negra mientras el calamar escapa.
+Cerebro
+Con forma de anillo. El esófago pasa justo por el centro.
+Uno de tres corazones
+Dos bombean sangre a las branquias y uno al resto del cuerpo.
+Glándula digestiva
+La masa verde hace el trabajo del hígado y del páncreas.
+Estómago con dientes
+El bogavante termina de masticar con tres dientes en el estómago.
+Músculo de la pinza
+Llena casi toda la pinza y le da su fuerza.
+Atraviesa recto el abdomen hasta la cola.
+Corazón en la espalda
+Está justo bajo el caparazón. La sangre del bogavante es azulada.
+Cráneo
+Formado por muchos huesos pequeños, muchos más que el humano.
+Mandíbulas
+La forma de mandíbulas y dientes dice de qué vive el pez.
+Columna vertebral
+Una cadena de vértebras. Se dobla de lado a lado con cada golpe de cola.
+Costillas
+Protegen los órganos. No se juntan por delante como las tuyas.
+Radios de la aleta
+Mantienen la aleta abierta y se pliegan como un abanico.
+Placa caudal
+Las últimas vértebras forman un abanico que sostiene la aleta caudal.
+Opérculo
+#1500
+Placas óseas que protegen las branquias y bombean el agua.
+Aleta pectoral
+Se apoya en un arco de hueso tras la cabeza y equivale a tu brazo.
+Aleta pélvica
+Equivale a tus piernas, pero dirige y frena.
+Caña de pescar
+Un radio de aleta que se ha desplazado hasta la frente.
+Espada
+La mandíbula superior alargada. Con ella golpea a los peces pequeños.
+Pico de mandíbulas largas
+Ambas mandíbulas se alargan como unas pinzas finas llenas de dientes.
+Huesos verdes
+El color viene de un pigmento biliar y es inofensivo.
+Armadura de placas
+Placas óseas de seis lados que encajan como un panal.
+Espinas venenosas
+Rígidas y afiladas. Un surco lleva el veneno a la punta.
+Aquí están los órganos
+Las costillas cubren solo un tramo corto. El resto es cola.
+Pluma
+Pico
+Duro y curvo como el de un loro. Está en medio de los brazos.
+Sin huesos
+Brazos y cuerpo son puro músculo.
+Caparazón
+Una gran placa sobre cabeza y pecho.
+Anillos
+Seis segmentos que se cierran de golpe para huir hacia atrás.
+Pinza
+Solo uno de los dos dedos se mueve.
+#1530
+Patas
+El bogavante tiene diez patas. Las dos primeras se han vuelto pinzas.
+Abanico caudal
+Cinco placas que se abren como un remo.
+La aleta pectoral dirige y frena
+Mancha 41. Pigmento oscuro, no suciedad
+La carne contiene algo de vitamina B. Necesita 62 grados durante cuatro minutos.
+¡Solo en Lake Everstill! Los murlocs lo llevan en el bolsillo. ¿Tienen bolsillos?
+Ocho nidos en 12 m² de arena. El macho persigue todo, incluida mi bota.
+Lectura débil en el medidor de maná, solo al sol. Las manchas marcan cero.
+Muy poca grasa en el intestino. El sabor está en el hígado.
+Las costillas se disuelven en vinagre en dos días. El resto es cal.
+El ojo está cerca del pico
+Punta: capa dura de esmalte
+La carne conduce el maná mejor que el cobre. Tras comer, la corriente corre más rápido por los dedos.
+A veces en bancos. Lanza hacia el sur, donde el mar es cálido.
+Salta al amanecer, 2 m como mucho. Siempre hacia el sol.
+El pico reúne maná en la punta. Medido: 22 unidades sobre lo normal.
+El intestino es recto y corto. El alimento pasa en tres horas.
+El pigmento verde es biliverdina. Resiste la cocción y no es tóxico.
+Pequeña aleta dorsal como una vela
+Capa de moco. Lo mantiene húmedo en tierra
+Rico en hierro del barro. Los músculos reciben más oxígeno y se agarra con más fuerza.
+En toda agua dulce tranquila. ¡Prueba en el estanque más cercano!
+Visto en tierra 11 minutos. Las huellas en el barro siguen la orilla.
+Absorbe débil magia de tierra por las aletas pectorales al descansar en tierra.
+Enjuagar tres veces. Hay barro hasta en el estómago.
+Los huesos de la aleta pectoral son más densos que el resto. Sostienen su peso.
+La boca apunta arriba, hacia los insectos
+Cristales de guanina. Reflejan la luz
+#1560
+Contiene trazas de neoadrenalina, 0,2 mg por pez. El efecto se mide, pero apenas se nota.
+¡Bueno para empezar! Pica en Elwynn Forest, Durotar y Teldrassil.
+Banco de unos 300. Todos giran a la vez en 0,1 segundos.
+Las escamas reflejan hechizos débiles. Un banco puede deslumbrar a un aprendiz.
+Se come entero. Los órganos dan un sabor algo amargo.
+Ceniza tras quemarlo: menos de un gramo. Fosfato de calcio casi puro.
+Cola deshilachada
+Anemia. Las branquias están pálidas
+Casi sin proteína. Mucha agua y una sustancia desconocida que quita el apetito.
+Fuerza vital: 11 de 100. Lleva tres semanas en 11.
+Hígado sin grasa. No se recomienda, ni siquiera en sopa.
+Poca cal. Las vértebras se doblan con los dedos.
+Cola de media luna para ir rápido
+Moco de baja fricción
+La grasa es líquida a 4 grados. Engrasa las articulaciones y alarga el golpe del brazo.
+¡Solo agua salada! Ni una picada en el arroyo.
+El banco va a 4 m bajo la superficie. Las gaviotas muestran el camino.
+Los hechizos de atadura resbalan. Siete intentos, ningún acierto.
+El aceite se separa a 70 grados. Nunca mezclar con mantequilla.
+Los huesos están empapados de aceite y arden con llama clara.
+Cola robusta para nadar tranquilo
+Aquí también hay papilas gustativas, 20 por mm²
+Los barbillones contienen una sustancia que calma el temblor de manos. Dura unos 15 minutos.
+¡Más de treinta zonas! ¿Dónde NO está?
+Activo desde el anochecer. Tantea el fondo, hacia atrás si hay peligro.
+Los barbillones captan maná en el agua a dos metros.
+Sabe a fondo de río. Mejor dejarlo en leche toda la noche.
+Sin cal en los barbillones. Solo cartílago y nervios.
+Aleta dorsal alta que lo mantiene derecho
+Fuerza de mordida: 90 newtons
+#1590
+Rico en una hormona que agudiza el olfato. Encuentras el pez antes que el corcho.
+¡¡Solo en Loch Modan!! Mantén los dedos dentro de la barca.
+Un cangrejo de río desapareció en 40 segundos. Participaron unos 25 peces.
+Se inquieta con luna llena. El medidor de maná oscila al ritmo de los mordiscos.
+Ácido estomacal fuerte. Freír rápido a fuego alto.
+Los dientes se renuevan cada 20 días. El esmalte raya el vidrio.
+Aleta caudal raída
+Dientes ocultos tras el labio
+El aceite reduce la fricción un 80 por ciento. En la piel, cuerdas y redes no agarran.
+Busca bancos por la costa. ¡Muchos más de una vez!
+Bancos por la costa, a entre 5 y 8 m. Después el agua se nota grasienta.
+El aceite bloquea el maná. El medidor se apaga a su lado.
+La mandíbula está empapada de aceite negro. No se puede limpiar.
+Temperatura de la piel: 41 grados
+El aceite prende a 60 grados y suelta calor despacio. Refuerza las soluciones a base de fuego.
+Casi siempre en bancos. Stranglethorn Vale, Azshara, Tanaris ...
+El agua en torno al banco está 2 grados más caliente que el resto.
+Trazas de magia de fuego en las glándulas. Duran cuatro días tras la captura.
+Se cocina solo a 60 grados. No usar sartén.
+Los huesos aguantan 900 grados sin agrietarse.
+Aleta pectoral pequeña para ir despacio
+Contenido de hierro: 31 por ciento
+Las escamas no se ablandan al hervir. Tras 14 horas fue la olla la que cedió.
+MUY raro. ¿Wetlands? ¿Ashenvale? Lleva almuerzo.
+Yace en el fondo. Caracoles en el lomo, siete especies contadas.
+Atraído por los imanes. La aguja de la brújula gira diez grados a bordo.
+Dos cuchillos destrozados. Los órganos son normales y de sabor suave.
+Densidad del hierro fundido. No flota en ningún líquido conocido.
+Aletillas que alisan el agua
+El color cambia con el ángulo
+#1620
+Cada color equivale a una longitud de onda de maná. Casi se anulan, así que el efecto es pequeño.
+Sigue las costas del norte. ¡En Westfall también picó!
+Va al norte en grupos pequeños. Su color se ve a 30 m.
+Siete colores, siete lecturas. El violeta es el más fuerte.
+Carne clara, 24 por ciento de proteína. Se seca por encima de 50 grados.
+Sin pigmento en los huesos. Los colores están solo en la piel.
+Cola ancha, casi recta
+Algas y sílice entre las escamas
+La carne gasta poco oxígeno. Comida caliente baja el pulso y permite estar quieto más tiempo.
+Ante costas rocosas. ¡Lanza cerca de las rocas!
+Confundido con una piedra dos veces hoy. Un cangrejo cometió el mismo error.
+Emite la misma débil magia de tierra que la roca donde yace.
+Guijarros en el estómago, 40 gramos. Colar antes de servir.
+Sílice en los huesos. Saca chispas del acero.
+Cola ancha de borde recto
+Película de aceite, 0,1 mm
+El aceite viene del agua, no del pez. Contiene azufre y trazas de combustible de cohete.
+Solo donde el agua tiene una película de aceite. No se han visto otras especies.
+Sin magia en el aceite. Muy poca en el pez.
+Sabe a lámpara. Se desaconseja el fuego abierto.
+Capa negra en las vértebras. Sale con jabón y arena.
+Cola roja con vetas amarillas
+Lóbulo frontal agrandado
+Magia inestable en la carne. Cambia la forma del cuerpo hasta una hora. El resultado es imprevisible.
+¿¡Solo en los oasis de The Barrens y dentro de Wailing Caverns!? ¿Un experimento de mago?
+Sigue mi mano por la orilla. No muestra conducta de huida.
+El medidor mostró magia onírica. El mismo patrón que un druida dormido.
+Un intestino de más sin función conocida. Cortar y quitar.
+El número de costillas varía de una muestra a otra: 22, 25 y 31.
+Boca inclinada que atrapa insectos
+#1650
+Dureza de las escamas: 6 en la escala
+Rico en neoadrenalina, con trazas de mithril. Aumenta la fuerza de un golpe unos 15 minutos.
+Agua clara, mejor en zonas altas. Feralas y The Hinterlands son buenos.
+Guarda el mismo sitio en la corriente todo el día. Territorio: unos 3 m.
+La cabeza refleja el maná. El cuerpo lo absorbe como siempre.
+La cabeza no se puede hervir. La carne de detrás es firme y sabe a nuez.
+El cráneo contiene un 4 por ciento de mithril. No compensa extraerlo.
+Aleta dorsal con espinas rígidas
+Volumen de la boca: 11 litros
+Mucho colágeno. Seis horas a 90 grados dan gelatina, no filete.
+Solo en la costa de Darkshore. ¡Pregunta en Auberdine!
+Vive en una cueva a 9 m. Solo se ve la cabeza.
+Crea una succión que también atrae el maná suelto.
+El estómago puede estirarse hasta cuatro veces su tamaño.
+La mandíbula se abre 110 grados. La articulación está engrasada con ácidos grasos.
+Cola diminuta al final del todo
+La piel se endurece con la presión
+El aceite contiene cal disuelta que se acumula en la piel y la endurece. Se pierde algo de flexibilidad.
+En bancos y en solitario. ¡Parece una piedra hasta que pica!
+La cola asoma por una grieta, la cabeza por otra.
+La magia de tierra recorre la columna en una larga onda. Tarda once segundos.
+Digestión lenta: 30 horas. La carne es grasa y necesita sal.
+140 vértebras contadas. Capas alternas de cal y sílice.
+Aleta dorsal alta con espinas
+Capa de cera. Repele el agua
+Contiene mucha neoadrenalina, sobre todo en el músculo mandibular. Apto para pociones de ataque y fuerza.
+Azshara, Tanaris, Feralas. ¡También ante Jaguero Isle!
+De cara a la corriente junto al arrecife. No parpadea. No puede parpadear.
+El ojo reúne luz y maná en el mismo foco.
+El músculo mandibular es la mejor parte. Ocho minutos sobre brasas.
+#1680
+La cuenca del ojo ocupa el 18 por ciento del cráneo.
+La piel cambia de color en un instante
+Ocho brazos, 200 ventosas en cada uno
+Las fibras nerviosas llevan impulsos más rápido que las humanas. A la parrilla acortan el tiempo de reacción.
+Sube hacia el farol a medianoche. El grupo cambia de color en oleadas.
+La piel cambia de color 0,2 segundos antes de que impacte un hechizo.
+Dos minutos o dos horas. Todo lo intermedio queda duro.
+La pluma es quitina pura. La tinta contiene melanina y hierro.
+Dos aletas dorsales, la primera con espinas
+Pigmento amarillo: caroteno
+Rico en vitamina D. Se conserva mejor al vapor, 8 minutos.
+¿Solo en la mitad cálida del año? ¡Desaparece cuando refresca!
+Visto de marzo a septiembre. Busca los 50 cm de agua más cálidos.
+El maná sube con el sol. Lectura máxima a mediodía en julio.
+La capa de grasa es más gruesa en agosto. El sabor también.
+La vitamina D da huesos densos. Ninguna fractura encontrada.
+Ojos muy pequeños
+Voltaje medido aquí: 600 voltios
+La carne conserva la carga dos días. Tocar la muestra solo con guantes de goma.
+¡Lagos y ríos, no el mar! Mantén los pies secos.
+Los peces pequeños quedan aturdidos a menos de 1 m. Guardar distancia.
+La electricidad y el maná van por las mismas vías. Se estorban.
+Descargar en agua salada dos horas antes de usar el cuchillo.
+Los minerales están en capas, como en una pila.
+El ojo está alto
+Rico en vasos sanguíneos. Intercambio de gases
+Las branquias contienen una sustancia que baja el pulso ocho latidos. La mano en la caña tiembla menos.
+Agua dulce en diecisiete zonas. ¿Un'Goro Crater, si te atreves?
+Las branquias se oscurecen en agua pobre en oxígeno. Buen indicador del lago.
+La sangre lleva oxígeno y maná. La proporción es de 40 a 1.
+#1710
+Quitar las branquias enseguida. Dan sabor a hierro.
+Los arcos branquiales son de hueso blando. Manchas de hierro en la superficie.
+Cola grande y ahorquillada
+Pupila cuadrada. Amplia visión nocturna
+Los órganos guardan maná en la oscuridad. Una sopa lo libera todo de golpe y refuerza los hechizos.
+¿Solo aparece de noche? ¡Mejor después de medianoche!
+Primera picada a las 00:10. Última a las 05:50. Después, nada.
+Lectura a medianoche: alta. Lectura a mediodía: nula.
+Cocer a fuego lento en olla oscura. La luz arruina el sabor.
+Los huesos brillan levemente tras cuatro horas a oscuras. Fósforo.
+Pequeña aleta adiposa
+Las escamas absorben calor, +3 grados
+Rico en neoadrenalina y omega-3. Los músculos trabajan con más calor y fuerza.
+¡Por la tarde! De noche no saqué nada.
+Salta sobre todo entre las 12 y las 18 h. Contados: 31 saltos.
+Guarda magia solar en el lomo de día y la gasta de noche.
+Escalfar a 65 grados. La grasa se funde a 28.
+Trazas de oro en la columna: 0,003 por ciento.
+Ojos sobre pedúnculos
+Caparazón de quitina en cuatro capas
+El caparazón aísla el maná. Solo al hervir pasa a la carne, y de ahí a quien la come.
+Camina en fila por la arena. Separación: una antena.
+La pinza marca más que todo el resto del animal.
+Once minutos en agua de mar. Hervir el caparazón para el caldo.
+El pigmento del caparazón es astaxantina. Se vuelve rojo a 70 grados.
+Pequeña aleta adiposa ante la cola
+Magnetita en el morro. Una brújula interior
+La carne contiene maná puro y filtrado, sin amargor. Se absorbe casi por completo.
+Agua fría. ¡Winterspring! Se me heló el té.
+Salta una cascada de 1,8 m. Lo logra uno de cada seis intentos.
+#1740
+Sigue las corrientes mágicas del fondo marino. Desviación: menos de un grado.
+Estómago vacío. No come mientras remonta el río.
+La cal viene del mar. La del río es más blanda.
+Ojo pequeño en un hueco de la armadura
+Grosor de la placa: 9 mm
+Los minerales salen con la cocción lenta. Protegen la piel de cortes durante un cuarto de hora.
+Winterspring, Silithus ... ¿¡y Stratholme!? ¿Quién pesca en Stratholme?
+Se mueve despacio, 0,3 m por segundo. Sin enemigos naturales.
+Las placas reparten el hechizo, así ninguna recibe todo el golpe.
+Se abre mejor por el vientre. Limpiar la sierra con limón.
+Las placas son de hueso con una capa de esmalte. El ácido no las ataca.
+Cola grande y ancha
+Reserva de grasa. Energía para 40 días
+La mayor lectura de neoadrenalina del libro: 38 mg por 100 g. No tomar antes de dormir.
+El mayor empuja a los peces pequeños a la cueva. Los demás esperan detrás.
+Los músculos guardan fuerza, no maná. El medidor marca cero.
+En el estómago caben tres litros. Su pared da para un asado.
+Amplias inserciones musculares en cada vértebra. Alta densidad.
+Aleta pectoral larga para planear
+El ojo no tiene párpado
+Los músculos siguen a 28 grados en agua fría. El calor sobrante se vuelve velocidad.
+¡Solo en Verdantis River, en Feralas! Nat Pagle lo quiere.
+Pasó por la orilla 14 veces en una hora. No descansó.
+Deja una estela de maná. Visible durante cuatro segundos.
+Mucha sangre. Enfriar enseguida o la carne se pone gris.
+Mucha mioglobina en el músculo junto a la columna. De ahí el color rojo.
+Células de color. Cambian en 2 segundos
+La piel curva la luz a su alrededor. La muestra se perdió en la mesa y apareció a los 40 minutos.
+Día 6: aún ninguno visto. Hallado solo por su sombra.
+Débil magia de ilusión. Cesa cuando nota que lo observan.
+#1770
+La carne también tiene rayas. Desaparecen a 55 grados.
+Los huesos no tienen células de color y por eso se ven del todo.
+Cuerpo esbelto sin resistencia
+La vela enfría la sangre
+La membrana de la vela contiene elastina. Un extracto hace las cuerdas más flexibles.
+La vela se alza cuando se cruzan dos machos. El de la vela más baja se va nadando.
+La vela capta magia del viento. Más fuerte con temporal del oeste.
+Carne magra, 1 por ciento de grasa. Necesita adobo.
+Los radios de la aleta son huecos. Peso por metro: 3 gramos.
+Manchas oscuras en el costado
+Comisura hacia abajo, de nacimiento
+La carne no reacciona con ácido, base ni alcohol. La muestra sigue igual tras siete días.
+Vuelve cada día a la misma piedra. Apartado tres veces.
+Resiste el control mental. Doce intentos sin efecto.
+Carne firme. Tarda un 40 por ciento más que otros peces.
+Cavidad en la frente, llena de aire. Amortigua golpes.
+Aleta pectoral que se pliega al acelerar
+Zona lisa. Reduce la resistencia
+¡Solo durante el concurso del domingo! Se esconde en los bancos.
+Velocidad estimada: 60 km/h. El reloj no pudo seguirlo.
+Se pusieron dos relojes sobre el pez. Uno se adelantó cuatro minutos.
+Comer el mismo día. A las cuatro horas empieza a pudrirse.
+Boca puntiaguda para picar cosas pequeñas
+Aleta filiforme con nervios sensibles
+Débil magia sagrada en las aletas. Se va a las cuatro horas, se guarde como se guarde.
+¡Solo los domingos! Cuatro horas y se estropea. CORRE a Booty Bay.
+Nada en parejas, siempre a la misma altura. Evita el agua turbia.
+Brilla con 2 lúmenes durante el rezo. Si no, ninguna lectura.
+Fino como un plato. Un minuto por cada lado.
+La cresta del cráneo es cartílago y se disuelve en vinagre.
+#1800
+Ojo pequeño y oscuro
+La hembra mayor. Marca el rango del grupo
+El moco protege de las células urticantes. Enjuagar con agua tibia, no caliente.
+¡Solo durante el concurso del domingo! Se hace esperar.
+Se esconde entre tentáculos urticantes. Se aleja 30 cm como mucho.
+Los demás peces guardan 30 cm de distancia. No se detecta magia.
+La hueva es naranja y algo salada. Los huevos miden 2 mm.
+El sexo no se lee en el esqueleto. Cambia.
+El ojo está cerca de la boca
+Células color crema con grasa
+Azúcar natural: 3 por ciento. La piel carameliza a 160 grados.
+¡Domingo desde las 14:00! Solo en bancos. ¡Hacen falta CUARENTA!
+Pasta algas en el arrecife, 5 bocados por minuto. Sobre todo tras el mediodía.
+Las motas forman una constelación. No coincide con ningún cielo conocido.
+Intestino largo para comida vegetal. Sabor suave y dulce.
+La médula es grasa y dulce. Raro en un pez.
+Aleta estrecha justo tras la cabeza
+Glándula de veneno bajo cada radio
+MUY raro. ¿La costa de Stranglethorn Vale? ¿O era una roca?
+Yace inmóvil a 6 m. Solo el ojo sigue.
+Todo hechizo de búsqueda lo registra como piedra.
+Traga la presa entera. Un cangrejo hallado, aún vivo.
+El veneno es una proteína. Corre por un surco a lo largo del radio.
+La aleta dorsal está cerca de la cabeza
+Burbujas de gas en la capa de barro
+¡Solo en Zul'Gurub, donde el agua se agita! Cinco de ellos llaman a ALGO GRANDE.
+Remueve el fondo. Visibilidad: 4 cm. Hallado por el olor.
+El olor atraviesa un escudo mágico. Mecanismo desconocido.
+Enjuagar en agua corriente dos días. Volver a oler.
+Azufre en los huesos. La plata se ennegrece al tocarlos.
+#1830
+Lomo azul con escamas grandes
+Glándulas odoríferas. El mismo aceite que la salvia
+La carne aumenta la producción de maná del cuerpo. El efecto es constante y dura un cuarto de hora.
+Solo en bancos. Loch Modan y Hillsbrad Foothills. ¡Busca salpicaduras!
+Ondas en el agua cada 20 segundos. El banco come cerca de la orilla.
+El maná fluye en calma, sin oscilar. Muy útil para calibrar el medidor.
+Come hierbas. Por eso sobra el condimento.
+Aceites esenciales hasta el fondo de la médula.
+Cola esbelta y ahorquillada
+El ojo ve en dos direcciones
+El doble de sustancia formadora de maná que el pequeño Sagefish. El efecto es más fuerte en igual medida.
+Solo en bancos. Alterac Mountains, frío pero merece la pena.
+Va más hondo que la especie pequeña, de 7 a 10 m. Prefiere la sombra.
+El cerebro emite maná al dormir. Unas 6 unidades por minuto.
+Freír en su propio aceite. Si no basta, añadir una hierba.
+Médula más densa que en la especie pequeña. 9 por ciento de aceite.
+Escamas grandes y doradas
+Zona sensible. Responde al tacto
+La carne contiene magia que afloja la forma fija del cuerpo. La forma vuelve sola.
+¡Solo en Redridge Mountains, al este de Lake Everstill! ¿¿Por qué solo ahí??
+Juega con una hoja 12 minutos. Sin propósito conocido.
+La lectura salta entre tres tipos de magia sin patrón.
+Suelta gas de la risa al freírlo. Ventilar.
+Los dientes delanteros crecen toda la vida, 2 mm al mes.
+El pez más extendido del libro: agua dulce en más de treinta zonas, de Redridge Mountains y The Barrens a Stranglethorn Vale.
+En bancos en lagos y ríos. Se ha visto en Loch Modan, Silverpine Forest, Hillsbrad Foothills, Ashenvale y Stonetalon Mountains.
+Se pesca donde hay aceite en el agua. Prueba en Stonetalon Mountains y The Barrens. Gahz'ranka, en Zul'Gurub, también puede llevar uno.
+¿Solo donde hay aceite en el agua? ¡Sí! Stonetalon Mountains y The Barrens.
+Agua salada en las primeras costas: Durotar, Teldrassil, Tirisfal Glades, Westfall, Silverpine Forest, The Barrens y Darkshore.
+¿¡Solo en invierno!? Ninguna picada de abril hasta finales de septiembre.
+#1860
+Azshara. ¡¡Bay of Storms!! Usa guantes.
+Azshara. ¡Scalebeard's Cave! Tiró él primero.
+¡Solo ante Sar'theris Strand, en Desolace! Paciencia.
+¡Solo ante Savage Coast, en Stranglethorn Vale! Sujeta bien la caña.
+¡Solo ante Misty Reed Strand, en Swamp of Sorrows! Lleva mosquitera.
+Agua dulce en Undercity, Tirisfal Glades y Silverpine Forest. Gahz'ranka, el monstruo del lago de Zul'Gurub, también puede llevar uno.
+¡Undercity y Tirisfal Glades! Tápate la nariz. ¡Quizá también en la barriga de Gahz'ranka!
+Uno de cada cinco peces de Tirisfal Glades está enfermo. Se quedan quietos bajo las raíces.
+Un siluro saborea con todo el cuerpo. Las papilas gustativas están más juntas en los barbillones.
+Spotted Sunfish es igual de redondo, pero turquesa con manchas negras y boca pequeña sin dientes visibles.
+En el rape abisal solo la hembra lleva una caña de pescar en la frente. El macho solo llega a unos tres centímetros.
+Ahi es el nombre hawaiano del atún. Un atún nunca está del todo quieto. Debe nadar para obtener oxígeno, incluso cuando descansa.
+Agua salada en Azshara: Hetaera's Clutch, Bay of Storms y Scalebeard's Cave. También se ha visto en la costa de Eastern Plaguelands.
+El tiempo pasa más rápido en la carne, y se puede medir. Cuatro horas fuera son dos días aquí dentro.
+El veneno no soporta el calor y se descompone al hervir. Usa pinzas hasta que hierva la olla.
+El olor consta de 212 sustancias. La mayor parte es ácido sulfhídrico y amoníaco.
+Los anillos de crecimiento marcan nueve años. Se pescó con dos.
+Corto en los depredadores, largo en los que también comen plantas.
+/gillmates abre y cierra. También puedes añadir book, screensaver, guide, small, big, photo, night o visit Nombre.
+Agua salada en las costas, entre ellas Azshara, Stranglethorn Vale, Desolace, Dustwallow Marsh y Tanaris.
+También se puede ahumar con cocina 300.
+El pez piedra es el pez más venenoso del mundo. El veneno está en las espinas de las aletas, sobre todo las del lomo, y en el fondo parece una roca.
+Se queda cerca de la superficie y atrapa insectos.
+Se queda en la superficie con los ojos hacia arriba.
+Pez
+Mostrar flechas
+Ocultar flechas
+Tus peces ya tienen un libro
+Tus peces ya tienen un libro. Escribe /gillmates book.
+Cada especie tiene su propia página
+#1890
+Texto nuevo en El Libro de los Peces
+Haz clic para leer la página
+Haz clic para leer su página en el libro
+Uno emite pulsos débiles que ayudan a la anguila a orientarse en agua turbia. El otro ayuda con los fuertes.
+Una lámina rígida y transparente que sostiene el cuerpo. También hay cartílago alrededor del cerebro.
+Pulsa Colocar adornos y desentierra %d cosas de la arena

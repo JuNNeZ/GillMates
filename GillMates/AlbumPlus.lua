@@ -88,17 +88,18 @@ end
 -- Selling Fish (127) identifies Lake Everstill in Redridge for Spotted Sunfish.
 -- These are leads, not a second source of player catches. See the label on each entry.
 local FISH_WATERS = {
-    [1467] = "r", [6289] = "cbd", [6291] = "aci", [6299] = "a", [6303] = "bi",
-    [6308] = "rd", [6317] = "c", [6358] = "bdi", [6359] = "def", [6360] = "i", [6361] = "bdi", [6362] = "ef",
-    [6458] = "ib", [6522] = "b", [8365] = "efgj", [12238] = "i",
-    [13422] = "fg", [13754] = "fg", [13755] = "fg", [13756] = "fg", [13757] = "fg", [13758] = "gh",
-    [13759] = "gph", [13760] = "gh", [13888] = "fg", [13889] = "h", [13890] = "fg", [13893] = "fg",
+    [1467] = "r", [6289] = "cbd", [6291] = "aci", [6299] = "tu", [6303] = "bi",
+    [6308] = "rd", [6317] = "c", [6358] = "bdi", [6359] = "def", [6360] = "dm", [6361] = "bdi", [6362] = "ef",
+    [6458] = "sb", [6522] = "b", [8365] = "efgj", [12238] = "i",
+    [13422] = "fg", [13754] = "fg", [13755] = "fg", [13756] = "fg", [13757] = "gh", [13758] = "gh",
+    [13759] = "gph", [13760] = "gh", [13888] = "z", [13889] = "h", [13890] = "h", [13893] = "z",
     [16967] = "g", [16968] = "e", [16969] = "f", [16970] = "j", [19803] = "f", [19805] = "f",
-    [19806] = "f", [19807] = "f", [19808] = "f", [19975] = "f", [21071] = "d", [21153] = "efgj", [4603] = "fg",
+    [19806] = "f", [19807] = "f", [19808] = "f", [19975] = "q", [21071] = "mcs", [21153] = "vf", [4603] = "fg",
     [251524] = "r",
 }
 local WATERS = { a = "Elwynn Forest", b = "The Barrens", c = "Loch Modan", d = "Wetlands", e = "Desolace",
-    f = "Stranglethorn Vale", g = "Feralas", h = "Winterspring", i = "Darkshore", j = "Swamp of Sorrows", p = "Western Plaguelands", r = "Redridge Mountains" }
+    f = "Stranglethorn Vale", g = "Feralas", h = "Winterspring", i = "Darkshore", j = "Swamp of Sorrows", p = "Western Plaguelands", r = "Redridge Mountains",
+    m = "Hillsbrad Foothills", q = "Zul'Gurub", s = "Stonetalon Mountains", t = "Tirisfal Glades", u = "Undercity", v = "Alterac Mountains", z = "Azshara" }
 
 function A.ZoneHints(zone)
     local result = {}
@@ -404,6 +405,7 @@ function A.SpeciesRows(id)
     if latest then overview = overview .. L("\nSeneste fangst: %s", "\nLatest catch: %s"):format(A.FormatDay(latest)) ..
         (zone and zone ~= "?" and " · " .. zone or "") end
     local actions = { { L("Tilbage til album", "Back to album"), A.Close } }
+    if ns.book.PageOf(id) then actions[2] = { L("Fiskenes bog", "The Book of Fishes"), function() ns.book.Open(id) end, { icon = "samling" } } end
     if ns.SetFishingTarget then
         actions[#actions + 1] = { ns.db.fishingTarget == id and L("Fjern målfisk", "Clear target fish") or L("Gør til målfisk", "Set as target fish"),
             function()

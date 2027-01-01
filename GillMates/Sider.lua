@@ -6,7 +6,16 @@ local C = ns.COLOR
 local P = {}
 ns.pages = P
 
-ns.TABS = { { "fisk", "Fisk", "Fish" }, { "tema", "Tema", "Themes" }, { "butik", "Butik", "Shop" }, { "album", "Album", "Album" }, { "log", "Log", "Log" }, { "valg", "Valg", "Options" }, { "guide", "?", "?" } }
+ns.TABS = {
+    { "fisk", "Fisk", "Fish", "fisk" }, { "tema", "Tema", "Themes", "tema" }, { "butik", "Butik", "Shop", "butik" }, { "album", "Samling", "Collection", "samling" },
+    { "log", "Log", "Log", "log" }, { "besoeg", "Besøg", "Visit", "besoeg" }, { "valg", "Valg", "Options", "valg" },
+}
+L("Samling", "Collection")
+-- The tab a page belongs to: the pages of the field guide lie under the collection, and the guide has a button of its own
+function ns.TabOf(page)
+    for _, t in ipairs(ns.TABS) do if t[1] == page then return page end end
+    return page ~= "guide" and "album" or nil
+end
 
 local function Rank(r) local c = ns.RANKS[r]; return { c[2], c[3], c[4] } end
 local function Again() ns.Fire("page") end
@@ -28,12 +37,12 @@ local function Skin(f)
     return ns.SkinName(ns.Worn(f))
 end
 
-local function MoveButtons(f, rooms) -- rooms: free places and who would give way, already found when many fish are listed
+local function MoveButtons(f)
     local out = {}
     for _, t in ipairs({ "F", "S" }) do
         if f.tank ~= t and ns.Fits(f, t) then
-            local full = (rooms and rooms[t] or ns.Room(t)) < 1
-            local other = full and (rooms and rooms.swap[t] or not rooms and ns.SwapFor(t))
+            local full = ns.Room(t) < 1
+            local other = full and ns.SwapFor(t)
             if other then
                 out[#out + 1] = { ns.species[f.id].water ~= "B" and L("Byt ind", "Swap in") or t == "F" and L("Byt ind i fersk", "Swap into fresh") or L("Byt ind i salt", "Swap into salt"),
                     function() ns.Swap(f, t) end, { tip = L("Akvariet er fuldt. Bytter plads med %s.", "The aquarium is full. Trades places with %s."):format(ns.FishName(other)) } }
@@ -160,7 +169,7 @@ function ns.Card(f)
         if trying and (trying ~= ns.Worn(f) or f.look) then
             local price = trying == ns.Worn(f) and 0 or ns.SkinPrice(f, trying)
             table.insert(items, 5, { text = "", buttons = { { L("Tag %s på for %d perler", "Wear %s for %d pearls"):format(ns.SkinName(trying), price),
-                function() local key = trying; trying, dressing = nil, nil; ns.Dress(f, key); Again() end, { lit = true, off = db.pearls < price } },
+                function() local key = trying; trying, dressing = nil, nil; ns.Dress(f, key); Again() end, { kind = "main", off = db.pearls < price } },
                 { L("Fortryd", "Cancel"), function() trying, dressing = nil, nil; Again() end } } })
         end
     end
@@ -183,13 +192,14 @@ function ns.Card(f)
     local act = {}
     if ns.extras then act[#act + 1] = ns.extras.CompareButton(f) end
     if A then act[#act + 1] = { L("Se art i album", "View species in album"), function() A.Open(f.id) end } end
+    if ns.book.PageOf(f.id) then act[#act + 1] = { L("Fiskenes bog", "The Book of Fishes"), function() ns.book.Open(f.id) end, { icon = "samling" } } end
     act[#act + 1] = { L("Vis i chat", "Show in chat"), function() ns.ShowInChat(f) end, { tip = L("Skriver om fisken i chatten. Du sender selv med Enter.", "Writes about the fish in chat. You send it yourself with Enter.") } }
     act[#act + 1] = f.favorite and { L("Sæt fri", "Set free"), function() end, { off = true, tip = L("Favoritter kan ikke sættes fri. Fjern favorit først.", "Favourites cannot be set free. Remove favourite first.") } }
         or sure == f.u and { L("Sikker? Sæt fri", "Sure? Set free"), function()
         sure = nil
         ns.scene.Select(nil)
         ns.SetFree({ f })
-    end, { lit = true } } or { L("Sæt fri", "Set free"), function() sure = f.u; Again() end }
+    end, { kind = "danger" } } or { L("Sæt fri", "Set free"), function() sure = f.u; Again() end }
     if r > 1 then
         local times = tostring(ns.PEARL_RATE[r])
         if ns.Num(1000):sub(2, 2) ~= "," then times = times:gsub("%.", ",") end
@@ -202,7 +212,7 @@ end
 ns.On("select", function() sure, dressing, trying = nil, nil, nil end)
 
 ---------------------------------------------------------------- fish
-local kind, sureAll = "all", nil
+local kind, sureAll = "all", false
 local sorting, wanted, needle = "rank", nil, nil -- the display text and its folded comparison form
 local SORTS = {
     { "rank", "Sjældenhed", "Rarity" }, { "name", "Navn", "Name" }, { "new", "Nyeste", "Newest" }, { "level", "Niveau", "Level" }, { "mood", "Humør", "Mood" },
@@ -224,7 +234,7 @@ function P.fisk()
     local dup = ns.Duplicates()
     local undo, cost = ns.Freed()
     undo = undo > 0 and { text = undo == 1 and L("1 fisk er sat fri.", "1 fish was set free.") or L("%d fisk er sat fri.", "%d fish were set free."):format(undo), color = C.text,
-        buttons = { { L("Fortryd", "Undo"), function() ns.UndoFree(); Again() end, { lit = true, tip = L("Du kan fortryde i fem minutter. Det koster de %d perler, du fik.", "You can undo for five minutes. It costs the %d pearls you got."):format(cost) } } } } or nil
+        buttons = { { L("Fortryd", "Undo"), function() ns.UndoFree(); Again() end, { kind = "main", tip = L("Du kan fortryde i fem minutter. Det koster de %d perler, du fik.", "You can undo for five minutes. It costs the %d pearls you got."):format(cost) } } } } or nil
     if #db.fish == 0 then
         wanted, needle = nil, nil
         items[1] = { text = L("Her er tomt endnu. Fang en fisk i spillet, så flytter den ind. Den første af hver art lever altid.",
@@ -241,30 +251,36 @@ function P.fisk()
     for _, k in ipairs({ { "all", L("Alle", "All") }, { "F", L("Fersk", "Fresh") }, { "S", L("Salt", "Salt") } }) do
         buttons[#buttons + 1] = { k[2], function() kind = k[1]; Again() end, { lit = kind == k[1] } }
     end
-    if #dup > 0 then
-        buttons[#buttons + 1] = { #dup == 1 and L("Sæt 1 dublet fri", "Set 1 duplicate free") or L("Sæt %d dubletter fri", "Set %d duplicates free"):format(#dup), function() sureAll = GetTime(); Again() end,
-            { tip = L("Favoritter, navngivne, rekorder, sjældne og fisk i akvarierne bliver.", "Favourites, named fish, records, rare ones and those in the aquariums stay.") } }
-    end
-    if #dup > 0 and sureAll and GetTime() - sureAll < 10 then
-        buttons[#buttons] = { L("Sikker? Sæt fri", "Sure? Set free") .. " (" .. #dup .. ")", function() sureAll = nil; local current = ns.Duplicates(); if #current > 0 then ns.SetFree(current) end end, { lit = true, tip = buttons[#buttons][3].tip } }
-    end
-    items[1] = { text = L("Hver fangst giver arten 1 point. Fisk, du sætter fri, giver flere. Pointene låser op for nye udseender.",
-        "Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks."), buttons = buttons }
     if #db.fish > 8 or wanted then
-        local find = { { wanted and L("Vis alle", "Show all") or L("Søg", "Search"), function()
-            if wanted then wanted, needle = nil, nil; Again() return end
-            ns.window.Ask(L("Skriv et navn, en art eller et skin", "Type a name, a species or a skin"), "", 40, function(text)
-                wanted = text ~= "" and text or nil
-                needle = wanted and ns.FoldName(wanted)
-                Again()
-            end, L("Søg", "Search"))
-        end, { lit = wanted ~= nil } } }
-        for _, o in ipairs(SORTS) do find[#find + 1] = { L(o[2], o[3]), function() sorting = o[1]; Again() end, { lit = sorting == o[1] } } end
-        items[2] = { text = wanted and L("Viser fisk med: %s", "Showing fish with: %s"):format(wanted) or L("Find og sortér dine fisk", "Find and sort your fish"), color = C.text, buttons = find }
+        local now
+        for _, o in ipairs(SORTS) do if o[1] == sorting then now = L(o[2], o[3]) end end
+        items[1] = { search = { L("Søg efter en fisk", "Find a fish"), wanted, function(text)
+            wanted = text ~= "" and text or nil
+            needle = wanted and ns.FoldName(wanted:match("^%s*(.-)%s*$"))
+            Again()
+        end }, buttons = { ns.MenuButton(now, function()
+            local rows = {}
+            for i, o in ipairs(SORTS) do rows[i] = { L(o[2], o[3]), function() sorting = o[1]; Again() end, { lit = sorting == o[1] } } end
+            return rows
+        end, { tip = L("Vælg rækkefølgen", "Choose the order") }) } }
+    end
+    -- Setting many free is a thing of its own: a quiet word at the edge, then what it means, and only then the button
+    if #dup == 0 then sureAll = false end
+    if #dup > 0 and not sureAll then
+        buttons[#buttons + 1] = { #dup == 1 and L("1 dublet …", "1 duplicate …") or L("%d dubletter …", "%d duplicates …"):format(#dup), function() sureAll = true; Again() end, { quiet = true } }
+    end
+    items[#items + 1] = { text = "", buttons = buttons }
+    if sureAll then
+        items[#items + 1] = { text = L("Favoritter, navngivne, rekorder, sjældne og fisk i akvarierne bliver.", "Favourites, named fish, records, rare ones and those in the aquariums stay."), color = C.text, buttons = {
+            { #dup == 1 and L("Sæt 1 dublet fri", "Set 1 duplicate free") or L("Sæt %d dubletter fri", "Set %d duplicates free"):format(#dup), function()
+                sureAll = false
+                local current = ns.Duplicates()
+                if #current > 0 then ns.SetFree(current) else Again() end
+            end, { kind = "danger" } },
+            { L("Fortryd", "Cancel"), function() sureAll = false; Again() end } } }
     end
     if undo then table.insert(items, 1, undo) end
     local clean = { F = ns.WaterClean("F"), S = ns.WaterClean("S") }
-    local rooms = { F = ns.Room("F"), S = ns.Room("S"), swap = { F = ns.SwapFor("F"), S = ns.SwapFor("S") } }
     local groups = { F = {}, S = {}, pond = {} }
     local same = {}
     for _, f in ipairs(db.fish) do
@@ -306,7 +322,6 @@ function P.fisk()
             items[#items + 1] = { fish = { look.id, ns.Style(look.id, "nat", look.look) }, title = ns.species[look.id].name,
                 sub = L("Artspoint: %d af %d. Så får du udseendet %s.", "Species points: %d of %d. Then you get the look %s."):format(look.have, look.need, L(l[1], l[2])), bar = { look.have / look.need, C.gold } }
         end
-        if ns.extras then items[#items + 1] = ns.extras.Navigation() end
     end
     local shown = 0
     for _, g in ipairs({ "F", "S", "pond" }) do
@@ -323,22 +338,28 @@ function P.fisk()
                 if a.f.id ~= b.f.id then return ns.species[a.f.id].name < ns.species[b.f.id].name end
                 return a.f.u < b.f.u
             end)
-            items[#items + 1] = { head = g == "pond" and L("I reserven", "In the reserve") or ("%s, %d/%d"):format(ns.WaterName(g), ns.CountIn(g), ns.Size(g).fish) }
+            items[#items + 1] = { head = g == "pond" and L("I reserven", "In the reserve") or ns.WaterName(g),
+                right = g ~= "pond" and L("%d af %d", "%d of %d"):format(ns.CountIn(g), ns.Size(g).fish) or nil }
             for _, e in ipairs(list) do
                 local f = e.f
                 local sub = { L("Niveau %d", "Level %d"):format(f.lv) }
-                if f.tank then sub[#sub + 1] = L("humør %d", "mood %d"):format(ns.Mood(f, clean[f.tank])) end
-                if f.tank and ns.WishMet(f) == false then sub[#sub + 1] = L("har et ønske", "has a wish") end
+                local feel = f.tank and ns.Mood(f, clean[f.tank])
+                if f.tank and ns.WishMet(f) == false then sub[#sub + 1] = "|cfffad475" .. L("har et ønske", "has a wish") .. "|r" end
                 local first = { ns.Species(f), Skin(f) }
                 if not first[1] then first = { Skin(f) } end
                 if ns.FishRank(f) > 1 then first[#first + 1] = ns.RarityName(ns.FishRank(f)) end
                 if f.w then first[#first + 1] = ns.Weight(f.w) end
                 if f.sp then first[#first + 1] = "specimen" end
-                local go = {}
-                for _, b in ipairs(MoveButtons(f, rooms)) do if not b[3] or not b[3].off then go[#go + 1] = b end end
-                if f.tank and not f.name and ns.CountIn(f.tank) == 1 then table.insert(go, 1, { L("Giv navn", "Name it"), function() ns.Fire("rename", f) end }) end
+                local function Choices()
+                    local go = MoveButtons(f)
+                    go[#go + 1] = { L("Giv navn", "Name it"), function() ns.Fire("rename", f) end }
+                    go[#go + 1] = { f.favorite and L("Fjern favorit", "Remove favourite") or L("Favorit", "Favourite"), function() f.favorite = not f.favorite or nil; ns.Fire("fish"); Again() end }
+                    if ns.book.PageOf(f.id) then go[#go + 1] = { L("Slå op i Fiskenes bog", "Look up in The Book of Fishes"), function() ns.book.Open(f.id) end } end
+                    return go
+                end
                 items[#items + 1] = { fish = { f.id, ns.FishStyle(f) }, stage = ns.Growing(f), title = ns.FishName(f) .. (e.n > 1 and (" ×%d"):format(e.n) or ""), color = Rank(ns.FishRank(f)),
-                    sub = table.concat(first, " · ") .. "\n" .. table.concat(sub, " · "), buttons = go, click = function() ns.scene.Select(f.u) end }
+                    sub = table.concat(first, " · ") .. "\n" .. table.concat(sub, " · "), buttons = { { "···", function(b) ns.Menu(b, Choices()) end } },
+                    bar = feel and { feel / 100, feel < 38 and C.bad or feel < 60 and C.gold or C.good } or nil, thin = true, tip = feel and L("Humør %d %%", "Mood %d%%"):format(feel) or nil, click = function() ns.scene.Select(f.u) end }
             end
         end
     end
@@ -398,6 +419,12 @@ local function GearArt(key)
     return key == "krebs" and "u_krebs1" or "u_" .. key
 end
 
+-- The price comes right under the name. What is asked for first stands there instead.
+local function Cost(need, price)
+    if need then return "|cfff28569" .. need .. "|r" end
+    return (ns.db.pearls >= price and "|cfffad475" or "|cffb0a080") .. L("%s perler", "%s pearls"):format(ns.Num(price)) .. "|r"
+end
+
 function P.butik()
     local db, t, items = ns.db, ns.db.view, {}
     items[1] = { head = L("Akvarier", "Aquariums") }
@@ -405,8 +432,8 @@ function P.butik()
         local tank = ns.Tank(w)
         local z, q = ns.Size(w), ns.SIZES[tank.size + 1]
         items[#items + 1] = { bag = tank.theme, title = ("%s, %s"):format(ns.WaterName(w), L(z.da, z.en):lower()),
-            sub = q and L("Næste: %s, %d fisk og %d pynt.\n%s", "Next: %s, %d fish and %d decorations.\n%s"):format(L(q.da, q.en):lower(), q.fish, q.decor,
-                db.level < q.level and L("Kræver niveau %d", "Needs level %d"):format(q.level) or L("%s perler", "%s pearls"):format(ns.Num(q.price))) or L("Største størrelse, 14 fisk og 16 pynt", "Largest size, 14 fish and 16 decorations"),
+            sub = q and Cost(db.level < q.level and L("Kræver niveau %d", "Needs level %d"):format(q.level), q.price) .. "\n"
+                .. L("Næste: %s, %d fisk og %d pynt.", "Next: %s, %d fish and %d decorations."):format(L(q.da, q.en):lower(), q.fish, q.decor) or L("Største størrelse, 14 fisk og 16 pynt", "Largest size, 14 fish and 16 decorations"),
             buttons = q and { { L("Udvid", "Expand"), function() ns.Expand(w) end, { off = db.level < q.level or db.pearls < q.price } } } }
     end
     items[#items + 1] = { head = L("Udstyr, %d af 30 trin", "Equipment, %d of 30 steps"):format(ns.GearSum()) }
@@ -417,14 +444,17 @@ function P.butik()
         local need, price = ns.GEAR_CATCHES[l + 1], g.price[l + 1]
         local sub = (l > 0 or g.key == "ur") and g.text(g.value[l]) or L("Ikke købt endnu", "Not bought yet")
         if g.key == "filter" then sub = sub .. "\n" .. L("Giver en strøm, som du drejer ved at klikke på filteret.", "Makes a current that you turn by clicking the filter.") end
-        if price then sub = sub .. "\n|cffd9e6c8" .. L("Næste: ", "Next: ") .. g.text(g.value[l + 1]) .. "|r\n" .. (ns.GearIdle(g.key) and L("Kræver en snegl", "Needs a snail") or db.casts < need and L("Kræver %s fangster, du har %s", "Needs %s catches, you have %s"):format(ns.Num(need), ns.Num(db.casts)) or L("%s perler", "%s pearls"):format(ns.Num(price))) end
+        if price then
+            local first = ns.GearIdle(g.key) and L("Kræver en snegl", "Needs a snail") or db.casts < need and L("Kræver %s fangster, du har %s", "Needs %s catches, you have %s"):format(ns.Num(need), ns.Num(db.casts)) or nil
+            sub = Cost(first, price) .. "\n" .. sub .. "\n|cffd9e6c8" .. L("Næste: ", "Next: ") .. g.text(g.value[l + 1]) .. "|r"
+        end
         items[#items + 1] = { art = GearArt(g.key), title = ("%s %d/5"):format(L(g.da, g.en), l), color = l == 5 and C.gold or nil, sub = sub, bar = { l / 5, C.gold },
             buttons = price and { { l > 0 and L("Opgrader", "Upgrade") or L("Køb", "Buy"), function() ns.BuyGear(g.key) end, { off = ns.GearIdle(g.key) or db.casts < need or db.pearls < price } } } }
     end
     items[#items + 1] = { head = L("Møbler", "Furniture") }
     for _, w in ipairs(ns.WOODS) do
         local own, on = db.woods[w.key], db.wood == w.key
-        items[#items + 1] = { wood = w.c, title = L(w.da, w.en), color = on and C.gold or nil, sub = on and L("I brug", "In use") or own and L("Dit møbel", "Yours") or L("%s perler", "%s pearls"):format(ns.Num(w.price)),
+        items[#items + 1] = { wood = w.c, title = L(w.da, w.en), color = on and C.gold or nil, sub = on and L("I brug", "In use") or own and L("Dit møbel", "Yours") or Cost(nil, w.price),
             buttons = not on and { { own and L("Brug", "Use") or L("Køb", "Buy"), function() ns.UseWood(w) end, { off = not own and db.pearls < w.price } } } or nil }
     end
     local z = ns.Size(t)
@@ -447,7 +477,7 @@ function P.butik()
         local gone = d.souvenir and n == 0
         if not gone then
             items[#items + 1] = { art = d.plant and "p_" .. d.key .. "Lav" or "d_" .. d.key, title = ns.Named(d) .. (out > 0 and L(" (%d stillet op)", " (%d placed)"):format(out) or ""),
-                sub = n > 0 and L("%d på lager", "%d in storage"):format(n) or locked and L("Kræver niveau %d", "Needs level %d"):format(d.level) or L("%s perler", "%s pearls"):format(ns.Num(d.price)),
+                sub = n > 0 and L("%d på lager", "%d in storage"):format(n) or Cost(locked and L("Kræver niveau %d", "Needs level %d"):format(d.level), d.price),
                 buttons = { { n > 0 and L("Stil op", "Place") or L("Køb", "Buy"), function() ns.PlaceDecor(d.key, t) end, { off = full or n == 0 and (locked or db.pearls < (d.price or 0)), tip = full and L("Akvariet har ikke plads til mere pynt.", "The aquarium has no room for more decorations.") or nil } } } }
         end
     end
@@ -465,14 +495,11 @@ local function Sought(id)
     return A ~= nil and A.LivesIn(id, Hit)
 end
 local function SeekRow()
-    return { text = seek and L("Viser arter med: %s", "Showing species with: %s"):format(seek) or L("Find en art", "Find a species"), color = C.text, buttons = { { seek and L("Vis alle", "Show all") or L("Søg", "Search"), function()
-        if seek then seek, seekFold = nil, nil; Again() return end
-        ns.window.Ask(L("Skriv en art eller et sted", "Type a species or a place"), "", 40, function(text)
-            seek = text ~= "" and text or nil
-            seekFold = seek and ns.FoldName(seek)
-            Again()
-        end, L("Søg", "Search"))
-    end, { lit = seek ~= nil } } } }
+    return { search = { L("Søg efter en art eller et sted", "Find a species or a place"), seek, function(text)
+        seek = text ~= "" and text or nil
+        seekFold = seek and ns.FoldName(seek:match("^%s*(.-)%s*$"))
+        Again()
+    end } }
 end
 function P.album()
     if A then
@@ -496,9 +523,10 @@ function P.album()
         return ns.species[a].min < ns.species[b].min
     end
     table.sort(big, ByKind); table.sort(bigHidden, ByKind)
+    items[1] = SeekRow()
+    if ns.extras then items[2] = ns.extras.Navigation("album") end
     if seek then
-        items[1] = SeekRow()
-        if #known + #hidden + #big + #bigHidden == 0 then items[2] = { text = L("Ingen arter passer. Prøv en del af navnet eller et sted.", "No species match. Try part of the name or a place.") } end
+        if #known + #hidden + #big + #bigHidden == 0 then items[#items + 1] = { text = L("Ingen arter passer. Prøv en del af navnet eller et sted.", "No species match. Try part of the name or a place.") } end
     else
         local skins, nskin = {}, 0
         local sample = known[1] or big[1] or 6303
@@ -517,9 +545,7 @@ function P.album()
                 sou[#sou + 1] = { art = "d_" .. d.key, dim = not mine, tip = mine and ns.Named(d) or L("Ikke fundet endnu", "Not found yet"), tip2 = L("Land med griffen i %s", "Land on a flight in %s"):format(ns.Places(d.souvenir, true)) }
             end
         end
-        items[1] = { text = L("%d af %d arter, %d af %d skins og %d levende fisk af %s fangster.", "%d of %d species, %d of %d skins and %d living fish from %s catches."):format(#known, #known + #hidden, nskin, kinds, live, ns.Num(db.casts)), color = C.text }
-        items[#items + 1] = SeekRow()
-        if ns.extras then items[#items + 1] = ns.extras.Navigation() end
+        items[#items + 1] = { text = L("%d af %d arter, %d af %d skins og %d levende fisk af %s fangster.", "%d of %d species, %d of %d skins and %d living fish from %s catches."):format(#known, #known + #hidden, nskin, kinds, live, ns.Num(db.casts)), color = C.text }
         if A then for _, row in ipairs(A.GoalRows()) do items[#items + 1] = row end end
         for _, kind in ipairs({ "species", "skins", "masters", "animals" }) do
             local prize, n = ns.NextPrize(kind), ns.Collected(kind)
@@ -608,7 +634,7 @@ function P.besoeg()
     local o, items = ns.db.opts, {}
     items[1] = { text = L("Vælg en, der er på, eller skriv et navn. Dem med GillMates står øverst. Resten har det måske ikke, eller de har en ældre udgave.",
         "Pick someone who is online, or type a name. Those with GillMates are at the top. The rest may not have it, or have an older version."), color = C.text,
-        buttons = { { L("Skriv et navn", "Type a name"), function() ns.Fire("askvisit") end, { lit = true } }, { L("Opdatér", "Refresh"), Again } } }
+        buttons = { { L("Skriv et navn", "Type a name"), function() ns.Fire("askvisit") end, { kind = "main" } }, { L("Opdatér", "Refresh"), Again } } }
     items[2] = { title = L("Lad venner besøge dig", "Let friends visit"), sub = L("Gælder venner, også på Battle.net, dit guild og din gruppe.", "Applies to friends, also on Battle.net, your guild and group."),
         buttons = { { o.visits and L("Til", "On") or L("Fra", "Off"), function() o.visits = not o.visits; Again() end, { lit = o.visits } } } }
     items[3] = ns.visit.Sharing()
@@ -627,7 +653,6 @@ end
 ---------------------------------------------------------------- log
 function P.log()
     local db, items = ns.db, { { head = L("Dagens opgaver", "Daily jobs") } }
-    if ns.extras then table.insert(items, 1, ns.extras.Navigation("log")) end
     local jobs = ns.Jobs()
     for i = 1, 3 do
         local text, n, goal = ns.JobText(jobs[i])
@@ -672,10 +697,12 @@ function P.valg()
         items[#items + 1] = { title = title, sub = sub, buttons = { { o[key] and L("Til", "On") or L("Fra", "Off"), function() o[key] = not o[key]; if after then after() end; Again() end, { lit = o[key] } } } }
     end
     local langs, now, client = { { L("Automatisk", "Automatic"), function() o.lang = "auto"; ns.Fire("size") end, { lit = o.lang == "auto" } } }, ns.Lang(), ns.ClientLang()
+    local chosen = langs[1][1]
     for _, l in ipairs(ns.LANGS) do -- another alphabet is only written with its own letters when the font has them
         langs[#langs + 1] = { l[4] and l[1] ~= now and l[1] ~= client and l[3] or l[2], function() o.lang = l[1]; ns.Fire("size") end, { lit = o.lang == l[1] } }
+        if o.lang == l[1] then chosen = langs[#langs][1] end
     end
-    items[1] = { text = L("Sprog", "Language"), color = C.text, buttons = langs }
+    items[1] = { title = L("Sprog", "Language"), buttons = { ns.MenuButton(chosen, function() return langs end) } }
     local zoom, small = {}, {}
     for z = 0, ns.MaxZoom() do if z ~= 1 then zoom[#zoom + 1] = { z == 0 and L("Automatisk", "Automatic") or z .. "×", function() o.zoom = z; ns.Fire("size") end, { lit = o.zoom == z } } end end
     for z = 1, 4 do small[#small + 1] = { z .. "×", function() o.small = z; ns.Fire("size") end, { lit = o.small == z } } end
@@ -760,6 +787,9 @@ function P.guide()
         "Rain, snow and sandstorms where you are can be seen in the aquarium too. Some fish look up at the rain, snow slows them down, and lightning makes them jump."))
     Part(L("Souvenirs", "Souvenirs"), L("Når du lander efter en flyvetur, kan du finde en souvenir. Albummet viser hvor.", "You may find a souvenir when you land after a flight. The album shows where."))
     Part(L("Udseender", "Looks"), L("Hver fangst giver arten 1 point. Fisk, du sætter fri, giver flere. Pointene låser op for nye udseender.", "Each catch gives the species 1 point. Fish you set free give more. Points unlock new looks."))
+    Part(L("Fiskenes bog", "The Book of Fishes"), L("Hver art har en side med et kobberstik, kendetegn, levested og hvad den kan bruges til. Siden åbner med din første fangst og vokser ved 10 og 50. Find bogen under Samling, eller skriv /gillmates bog.",
+        "Every species has a page with an engraving, marks to know it by, where it lives and what it is good for. The page opens with your first catch and grows at 10 and 50. Find the book under Collection, or type /gillmates book."),
+        { { L("Prøv", "Try it"), function() ns.book.Open() end } })
     Part(L("Mens du spiller", "While you play"), L("Vinduet bliver lille, når du fisker, og skjuler sig i kamp. Højreklik på knappen ved minikortet for det lille vindue.",
         "The window shrinks while you fish and hides in combat. Right-click the minimap button for the small window."))
     Part(L("Pausefisk", "Screensaver"), L("Lange rideture og ventetid: fyld hele skærmen med fisk, og se verden bagved. Brug knappen eller skriv /gillmates pause. Det slutter med Escape eller i kamp.",

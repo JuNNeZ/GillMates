@@ -130,22 +130,39 @@ for i = 1, 14 do db.fish[i] = { u = 500 + i, id = i % 2 == 0 and 6289 or 6291, s
 ns.Fire("fish"); W.OpenTab("fisk"); Tick(3)
 local function Titles() local t = {}; for _, r in ipairs(ns.pages.fisk()) do if r.fish and r.click and r.buttons then t[#t + 1] = r.title end end return t end
 local all = #Titles()
+local order = L("Sjældenhed", "Rarity")
 for _, word in ipairs({ L("Navn", "Name"), L("Nyeste", "Newest"), L("Niveau", "Level"), L("Humør", "Mood"), L("Sjældenhed", "Rarity") }) do
-    local _, b = Row(ns.pages.fisk(), word); assert(b, word); b[2](); Tick(2)
+    Press(order); assert(ns.MenuShown()); Press(word); Tick(2); order = word
     assert(#Titles() == all, word)
     if word == L("Navn", "Name") then assert(Titles()[1] == "Alma", Titles()[1]) end
 end
-local ask = W.Ask
-local function Search(text) W.Ask = function(_, _, _, done) done(text) end; Row(ns.pages.fisk(), L("Søg", "Search"))
-    local _, b = Row(ns.pages.fisk(), L("Søg", "Search")); b[2](); W.Ask = ask; Tick(2) end
-Search("BØLLE"); assert(#Titles() == 1 and Titles()[1] == "Bølle")
+local field = W.list.Field()
+Type("BØLLE"); assert(#Titles() == 1 and Titles()[1] == "Bølle" and field:IsVisible(), "the field stays while you type")
 local removed = {}
 while #db.fish > 8 do removed[#removed + 1] = table.remove(db.fish) end
-assert(Row(ns.pages.fisk(), L("Vis alle", "Show all")), "a search can be cleared after the collection shrinks")
+ns.Fire("page"); assert(field:IsVisible(), "a search can be cleared after the collection shrinks")
 for i = #removed, 1, -1 do db.fish[#db.fish + 1] = removed[i] end
-local _, back = Row(ns.pages.fisk(), L("Vis alle", "Show all")); back[2]()
-Search("zzz"); assert(#Titles() == 0); _, back = Row(ns.pages.fisk(), L("Vis alle", "Show all")); back[2](); assert(#Titles() == all)
-_, back = Row(ns.pages.fisk(), L("Søg", "Search")); back[2](); Tick(2); W.OpenTab("log"); Tick(2)
+field.clear.scr.OnClick(field.clear); assert(#Titles() == all and field.edit:GetText() == "")
+Type("zzz"); assert(#Titles() == 0); field.edit.scr.OnEscapePressed(field.edit); assert(#Titles() == all)
+W.OpenTab("log"); Tick(2); assert(not field:IsShown())
+
+---------------------------------------------------------------- many free: asked for apart from the filters, and only then a button
+db.fish[9].tank, db.fish[11].tank = nil, nil
+W.OpenTab("fisk"); Tick(2)
+local dup = #ns.Duplicates()
+assert(dup > 0)
+local free = dup == 1 and L("Sæt 1 dublet fri", "Set 1 duplicate free") or L("Sæt %d dubletter fri", "Set %d duplicates free"):format(dup)
+assert(not Row(ns.pages.fisk(), free))
+local before = #db.fish
+Press(dup == 1 and L("1 dublet …", "1 duplicate …") or L("%d dubletter …", "%d duplicates …"):format(dup)); assert(#db.fish == before)
+Press(L("Fortryd", "Cancel")); assert(not Row(ns.pages.fisk(), free))
+Press(dup == 1 and L("1 dublet …", "1 duplicate …") or L("%d dubletter …", "%d duplicates …"):format(dup)); Press(free); assert(#db.fish == before - dup)
+
+---------------------------------------------------------------- Escape closes a menu before anything else, and a click beside it does too
+Press(L("Vis som", "View as")); assert(ns.MenuShown() and GillMatesWindow.keyboard)
+GillMatesWindow.scr.OnKeyDown(GillMatesWindow, "ESCAPE"); assert(not ns.MenuShown() and W.IsShown())
+Press(L("Vis som", "View as")); W.Hide(); assert(not ns.MenuShown()); W.Show("big"); Tick(2); assert(not ns.MenuShown())
+W.OpenTab("log"); Tick(2)
 
 ---------------------------------------------------------------- a copy
 local K = ns.copy
@@ -197,7 +214,7 @@ for _, sample in ipairs(substituted) do
 end
 assert(K.Replace(again))
 assert(RELOADED and GillMatesDB == again and again.before.db == db and db.before == nil)
-ns.db = ns.Upgrade(GillMatesDB); K.Tidy(); assert(ns.db.before and #ns.db.fish == 14)
+ns.db = ns.Upgrade(GillMatesDB); K.Tidy(); assert(ns.db.before and #ns.db.fish == #db.fish)
 assert(not K.Text():find("before", 1, true) and ns.db.before, "the old one is not copied along")
 W.OpenTab("valg"); Tick(2)
 local _, old = Row(ns.pages.valg(), L("Fortryd kopien", "Undo the copy")); old[2](); _, old = Row(ns.pages.valg(), L("Sikker? Hent den gamle", "Sure? Bring back the old one")); old[2]()

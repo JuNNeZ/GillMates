@@ -98,11 +98,9 @@ Alle
 Ferskt
 Salt
 Sett %d dubletter fri
-Navngitte, rekorder, sjeldne og fisker i akvariene blir.
 Hver fangst gir arten 1 poeng. Fisker du setter fri, gir flere. Poengene låser opp nye utseender.
 I reserven
 Nivå %d
-humør %d
 %s er fullført. Fiskene her lager 25%% flere perler.
 Samle tre fisker fra samme farvann, så er bakgrunnen din. Sett ut to passende pyntegjenstander, så flytter en snegle inn og holder glasset rent.
 %s\nFisk: %d/%d, du har %d\nPynt: %s%s
@@ -118,12 +116,11 @@ Kjøp
 Farvann
 Andre bakgrunner
 Akvarier
-Neste: %s, %d fisker og %d pynt.\n%s
 %s perler
-#120
 Største størrelse, 14 fisker og 16 pynt
 Utvid
 Utstyr, %d av 30 trinn
+#120
 Utstyret virker i begge akvariene. Hvert trinn gjør dem litt mer selvgående, og de siste krever tusenvis av ekte fangster.
 Ikke kjøpt ennå
 Neste: 
@@ -151,10 +148,10 @@ Dine arter
 Alle tre utseendene er dine
 Mangler, %d arter
 Ikke fanget ennå
-#150
 Dagens oppgaver
 %d av %d, gir %d perler
 Alt er gjort for i dag. Nye oppgaver i morgen.
+#150
 Fullfør alle tre for %d ekstra perler og 20 mat.
 Siste fangster
 Ingen nye fangster ennå.
@@ -182,10 +179,10 @@ Fisker over hele skjermen til du er tilbake.
 Så tydelig er vannet i pausefisk:
 Vis fangster
 Et lite kort når en levende fisk flytter inn.
-#180
 Lav
 Middels
 Høy
+#180
 Bobler
 Klokker
 Spillets
@@ -213,16 +210,15 @@ Vinduet blir lite når du fisker, og skjules i kamp. Høyreklikk på knappen ved
 Pausefisk
 For lange rideturer og venting: fyll hele skjermen med fisk og se verden bak dem. Bruk knappen eller skriv /gillmates pause. Det slutter med Escape eller i kamp.
 Prøv
-#210
 Venner
 Trykk på Besøk for å se akvariet til en venn. Begge må ha GillMates. Du kan også skrive /gillmates visit Navn
 %s fangster ble hentet fra loggen din, og %d fisker flyttet inn.
+#210
 %s fangster hentet. Skriv /gillmates for å se dine %d fisker.
 Alt er allerede hentet.
 God vinterfest! Et juletre til akvariet ligger på lageret i butikken.
 Fangsten din blir levende
 %d fisker, vann %d%%, %d perler på bunnen\nKlikk: åpne. Høyreklikk: lite vindu.
-/gillmates åpner og lukker. Du kan også legge til pause, guide, small, big, photo, night eller visit Navn.
 Mens du var borte, har det samlet seg %d perler på bunnen.
 Vann %d%%
 Gi en godbit
@@ -244,11 +240,11 @@ Vis panel
 På besøk hos %s
 Stort vindu
 Lite vindu
-#240
 Bildet ligger i mappen Screenshots.
 Lukk pausefisk
 Hva skal fisken hete?
 Lagre
+#240
 Avbryt
 Oi!
 Den lever!
@@ -275,11 +271,11 @@ Vannur
 Eik
 Drivved
 Mahogni
-#270
 Nattalvetre
 Isblokker
 Goblingull
 Sjøgress
+#270
 Rødalger
 Steinbue
 Korall
@@ -306,11 +302,11 @@ Lagune
 Isvann
 Mangrove
 Vulkandyp
-#300
 Jungelruiner
 Måneskinnskysten
 Oasen
 Under isen
+#300
 Broen ved Lakeshire
 Vollgraven
 Demningen
@@ -337,11 +333,11 @@ Støpt i gull
 Stjernehimmel
 JuNNeZ
 Roter i sanden etter mat.
-#330
 Svømmer fritt omkring.
 Gjemmer seg om dagen og jakter om natten.
 et vrak, et slott, en hodeskalle, ribbein eller en steinbue
 Krysser rastløst fram og tilbake.
+#330
 Vandrer langs bunnen.
 Står stille og skyter så av gårde.
 Hviler om dagen og våkner om natten.
@@ -368,11 +364,11 @@ Fredag den 13.
 Diskofisken
 Tegning
 Juvel
-#360
 Mester
 Fang %d fisker
 Få fiskene til å spise %d fôrkuler
 Skrubb bort %d alger
+#360
 Se til %d av fiskene dine
 Vanlig
 Uvanlig
@@ -399,11 +395,11 @@ Modig
 Selskapelig
 Ertelysten
 Må se alt på nært hold.
-#390
 Gjemmer seg for brå bevegelser og banking på glasset.
 Er først ved maten og tigger om mer.
 Tar det med ro og hviler på bunnen.
 Svømmer i ring bare for moro skyld.
+#390
 Svømmer rett bort til de største fiskene.
 Liker selskap og får lett venner.
 Sniker seg innpå andre og napper dem i halen.
@@ -430,11 +426,11 @@ Vær i akvariet
 Følger været der du er i spillet.
 Vær
 Regn, snø og sandstorm der du er, vises også i akvariet. Noen fisk ser opp på regnet, snø gjør dem tregere, og lyn får dem til å skvette.
-#420
 Settes den fri, gir den %d artspoeng og 1 perle.
 Dato ikke lagret
 Ukjent art
 Fiskens historie
+#420
 Fangststed ikke lagret
 Fangst
 Vekst: %s
@@ -461,11 +457,11 @@ Lås opp %s
 %s · %s\nFisk i dette akvariet: %d/%d
 \nPassende pynt: %d/%d
 %s/%s artspoeng · %s igjen
-#450
 Løsne mål
 Fest mål
 Tilbake til albumet
 Ingen art i loggen din eller Classic-referansen passer ennå.
+#450
 Dine egne fangster kommer først. Classic-tips kan være annerledes i WoW Forever.
 Loggen din
 Classic-tips
@@ -492,11 +488,11 @@ Vertens utstilling
 Vis fisk
 Innredning %d
 Lagrede innredninger
-#480
 Lagre nåværende
 Skjul navn og venner
 Del navn og venner
 Lagre temaet, sanden og pynten slik det står nå. Se en forhåndsvisning før du bruker en innredning.
+#480
 %d pyntegjenstander
 Delt med gjester
 Krever ledig pynt, et åpnet tema eller et større akvarium.
@@ -523,11 +519,11 @@ Fangst fra loggen, vist med en eksempelfisk
 Slutt å følge
 Følg denne fisken
 Hele akvariet
-#510
 Nærbilde
 %s fanget · %s%% av loggen · %s her
 Ingen arter i denne visningen.
 %s fisk
+#510
 Ingen treff
 %s til %s
 Fisk i visningen: %s til %s
@@ -554,11 +550,11 @@ Skumring
 Ukebilde fra %s · %d fisk
 Viser %s av %s fangster · ønsket %s · tak %d
 %s levende fisk · %d arter · klikk i vannet for å mate eller på en fisk for fangsttall
-#540
 Velg en visning. Taket gjelder fangster fra loggen.
 Alle fangster
 Levende fisk
 Plassene følger artenes andel av fangstene dine.
+#540
 Bare naturlige farger
 Eldre ukebilde
 Nyere ukebilde
@@ -585,11 +581,11 @@ Rediger notat
 Notat om fisken
 Fjern fra utstilling
 Til utstilling
-#570
 Din utstilling
 Velg opptil fem fisk fra fiskekortene.
 Rediger tekst
 Utstillingens tekst
+#570
 Fjern
 Notater
 Søk i notater
@@ -616,11 +612,11 @@ Finn i Megaquarium
 Fang en fisk for å starte din første rapport.
 Fjern fra rute
 Legg til i rute
-#600
 Fiskerute
 Legg til opptil tre soner fra feltguiden.
 Feltguide
 Åpne stopp igjen
+#600
 Merk som besøkt
 Du mangler: %s
 Ingen flere tips i feltguiden.
@@ -647,11 +643,11 @@ Fanget på turen: %s
 Venter på din første fangst
 %s låst opp · se lageret
 %s · %d/%d arter i dette farvannet
-#630
 Live Pond: %s er låst opp og ligger på lageret.
 Fjern favoritt
 Favoritt
 Vis art i albumet
+#630
 Favoritter, navngitte, rekorder, sjeldne og fisk i akvariene blir.
 Rolig visning
 Demper lys og lyn og viser færre partikler og kort for vanlige fangster.
@@ -678,11 +674,11 @@ Frys
 Effekter
 Ta bilde
 WoW kan ikke ta et skjermbilde her.
-#660
 Lukk artskort
 Tøm søket
 Fisk du følger
 Planter A
+#660
 Planter B
 Steinbue
 Klipp
@@ -709,11 +705,11 @@ Venter på bekreftelse
 Fiskereferanse
 Fiskevann
 Ingen arter er dokumentert her ennå.
-#690
 Dine fangster: %s
 Ingen fiskevann er dokumentert ennå.
 Adkomstpunkter
 Spriteforhåndsvisning · %d eksempelfisk
+#690
 Mystisk fisk
 Fisken er nyere enn denne versjonen av GillMates og svømmer i stjernefarger til den får sin egen tegning. Fangstene dine blir tatt vare på.
 Ny i WoW Forever. Stedet kommer fra spilleres fangster.
@@ -740,11 +736,11 @@ Bytt inn i ferskt
 Bytt inn i salt
 Akvariet er fullt. Bytter plass med %s.
 Tallene øverst
-#720
 Trofeer, %d av %d
 Skriv et navn
 Unge. Halvvoksen på nivå 3.
 Akvariet ditt er klart. Dra ut og fisk, så flytter den første fangsten inn. Åpne det med fisken ved minikartet, eller skriv /gillmates.
+#720
  · +%d fôr
 %d av %d erfaring til neste nivå.\nDu får erfaring når du mater, skrubber, fullfører dagens oppgaver og finner nye arter og skins. Nivåer åpner større akvarier og flere bakgrunner.
 %s +%d · %s av %s poeng til %s
@@ -755,7 +751,6 @@ Klikk for å se fisken
 Hver fangst gir 1 fôr, og du kan ha %d. Mette fisker koster ikke fôr.
 Fôr
 Glade fisker lager perler. Hver femte fangst, dagens oppgaver, samlingen din og fisker du setter fri, gir også perler. Bruk dem i butikken.
-Se på akvariet til en venn
 Besøk
 Hvem vil du besøke?
 Bare naturlige farger er på, så akvariet viser ikke skins og utseender.
@@ -771,12 +766,12 @@ Ta på %s for %d perler
 Daglig linje i chatten
 Dagens oppgaver og perlene på bunnen, første gang du logger inn.
  · +1 perle
-#750
  · +%d perler
 Målfisk fanget!
 Et trofé!
 Nytt skin funnet!
 Ny rekord!
+#750
 Velg den neste i albumet.
 Velkommen! For de gamle fangstene dine får du %d perler. Bruk dem i butikken.
 Perler på bunnen: %d. Dagens oppgaver: %s.
@@ -802,12 +797,12 @@ Snarveier
 Rull musehjulet over vannet for å endre størrelsen. Escape går ett skritt tilbake. I spillets innstillinger under hurtigtaster kan du velge en tast som åpner akvariet.
 Et tips til fisketuren
 Dagens fangster samler seg her
-#780
 Klikk for å åpne det
 Åpne eller lukk akvariet
 Åpne eller lukk Live Pond
 artspoeng %d/%d
 %s har skrevet i gjesteboken din.
+#780
 Tekst på bildet
 Skriver om fisken i chatten. Du sender det selv med Enter.
 %d arter du mangler:
@@ -833,12 +828,12 @@ Dette akvariet har fått %d hjerter.
 Dette akvariet har fått 1 hjerte.
 Samlingene deres
 Skriv en hilsen
-#810
 fanget i %s
 Du har %d arter og %d skins. %s har %d arter og %d skins. %d av artene har dere begge.
 nivå %d
 Gjestebok
 Hjerte sendt
+#810
 Se også etter:
 Atferd du har sett: %d av %d
 Ny atferd sett: %s. %d av %d står i guiden.
@@ -864,12 +859,12 @@ Ligger i hulen sin
 Ål og noe med hull i
 Roter i sanden
 Maller og andre som lever på bunnen
-#840
 Snapper luft
 Fisk som lever nær overflaten
 Skyter fremover
 Blekksprut
 Folder seilet sitt
+#840
 Seilfisk i fart
 Sover
 Nattfisk om dagen og dagfisk om natten
@@ -895,12 +890,12 @@ En skattekiste som står rett
 Bygger rede i sanden
 Bunnfisk og et åpent stykke sand
 Noe gjemt i sanden
-#870
 Grav i sanden mens du flytter pynt
 Strømmen snur
 Klikk på filteret
 Kan velte
 Reiser seg igjen
+#870
 Står fast
 Velg om pynten kan velte, reiser seg igjen eller står fast
 Glatt ut sanden
@@ -926,12 +921,12 @@ Normal
 Størst
 Last inn på nytt
 Spillet laster vinduene sine på nytt. Det tar et øyeblikk.
-#900
 Tekst og knapper. Endringen kommer når spillet lastes inn på nytt.
 Hva skal innredningen hete?
 Lim inn teksten fra kopien din her.
 Les kopien
 Teksten kan ikke leses. Er alt med?
+#900
 Kopien har %d fisk og %s fangster. Den erstatter alt du har her. Du kan angre i to uker.
 Erstatt samlingen min
 Lag en kopi
@@ -955,12 +950,6 @@ Sjeldenhet
 Nyeste
 Nivå
 Humør
-Vis alle
-Søk
-#930
-Skriv et navn, en art eller et skin
-Viser fisk med: %s
-Finn og sorter fiskene dine
 Ingen fisk passer.
 Funnet: %d
 Skjell, %d av %d
@@ -968,8 +957,8 @@ Samlingen er komplett.
 De ligger i sanden, nye hver dag. Trykk på Flytt pynt, grav dem fram og klikk på dem etterpå. Hele samlingen gir %d perler.
 Sand og pynt
 Trykk på Flytt pynt. Dra i sanden for å forme den, og dra pynten på plass. Tung pynt synker ned, og noe kan velte. Angre går ett skritt tilbake. Klikk på filteret for å snu strømmen. Under Temaer kan du lagre opptil seks innredninger.
+#930
 Ett skritt tilbake: pynt, sand og lager
-Grav %d ting fram fra sanden
 Fang %d forskjellige arter
 klikk for å snu strømmen
 klikk for å plukke opp
@@ -986,9 +975,6 @@ Lager en strøm som du snur ved å klikke på filteret.
 Dine: %s
 Fang: %s
 Du har fanget %d av %d. De mørke mangler du ennå.
-Flere sider
-Færre sider
-#960
 Du har ingen levende fisk av denne arten som kan få utseendet %s.
 Du har sendt en hilsen til %s. Den kommer bare frem mens dere begge er pålogget.
 Du har sendt et hjerte til %s. Det kommer bare frem mens dere begge er pålogget.
@@ -999,10 +985,10 @@ Under Temaer kan du dele en lagret innredning.
 Innredninger
 Brev fra flasker
 Gi en av fiskene dine utseendet %s:
-Fiskeboka
 Det er ennå ingenting kjent om fiskene i %s.
 Megaquarium
 Dette kan du fange i %s
+#960
 Forrige
 Trykk igjen for å ta av utseendet.
 Den lager %s ganger så mange perler som en vanlig fisk.
@@ -1019,7 +1005,6 @@ En ny belønning!
 Eller utvid akvariet i butikken.
 Et større akvarium kan kjøpes fra nivå %d.
 Trykk Bytt inn på fiskekortet.
-#990
 En helt ny art!
 Ny pynt på lageret
 Det kan høyst ligge %d perler på sanden. Samle dem, så det kan komme flere.
@@ -1034,11 +1019,10 @@ Det kom ikke frem til %s. Besøk igjen om litt, og prøv en gang til.
 %s har fått hilsenen din.
 %s ga fiskene dine en godbit. +1 perle.
 %s ga fiskene dine en godbit.
+#990
 Går over til det andre akvariet ...
 %s hos %s: %d fisk og %d pyntegjenstander.
 Battle.net-venn
-Viser arter med: %s
-Skriv en art eller et sted
 Ingen arter passer. Prøv en del av navnet eller et sted.
 Velg en som er pålogget, eller skriv et navn. De som har GillMates, står øverst. Resten har det kanskje ikke, eller har en eldre versjon.
 Gjelder venner, også på Battle.net, guildet og gruppen din.
@@ -1050,7 +1034,6 @@ Dyr på besøk, %d av %d
 De kommer forbi mens akvariet er åpent, hvis pynten passer dem. Hold musen over et dyr for å se hva som lokker det.
 Nytt dyr på besøk: %s. +%d perler.
 Ønsket er oppfylt: %s og %d til.
-#1020
 Mål nådd: %d arter som Mester og %d dyr på besøk. +%d perler.
 %s fangster! +%d perler.
 har et ønske
@@ -1067,6 +1050,7 @@ Salamander
 En hule i ferskvann om natten
 Sjøhest
 Tre planter i saltvann
+#1020
 Blekksprut
 En skattekiste eller et skipsvrak i saltvann
 Manet
@@ -1081,3 +1065,894 @@ Neste premie ved nummer %d.
 Alle premier er hentet.
 Funnet på kroken, %s
 Skrot, muslinger, planter og kister kan gi perler, fôr eller pynt. Nummer 1, 10, 50 og 100 av samme ting gir alltid perler.
+Flekket solabbor, Lepomis punctatus
+Ferskvann i Redridge Mountains. Fiskes i Lake Everstill, og murlocene ved sjøen har den også på seg.
+Går i stim på grunt vann mellom plantene og plukker insekter og små krepsdyr.
+Dockmaster Baren i Lakeshire vil ha ti til oppdraget Selling Fish.
+Solabborens hann feier et rundt reir i grusen med halen og vokter eggene helt alene.
+Loch Frenzy er like rund, men gul med brune flekker og spisse tenner.
+Mørke, runde prikker over hele kroppen
+Liten munn uten synlige tenner
+Gyllen hale og finner
+Horngjel, Belone belone
+Står helt stille rett under overflaten og skyter så fram etter småfisk.
+Går også med i Specklefin Feast, tolv om gangen.
+Beina til horngjelen er grønne. Fargen er ufarlig og blir værende når fisken tilberedes.
+Slitherskin Mackerel har bølger på ryggen og ingen lang snute.
+Langt, tynt nebb
+Gule prikker i rader
+#1050
+Ryggfinnen sitter langt bak
+Dypt kløftet gul hale
+Slamkryper, Periophthalmus
+Rolig ferskvann i mange soner, blant annet The Barrens, Ashenvale, Darkshore, Elwynn Forest og Redridge Mountains.
+Holder seg til de andre småfiskene og støtter seg på brystfinnene når den hviler.
+Slamkrypere kan gå på land på brystfinnene og puste gjennom huden så lenge den er våt.
+Zulian Mudskunk har de samme øynene, men er brun og stripet av gjørme og lever bare i Zul'Gurub.
+Øynene sitter oppå hodet
+Svært lang, bred kjeve
+Kraftig brystfinne å støtte seg på
+Halen ender i en spiss
+Laue, Alburnus alburnus
+Ferskvann der nye fiskere begynner: Elwynn Forest, Dun Morogh, Durotar, Teldrassil, The Barrens og Darkshore.
+Lever i tette stimer nær overflaten, der sidene glimter i lyset.
+I Frankrike laget man før kunstige perler av det blanke sølvet fra lauens skjell.
+Slitherskin Mackerel er lengre, har bølger på ryggen og lever i saltvann.
+Svært stort, mørkt øye
+Blanke sølvblå skjell
+Lakserosa finner
+Kan være hvilken som helst fisk som har det dårlig
+Holder seg ved bunnen og leter langsomt etter mat med skjeggtrådene.
+Kan spises rå, men ingen oppskrift vil ha den.
+Innsunket buk, sammenklemte finner og matte øyne er tegnene en akvarist ser etter hos en syk fisk.
+Bristle Whisker Catfish har også skjeggtråder, men er kraftig og frisk med rosa buk.
+Stort, matt øye
+Avmagret, tynn kropp
+Frynsete ryggfinne
+Korte skjeggtråder ved munnen
+Makrell, Scomber scombrus
+Svømmer i raske stimer som snur alle på en gang.
+#1080
+Makrellen har ingen svømmeblære. Den må svømme hele livet for ikke å synke.
+Rainbow Fin Albacore har de samme småfinnene foran halen, men finner i alle regnbuens farger.
+Mørke bølger langs ryggen
+Rosa stripe langs siden
+En rad småfinner foran halen
+Malle, Silurus glanis
+Graver i sanden etter mark og snegler og finner dem med skjeggtrådene.
+Sickly Looking Fish har også skjeggtråder, men er tynn og matt i fargen.
+Lange skjeggtråder til å føle og smake med
+Lite øye
+Glatt rosa buk uten skjell
+Høy, takket ryggfinne
+Rødbuket piraja, Pygocentrus nattereri
+Bare kjent fra The Loch og de andre vannene i Loch Modan. De levende Loch Frenzy i sjøen har den også på seg.
+Svømmer i stim og går løs på maten sammen.
+En pirajastim er mest til beskyttelse. Hver fisk er redd for å være ytterst.
+Små, spisse tenner
+Brune flekker, størst på ryggen
+Stort øye med lys ring
+Svart dyphavsulke, Melanocetus johnsonii
+Saltvann langs kystene i godt over tjue soner. Lettest å finne i stimene ved Dustwallow Marsh, Stranglethorn Vale og Wetlands.
+Hviler om dagen og jakter om natten med munnen på gløtt.
+Oil Covered Fish har oljen utenpå kroppen, røde øyne og mangler kroken i pannen.
+Svart, blank munn. Her sitter oljen
+Krok i pannen
+Stort gult øye som ser godt i mørket
+Takkete finner
+Rød snapper, Lutjanus campechanus
+Saltvann i fjorten soner, oftest i stimer ved Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh og Tanaris.
+Nysgjerrig og lett å lokke. Den svømmer bort til alt nytt i vannet.
+#1110
+Rødt lys når ikke langt ned i havet. Tjue meter nede ser en rød snapper grå ut og er vanskelig å få øye på.
+Redgill er også rød, men lever i ferskvann og har ingen gul buk.
+Flammerød ryggfinne
+Det røde ender i flammer mot den gule buken
+Øye med bred, blå ring
+Karpe, Cyprinus carpio
+Svært sjelden. Kjent fra kystene ved Wetlands, Hillsbrad Foothills og Ashenvale.
+Holder seg tett ved klipper og huler og flytter seg nødig.
+Kan svinges som enhåndsklubbe fra nivå 20: 22-42 skade og +4 styrke.
+Fiskeskjell vokser i ringer som et tre. På en karpe kan man telle dem og finne alderen.
+Plated Armorfish har plater i stedet for skjell og er grønn og kantete.
+Store skjell som takstein av stål
+Oransje hale og finner
+Liten, lukket munn
+Albakor, Thunnus alalunga
+Saltvann langs nordlige kyster: Wetlands, Silverpine Forest, Hillsbrad Foothills, The Barrens, Westfall, Ashenvale og Darkshore.
+Farer hvileløst fram og tilbake og jakter i åpent vann.
+Tunfisk holder musklene varmere enn vannet. Derfor kan de jakte raskt i kalde hav.
+Slitherskin Mackerel har også småfinner foran halen, men er grønn med bølger på ryggen.
+Svært lang brystfinne, albakorens kjennetegn
+Hale og finner i regnbuens farger
+Mørke bånd bak munnen
+Torsk, Gadus morhua
+Saltvann langs klippefylte kyster i elleve soner, blant annet Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh og Tanaris.
+Holder seg tett ved klipper og huler, der skjellene går i ett med steinen.
+Går også med i Specklefin Feast.
+En stor torsk kan legge flere millioner egg på en gang. Nesten ingen av dem blir voksne.
+Bristle Whisker Catfish har mange skjeggtråder og bare én høy ryggfinne.
+Tre ryggfinner på rad
+Én enkelt skjeggtråd under haken
+#1140
+Mosegrønne skjell som våt stein
+Lys linje langs siden
+Blåfisk, Pomatomus saltatrix
+Svømmer i stim, men tyngre enn de andre fordi oljen klistrer.
+Kan spises rå. Oljen duger ikke til alkymi.
+Olje på vannet er farligst for egg og yngel. Den voksne fisken kan ofte svømme bort.
+Oily Blackmouth har oljen i munnen, er lilla og har en krok i pannen.
+Svart olje som renner nedover siden
+Mørkerødt øye
+Kraftige, brede tenner
+Den rene turkise buken viser den ekte fargen
+Sauehodefisk, Archosargus probatocephalus
+Bare i oasene i The Barrens og i Wailing Caverns under dem.
+Nysgjerrig og helt uten frykt. Den svømmer bort til alt som rører seg.
+Retten gjør deg til pirat eller ninja. Rå kan den få deg til å sovne eller danse.
+Druiden Naralex sover i Wailing Caverns. Marerittet hans har forandret alt levende rundt ham, også fiskene.
+Whimsyfin har de samme tåpelige tennene, men er gyllen med lyseblå finner.
+Skjeve tenner som ser menneskelige ut
+Altfor stort øye med blå ring
+Røde bånd uten orden
+Ørret, Salmo trutta
+Klart ferskvann i over tjue soner, blant annet Feralas, Stranglethorn Vale, The Hinterlands, Azshara og Thousand Needles.
+Står høyt i vannet med hodet mot strømmen og tar det som faller ned.
+En ørret kan skifte farge etter bunnen den lever over. To fra samme bekk kan se helt forskjellige ut.
+Whitescale Salmon er slankere, har få prikker og ikke noe blankt hode.
+Hode som skinner som mithril
+Mørke prikker på turkis rygg
+Liten fettfinne foran halen, som alle laksefisker har
+Gyllen hale
+Havabbor, Epinephelus
+#1170
+Bare langs kysten av Darkshore.
+Vokter sitt eget revir og suger inn byttet i én slurk.
+Gubber Blump i Auberdine vil ha seks. For dem får du familiens fiskestang.
+Mange havabborer begynner livet som hunner. De største blir hanner når de er gamle nok.
+Large Mightfish er større, klart blå og har lukket munn med jevne tenner.
+Enorm munn med spisse tenner
+Mørke skyer på siden
+Rund hale til korte rykk
+Murene, Muraena helena
+Saltvann ved Azshara, Tanaris, Feralas, Stranglethorn Vale og The Hinterlands, både i stimer og alene.
+Gjemmer seg i huler om dagen med bare hodet ute og jakter om natten.
+Murenen har et ekstra sett kjever i svelget. De skyter fram og trekker byttet ned.
+Lightning Eel er tykkere, fiolett og dekket av lysende prikker.
+Munnen er alltid åpen. Slik puster den
+Én lang finne langs hele ryggen
+Hud som stein, brun og stripet
+Storøyefisk, Priacanthus
+Saltvann ved Azshara, Tanaris, Feralas, The Hinterlands og Jaguero Isle i Stranglethorn Vale.
+Hviler om dagen og jakter om natten med de store øynene.
+Bakerst i øyet har den et speil som sender lyset gjennom netthinnen to ganger.
+Large Mightfish er blå og turkis og har en rød ring rundt øyet.
+Enormt øye med blå ring
+Rett rad med jevne tenner
+Blanke, smaragdgrønne skjell
+Vanlig kalmar, Loligo vulgaris
+Saltvann ved Azshara, Feralas, Tanaris, The Hinterlands og Jaguero Isle. Etter spillernes egne tellinger bare fra slutten av september til mars.
+Beveger seg i støt ved å sprute ut vann, mest om natten.
+En blekksprut har tre hjerter og blått blod.
+Ingen annen art i boken har armer. Darkclaw Lobster har bein og klør i stedet.
+To lange fangarmer med klubber ytterst
+#1200
+Stort øye på hver side
+Trekantede finner til å styre med
+Europeisk havabbor, Dicentrarchus labrax
+Saltvann ved Azshara, Feralas, Tanaris, The Hinterlands og Jaguero Isle. Etter spillernes egne tellinger er den der bare i den varme halvdelen av året.
+Vokter en fast plass om dagen og jager bort alt som kommer for nær.
+Kan spises rå. Ingen oppskrift er kjent.
+Havabboren drar til varmt, grunt vann om sommeren og ut på dypet når det blir kaldt.
+Sunscale Salmon er også gyllen, men har runde finner og kan leve i ferskvann.
+Gyllen kropp
+Olivengrønn, kløftet hale
+Munnen står litt åpen
+Elektrisk ål, Electrophorus
+Innsjøer og elver i femten soner for de erfarne, blant annet Feralas, Azshara, Felwood, Moonglade og begge Plaguelands.
+Argent Dawn bestiller den gjennom en Craftsman's Writ. Ingen oppskrift er kjent.
+Den elektriske ålen er slett ingen ål, men en knivfisk. Den sterkeste som er målt, ga 860 volt.
+Stonescale Eel er tynnere, brun som stein og lyser ikke.
+Lysende blå prikker
+Krusete elektriske tråder langs ryggen
+Spisse tenner
+Abbor, Perca fluviatilis
+Ferskvann i sytten soner, blant annet The Hinterlands, Feralas, Felwood, Un'Goro Crater og begge Plaguelands.
+Abborens hunn legger eggene i et langt gelébånd som hun vikler rundt plantene.
+Firefin Snapper har gul buk og blå ring rundt øyet og lever i saltvann.
+Knallrød gjellespalte som ga den navnet
+Ryggfinne med spisse pigger
+Mørkerød, kløftet hale
+Grå snapper, Lutjanus griseus
+Innsjøer og elver i nitten soner, blant annet Feralas, Azshara, Moonglade, Felwood og Eastern Plaguelands.
+Hviler om dagen og våkner om natten. Den biter best etter midnatt og nesten aldri om ettermiddagen.
+Grå snapper er en av de få snapperne som svømmer opp elver og kan leve i ferskvann.
+#1230
+Greater Sagefish er også blå, men har høy, spiss ryggfinne og en grønn stripe.
+Høy ryggfinne, mørk som natten
+Kremfarget stripe langt nede på siden
+Lavendelfarget hode
+Gullørret, Oncorhynchus aguabonita
+Innsjøer og elver i seksten soner, blant annet Feralas, Azshara, The Hinterlands, Un'Goro Crater og Western Plaguelands.
+Svever mellom plantene i dagslys. Den biter best om ettermiddagen og nesten aldri om natten.
+Gullørreten kommer fra kalde bekker høyt i fjellene i California.
+Summer Bass er også gyllen, men har olivengrønne finner og lever i havet.
+Fine skjell i solens farge
+Runde, gylne finner
+Lys buk
+Hummer, Homarus gammarus
+Går langs bunnen og viser klørne til alt som kommer for nær.
+Går også med i Grand Lobster Banquet, tolv om gangen.
+En hummer må krype ut av skallet for å vokse. Etterpå gjemmer den seg til det nye er hardt.
+Winter Squid har heller ingen ryggrad, men har myke armer og ikke noe skall.
+Nesten svarte klør: den ene knuser, den andre klipper
+Lange antenner
+Leddet bakkropp
+Halevifte til å svømme baklengs med
+Atlantisk laks, Salmo salar
+Kaldt vann i tretten soner, blant annet Winterspring, Eastern Plaguelands, Silithus og Burning Steppes.
+Svever mellom plantene og sparer krefter til turen oppover elven.
+En laks finner hjem fra havet til bekken der den ble født, delvis ved hjelp av lukten.
+Mithril Head Trout har blankt hode, gylne finner og mange flere prikker.
+Hvite skjell på buken
+Stålblå rygg med små prikker
+Kraftig, kløftet hale
+Koffertfisk, Ostracion
+#1260
+Kjent fra ni soner for de erfarne, blant annet Winterspring, Silithus, Eastern Plaguelands, Burning Steppes og Stratholme.
+Holder seg tett ved klipper og huler og stoler på rustningen.
+Argent Dawn bestiller den også rå gjennom en Craftsman's Writ.
+Koffertfiskens skjell er vokst sammen til en stiv kasse. Bare finner, øyne og munn kan bevege seg.
+Steelscale Crushfish har runde skjell og er grå med oransje finner.
+Tykke, grønne beinplater
+Spiss snute
+Oransje hale
+Kjempehavabbor, Epinephelus itajara
+Hviler om dagen og våkner om natten. Få andre fisker våger seg nær.
+Kjempehavabboren kan veie over 300 kilo. Den skremmer fremmede med et dypt drønn fra svømmeblæren.
+Glossy Mightfish er mindre, helt grønn og har en blå ring rundt øyet.
+Turkise flekker på kongeblå kropp
+Øye med rød ring
+Bred munn med jevne tenner
+Gulfinnet tunfisk, Thunnus albacares
+Bare i Verdantis River i Feralas.
+Hviler om dagen og jakter om natten.
+Nat Pagle vil ha den til oppdraget Nat Pagle, Angler Extreme, en av fire sjeldne fisker.
+Sar'theris Striker er gråblå med kamuflasjebånd og har butt hode.
+Klare lyseblå streker på dypblå kropp
+Tynn, kløftet hale til fart
+Lange, stive finner
+Stripet havabbor, Morone saxatilis
+Bare ved Sar'theris Strand i Desolace.
+Står stille i vannet og spurter så etter byttet.
+Amerikanske fiskere kaller den striper. Den lever i havet, men gyter i elver.
+Feralas Ahi er dypere blå med lyse streker og har tynn hale.
+Mørke kamuflasjebånd på ryggen
+Butt hode
+#1290
+Lyseblå buk
+Seilfisk, Istiophorus platypterus
+Bare ved Savage Coast i Stranglethorn Vale.
+Farer hvileløst i åpent vann og feller seilet når den øker farten.
+Seilfisk jakter i grupper. De reiser seilene for å gjete småfisken sammen i en tett ball.
+Misty Reed Mahi Mahi har også lang ryggfinne, men ikke noe nebb.
+Enormt lakserosa seil
+Langt, tynt nebb
+Rosa, kløftet hale
+Gullmakrell, Coryphaena hippurus
+Bare ved Misty Reed Strand i Swamp of Sorrows.
+Farer hvileløst fram og tilbake rett under overflaten.
+Mahi-mahi betyr veldig sterk på hawaiisk. Bare hannen har den høye, bratte pannen.
+Savage Coast Blue Sailfin har langt nebb og mye høyere seil.
+Høy, bratt panne
+Én ryggfinne langs hele ryggen
+Dypt kløftet hale
+Wahoo, Acanthocybium solandri
+Bare ved kysten av Stranglethorn Vale under søndagens fiskekonkurranse, i stimer av Speckled Tastyfish.
+Farer hvileløst fram og tilbake og er den raskeste av alle.
+Kan byttes i Booty Bay mot Nat Pagle's Extreme Anglin' Boots. Den holder seg bare i fire timer.
+Wahooen kan nå over 70 kilometer i timen i korte rykk.
+Dezian Queenfish har også hvite bånd, men er oransje og langt mindre strømlinjeformet.
+Brede lyse bånd med svarte kanter
+Fiolett, kløftet hale
+Skalar, Pterophyllum scalare
+Glir rolig gjennom vannet med de lange finnene på slep.
+Kan byttes i Booty Bay mot Lucky Fishing Hat. Den holder seg bare i fire timer.
+Skalarer passer eggene sammen. Foreldrene vifter friskt vann over dem med finnene.
+Sagefish har også høy ryggfinne, men er lang og blå, ikke flat som en rute.
+#1320
+Flat kropp, formet som en rute
+Lange, lakserosa finner
+Tynn finne som henger etter som en tråd
+Klovnefisk, Amphiprion
+Nysgjerrig og modig til å være så liten. Den svømmer bort for å se.
+Kan byttes i Booty Bay mot High Test Eternium Fishing Line. Den holder seg bare i fire timer.
+Hos klovnefisk er det den største hunnen som bestemmer. Dør hun, skifter maken kjønn og blir den nye dronningen.
+Brownell's Blue Striped Racer har samme slags bånd, men er blå og slank.
+Brede hvite bånd med svarte kanter
+Rund, oransje hale
+Juvelfrøkenfisk, Plectroglyphidodon lacrymatus
+I stimer langs kysten av Stranglethorn Vale, bare under søndagens fiskekonkurranse fra klokken 14.
+Svever mellom plantene og holder seg til de andre i stimen.
+Den første som leverer førti i Booty Bay, vinner konkurransen. Den holder seg bare i fire timer.
+Fisken dyrker sin egen hage av alger og luker bort plantene den ikke liker.
+Greater Sagefish er også fiolett, men lengre og uten de lyse prikkene.
+Ørsmå, kremgule prikker
+Høy, rund ryggfinne
+Kløftet hale
+Steinfisk, Synanceia verrucosa
+Svært sjelden. Meldt fra kysten av Stranglethorn Vale.
+Hviler om dagen, så stille at den blir tatt for en stein.
+Kan svinges som enhåndsklubbe fra nivå 40: 46-87 skade og +8 utholdenhet.
+Steelscale Crushfish er også en klubbe, men rund, grå og med oransje finner.
+Hud like ru som fjell
+Vidåpen munn
+Magentarøde finner og hale
+Fireøyefisk, Anableps anableps
+Bare i Zul'Gurub, på flekker med gjørmete, boblende vann.
+Fem av dem på en Mudskunk Lure lokker fram sjøuhyret Gahz'ranka ved Pagle's Point.
+#1350
+Fireøyefisken har delte øyne. Den ser over og under vannet samtidig.
+Longjaw Mud Snapper har de samme øynene, men er blågrå og lever i mange soner.
+Øyne oppå hodet
+Hud stripet av gjørme og oker
+Kraftig brystfinne
+Harr, Thymallus thymallus
+Svever mellom plantene og reiser ryggfinnen når den møter en annen.
+Den gir mana, også når den spises rå.
+Harrens latinske navn kommer av timian. En fersk harr skulle visstnok dufte av urten.
+Greater Sagefish er større og fiolett og har spisse pigger i ryggfinnen.
+Høy, rund ryggfinne som et seil
+Salviegrønn stripe langt nede på siden
+Arktisk harr, Thymallus arcticus
+I stimer i innsjøer og elver. Meldt fra Stranglethorn Vale, Alterac Mountains og Riverglades.
+Svever mellom plantene og holder de mindre salviefiskene på avstand.
+Harrens hann folder den høye ryggfinnen over hunnen når de gyter.
+Sagefish er mindre og lyseblå og har rund ryggfinne uten pigger.
+Høy ryggfinne med spisse pigger
+Fiolettblå kropp
+Gullfisk, Carassius auratus
+Bare i Redridge Mountains, i vannene øst for Lake Everstill og ved Stonewatch Falls.
+Nysgjerrig og leken. Den følger etter alt som rører seg.
+Retten gjør deg til pirat eller ninja i en time, denne gangen som orc.
+Gullfisken ble avlet fram i Kina for over tusen år siden og kan huske i månedsvis.
+Deviate Fish har samme slags tenner, men har røde bånd og kommer fra The Barrens.
+Tåpelige kanintenner
+Stort øye med oransje ring
+Lyseblå hale som en vifte
+%d av %d arter er beskrevet. Fang en art, så får den sin side.
++%d rustning i 15 minutter
+#1380
++%d angrepskraft i 15 minutter
++%d i fiske i 15 minutter
++%d magiskade i 15 minutter
++%d %% sjanse for kritisk treff i 15 minutter
+Alkymi %d. Krever %d fisk.
+Alkymi. Fisken brukes som den er.
+Døgnet rundt
+Agn
+Agnet velger ikke fisken. Det gjør deg dyktigere, så færre slipper unna.
+Oppførsel
+Kan forveksles med
+Fang den første, så blir siden tegnet ferdig.
+Innhold
+Matlaging %d.
+Endre notatet
+Kjenner
+Finn den her
+Fersk- og saltvann
+Ferskvann
+Levested
+Skrives når du har fanget %d.
+Senest %s
+Lages sammen med %s.
+Nær rekord
+Ingen oppskrift med den er kjent.
+Ingen fanget ennå.
+Åpne i feltguiden
+Prakteksemplarer
+Ligner i virkeligheten: %s
+Saltvann
+#1410
+Øvet
+Fiskenes bok
+De latinske navnene er bokens egne. Steder, oppdrag og oppskrifter kommer fra spillet. Særtrekk og slektninger kommer fra ekte dyr.
+Boken kjenner %d fiskesteder i %d soner.
+Slik ser den ut i akvariet ditt: ung, halvvoksen og voksen.
+Slå opp siden
+Brukes i %s.
+Nytte og agn
+Nytte og feltnotater
+Verdt å vite
+Skriv et notat
+Feltnotatene dine
+Ditt eget notat
+fanget
+tyngste %s
+Slette %s?
+Slett nå
+%d dubletter …
+%d av %d
+1 dublett …
+Velg rekkefølge
+Samling
+Søk etter en fisk
+Søk etter en art eller et sted
+Slå opp i Fiskenes bok
+Neste: %s, %d fisk og %d pynt.
+Guide
+Vis som
+Hver art har en side med et kobberstikk, kjennetegn, levested og hva den kan brukes til. Siden åpner med din første fangst og vokser ved 10 og 50. Finn boken under Samling, eller skriv /gillmates book.
+Det fargede blekket kom til senere, fra flere hender. Ikke alt i det er bevist. Blyantnotatene stemmer.
+#1440
+Organer
+Knokler
+Prøven besto bare av olje.
+Pilene og tekstene på tegningen
+Under skinnet
+Helt inn til beinet
+Gjeller
+Tar oksygen ut av vannet. Blodet gjør dem røde.
+Hjerte
+Har bare ett forkammer og ett hjertekammer og sender blodet rett til gjellene.
+Lever
+Lagrer energi til magre tider og renser blodet.
+Magesekk
+Kan utvides når byttet er stort.
+Tarm
+Blindsekker
+Små lommer bak magesekken som hjelper til med å ta opp maten.
+Svømmeblære
+En gasspose som lar fisken holde dybden uten å svømme.
+Nyre
+Den mørkerøde stripen under ryggraden. Den lager blod og holder saltet i balanse.
+Rød muskel
+Til lange reiser. Den er full av blod og blir ikke lett trett.
+Tarm uten magesekk
+Karpefisker har ingen magesekk i det hele tatt. Maten går rett inn i den lange tarmen.
+Svømmeblære med mange kamre
+Seilfiskens svømmeblære er delt i mange små bobler.
+Giftkjertler
+Sitter ved ryggfinnens pigger. Trykk på piggen presser giften opp.
+Det store elektriske organet
+#1470
+Tusenvis av flate celler på rad, som et batteri. Det gir de kraftige støtene.
+De mindre elektriske organene
+Blekkpose
+Spruter ut en svart sky mens blekkspruten flykter.
+Hjerne
+Formet som en ring. Spiserøret går rett gjennom den.
+Ett av tre hjerter
+To pumper blod til gjellene og ett til resten av kroppen.
+Fordøyelseskjertel
+Den grønne massen gjør jobben til både lever og bukspyttkjertel.
+Magesekk med tenner
+Hummeren tygger ferdig med tre tenner i magesekken.
+Klomuskel
+Fyller nesten hele kloen og gir den kraften.
+Går rett gjennom bakkroppen til halen.
+Hjerte i ryggen
+Ligger rett under skjoldet. Hummerens blod er blålig.
+Hodeskalle
+Satt sammen av mange små knokler, langt flere enn hos et menneske.
+Kjever
+Formen på kjever og tenner viser hva fisken lever av.
+Ryggrad
+En kjede av virvler. Den bøyer seg fra side til side når halen slår.
+Ribbein
+Beskytter organene. De møtes ikke foran slik dine gjør.
+Finnestråler
+Holder finnen utspent og kan foldes som en vifte.
+Haleplate
+De siste virvlene har vokst sammen til en vifte som bærer halefinnen.
+Gjellelokk
+#1500
+Beinplater som beskytter gjellene og pumper vannet gjennom.
+Brystfinne
+Den sitter på en beinbue bak hodet og tilsvarer armen din.
+Bukfinne
+Tilsvarer beina dine, men styrer og bremser.
+Fiskestang
+En finnestråle som har flyttet seg fram til pannen.
+Spyd
+Den forlengede overkjeven. Fisken slår etter småfisk med den.
+Nebb av lange kjever
+Begge kjevene er trukket ut til en smal pinsett full av tenner.
+Grønne knokler
+Fargen kommer fra et gallefargestoff og er helt ufarlig.
+Panser av plater
+Sekskantede beinplater som låser seg sammen som en vokskake.
+Giftpigger
+Stive og skarpe. En renne leder giften til spissen.
+Her sitter organene
+Ribbeina dekker bare et kort stykke. Resten er hale.
+Fjær
+Nebb
+Hardt og krumt som en papegøyes. Det sitter midt mellom armene.
+Ingen knokler
+Armer og kropp er ren muskel.
+Ryggskjold
+Én stor plate over hode og bryst.
+Ringer
+Seks ledd som kan klappe sammen for et raskt rykk bakover.
+Klo
+Bare den ene fingeren kan bevege seg.
+#1530
+Gangbein
+Hummeren har ti bein. De to fremste er blitt til klør.
+Halevifte
+Fem plater som foldes ut som en åre.
+Brystfinnen styrer og bremser
+Flekk 41. Mørkt pigment, ikke skitt
+Kjøttet inneholder små mengder B-vitamin. Skal ha 62 grader i fire minutter.
+Bare i Lake Everstill! Murlocene har den i lomma. Har de lommer?
+Åtte reir på 12 m² sand. Hannen jager alt, også støvelen min.
+Svakt utslag på manamåleren, bare i sollys. Flekkene måler null.
+Svært lite fett rundt tarmen. Smaken sitter i leveren.
+Ribbeina løses opp i eddik på to døgn. Resten er kalk.
+Øyet sitter tett ved nebbet
+Spiss: hardt lag av emalje
+Kjøttet leder mana bedre enn kobber. Etter et måltid går strømmen raskere gjennom fingrene.
+I stimer av og til. Kast mot sør, der havet er varmt.
+Hopper ved daggry, høyst 2 m. Alltid mot sola.
+Nebbet samler mana i spissen. Målt: 22 enheter over normalen.
+Tarmen er rett og kort. Maten er gjennom på tre timer.
+Det grønne fargestoffet er biliverdin. Det tåler koking og er ugiftig.
+Liten ryggfinne som et seil
+Slimlag. Holder den fuktig på land
+Rik på jern fra gjørma. Musklene får mer oksygen, og grepet blir sterkere.
+Overalt i stille ferskvann. Prøv nærmeste dam!
+Sett på land i 11 minutter. Spor i gjørma følger bredden.
+Trekker svak jordmagi opp gjennom brystfinnene når den hviler på land.
+Skyll tre ganger. Det er gjørme helt inn i magesekken.
+Knoklene i brystfinnen er tettere enn resten. De bærer kroppsvekten.
+Munnen peker opp mot insektene
+Guaninkrystaller. De speiler lyset
+#1560
+Inneholder spor av neoadrenalin, 0,2 mg per fisk. Virkningen kan måles, men merkes knapt.
+God å begynne med! Biter i Elwynn Forest, Durotar og Teldrassil.
+Stim på cirka 300. Alle snur samtidig på 0,1 sekund.
+Skjellene kaster tilbake svake besvergelser. En stim kan blende en lærling.
+Spises hel. Organene gir en lett bitter smak.
+Aske etter forbrenning: under ett gram. Nesten rent kalsiumfosfat.
+Frynsete hale
+Blodmangel. Gjellene er bleke
+Nesten ikke protein. Mye vann og et ukjent stoff som demper appetitten.
+Livskraften måler 11 av 100. Den har ligget på 11 i tre uker.
+Lever uten fett. Anbefales ikke, heller ikke i suppe.
+Lavt kalkinnhold. Virvlene kan bøyes med fingrene.
+Månesigdformet hale for fart
+Slim med lav friksjon
+Fettet er flytende ved 4 grader. Det smører leddene og gir armen en lengre sving.
+Bare saltvann! Ikke ett bitt i bekken.
+Stimen går 4 m under overflaten. Måkene viser vei.
+Bindende besvergelser glir av. Sju forsøk, ingen treff.
+Oljen skiller seg ved 70 grader. Bland den aldri med smør.
+Knoklene er mettet med olje og brenner med klar flamme.
+Kraftig hale for rolig svømming
+Smaksløker her også, 20 per mm²
+Skjeggtrådene inneholder et stoff som demper skjelvende hender. Virker i cirka 15 minutter.
+Over tretti soner! Hvor er den IKKE?
+Aktiv fra skumringen. Føler seg fram langs bunnen, baklengs ved fare.
+Skjeggtrådene fanger opp mana i vannet på to meters avstand.
+Smaker av bunn. Ligger best i melk over natten.
+Ingen kalk i skjeggtrådene. Bare brusk og nerver.
+Høy ryggfinne som holder den oppreist
+Bitekraft: 90 newton
+#1590
+Mye av et hormon som skjerper luktesansen. Man finner fisken før duppen gjør det.
+Bare i Loch Modan!! Hold fingrene inne i båten.
+En kreps forsvant på 40 sekunder. Cirka 25 fisker deltok.
+Blir urolig ved fullmåne. Manamåleren svinger i takt med bittene.
+Sterk magesyre. Stekes raskt på høy varme.
+Tennene skiftes hver 20. dag. Emaljen risper glass.
+Fillete halefinne
+Skjulte tenner bak leppa
+Oljen senker friksjonen med 80 prosent. På huden får ikke tau og garn tak.
+Se etter stimer langs kysten. Mange flere på én gang!
+Stimer langs kysten, 5 til 8 m dypt. Vannet føles fettete etterpå.
+Oljen skjermer for mana. Måleren går i svart ved siden av den.
+Kjeven er mettet med svart olje. Den kan ikke vaskes ren.
+Hudtemperatur: 41 grader
+Oljen antennes ved 60 grader og avgir varme langsomt. Forsterker ildbaserte løsninger.
+Nesten alltid i stimer. Stranglethorn Vale, Azshara, Tanaris ...
+Vannet rundt stimen er 2 grader varmere enn resten.
+Spor av ildmagi i kjertlene. Holder seg i fire dager etter fangst.
+Steker seg selv ved 60 grader. Ikke bruk panne.
+Knoklene tåler 900 grader uten å sprekke.
+Liten brystfinne for rolig fart
+Jerninnhold: 31 prosent
+Skjellene blir ikke møre av koking. Etter 14 timer var det gryta som ga seg.
+SVÆRT sjelden. Wetlands? Ashenvale? Ta med matpakke.
+Ligger på bunnen. Snegler på ryggen, sju arter talt.
+Trekkes mot magneter. Kompassnålen dreier ti grader om bord.
+To kniver ødelagt. Organene er normale og milde på smak.
+Tetthet som støpejern. Flyter ikke i noen kjent væske.
+Småfinner som holder vannet glatt
+Fargen skifter med vinkelen
+#1620
+Hver farge tilsvarer en bølgelengde av mana. De opphever nesten hverandre, så virkningen er liten.
+Følg de nordlige kystene. Westfall ga også bitt!
+Trekker nordover i små flokker. Fargen synes på 30 m avstand.
+Sju farger, sju utslag. Fiolett er sterkest.
+Lyst kjøtt, 24 prosent protein. Blir tørt over 50 grader.
+Ikke fargestoff i knoklene. Fargene sitter bare i huden.
+Bred, nesten rett hale
+Alger og kisel mellom skjellene
+Kjøttet bruker lite oksygen. Spist varmt senker det pulsen, så man kan stå stille lenger.
+Utenfor steinete kyster. Kast tett ved klippene!
+Forvekslet med en stein to ganger i dag. En krabbe gjorde samme feil.
+Avgir den samme svake jordmagien som berget den ligger på.
+Småstein i magen, 40 gram. Siles fra før servering.
+Kisel i knoklene. Slår gnister mot stål.
+Bred hale med rett kant
+Oljefilm, 0,1 mm
+Oljen kommer fra vannet, ikke fra fisken. Den inneholder svovel og spor av rakettdrivstoff.
+Bare der vannet har en hinne av olje. Ingen andre arter sett.
+Ingen magi i oljen. Svært lite i fisken.
+Smaker av lampe. Åpen ild frarådes.
+Svart belegg på virvlene. Går av med såpe og sand.
+Rød hale med gule striper
+Forstørret pannelapp
+Ustabil magi i kjøttet. Endrer kroppens form i opptil en time. Resultatet kan ikke forutses.
+Bare i oasene i The Barrens og inne i Wailing Caverns!!? Et trollmannseksperiment?
+Følger hånden min langs bredden. Viser ingen fluktatferd.
+Måleren viste drømmemagi. Samme mønster som hos en sovende druide.
+Én ekstra tarm uten kjent funksjon. Skjæres bort.
+Antall ribbein varierer fra prøve til prøve: 22, 25 og 31.
+Skrå munn som snapper insekter
+#1650
+Skjellhardhet: 6 på skalaen
+Mye neoadrenalin og spor av mithril. Øker slagkraften i cirka 15 minutter.
+Klart vann, helst høyt oppe. Feralas og The Hinterlands er bra.
+Holder samme plass i strømmen hele dagen. Revir: cirka 3 m.
+Hodet kaster mana tilbake. Kroppen tar den opp som vanlig.
+Hodet kan ikke kokes. Kjøttet bak er fast og nøtteaktig.
+Hodeskallen inneholder 4 prosent mithril. Ikke verdt å utvinne.
+Ryggfinne med stive pigger
+Munnvolum: 11 liter
+Store mengder kollagen. Seks timer på 90 grader gir gelé, ikke filet.
+Bare langs kysten av Darkshore. Spør i Auberdine!
+Bor i en hule på 9 m dyp. Bare hodet er synlig.
+Lager et sug som også trekker inn løs mana.
+Magesekken kan utvides til fire ganger sin størrelse.
+Kjeven åpner seg 110 grader. Leddet er smurt med fettsyrer.
+Bitteliten hale helt bakerst
+Huden hardner under trykk
+Oljen inneholder oppløst kalk som samler seg i huden og gjør den hardere. Smidigheten synker litt.
+Både i stimer og alene. Ser ut som en stein til den biter!
+Halen stikker ut av én sprekk, hodet av en annen.
+Jordmagien følger ryggraden i én lang bølge. Den bruker elleve sekunder.
+Langsom fordøyelse: 30 timer. Kjøttet er fett og trenger salt.
+140 virvler talt. Vekslende lag av kalk og kisel.
+Høy ryggfinne med pigger
+Vokslag. Avviser vann
+Inneholder mye neoadrenalin, mest i kjevemuskelen. Egnet til angreps- og styrkedrikker.
+Azshara, Tanaris, Feralas. Utenfor Jaguero Isle også!
+Står mot strømmen ved revet. Blunker ikke. Kan ikke blunke.
+Øyet samler lys og mana i samme brennpunkt.
+Kjevemuskelen er den beste delen. Åtte minutter over glør.
+#1680
+Øyehulen utgjør 18 prosent av hodeskallen.
+Huden kan skifte farge på et øyeblikk
+Åtte armer, 200 sugekopper på hver
+Nervetrådene leder impulser raskere enn menneskets. Spist grillet korter de ned reaksjonstiden.
+Stiger mot lykten ved midnatt. Flokken skifter farge i bølger.
+Huden skifter farge 0,2 sekunder før en besvergelse treffer.
+To minutter eller to timer. Alt imellom blir seigt.
+Fjæren er rent kitin. Blekket inneholder melanin og jern.
+To ryggfinner, den fremste med pigger
+Gult pigment: karoten
+Mye D-vitamin. Bevares best ved damping, 8 minutter.
+Bare i den varme halvdelen av året? Borte når det blir kaldt!
+Sett fra mars til september. Søker de varmeste 50 cm av vannet.
+Manaen stiger med sola. Høyeste måling midt på dagen i juli.
+Fettlaget er tykkest i august. Det er smaken også.
+D-vitamin gir tette knokler. Ingen brudd funnet.
+Svært små øyne
+Spenning målt her: 600 volt
+Kjøttet holder på ladningen i to døgn. Ta bare på prøven med gummihansker.
+Innsjøer og elver, ikke havet! Hold føttene tørre.
+Småfisk ligger lammet innenfor 1 m. Hold avstand.
+Strøm og mana går i de samme banene. De forstyrrer hverandre.
+Lades ut i saltvann i to timer før kniven brukes.
+Mineralene ligger i lag som i et batteri.
+Øyet sitter høyt
+Rik på blodkar. Gassutveksling
+Gjellene inneholder et stoff som senker pulsen med åtte slag. Hånden om stanga blir stødigere.
+Ferskvann i sytten soner. Un'Goro Crater, om du tør?
+Gjellene mørkner i oksygenfattig vann. En god måler for innsjøen.
+Blodet bærer både oksygen og mana. Forholdet er 40 til 1.
+#1710
+Fjern gjellene med en gang. De gir smak av jern.
+Gjellebuene er av mykt bein. Jernflekker i overflaten.
+Stor, kløftet hale
+Firkantet pupill. Bredt nattsyn
+Organene lagrer mana i mørket. En suppe frigjør alt på én gang og styrker besvergelser.
+Viser seg bare om natten? Best etter midnatt!
+Første bitt kl. 00.10. Siste kl. 05.50. Deretter ingenting.
+Måling ved midnatt: høy. Måling midt på dagen: ingen.
+Trekkes på svak varme i mørk gryte. Lys ødelegger smaken.
+Knoklene gløder svakt etter fire timer i mørke. Fosfor.
+Liten fettfinne
+Skjellene tar opp varme, +3 grader
+Rik på neoadrenalin og omega-3. Musklene arbeider varmere og sterkere.
+Om ettermiddagen! Om natten fikk jeg ingenting.
+Hopper mest mellom kl. 12 og 18. Talt: 31 hopp.
+Lagrer solmagi i ryggen om dagen og bruker den om natten.
+Posjeres ved 65 grader. Fettet smelter ved 28.
+Spor av gull i ryggraden: 0,003 prosent.
+Øyne på stilk
+Kitinskall i fire lag
+Skallet isolerer mana. Først ved koking trenger den inn i kjøttet og derfra til den som spiser.
+Går på rekke over sandbunnen. Avstand: én antenne.
+Kloen gir høyere utslag enn resten av dyret til sammen.
+Elleve minutter i sjøvann. Kok skallet til kraft.
+Fargestoffet i skallet er astaxantin. Blir rødt ved 70 grader.
+Liten fettfinne foran halen
+Magnetitt i snuten. Et indre kompass
+Kjøttet inneholder ren, filtrert mana uten bitterstoffer. Tas nesten fullstendig opp.
+Kaldt vann. Winterspring! Teen min frøs.
+Hopper opp en foss på 1,8 m. Lykkes hvert sjette forsøk.
+#1740
+Følger de magiske strømmene i havbunnen. Avvik: under én grad.
+Tom magesekk. Den spiser ikke på vei opp elva.
+Kalken kommer fra havet. Den fra elva er mykere.
+Lite øye i en åpning i panseret
+Platetykkelse: 9 mm
+Mineralene trekkes ut ved langkoking. De beskytter huden mot kutt i et kvarter.
+Winterspring, Silithus ... og Stratholme?! Hvem fisker i Stratholme?
+Beveger seg langsomt, 0,3 m i sekundet. Ingen naturlige fiender.
+Platene sprer en besvergelse, så ingen enkelt plate treffes hardt.
+Åpnes lettest ved buken. Rens saga med sitron.
+Platene er bein med et lag av emalje. Syre biter ikke.
+Stor, bred hale
+Fettlager. Energi til 40 dager
+Bokas høyeste måling av neoadrenalin: 38 mg per 100 g. Bør ikke tas før leggetid.
+Den største jager småfisk inn i hulen. De andre venter bak.
+Musklene lagrer kraft, ikke mana. Måleren viser null.
+Magesekken rommer tre liter. Veggen er tykk nok til steik.
+Brede muskelfester på hver virvel. Høy tetthet.
+Lang brystfinne til å gli med
+Øyet har ikke øyelokk
+Musklene holder 28 grader i kaldt vann. Overskuddsvarmen blir til fart.
+Bare i Verdantis River i Feralas! Nat Pagle vil ha den.
+Passerte bredden 14 ganger på en time. Hvilte ikke.
+Trekker et spor av mana etter seg. Synlig i fire sekunder.
+Mye blod. Kjøl ned straks, ellers blir kjøttet grått.
+Mye myoglobin i muskelen nær ryggraden. Derav rødfargen.
+Fargeceller. Skifter på 2 sekunder
+Huden bøyer lyset rundt seg. Prøven ble borte på bordet og funnet igjen etter 40 minutter.
+Dag 6: fortsatt ingen sett. Funnet på skyggen alene.
+Svak illusjonsmagi. Opphører når den merker at den blir sett.
+#1770
+Kjøttet har også striper. De forsvinner ved 55 grader.
+Knoklene har ingen fargeceller og er derfor fullt synlige.
+Slank kropp uten motstand
+Seilet kjøler blodet
+Hinnen i seilet inneholder elastin. Et uttrekk gjør tauverk smidigere.
+Seilet reises når to hanner møtes. Den laveste svømmer vekk.
+Seilet fanger vindmagi. Sterkest i kuling fra vest.
+Magert kjøtt, 1 prosent fett. Må marineres.
+Finnestrålene er hule. Vekt per meter: 3 gram.
+Mørke flekker på siden
+Nedovervendt munnvik, medfødt
+Kjøttet reagerer ikke med syre, base eller sprit. Prøven er uendret etter sju døgn.
+Vender tilbake til samme stein hver dag. Flyttet tre ganger.
+Motstår tankekontroll. Tolv forsøk uten virkning.
+Fast kjøtt. Tar 40 prosent lengre tid enn andre fisker.
+Hulrom i pannen, fylt med luft. Demper støt.
+Brystfinne som foldes inn i fart
+Glatt sone. Minsker motstanden
+Bare under søndagens konkurranse! Gjemmer seg i stimene.
+Farten anslått til 60 km/t. Klokka hang ikke med.
+To klokker ble lagt på fisken. Den ene gikk fire minutter foran.
+Må spises samme dag. Forråtnelsen begynner etter fire timer.
+Spiss munn til å plukke småting
+Trådfinne med følenerver
+Svak hellig magi i finnene. Borte etter fire timer, uansett oppbevaring.
+Bare på søndager! Fire timer, så er den bedervet. LØP til Booty Bay.
+Svømmer parvis, alltid i samme dybde. Unngår grumsete vann.
+Lyser med 2 lumen under bønn. Ellers ikke utslag.
+Tynn som en tallerken. Ett minutt på hver side.
+Kammen på hodeskallen er brusk og løses opp i eddik.
+#1800
+Lite, mørkt øye
+Største hunn. Avgjør rangen i flokken
+Slimet beskytter mot nesleceller. Skylles av i lunkent vann, ikke varmt.
+Bare under søndagens konkurranse! Hun lar deg vente.
+Gjemmer seg mellom nesletråder. Fjerner seg høyst 30 cm fra dem.
+Andre fisker holder 30 cm avstand. Ingen magi kan påvises.
+Rogna er oransje og lett salt. Eggene måler 2 mm.
+Kjønnet kan ikke leses av skjelettet. Det skifter.
+Øyet sitter tett ved munnen
+Kremfargede celler med fett
+Naturlig sukkerinnhold på 3 prosent. Skinnet karamelliserer ved 160 grader.
+Søndag fra kl. 14! Bare i stimer. Trenger FØRTI!
+Beiter alger på revet, 5 bitt i minuttet. Mest etter middag.
+Flekkene danner et stjernebilde. Det passer ikke med noen kjent himmel.
+Lang tarm til planteføde. Smaker mildt og søtt.
+Margen er fet og søt. Uvanlig for en fisk.
+Smal finne rett bak hodet
+Giftkjertel under hver stråle
+SVÆRT sjelden. Kysten av Stranglethorn Vale? Eller var det en stein?
+Ligger urørlig på 6 m. Bare øyet følger med.
+Registreres som stein av alle søkebesvergelser.
+Byttet svelges helt. Én krabbe funnet, fortsatt i live.
+Giften er et protein. Den renner i en rille langs strålen.
+Ryggfinnen sitter tett ved hodet
+Gassbobler i gjørmelaget
+Bare i Zul'Gurub, der vannet bobler! Fem av dem tilkaller NOE STORT.
+Roter opp bunnen. Sikt: 4 cm. Funnet på lukten.
+Lukten trenger gjennom et magisk skjold. Mekanismen er ukjent.
+Skyll i rennende vann i to døgn. Lukt på den igjen.
+Svovel i knoklene. Sølv blir svart ved berøring.
+#1830
+Blå rygg med store skjell
+Duftkjertler. Samme olje som salvie
+Kjøttet øker kroppens egen dannelse av mana. Virkningen er jevn og varer i et kvarter.
+Bare i stimer. Loch Modan og Hillsbrad Foothills. Se etter plask!
+Ringer i vannet hvert 20. sekund. Stimen spiser nær bredden.
+Manaen strømmer rolig, uten svingninger. Godt egnet til å justere måleren.
+Spiser urter. Krydder er derfor unødvendig.
+Eteriske oljer funnet helt inne i margen.
+Slank, kløftet hale
+Øyet ser i to retninger
+Dobbelt så mye manadannende stoff som i den lille Sagefish. Virkningen er tilsvarende sterkere.
+Bare i stimer. Alterac Mountains, kaldt, men verdt det.
+Går dypere enn den lille arten, 7 til 10 m. Foretrekker skygge.
+Hjernen avgir mana i søvne. Cirka 6 enheter i minuttet.
+Stekes i egen olje. Holder ikke det, så tilsett en urt.
+Tettere marg enn hos den lille arten. 9 prosent olje.
+Store, gylne skjell
+Følsomt område. Reagerer på berøring
+Kjøttet inneholder magi som løsner kroppens faste form. Formen kommer tilbake av seg selv.
+Bare i Redridge Mountains, øst for Lake Everstill! Hvorfor bare der??
+Leker med et blad i 12 minutter. Ikke noe formål funnet.
+Utslaget hopper mellom tre slags magi uten mønster.
+Avgir lystgass ved steking. Luft ut.
+Fortennene vokser hele livet, 2 mm i måneden.
+Bokens mest utbredte fisk: ferskvann i over tretti soner, fra Redridge Mountains og The Barrens til Stranglethorn Vale.
+I stimer i innsjøer og elver. Meldt fra Loch Modan, Silverpine Forest, Hillsbrad Foothills, Ashenvale og Stonetalon Mountains.
+Fanges der det ligger olje på vannet. Prøv i Stonetalon Mountains og The Barrens. Gahz'ranka i Zul'Gurub kan også ha en på seg.
+Bare der det ligger olje på vannet? Ja! Stonetalon Mountains og The Barrens.
+Saltvann ved de første kystene: Durotar, Teldrassil, Tirisfal Glades, Westfall, Silverpine Forest, The Barrens og Darkshore.
+Bare om vinteren?! Ingen bitt fra april til langt ut i september.
+#1860
+Azshara. Bay of Storms!! Bruk hansker.
+Azshara. Scalebeard's Cave! Den dro først.
+Bare utenfor Sar'theris Strand i Desolace! Tålmodighet.
+Bare utenfor Savage Coast i Stranglethorn Vale! Hold godt fast i stanga.
+Bare utenfor Misty Reed Strand i Swamp of Sorrows! Ta med myggnett.
+Ferskvann i Undercity, Tirisfal Glades og Silverpine Forest. Sjøuhyret Gahz'ranka i Zul'Gurub kan også ha en på seg.
+Undercity og Tirisfal Glades! Hold for nesen. Kanskje også i magen på Gahz'ranka!
+Hver femte fisk i Tirisfal Glades er syk. De står stille under røtter.
+En malle kan smake med hele kroppen. Smaksløkene sitter tettest på skjeggtrådene.
+Spotted Sunfish er like rund, men turkis med svarte prikker og liten munn uten synlige tenner.
+Hos denne fisken er det bare hunnen som bærer fiskestang i pannen. Hannen blir bare rundt tre centimeter.
+Ahi er det hawaiiske navnet på tunfisk. En tunfisk står aldri helt stille. Den må svømme for å få oksygen, også når den hviler.
+Saltvann i Azshara: Hetaera's Clutch, Bay of Storms og Scalebeard's Cave. Også meldt fra kysten av Eastern Plaguelands.
+Tiden går målbart raskere i kjøttet. Fire timer utenfor tilsvarer to døgn her inne.
+Giften tåler ikke varme og brytes ned ved koking. Bruk tang til gryta koker.
+Lukten består av 212 stoffer. Hydrogensulfid og ammoniakk utgjør det meste.
+Vekstringene viser ni år. Fisken ble fanget som toåring.
+Kort hos rovfisk, lang hos dem som også spiser planter.
+/gillmates åpner og lukker. Du kan også legge til book, pause, guide, small, big, photo, night eller visit Navn.
+Saltvann langs kystene, blant annet i Azshara, Stranglethorn Vale, Desolace, Dustwallow Marsh og Tanaris.
+Kan også røykes med matlaging 300.
+Steinfisken er verdens giftigste fisk. Giften sitter i finnepiggene, mest på ryggen, og på bunnen ser den ut som en stein.
+Holder seg nær overflaten og snapper insekter.
+Holder seg ved overflaten med øynene opp.
+Fisken
+Vis piler
+Skjul piler
+Fiskene dine har fått en bok
+Fiskene dine har fått en bok. Skriv /gillmates book.
+Hver art får sin egen side
+#1890
+Ny tekst i Fiskenes bok
+Klikk for å lese siden
+Klikk for å lese siden dens i boken
+Det ene gir svake pulser som hjelper ålen å finne fram i grumsete vann. Det andre hjelper til med de sterke.
+Et stivt, gjennomsiktig blad som stiver av kroppen. Rundt hjernen er det også brusk.
+Trykk på Flytt pynt og grav %d ting fram fra sanden

@@ -63,22 +63,52 @@ function ns.Box(f, fill, light, dark, w)
     return b
 end
 
+---------------------------------------------------------------- icons
+ns.ICONS = { "fisk", "tema", "butik", "samling", "log", "besoeg", "valg", "fodr", "flyt", "vis", "ned", "op", "saml" } -- drawn by Source/ikoner/build.py
+local iconAt = {}
+for i, name in ipairs(ns.ICONS) do iconAt[name] = { (i - 1) % 8 * 32, floor((i - 1) / 8) * 32 } end
+local function SetIcon(t, name)
+    local at = iconAt[name]
+    t:SetTexCoord(at[1] / 256, (at[1] + 32) / 256, at[2] / 64, (at[2] + 32) / 64)
+end
+local function NewIcon(parent)
+    local t = parent:CreateTexture(nil, "ARTWORK")
+    t:SetTexture(ns.MEDIA .. "Ikoner.tga", "CLAMP", "CLAMP", "LINEAR")
+    return t
+end
+
 ---------------------------------------------------------------- buttons
 local LOOK = {
+    quiet = { C.ink, C.ink, C.ink },
     plain = { { 0.13, 0.30, 0.34 }, { 0.27, 0.52, 0.56 }, { 0.05, 0.13, 0.16 } },
     hover = { { 0.18, 0.40, 0.44 }, { 0.42, 0.70, 0.72 }, { 0.06, 0.16, 0.19 } },
     lit = { { 0.80, 0.60, 0.25 }, { 1.00, 0.86, 0.52 }, { 0.42, 0.27, 0.10 } },
+    -- gold is for what is chosen. The button to press next is green, and one that cannot be taken back is red
+    main = { { 0.17, 0.45, 0.31 }, { 0.42, 0.74, 0.52 }, { 0.06, 0.19, 0.13 } },
+    mainOver = { { 0.22, 0.55, 0.38 }, { 0.55, 0.86, 0.64 }, { 0.07, 0.22, 0.15 } },
+    danger = { { 0.52, 0.17, 0.14 }, { 0.82, 0.40, 0.33 }, { 0.23, 0.06, 0.05 } },
+    dangerOver = { { 0.64, 0.22, 0.18 }, { 0.92, 0.50, 0.42 }, { 0.27, 0.07, 0.06 } },
     off = { { 0.09, 0.17, 0.20 }, { 0.13, 0.24, 0.27 }, { 0.05, 0.10, 0.12 } },
 }
 local function Paint(b)
-    local look = b.off and "off" or b.lit and "lit" or b.over and "hover" or "plain"
+    local look = b.off and "off" or b.lit and "lit" or b.kind and b.kind .. (b.over and "Over" or "") or b.over and "hover" or b.quiet and "quiet" or "plain"
     if b.look == look then return end
     b.look = look
     b.box.Paint(LOOK[look][1], LOOK[look][2], LOOK[look][3])
-    if look == "off" then b.text:SetTextColor(0.45, 0.56, 0.58) elseif look == "lit" then b.text:SetTextColor(0.16, 0.09, 0.03) else b.text:SetTextColor(0.95, 0.98, 0.96) end
+    if look == "off" then b.text:SetTextColor(0.45, 0.56, 0.58) elseif look == "lit" then b.text:SetTextColor(0.16, 0.09, 0.03) elseif look == "quiet" then b.text:SetTextColor(C.soft[1], C.soft[2], C.soft[3]) else b.text:SetTextColor(0.95, 0.98, 0.96) end
+    for _, t in ipairs({ b.icon or false, b.arrow or false }) do
+        if t then
+            if look == "off" then t:SetVertexColor(0.45, 0.56, 0.58) elseif look == "lit" then t:SetVertexColor(0.16, 0.09, 0.03) elseif look == "quiet" then t:SetVertexColor(C.soft[1], C.soft[2], C.soft[3]) else t:SetVertexColor(0.95, 0.98, 0.96) end
+        end
+    end
     b.text:SetShadowColor(0, 0, 0, look == "lit" and 0 or 0.7)
 end
 
+-- The text stands in the middle, a little to the side for an icon or an arrow, or below its icon
+local function PlaceText(b, down)
+    b.text:ClearAllPoints()
+    if b.left then b.text:SetPoint("LEFT", U(10), down and -1 or 0) else b.text:SetPoint("CENTER", b.dx or 0, (b.dy or 0) - (down and 1 or 0)) end
+end
 function ns.Button(parent, size, fixed)
     local b = CreateFrame("Button", nil, parent)
     b.box = ns.Box(b, LOOK.plain[1], LOOK.plain[2], LOOK.plain[3])
@@ -86,15 +116,36 @@ function ns.Button(parent, size, fixed)
     b.text:SetPoint("CENTER")
     b:SetScript("OnEnter", function() b.over = true; Paint(b); if b.tip then ns.Tip(b, b.tip) end end)
     b:SetScript("OnLeave", function() b.over = false; Paint(b); ns.Tip() end)
-    b:SetScript("OnMouseDown", function() if not b.off then b.text:SetPoint("CENTER", 0, -1) end end)
-    b:SetScript("OnMouseUp", function() b.text:SetPoint("CENTER") end)
+    b:SetScript("OnMouseDown", function() if not b.off then PlaceText(b, true) end end)
+    b:SetScript("OnMouseUp", function() PlaceText(b) end)
     b:SetScript("OnClick", function() if not b.off and b.click then ns.Fire("sound", "click"); b.click(b) end end)
-    -- Set(text, click, { lit, off, tip }); returns the width the text wants
+    -- Set(text, click, { lit, off, kind ("main" or "danger"), tip, icon, stack, more, quiet, left }); returns the width the text wants
+    -- icon: a name from ns.ICONS before the text, or above it with stack. more: "ned" or "op", an arrow that says a menu opens
     function b.Set(text, click, o)
         b.text:SetText(text)
         b.click, b.lit, b.off, b.tip = click, o and o.lit, o and o.off, o and o.tip
+        b.quiet, b.left, b.kind = o and o.quiet, o and o.left, o and o.kind
+        local icon, stack, more = o and o.icon, o and o.stack, o and o.more or nil
+        if icon and not b.icon then b.icon = NewIcon(b) end
+        if more and not b.arrow then b.arrow = NewIcon(b) end
+        if b.icon then b.icon:SetShown(icon ~= nil) end
+        if b.arrow then b.arrow:SetShown(more ~= nil) end
+        local before, after = icon and not stack and U(21) or 0, more and U(14) or 0
+        b.dx, b.dy = (before - after) / 2, stack and -U(10) or 0
+        if icon then
+            SetIcon(b.icon, icon)
+            b.icon:SetSize(U(stack and 19 or 16), U(stack and 19 or 16))
+            b.icon:ClearAllPoints()
+            if stack then b.icon:SetPoint("CENTER", 0, U(8)) else b.icon:SetPoint("RIGHT", b.text, "LEFT", -U(5), 0) end
+        end
+        if more then
+            SetIcon(b.arrow, more)
+            b.arrow:SetSize(U(12), U(12)); b.arrow:ClearAllPoints(); b.arrow:SetPoint("LEFT", b.text, "RIGHT", U(3), 0)
+        end
+        PlaceText(b)
+        b.look = nil
         Paint(b)
-        return ceil(b.text:GetStringWidth()) + (fixed and 18 or U(18))
+        return ceil(b.text:GetStringWidth()) + before + after + (fixed and 18 or U(stack and 6 or 18))
     end
     return b
 end
@@ -112,6 +163,56 @@ function ns.Flow(list, parent, x, y, width, h, gap)
         end
     end
     return cy + h
+end
+
+---------------------------------------------------------------- menus
+-- One menu at a time, over everything in the window. A click anywhere, or Escape, closes it again.
+local menu
+function ns.MenuShown() return menu ~= nil and menu:IsShown() end
+function ns.CloseMenu() if menu then menu:Hide() end end
+-- rows: { text, click, { lit, off, tip } } ... The menu hangs under its button, or stands on it with up.
+function ns.Menu(owner, rows, up)
+    local win = ns.window.frame
+    if not menu then
+        menu = CreateFrame("Button", nil, win) -- covers the screen and takes the click beside the menu
+        menu:SetFrameStrata("DIALOG")
+        menu:SetFrameLevel(800)
+        menu:SetAllPoints(UIParent)
+        menu:SetScript("OnClick", ns.CloseMenu)
+        menu:EnableMouseWheel(true)
+        menu:SetScript("OnMouseWheel", ns.CloseMenu)
+        menu:SetScript("OnHide", function() menu:Hide(); ns.Tip(); ns.window.Keys() end)
+        menu.box = CreateFrame("Frame", nil, menu)
+        menu.box:SetClampedToScreen(true)
+        menu.box:EnableMouse(true)
+        ns.Box(menu.box, C.deep, C.woodLight, C.woodDark)
+        menu.rows = {}
+    end
+    local wide, high = U(110), U(24)
+    for i, row in ipairs(rows) do
+        local b = menu.rows[i]
+        if not b then b = ns.Button(menu.box, 13); menu.rows[i] = b end
+        local o, click = row[3] or {}, row[2]
+        wide = max(wide, b.Set(row[1], function() ns.CloseMenu(); click() end, { lit = o.lit, off = o.off, tip = o.tip, quiet = true, left = true }) + U(4))
+        b:Show()
+    end
+    for i = #rows + 1, #menu.rows do menu.rows[i]:Hide() end
+    for i = 1, #rows do
+        local b = menu.rows[i]
+        b:ClearAllPoints(); b:SetSize(wide, high); b:SetPoint("TOPLEFT", U(5), -(U(5) + (i - 1) * high))
+    end
+    menu.box:SetSize(wide + U(10), #rows * high + U(10))
+    menu.box:ClearAllPoints()
+    if up then menu.box:SetPoint("BOTTOMLEFT", owner, "TOPLEFT", 0, U(5)) else menu.box:SetPoint("TOPRIGHT", owner, "BOTTOMRIGHT", 0, -U(4)) end
+    ns.Tip()
+    menu:Show()
+    ns.window.Keys()
+end
+-- A button for a list of buttons that opens a menu. rows() is asked when it opens.
+function ns.MenuButton(text, rows, o)
+    o = o or {}
+    if o.more == nil then o.more = "ned" end
+    return { text, function(b) ns.Menu(b, rows()) end, o }
 end
 
 function ns.Tip(owner, title, text)
@@ -141,13 +242,15 @@ end
 
 ---------------------------------------------------------------- the list
 -- Items are plain tables; only the rows on screen have frames. Fields:
---   head = text                              a heading
+--   head = text                              a heading, with right = text at the other end
+--   search = { hint, value, change }         a field to type in, with buttons to the right of it
 --   text = text                              a paragraph
 --   title, color, sub, bar = { v, colour }   a row, with fish = { id, style, shadow } or art = name or bag = theme key
 --   stage = 1 or 2                           draw the fish as young as it still is
 --   buttons = { { text, click, opts } ... }  to the right (or below in a paragraph)
 --   cells = { { fish / art, tip, note, dim } ... } a grid
---   click                                    the whole row
+--   click, tip                               the whole row
+--   thin                                     the bar is a narrow line
 local measure
 local known, count = {}, 0 -- texts repeat a lot, so their heights are remembered
 local function High(text, size, width)
@@ -289,16 +392,28 @@ local function NewRow(list)
     r.title:SetWordWrap(false)
     r.bar = ns.Bar(r)
     r.buttons, r.cells = {}, {}
-    r:SetScript("OnEnter", function() if r.item and r.item.click then r.back:SetColorTexture(C.over[1], C.over[2], C.over[3], 1) end end)
-    r:SetScript("OnLeave", function() r.back:SetColorTexture(C.box[1], C.box[2], C.box[3], 1) end)
+    r:SetScript("OnEnter", function()
+        if r.item and r.item.click then r.back:SetColorTexture(C.over[1], C.over[2], C.over[3], 1) end
+        if r.item and r.item.tip then ns.Tip(r, r.item.tip) end
+    end)
+    r:SetScript("OnLeave", function() if r.item and r.item.tip then ns.Tip() end r.back:SetColorTexture(C.box[1], C.box[2], C.box[3], 1) end)
     r:SetScript("OnClick", function() if r.item and r.item.click then ns.Fire("sound", "click"); r.item.click() end end)
     return r
 end
 
 local PAD, GAP, BTN = 7, 5, 24
 
+-- What a button in a list wants, measured before there is a button
+local function Want(b)
+    ns.SetFont(measure, 13)
+    measure:SetWidth(0)
+    measure:SetText(b[1])
+    local o = b[3]
+    return ceil(measure:GetStringWidth()) + U(18) + (o and o.icon and U(21) or 0) + (o and o.more and U(14) or 0)
+end
 local function Measure(o, w)
     if o.head then return U(30) end
+    if o.search then return U(34) end
     if o.cells then
         local cellW, cellH = U(CELLW), U(CELLH)
         for _, item in ipairs(o.cells) do
@@ -319,10 +434,7 @@ local function Measure(o, w)
         if o.buttons then
             local x, lines = 0, 1
             for _, b in ipairs(o.buttons) do
-                ns.SetFont(measure, 13)
-                measure:SetWidth(0)
-                measure:SetText(b[1])
-                local bw = ceil(measure:GetStringWidth()) + U(18)
+                local bw = Want(b)
                 if x > 0 and x + bw > w then x, lines = 0, lines + 1 end
                 x = x + bw + U(GAP)
             end
@@ -344,22 +456,22 @@ local function Measure(o, w)
     end
     local bw = 0
     if o.buttons and #o.buttons > 0 then
-        ns.SetFont(measure, 13)
-        measure:SetWidth(0)
-        for _, b in ipairs(o.buttons) do measure:SetText(b[1]); bw = max(bw, ceil(measure:GetStringWidth()) + U(18)) end
+        for _, b in ipairs(o.buttons) do bw = max(bw, Want(b)) end
     end
+    local pad = U(o.thin and 4 or PAD)
     o.pw, o.ph, o.bw = pw, ph, bw
     o.tx = U(PAD) + (kind and pw + U(9) or U(3))
     o.tw = w - o.tx - U(PAD) - (bw > 0 and bw + U(8) or 0)
     o.sh = o.sub and High(o.sub, 12, o.tw) or 0
-    local th = U(17) + (o.sub and o.sh + U(2) or 0) + (o.bar and U(11) or 0)
+    local th = U(17) + (o.sub and o.sh + U(2) or 0) + (o.bar and U(o.thin and 6 or 11) or 0)
     o.h2 = max(th, ph, o.buttons and #o.buttons * U(BTN + 3) - U(3) or 0)
-    return o.h2 + U(PAD) * 2 + U(GAP)
+    return o.h2 + pad * 2 + U(GAP)
 end
 
 local function DrawRow(r, o, w)
     r.item = o
-    local plain = o.head or o.text or o.cells
+    local pad = U(o.thin and 4 or PAD)
+    local plain = o.head or o.text or o.cells or o.search
     r.back:SetShown(not plain); r.edge:SetShown(not plain)
     r.head:SetShown(o.head ~= nil)
     r.title:SetShown(o.title ~= nil)
@@ -367,11 +479,16 @@ local function DrawRow(r, o, w)
     r.pic:SetShown(not plain and Kind(o) ~= nil)
     r:EnableMouse(o.click ~= nil)
     r.sub:Hide()
+    if r.right then r.right:SetShown(o.right ~= nil) end
     for _, b in ipairs(r.buttons) do b:Hide() end
     for _, c in ipairs(r.cells) do c:Hide() end
     if o.head then
         r.head:SetText(o.head)
         r.head:ClearAllPoints(); r.head:SetPoint("BOTTOMLEFT", 0, U(7))
+        if o.right then
+            if not r.right then r.right = ns.Text(r, 12, C.soft); r.right:SetPoint("BOTTOMRIGHT", 0, U(8)) end
+            r.right:SetText(o.right)
+        end
         return
     end
     if o.cells then
@@ -403,12 +520,15 @@ local function DrawRow(r, o, w)
         if not b then b = ns.Button(r); r.buttons[i] = b end
         b.want = b.Set(d[1], d[2], d[3])
         b:Show()
-        if not o.text then
+        if o.search then
+            b:ClearAllPoints(); b:SetSize(b.want, U(28)); b:SetPoint("TOPRIGHT")
+        elseif not o.text then
             b:ClearAllPoints()
             b:SetSize(o.bw, U(BTN))
-            b:SetPoint("TOPRIGHT", -U(PAD), -(U(PAD) + (i - 1) * U(BTN + 3)))
+            b:SetPoint("TOPRIGHT", -U(PAD), -(pad + (i - 1) * U(BTN + 3)))
         end
     end
+    if o.search then return end -- the field itself belongs to the list, so it keeps its place while you type
     if o.text then
         ns.SetFont(r.sub, 13)
         r.sub:SetWidth(w)
@@ -416,17 +536,25 @@ local function DrawRow(r, o, w)
         r.sub:SetTextColor(unpack(o.color or C.soft))
         r.sub:ClearAllPoints(); r.sub:SetPoint("TOPLEFT", 0, -U(2))
         r.sub:Show()
-        if o.buttons then ns.Flow(r.buttons, r, 0, o.th + U(2), w, U(BTN), U(GAP)) end
+        if o.buttons then
+            local high = ns.Flow(r.buttons, r, 0, o.th + U(2), w, U(BTN), U(GAP))
+            local last = o.buttons[#o.buttons]
+            if last and last[3] and last[3].quiet then -- a quiet one stands by itself at the right edge
+                local b = r.buttons[#o.buttons]
+                b:ClearAllPoints(); b:SetPoint("TOPRIGHT", 0, -(o.th + U(2) + high - U(BTN)))
+            end
+        end
         return
     end
+    r.high = o.thin and o.h - U(GAP) or o.ph + pad * 2 -- a low row has its picture in the middle
     if Kind(o) then
         DrawPic(r.pic, o, o.pw, o.ph)
-        r.pic:ClearAllPoints(); r.pic:SetPoint("TOPLEFT", U(PAD), -U(PAD))
+        r.pic:ClearAllPoints(); r.pic:SetPoint("TOPLEFT", U(PAD), -floor((r.high - o.ph) / 2))
     end
     r.title:SetText(o.title)
     r.title:SetTextColor(unpack(o.color or C.text))
     r.title:SetWidth(o.tw)
-    local ty = U(PAD) + (o.hero and o.ph + U(5) or 0)
+    local ty = pad + (o.hero and o.ph + U(5) or 0)
     r.title:ClearAllPoints(); r.title:SetPoint("TOPLEFT", o.tx, -ty)
     if o.sub then
         ns.SetFont(r.sub, 12)
@@ -437,8 +565,8 @@ local function DrawRow(r, o, w)
         r.sub:Show()
     end
     if o.bar then
-        r.bar.Set(o.bar[1], o.tw, U(8), o.bar[2] or C.water)
-        r.bar:ClearAllPoints(); r.bar:SetPoint("TOPLEFT", o.tx, -(U(PAD) + U(20) + o.sh))
+        r.bar.Set(o.bar[1], o.thin and min(o.tw, U(130)) or o.tw, o.thin and max(5, U(5)) or U(8), o.bar[2] or C.water)
+        r.bar:ClearAllPoints(); r.bar:SetPoint("TOPLEFT", o.tx, -(pad + U(o.thin and 19 or 20) + o.sh))
     end
 end
 
@@ -453,25 +581,68 @@ function ns.List(parent)
     list.thumb.fill = ns.Fill(list.thumb, C.line, "ARTWORK")
     list.thumb.fill:SetAllPoints()
 
+    local field -- the search field, made the first time a page has one
+    local function Field(o, w)
+        if not o then if field then field:Hide() end return end
+        if not field then
+            field = CreateFrame("Frame", nil, list.view)
+            ns.Box(field, C.ink, C.line, C.line)
+            local edit = CreateFrame("EditBox", nil, field)
+            field.edit = edit
+            ns.SetFont(edit, 13)
+            edit:SetAutoFocus(false)
+            edit:SetMaxLetters(40)
+            edit:SetTextColor(1, 1, 1)
+            edit:SetPoint("TOPLEFT", U(9), -2); edit:SetPoint("BOTTOMRIGHT", -U(28), 2)
+            field.hint = ns.Text(field, 13, C.soft)
+            field.hint:SetPoint("LEFT", U(9), 0)
+            field.clear = ns.Button(field, 13)
+            field.clear:SetSize(U(20), U(20)); field.clear:SetPoint("RIGHT", -U(4), 0)
+            local function Changed() field.hint:SetShown(edit:GetText() == ""); field.clear:SetShown(edit:GetText() ~= "") end
+            field.Changed = Changed
+            edit:SetScript("OnTextChanged", function(_, user) Changed(); if user then field.change(edit:GetText()) end end)
+            edit:SetScript("OnEditFocusGained", function() ns.typing = edit end)
+            edit:SetScript("OnEnterPressed", function() edit:ClearFocus() end)
+            edit:SetScript("OnEscapePressed", function()
+                if edit:GetText() ~= "" then edit:SetText(""); Changed(); field.change("") else edit:ClearFocus() end
+            end)
+            field.clear.Set("×", function() edit:SetText(""); edit:ClearFocus(); Changed(); field.change("") end, { quiet = true })
+            field:SetScript("OnHide", function() edit:ClearFocus() end)
+        end
+        field.change = o.search[3]
+        field.hint:SetText(o.search[1])
+        if field.edit:GetText() ~= (o.search[2] or "") then field.edit:SetText(o.search[2] or "") end
+        field.Changed()
+        local room = 0
+        for _, b in ipairs(o.buttons or {}) do room = room + Want(b) + U(6) end
+        field:SetSize(max(1, w - room), U(28))
+        field:ClearAllPoints(); field:SetPoint("TOPLEFT", list.view, "TOPLEFT", 0, list.at - o.y)
+        field:SetFrameLevel(list.view:GetFrameLevel() + 5)
+        field:Show()
+    end
+    list.Field = function() return field end
+
     local function Range() return max(0, list.high - list.view:GetHeight()) end
 
     function list.Draw()
         local w, h = list.view:GetWidth(), list.view:GetHeight()
         list.at = Clamp(round(list.at), 0, Range())
-        local n = 0
+        local n, searching = 0, nil
         for _, o in ipairs(list.items) do
+            if o.search and o.y + o.h > list.at and o.y < list.at + h then searching = o end
             if o.y + o.h > list.at and o.y < list.at + h then
                 n = n + 1
                 local r = list.rows[n]
                 if not r then r = NewRow(list); list.rows[n] = r end
                 if r.item ~= o then DrawRow(r, o, w) end
                 r:ClearAllPoints()
-                r:SetSize(w, max(1, o.h - ((o.head or o.text or o.cells) and 0 or U(GAP))))
+                r:SetSize(w, max(1, o.h - ((o.head or o.text or o.cells or o.search) and 0 or U(GAP))))
                 r:SetPoint("TOPLEFT", list.view, "TOPLEFT", 0, list.at - o.y)
                 r:Show()
             end
         end
         for i = n + 1, #list.rows do list.rows[i]:Hide(); list.rows[i].item = nil end
+        Field(searching, w)
         local range = Range()
         list.thumb:SetShown(range > 0); list.track:SetShown(range > 0)
         if range > 0 then

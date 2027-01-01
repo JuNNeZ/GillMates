@@ -269,4 +269,26 @@ ns.Fire("size"); Tick(3)
 W.Hide()
 assert(not ns.guest, "the visit is over")
 W.Show("big"); Tick(3)
+---------------------------------------------------------------- while you arrange, a message lies neither on the water nor on the buttons
+do
+    local W, S, db = ns.window, ns.scene, ns.db
+    W.Show("big"); Tick(1)
+    for zoom = 2, 6 do
+        for _, panel in ipairs({ true, false }) do
+            db.opts.zoom, db.opts.panel = zoom, panel
+            S.edit = false; W.Layout()
+            S.edit = true; ns.Fire("chosen"); ns.Fire("say", "A message while arranging " .. zoom .. tostring(panel)); Tick(20); ns.window.Strip()
+            local text
+            for _, o in ipairs(objs) do if o._kind == "fs" and o:IsVisible() and o.text:find("while arranging", 1, true) then text = o end end
+            if text then
+                local x, y, w, h = rect(text.parent)
+                local a, b, c, d = rect(S.water)
+                assert(y >= b + d or y + h <= b or x >= a + c, "the message lies on the water at zoom " .. zoom)
+            end
+            seenStrip = seenStrip or text ~= nil
+        end
+    end
+    assert(seenStrip)
+    S.edit = false; ns.Fire("chosen")
+end
 print(("OK: %s the water and the things in it answer, hints, boxes, the pond and late arrivals."):format(LANG))

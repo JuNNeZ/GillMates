@@ -98,11 +98,9 @@ Todos
 Doce
 Salgada
 Soltar %d repetidos
-Peixes com nome, recordes, raros e os dos aquários ficam.
 Cada captura dá 1 ponto à espécie. Peixes que você solta dão mais. Os pontos liberam novos visuais.
 Na reserva
 Nível %d
-humor %d
 %s está completo. Os peixes daqui fazem 25%% mais pérolas.
 Junte três peixes das mesmas águas e o fundo é seu. Coloque dois enfeites que combinem e um caracol se muda para manter o vidro limpo.
 %s\nPeixes: %d/%d, você tem %d\nEnfeites: %s%s
@@ -118,12 +116,11 @@ Comprar
 Águas
 Outros fundos
 Aquários
-Próximo: %s, %d peixes e %d enfeites.\n%s
 %s pérolas
-#120
 Tamanho máximo, 14 peixes e 16 enfeites
 Ampliar
 Equipamento, %d de 30 passos
+#120
 O equipamento serve aos dois aquários. Cada passo os deixa um pouco mais automáticos, e os últimos exigem milhares de capturas reais.
 Ainda não comprado
 Próximo: 
@@ -151,10 +148,10 @@ Suas espécies
 Os três visuais são seus
 Faltam %d espécies
 Ainda não pescado
-#150
 Tarefas do dia
 %d de %d, dá %d pérolas
 Tudo feito por hoje. Novas tarefas amanhã.
+#150
 Termine as três para ganhar mais %d pérolas e 20 de ração.
 Últimas capturas
 Nenhuma captura nova ainda.
@@ -182,10 +179,10 @@ Peixes na tela toda até você voltar.
 Opacidade da água no protetor de tela:
 Mostrar capturas
 Um pequeno cartão quando um peixe vivo se muda.
-#180
 Baixo
 Médio
 Alto
+#180
 Bolhas
 Sinos
 Do jogo
@@ -213,16 +210,15 @@ A janela encolhe enquanto você pesca e some em combate. Clique com o botão dir
 Protetor de tela
 Para longas cavalgadas e esperas: encha a tela de peixes e veja o mundo atrás deles. Use o botão ou digite /gillmates screensaver. Termina com Esc ou em combate.
 Testar
-#210
 Amigos
 Clique em Visitar para ver o aquário de um amigo. Os dois precisam do GillMates. Você também pode digitar /gillmates visit Nome
 %s capturas foram lidas do seu registro e %d peixes se mudaram.
+#210
 %s capturas lidas. Digite /gillmates para ver seus %d peixes.
 Tudo já foi lido.
 Feliz Festa do Véu de Inverno! Há uma árvore para o aquário no depósito da loja.
 Sua captura ganha vida
 %d peixes, água %d%%, %d pérolas na areia\nClique: abrir. Botão direito: janela pequena.
-/gillmates abre e fecha. Você também pode acrescentar screensaver, guide, small, big, photo, night ou visit Nome.
 Enquanto você esteve fora, %d pérolas se juntaram na areia.
 Água %d%%
 Dar um petisco
@@ -244,11 +240,11 @@ Mostrar painel
 Visitando %s
 Janela grande
 Janela pequena
-#240
 A imagem está na pasta Screenshots.
 Fechar o protetor de tela
 Como se chama este peixe?
 Salvar
+#240
 Cancelar
 Uau!
 Está vivo!
@@ -275,11 +271,11 @@ Relógio de água
 Carvalho
 Tronco do mar
 Mogno
-#270
 Madeira élfica noturna
 Blocos de gelo
 Ouro goblin
 Capim marinho
+#270
 Alga vermelha
 Arco de pedra
 Coral
@@ -306,11 +302,11 @@ Laguna
 Água gelada
 Mangue
 Abismo vulcânico
-#300
 Ruínas da selva
 Costa ao luar
 O oásis
 Sob o gelo
+#300
 Ponte de Vila Plácida
 O fosso
 A represa
@@ -337,11 +333,11 @@ Fundido em ouro
 Céu estrelado
 JuNNeZ
 Cava a areia atrás de comida.
-#330
 Nada livremente.
 Se esconde de dia e caça à noite.
 um naufrágio, um castelo, um crânio, costelas ou um arco de pedra
 Vai e volta sem descanso.
+#330
 Anda pelo fundo.
 Fica parado e depois dispara.
 Descansa de dia e acorda à noite.
@@ -368,11 +364,11 @@ Sexta-feira 13
 O peixe disco
 Marcas
 Joia
-#360
 Mestre
 Pesque %d peixes
 Faça os peixes comerem %d grãos
 Esfregue %d manchas de algas
+#360
 Dê uma olhada em %d dos seus peixes
 Comum
 Incomum
@@ -399,11 +395,11 @@ Valente
 Sociável
 Travesso
 Precisa ver tudo de perto.
-#390
 Esconde-se de movimentos bruscos e batidas no vidro.
 É o primeiro a comer e pede mais.
 Leva a vida com calma e descansa no fundo.
 Nada em círculos só por diversão.
+#390
 Nada direto até os maiores peixes.
 Gosta de companhia e faz amigos com facilidade.
 Chega de mansinho e belisca a cauda dos outros.
@@ -430,11 +426,11 @@ Clima no aquário
 Segue o clima de onde você está no jogo.
 Clima
 Chuva, neve e tempestades de areia de onde você está também aparecem no aquário. Alguns peixes olham para a chuva, a neve os deixa lentos e os raios os assustam.
-#420
 Se for solto, dá %d pontos de espécie e 1 pérola.
 Data não registrada
 Espécie desconhecida
 História do peixe
+#420
 Local de captura não registrado
 Captura
 Crescimento: %s
@@ -461,11 +457,11 @@ Libere %s
 %s · %s\nPeixes neste aquário: %d/%d
 \nEnfeites que combinam: %d/%d
 %s/%s pontos de espécie · faltam %s
-#450
 Soltar meta
 Fixar meta
 Voltar ao álbum
 Nenhuma espécie do seu registro ou da referência do Classic combina ainda.
+#450
 Suas capturas vêm primeiro. As pistas do Classic podem ser diferentes no WoW Forever.
 Seu registro
 Pista do Classic
@@ -492,11 +488,11 @@ Exposição do anfitrião
 Ver peixe
 Decoração %d
 Decorações salvas
-#480
 Salvar atual
 Ocultar nomes e amigos
 Compartilhar nomes e amigos
 Salva o tema, a areia e as decorações como estão agora. Veja uma prévia antes de usar uma decoração.
+#480
 %d enfeites
 Compartilhada com visitantes
 Precisa de enfeites livres, um tema liberado ou um aquário maior.
@@ -523,11 +519,11 @@ Captura do registro, mostrada com um peixe de exemplo
 Parar de seguir
 Seguir este peixe
 Aquário inteiro
-#510
 Primeiro plano
 %s pescados · %s%% do registro · %s aqui
 Nenhuma espécie nesta visão.
 %s peixes
+#510
 Nada encontrado
 %s para %s
 Peixes na visão: %s para %s
@@ -554,11 +550,11 @@ Crepúsculo
 Visão semanal de %s · %d peixes
 Mostrando %s de %s capturas · pedido %s · limite %d
 %s peixes vivos · %d espécies · clique na água para alimentar ou em um peixe para ver as capturas
-#540
 Escolha uma visão. O limite vale para as capturas do registro.
 Todas as capturas
 Peixes vivos
 Os lugares seguem a parte de cada espécie nas suas capturas.
+#540
 Só cores naturais
 Mais antiga
 Mais nova
@@ -585,11 +581,11 @@ Editar nota
 Nota do peixe
 Tirar da exposição
 Pôr na exposição
-#570
 Sua exposição
 Escolha até cinco peixes pelas fichas deles.
 Editar texto
 Texto da exposição
+#570
 Tirar
 Notas
 Buscar notas
@@ -616,11 +612,11 @@ Achar no Megaquarium
 Pesque um peixe para começar seu primeiro relatório.
 Tirar da rota
 Pôr na rota
-#600
 Rota de pesca
 Adicione até três zonas pelo guia de campo.
 Guia de campo
 Reabrir parada
+#600
 Marcar visitada
 Faltam para você: %s
 Não há mais pistas no guia de campo.
@@ -647,11 +643,11 @@ Capturas da pescaria: %s
 Esperando sua primeira captura
 %s liberado · veja o depósito
 %s · %d/%d espécies nestas águas
-#630
 Live Pond: %s foi liberado e está no depósito.
 Tirar dos favoritos
 Favorito
 Ver espécie no álbum
+#630
 Ficam os favoritos, os peixes com nome, os recordes, os raros e os dos aquários.
 Visão calma
 Suaviza a luz e os raios e mostra menos partículas e fichas de capturas comuns.
@@ -678,11 +674,11 @@ Congelar
 Efeitos
 Tirar foto
 O WoW não consegue tirar uma captura de tela aqui.
-#660
 Fechar ficha
 Limpar busca
 Peixe seguido
 Plantas A
+#660
 Plantas B
 Arco de pedra
 Podar
@@ -709,11 +705,11 @@ Aguardando confirmação
 Referência de pesca
 Águas de pesca
 Ainda não há espécies documentadas aqui.
-#690
 Suas capturas: %s
 Ainda não há locais de pesca documentados.
 Pontos de acesso
 Prévia dos sprites · %d peixes de exemplo
+#690
 Peixe misterioso
 Este peixe é mais novo que esta versão do GillMates e nada em cores estreladas até ganhar um desenho próprio. Suas capturas são mantidas.
 Novo no WoW Forever. O local vem de capturas de jogadores.
@@ -740,11 +736,11 @@ Trocar para água doce
 Trocar para água salgada
 O aquário está cheio. Troca de lugar com %s.
 Os números no topo
-#720
 Troféus, %d de %d
 Digitar um nome
 Filhote. Jovem no nível 3.
 Seu aquário está pronto. Vá pescar e sua primeira captura se muda para lá. Abra com o peixe perto do minimapa ou digite /gillmates.
+#720
  · +%d de comida
 %d de %d de experiência para o próximo nível.\nVocê ganha experiência ao alimentar, esfregar, terminar as tarefas do dia e achar novas espécies e estampas. Os níveis abrem aquários maiores e mais fundos.
 %s +%d · %s de %s pontos para %s
@@ -755,7 +751,6 @@ Clique para ver o peixe
 Cada captura dá 1 de comida, e você pode ter %d. Peixes cheios não gastam comida.
 Comida
 Peixes felizes fazem pérolas. Uma em cada cinco capturas, as tarefas diárias, sua coleção e os peixes soltos também dão pérolas. Gaste-as na loja.
-Veja o aquário de um amigo
 Visitar
 Quem você quer visitar?
 "Só cores naturais" está ligado, por isso o aquário não mostra estampas nem visuais.
@@ -771,12 +766,12 @@ Vestir %s por %d pérolas
 Linha diária no chat
 As tarefas diárias e as pérolas no fundo, na primeira vez que você entra no dia.
  · +1 pérola
-#750
  · +%d pérolas
 Peixe-alvo capturado!
 Um troféu!
 Nova estampa encontrada!
 Novo recorde!
+#750
 Escolha o próximo no álbum.
 Boas-vindas! Suas capturas antigas rendem %d pérolas. Gaste-as na loja.
 Pérolas no fundo: %d. Tarefas diárias: %s.
@@ -802,12 +797,12 @@ Atalhos
 Gire a roda do mouse sobre a água para mudar o tamanho. Escape volta um passo. Nas opções do jogo, em Atalhos de teclado, você pode escolher uma tecla que abre o aquário.
 Uma dica para a pescaria
 As capturas de hoje se reúnem aqui
-#780
 Clique para abrir
 Abrir ou fechar o aquário
 Abrir ou fechar o Live Pond
 pontos da espécie %d/%d
 %s escreveu no seu livro de visitas.
+#780
 Texto na foto
 Escreve sobre o peixe no chat. Você mesmo envia com Enter.
 %d espécies que faltam para você:
@@ -833,12 +828,12 @@ Este aquário tem %d corações.
 Este aquário tem 1 coração.
 As coleções de vocês
 Escrever uma mensagem
-#810
 pescado em %s
 Você tem %d espécies e %d estampas. %s tem %d espécies e %d estampas. Vocês têm %d espécies em comum.
 nível %d
 Livro de visitas
 Coração enviado
+#810
 Fique de olho também em:
 Comportamentos que você viu: %d de %d
 Novo comportamento visto: %s. %d de %d estão no guia.
@@ -864,12 +859,12 @@ Fica na sua toca
 Enguias e algo com buracos
 Revira a areia
 Bagres e outros que vivem no fundo
-#840
 Abocanha na superfície
 Peixes que vivem perto da superfície
 Dispara para a frente
 Lulas
 Dobra a vela
+#840
 Peixes-vela em velocidade
 Dorme
 Peixes noturnos de dia e diurnos de noite
@@ -895,12 +890,12 @@ Um baú do tesouro em pé
 Constrói um ninho na areia
 Peixes de fundo e um trecho de areia livre
 Algo escondido na areia
-#870
 Cave na areia enquanto arruma
 A corrente vira
 Clique no filtro
 Pode tombar
 Levanta de novo
+#870
 Fica firme
 Escolha se pode tombar, levanta de novo ou fica firme
 Alisar a areia
@@ -926,12 +921,12 @@ Normal
 Máximo
 Recarregar agora
 O jogo recarrega as janelas. Leva um momento.
-#900
 Texto e botões. A mudança vem quando o jogo recarrega.
 Como se chama esta decoração?
 Cole aqui o texto da sua cópia.
 Ler a cópia
 Não é possível ler este texto. Ele está completo?
+#900
 A cópia tem %d peixes e %s capturas. Ela substitui tudo o que você tem aqui. Você pode desfazer por duas semanas.
 Substituir minha coleção
 Fazer uma cópia
@@ -955,12 +950,6 @@ Raridade
 Mais novos
 Nível
 Humor
-Mostrar todos
-Buscar
-#930
-Digite um nome, uma espécie ou um visual
-Peixes com: %s
-Busque e ordene seus peixes
 Nenhum peixe corresponde.
 Encontradas: %d
 Conchas, %d de %d
@@ -968,8 +957,8 @@ A coleção está completa.
 Elas ficam na areia, novas a cada dia. Pressione Arrumar, desenterre-as e clique nelas depois. A coleção completa dá %d pérolas.
 Areia e decorações
 Pressione Arrumar. Arraste na areia para moldá-la e arraste as decorações para o lugar. As pesadas afundam e algumas podem tombar. Desfazer volta um passo. Clique no filtro para virar a corrente. Em “Temas” você pode salvar até seis decorações.
+#930
 Um passo atrás: decorações, areia e estoque
-Desenterre %d coisas da areia
 Pesque %d espécies diferentes
 clique para virar a corrente
 clique para pegar
@@ -986,9 +975,6 @@ Cria uma corrente que você vira clicando no filtro.
 Seus: %s
 Pesque: %s
 Você pescou %d de %d. Os escuros ainda faltam.
-Mais páginas
-Menos páginas
-#960
 Você não tem nenhum peixe vivo desta espécie para usar o visual %s.
 Você enviou uma saudação para %s. Ela só chega enquanto os dois estiverem online.
 Você enviou um coração para %s. Ele só chega enquanto os dois estiverem online.
@@ -999,10 +985,10 @@ Em Temas você pode compartilhar uma disposição salva.
 Disposições
 Cartas das garrafas
 Dê o visual %s a um dos seus peixes:
-Livro de pesca
 Ainda não se sabe nada sobre os peixes de %s.
 Megaquarium
 O que você pode pescar em %s
+#960
 Anterior
 Aperte de novo para tirar o visual.
 Ele faz %s vezes mais pérolas que um peixe comum.
@@ -1019,7 +1005,6 @@ Uma nova recompensa!
 Ou amplie o aquário na loja.
 Um aquário maior pode ser comprado a partir do nível %d.
 Aperte Trocar na ficha do peixe.
-#990
 Uma espécie totalmente nova!
 Novo enfeite no estoque
 A areia comporta no máximo %d pérolas. Colete-as para que venham mais.
@@ -1034,11 +1019,10 @@ Não chegou a %s. Visite de novo daqui a pouco e tente outra vez.
 %s recebeu sua saudação.
 %s deu um petisco aos seus peixes. +1 pérola.
 %s deu um petisco aos seus peixes.
+#990
 Indo até o outro aquário ...
 %s na casa de %s: %d peixes e %d enfeites.
 Amigo do Battle.net
-Espécies com: %s
-Digite uma espécie ou um lugar
 Nenhuma espécie combina. Tente parte do nome ou um lugar.
 Escolha alguém que está online ou digite um nome. Quem tem GillMates aparece no topo. Os outros talvez não tenham, ou usem uma versão mais antiga.
 Vale para amigos, também no Battle.net, guilda e grupo.
@@ -1050,7 +1034,6 @@ Animais de visita, %d de %d
 Eles passam enquanto o aquário está aberto, se gostarem da decoração. Aponte para um animal para ver o que o atrai.
 Novo animal de visita: %s. +%d pérolas.
 Desejo realizado: %s e mais %d.
-#1020
 Meta alcançada: %d espécies como Mestre e %d animais de visita. +%d pérolas.
 %s capturas! +%d pérolas.
 tem um desejo
@@ -1067,6 +1050,7 @@ Salamandra
 Uma caverna em água doce à noite
 Cavalo-marinho
 Três plantas em água salgada
+#1020
 Polvo
 Um baú do tesouro ou um naufrágio em água salgada
 Água-viva
@@ -1081,3 +1065,894 @@ Próximo prêmio no número %d.
 Todos os prêmios conquistados.
 Encontrado no anzol, %s
 Tralhas, mariscos, plantas e baús podem dar pérolas, comida ou decorações. O número 1, 10, 50 e 100 da mesma coisa sempre dá pérolas.
+Peixe-sol-pintado, Lepomis punctatus
+Água doce em Redridge Mountains. Pesca-se em Lake Everstill, e os murlocs do lago também o carregam.
+Anda em cardume em água rasa entre as plantas e belisca insetos e pequenos crustáceos.
+Dockmaster Baren, em Lakeshire, quer dez deles para a missão Selling Fish.
+O macho varre um ninho redondo no cascalho com a cauda e guarda os ovos sozinho.
+Loch Frenzy é igualmente redondo, mas amarelo com manchas marrons e dentes afiados.
+Manchas escuras e redondas no corpo todo
+Boca pequena sem dentes à vista
+Cauda e nadadeiras douradas
+Peixe-agulha, Belone belone
+Fica imóvel logo abaixo da superfície e dispara atrás dos peixes pequenos.
+Também entra no Specklefin Feast, doze de cada vez.
+Os ossos do peixe-agulha são verdes. A cor é inofensiva e continua depois do cozimento.
+Slitherskin Mackerel tem ondas no dorso e não tem focinho comprido.
+Bico longo e fino
+Pontos amarelos em fileiras
+#1050
+A nadadeira dorsal fica bem atrás
+Cauda amarela muito bifurcada
+Saltador-do-lodo, Periophthalmus
+Água doce calma em muitas zonas, entre elas The Barrens, Ashenvale, Darkshore, Elwynn Forest e Redridge Mountains.
+Fica com os outros peixes pequenos e se apoia nas nadadeiras peitorais ao descansar.
+Os saltadores-do-lodo andam em terra com as nadadeiras peitorais e respiram pela pele enquanto ela está molhada.
+Zulian Mudskunk tem os mesmos olhos, mas é marrom riscado de lama e só vive em Zul'Gurub.
+Os olhos ficam no alto da cabeça
+Mandíbula muito longa e larga
+Nadadeira peitoral forte para se apoiar
+A cauda termina em ponta
+Alburno, Alburnus alburnus
+Água doce onde os novos pescadores começam: Elwynn Forest, Dun Morogh, Durotar, Teldrassil, The Barrens e Darkshore.
+Vive em cardumes densos perto da superfície, onde os flancos brilham na luz.
+Na França faziam-se pérolas de imitação com o prateado brilhante das escamas do alburno.
+Slitherskin Mackerel é mais comprido, tem ondas no dorso e vive em água salgada.
+Olho escuro muito grande
+Escamas brilhantes azul-prateadas
+Nadadeiras rosa-salmão
+Pode ser qualquer peixe que esteja doente
+Fica no fundo e procura comida devagar com os barbilhões.
+Pode ser comido cru, mas nenhuma receita o quer.
+Barriga funda, nadadeiras fechadas e olhos opacos: assim o aquarista reconhece um peixe doente.
+Bristle Whisker Catfish também tem barbilhões, mas é robusto e saudável, de barriga rosa.
+Olho grande e opaco
+Corpo magro e abatido
+Nadadeira dorsal esfiapada
+Barbilhões curtos junto à boca
+Cavala, Scomber scombrus
+Nada em cardumes rápidos que viram todos de uma vez.
+#1080
+Esta cavala não tem bexiga natatória. Precisa nadar a vida toda para não afundar.
+Rainbow Fin Albacore tem as mesmas pínulas antes da cauda, mas nadadeiras com todas as cores do arco-íris.
+Ondas escuras no dorso
+Faixa rosa na lateral
+Uma fileira de pínulas antes da cauda
+Siluro, Silurus glanis
+Cava a areia atrás de vermes e caracóis e os encontra com os barbilhões.
+Sickly Looking Fish também tem barbilhões, mas é magro e de cor apagada.
+Barbilhões longos para tatear e provar
+Olho pequeno
+Barriga rosa lisa e sem escamas
+Nadadeira dorsal alta e serrilhada
+Piranha-vermelha, Pygocentrus nattereri
+Só é conhecido em The Loch e nas outras águas de Loch Modan. Os Loch Frenzy vivos do lago também o carregam.
+Nada em cardume e ataca a comida em grupo.
+Um cardume de piranhas serve sobretudo de proteção. Cada peixe teme ser o mais de fora.
+Dentes pequenos e afiados
+Manchas marrons, maiores no dorso
+Olho grande com anel claro
+Tamboril-abissal, Melanocetus johnsonii
+Água salgada nas costas de umas vinte zonas. Mais fácil de achar nos cardumes de Dustwallow Marsh, Stranglethorn Vale e Wetlands.
+Descansa de dia e caça à noite com a boca entreaberta.
+Oil Covered Fish tem o óleo por fora, olhos vermelhos e não tem o gancho na testa.
+Boca preta e brilhante. O óleo fica aqui
+Gancho na testa
+Olho grande e amarelo que vê bem no escuro
+Nadadeiras recortadas
+Pargo-vermelho, Lutjanus campechanus
+Água salgada em catorze zonas, quase sempre em cardumes perto de Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh e Tanaris.
+Curioso e fácil de atrair. Nada até tudo o que é novo na água.
+#1110
+A luz vermelha não vai fundo no mar. A vinte metros um pargo-vermelho parece cinza e é difícil de ver.
+Redgill também é vermelho, mas vive em água doce e não tem barriga amarela.
+Nadadeira dorsal vermelho-fogo
+O vermelho acaba em chamas na barriga amarela
+Olho com um largo anel azul
+Carpa, Cyprinus carpio
+Muito raro. Conhecido nas costas de Wetlands, Hillsbrad Foothills e Ashenvale.
+Fica perto de pedras e cavernas e só se move a contragosto.
+Pode ser brandido como maça de uma mão a partir do nível 20: 22-42 de dano e +4 de Força.
+As escamas crescem em anéis, como uma árvore. Numa carpa dá para contá-los e saber a idade.
+Plated Armorfish tem placas em vez de escamas e é verde e anguloso.
+Escamas grandes como telhas de aço
+Cauda e nadadeiras laranja
+Boca pequena e fechada
+Atum-branco, Thunnus alalunga
+Água salgada nas costas do norte: Wetlands, Silverpine Forest, Hillsbrad Foothills, The Barrens, Westfall, Ashenvale e Darkshore.
+Vai e vem sem descanso e caça em mar aberto.
+Os atuns mantêm os músculos mais quentes que a água. Por isso caçam rápido em mares frios.
+Slitherskin Mackerel também tem pínulas antes da cauda, mas é verde com ondas no dorso.
+Nadadeira peitoral muito longa, a marca do atum-branco
+Cauda e nadadeiras nas cores do arco-íris
+Barras escuras atrás da boca
+Bacalhau, Gadus morhua
+Água salgada em costas rochosas de onze zonas, entre elas Stranglethorn Vale, Azshara, Desolace, Dustwallow Marsh e Tanaris.
+Fica perto de pedras e cavernas, onde as escamas se confundem com a rocha.
+Também entra no Specklefin Feast.
+Um bacalhau grande pode pôr vários milhões de ovos de uma vez. Quase nenhum chega a adulto.
+Bristle Whisker Catfish tem muitos barbilhões e uma só nadadeira dorsal alta.
+Três nadadeiras dorsais em fila
+Um único barbilhão sob o queixo
+#1140
+Escamas verde-musgo como pedra molhada
+Linha clara na lateral
+Anchova, Pomatomus saltatrix
+Nada em cardume, mas mais pesado que os outros porque o óleo gruda.
+Pode ser comido cru. O óleo não serve para a alquimia.
+Óleo na água é mais perigoso para ovos e filhotes. O peixe adulto muitas vezes consegue fugir.
+Oily Blackmouth tem o óleo na boca, é roxo e tem um gancho na testa.
+Óleo preto que escorre pela lateral
+Olho vermelho-escuro
+Dentes fortes e largos
+A barriga turquesa limpa mostra a cor verdadeira
+Sargo-de-dentes, Archosargus probatocephalus
+Só nos oásis de The Barrens e em Wailing Caverns, logo abaixo.
+Curioso e sem medo algum. Nada até tudo o que se mexe.
+O prato transforma você em pirata ou ninja. Cru, pode fazer você dormir ou dançar.
+O druida Naralex dorme em Wailing Caverns. O pesadelo dele mudou tudo o que vive ao redor, até os peixes.
+Whimsyfin tem os mesmos dentes bobos, mas é dourado com nadadeiras azul-claras.
+Dentes tortos que parecem humanos
+Olho grande demais com anel azul
+Barras vermelhas sem ordem
+Truta-marrom, Salmo trutta
+Água doce e clara em mais de vinte zonas, entre elas Feralas, Stranglethorn Vale, The Hinterlands, Azshara e Thousand Needles.
+Fica no alto da água, de cabeça contra a corrente, e pega o que cai.
+Uma truta pode mudar de cor conforme o fundo. Duas do mesmo riacho podem ser bem diferentes.
+Whitescale Salmon é mais esguio, tem poucos pontos e a cabeça não brilha.
+Cabeça que brilha como mithril
+Pontos escuros no dorso turquesa
+Pequena nadadeira adiposa antes da cauda, como em todos os salmonídeos
+Cauda dourada
+Garoupa, Epinephelus
+#1170
+Só na costa de Darkshore.
+Guarda o próprio território e suga a presa num só gole.
+Gubber Blump, em Auberdine, quer seis. Em troca você ganha a vara de pescar da família.
+Muitas garoupas começam a vida como fêmeas. As maiores viram machos quando têm idade.
+Large Mightfish é maior, azul-vivo e tem a boca fechada com dentes iguais.
+Boca enorme com dentes afiados
+Nuvens escuras na lateral
+Cauda redonda para arrancadas curtas
+Moreia, Muraena helena
+Água salgada perto de Azshara, Tanaris, Feralas, Stranglethorn Vale e The Hinterlands, em cardumes ou sozinha.
+De dia se esconde em buracos só com a cabeça para fora e caça à noite.
+A moreia tem um segundo par de mandíbulas na garganta. Elas disparam e puxam a presa para baixo.
+Lightning Eel é mais grossa, violeta e coberta de pontos luminosos.
+Boca sempre aberta. É assim que ela respira
+Uma nadadeira longa por todo o dorso
+Pele como pedra, marrom e riscada
+Olho-de-cão, Priacanthus
+Água salgada perto de Azshara, Tanaris, Feralas, The Hinterlands e Jaguero Isle, em Stranglethorn Vale.
+Descansa de dia e caça à noite com seus olhos grandes.
+O olho deste peixe tem um espelho no fundo que faz a luz passar duas vezes pela retina.
+Large Mightfish é azul e turquesa e tem um anel vermelho em volta do olho.
+Olho enorme com anel azul
+Fileira reta de dentes iguais
+Escamas brilhantes verde-esmeralda
+Lula-comum, Loligo vulgaris
+Água salgada perto de Azshara, Feralas, Tanaris, The Hinterlands e Jaguero Isle. Pelas contagens dos jogadores, só do fim de setembro a março.
+Move-se aos impulsos soltando água, quase sempre à noite.
+Uma lula tem três corações e sangue azul.
+Nenhuma outra espécie do livro tem braços. Darkclaw Lobster tem pernas e pinças.
+Dois tentáculos longos com clavas na ponta
+#1200
+Olho grande de cada lado
+Nadadeiras triangulares para se guiar
+Robalo-europeu, Dicentrarchus labrax
+Água salgada perto de Azshara, Feralas, Tanaris, The Hinterlands e Jaguero Isle. Pelas contagens dos jogadores, só na metade quente do ano.
+De dia guarda um lugar fixo e expulsa quem chega perto demais.
+Pode ser comido cru. Não se conhece receita.
+No verão o robalo vai para águas quentes e rasas, e para o fundo quando esfria.
+Sunscale Salmon também é dourado, mas tem nadadeiras redondas e pode viver em água doce.
+Corpo dourado
+Cauda bifurcada verde-oliva
+A boca fica um pouco aberta
+Poraquê, Electrophorus
+Lagos e rios em quinze zonas para experientes, entre elas Feralas, Azshara, Felwood, Moonglade e as duas Plaguelands.
+Argent Dawn o encomenda com um Craftsman's Writ. Não se conhece receita.
+O poraquê não é uma enguia, e sim um peixe-faca. O mais forte já medido deu 860 volts.
+Stonescale Eel é mais fina, marrom como pedra e não brilha.
+Pontos azuis luminosos
+Filamentos elétricos crespos no dorso
+Dentes afiados
+Perca, Perca fluviatilis
+Água doce em dezessete zonas, entre elas The Hinterlands, Feralas, Felwood, Un'Goro Crater e as duas Plaguelands.
+A fêmea da perca põe os ovos numa longa fita de geleia que enrola nas plantas.
+Firefin Snapper tem barriga amarela e um anel azul em volta do olho e vive em água salgada.
+Fenda das guelras vermelho-viva, que lhe deu o nome
+Nadadeira dorsal com espinhos afiados
+Cauda bifurcada vermelho-escura
+Caranha, Lutjanus griseus
+Lagos e rios em dezenove zonas, entre elas Feralas, Azshara, Moonglade, Felwood e Eastern Plaguelands.
+Descansa de dia e acorda à noite. Morde melhor depois da meia-noite e quase nunca à tarde.
+A caranha é um dos poucos pargos que sobem rios e podem viver em água doce.
+#1230
+Greater Sagefish também é azul, mas tem nadadeira dorsal alta e pontuda e uma faixa verde.
+Nadadeira dorsal alta, escura como a noite
+Faixa creme na parte baixa da lateral
+Cabeça cor de lavanda
+Truta-dourada, Oncorhynchus aguabonita
+Lagos e rios em dezesseis zonas, entre elas Feralas, Azshara, The Hinterlands, Un'Goro Crater e Western Plaguelands.
+Paira entre as plantas à luz do dia. Morde melhor à tarde e quase nunca à noite.
+A truta-dourada vem de riachos frios no alto das montanhas da Califórnia.
+Summer Bass também é dourado, mas tem nadadeiras verde-oliva e vive no mar.
+Escamas finas da cor do sol
+Nadadeiras redondas e douradas
+Barriga clara
+Lavagante-europeu, Homarus gammarus
+Anda pelo fundo e mostra as pinças a quem chega perto demais.
+Também entra no Grand Lobster Banquet, doze de cada vez.
+Uma lagosta precisa sair da casca para crescer. Depois se esconde até a nova endurecer.
+Winter Squid também não tem espinha dorsal, mas tem braços moles e nenhuma casca.
+Pinças quase pretas: uma esmaga, a outra corta
+Antenas longas
+Abdome articulado
+Leque na cauda para nadar de costas
+Salmão-do-atlântico, Salmo salar
+Água fria em treze zonas, entre elas Winterspring, Eastern Plaguelands, Silithus e Burning Steppes.
+Paira entre as plantas e poupa forças para a viagem rio acima.
+O salmão volta do mar ao riacho onde nasceu, em parte pelo cheiro.
+Mithril Head Trout tem cabeça brilhante, nadadeiras douradas e muito mais pontos.
+Escamas brancas na barriga
+Dorso azul-aço com pontinhos
+Cauda forte e bifurcada
+Peixe-cofre, Ostracion
+#1260
+Conhecido em nove zonas para experientes, entre elas Winterspring, Silithus, Eastern Plaguelands, Burning Steppes e Stratholme.
+Fica perto de pedras e cavernas e confia na armadura.
+Argent Dawn também o encomenda cru com um Craftsman's Writ.
+As escamas do peixe-cofre são unidas numa caixa rígida. Só as nadadeiras, os olhos e a boca se mexem.
+Steelscale Crushfish tem escamas redondas e é cinza com nadadeiras laranja.
+Placas ósseas verdes e grossas
+Focinho pontudo
+Cauda laranja
+Mero, Epinephelus itajara
+Descansa de dia e acorda à noite. Poucos peixes ousam chegar perto.
+O mero pode pesar mais de 300 quilos. Assusta estranhos com um estrondo grave da bexiga natatória.
+Glossy Mightfish é menor, todo verde e tem um anel azul em volta do olho.
+Manchas turquesa num corpo azul-real
+Olho com anel vermelho
+Boca larga com dentes iguais
+Atum-amarelo, Thunnus albacares
+Só no Verdantis River, em Feralas.
+Descansa de dia e caça à noite.
+Nat Pagle o quer para a missão Nat Pagle, Angler Extreme: é um de quatro peixes raros.
+Sar'theris Striker é cinza-azulado com faixas de camuflagem e tem cabeça rombuda.
+Riscos ciano vivos num corpo azul-profundo
+Cauda fina e bifurcada para correr
+Nadadeiras longas e rígidas
+Robalo-riscado, Morone saxatilis
+Só diante de Sar'theris Strand, em Desolace.
+Fica parado na água e dispara atrás da presa.
+Pescadores americanos o chamam de striper. Vive no mar, mas se reproduz em rios.
+Feralas Ahi é de um azul mais profundo com riscos vivos e tem cauda fina.
+Faixas escuras de camuflagem no dorso
+Cabeça rombuda
+#1290
+Barriga azul-clara
+Agulhão-vela, Istiophorus platypterus
+Só diante de Savage Coast, em Stranglethorn Vale.
+Percorre sem descanso o mar aberto e recolhe a vela quando acelera.
+Os agulhões-vela caçam em grupo. Erguem a vela para juntar os peixinhos numa bola apertada.
+Misty Reed Mahi Mahi também tem nadadeira dorsal longa, mas não tem bico.
+Enorme vela rosa-salmão
+Bico longo e fino
+Cauda rosa e bifurcada
+Dourado-do-mar, Coryphaena hippurus
+Só diante de Misty Reed Strand, em Swamp of Sorrows.
+Vai e vem sem descanso logo abaixo da superfície.
+Mahi-mahi quer dizer muito forte em havaiano. Só o macho tem a testa alta e íngreme.
+Savage Coast Blue Sailfin tem bico longo e uma vela bem mais alta.
+Testa alta e íngreme
+Uma nadadeira dorsal por todo o dorso
+Cauda muito bifurcada
+Cavala-wahoo, Acanthocybium solandri
+Só diante da costa de Stranglethorn Vale durante o concurso de pesca de domingo, em cardumes de Speckled Tastyfish.
+Vai e vem sem descanso e é o mais rápido de todos.
+Troca-se em Booty Bay por Nat Pagle's Extreme Anglin' Boots. Só dura quatro horas.
+Este peixe pode passar de 70 quilômetros por hora em arrancadas curtas.
+Dezian Queenfish também tem faixas brancas, mas é laranja e bem menos aerodinâmico.
+Faixas claras e largas com bordas pretas
+Cauda violeta e bifurcada
+Acará-bandeira, Pterophyllum scalare
+Desliza calmo pela água arrastando as longas nadadeiras.
+Troca-se em Booty Bay por Lucky Fishing Hat. Só dura quatro horas.
+O casal cuida dos ovos junto. Os pais abanam água fresca sobre eles com as nadadeiras.
+Sagefish também tem nadadeira dorsal alta, mas é comprido e azul, não achatado como um losango.
+#1320
+Corpo achatado em forma de losango
+Nadadeiras longas rosa-salmão
+Nadadeira fina que segue como um fio
+Peixe-palhaço, Amphiprion
+Curioso e valente para o tamanho. Nada até perto para olhar.
+Troca-se em Booty Bay por High Test Eternium Fishing Line. Só dura quatro horas.
+Entre os peixes-palhaço manda a maior fêmea. Se ela morre, o parceiro muda de sexo e vira a nova rainha.
+Brownell's Blue Striped Racer tem faixas parecidas, mas é azul e esguio.
+Faixas brancas e largas com bordas pretas
+Cauda redonda e laranja
+Donzela-joia, Plectroglyphidodon lacrymatus
+Em cardumes na costa de Stranglethorn Vale, só durante o concurso de pesca de domingo a partir das 14h.
+Paira entre as plantas e fica com os outros do cardume.
+O primeiro a entregar quarenta em Booty Bay vence o concurso. Só dura quatro horas.
+A donzela-joia cultiva o próprio jardim de algas e arranca as plantas de que não gosta.
+Greater Sagefish também é violeta, mas mais comprido e sem os pontinhos claros.
+Pontinhos minúsculos amarelo-creme
+Nadadeira dorsal alta e redonda
+Cauda bifurcada
+Peixe-pedra, Synanceia verrucosa
+Muito raro. Visto na costa de Stranglethorn Vale.
+Descansa de dia, tão parado que o confundem com uma pedra.
+Pode ser brandido como maça de uma mão a partir do nível 40: 46-87 de dano e +8 de Vigor.
+Steelscale Crushfish também é uma maça, mas redondo, cinza e com nadadeiras laranja.
+Pele áspera como rocha
+Boca bem aberta
+Nadadeiras e cauda magenta
+Peixe-quatro-olhos, Anableps anableps
+Só em Zul'Gurub, em manchas de água lamacenta e agitada.
+Cinco deles num Mudskunk Lure atraem o monstro Gahz'ranka em Pagle's Point.
+#1350
+O peixe-quatro-olhos tem olhos divididos. Vê acima e abaixo da água ao mesmo tempo.
+Longjaw Mud Snapper tem os mesmos olhos, mas é cinza-azulado e vive em muitas zonas.
+Olhos no alto da cabeça
+Pele riscada de lama e ocre
+Nadadeira peitoral forte
+Tímalo, Thymallus thymallus
+Paira entre as plantas e ergue a nadadeira dorsal quando encontra outro.
+Dá mana, mesmo comido cru.
+O nome latino do tímalo vem do tomilho. Dizia-se que um tímalo fresco cheirava a essa erva.
+Greater Sagefish é maior e violeta e tem espinhos afiados na nadadeira dorsal.
+Nadadeira dorsal alta e redonda como uma vela
+Faixa verde-sálvia na parte baixa da lateral
+Tímalo-ártico, Thymallus arcticus
+Em cardumes em lagos e rios. Visto em Stranglethorn Vale, Alterac Mountains e Riverglades.
+Paira entre as plantas e mantém longe os Sagefish menores.
+O macho do tímalo dobra a alta nadadeira dorsal sobre a fêmea na desova.
+Sagefish é menor e azul-claro e tem nadadeira dorsal redonda e sem espinhos.
+Nadadeira dorsal alta com espinhos afiados
+Corpo azul-violeta
+Peixe-dourado, Carassius auratus
+Só em Redridge Mountains, nas águas a leste de Lake Everstill e em Stonewatch Falls.
+Curioso e brincalhão. Segue tudo o que se mexe.
+O prato transforma você em pirata ou ninja por uma hora, desta vez como orc.
+O peixe-dourado foi criado na China há mais de mil anos e pode se lembrar por meses.
+Deviate Fish tem dentes parecidos, mas com barras vermelhas, e vem de The Barrens.
+Dentes de coelho bobos
+Olho grande com anel laranja
+Cauda azul-clara como um leque
+%d de %d espécies estão descritas. Pesque uma espécie e ela ganha sua página.
++%d de Armadura por 15 minutos
+#1380
++%d de poder de ataque por 15 minutos
++%d de Pesca por 15 minutos
++%d de dano mágico por 15 minutos
++%d %% de acerto crítico por 15 minutos
+Alquimia %d. Usa %d peixes.
+Alquimia. O peixe é usado como está.
+O dia todo
+Isca
+A isca não escolhe o peixe. Ela deixa você mais hábil, e menos escapam.
+Comportamento
+Confunde-se com
+Pesque o primeiro e a página ficará pronta.
+Índice
+Culinária %d.
+Editar a nota
+Mestre
+Onde encontrar
+Água doce e salgada
+Água doce
+Habitat
+Será escrito quando você pescar %d.
+Último: %s
+Feito com %s.
+Quase recorde
+Não se conhece receita com ele.
+Nenhum pescado ainda.
+Abrir no guia de campo
+Exemplares de prêmio
+Parece na vida real com: %s
+Água salgada
+#1410
+Hábil
+O Livro dos Peixes
+Os nomes latinos são inventados pelo livro. Lugares, missões e receitas vêm do jogo. Curiosidades e parentes vêm de animais reais.
+O livro conhece %d pontos de pesca em %d zonas.
+Assim ele aparece no seu aquário: jovem, meio crescido e adulto.
+Ir para a página
+Usado em %s.
+Usos e isca
+Usos e notas de campo
+Bom saber
+Escrever uma nota
+Suas notas de campo
+Sua própria nota
+pescados
+mais pesado %s
+Apagar %s?
+Apagar agora
+%d repetidos …
+%d de %d
+1 repetido …
+Escolher a ordem
+Coleção
+Buscar um peixe
+Buscar uma espécie ou um lugar
+Procurar em O Livro dos Peixes
+Próximo: %s, %d peixes e %d enfeites.
+Guia
+Ver como
+Cada espécie tem uma página com uma gravura, seus sinais, onde vive e para que serve. A página abre na primeira captura e cresce com 10 e 50. O livro fica em Coleção, ou digite /gillmates book.
+A tinta colorida veio depois, de mais de uma mão. Nem tudo está provado. As notas a lápis são verdadeiras.
+#1440
+Órgãos
+Ossos
+A amostra era só óleo.
+As setas e os textos do desenho
+Debaixo da pele
+Até o osso
+Brânquias
+Tiram oxigênio da água. O sangue as deixa vermelhas.
+Coração
+Tem só um átrio e um ventrículo e manda o sangue direto às brânquias.
+Fígado
+Guarda energia para tempos magros e limpa o sangue.
+Estômago
+Pode esticar quando a presa é grande.
+Intestino
+Cecos pilóricos
+Bolsinhas atrás do estômago que ajudam a absorver o alimento.
+Bexiga natatória
+Uma bolsa de gás que mantém o peixe na sua profundidade sem nadar.
+Rim
+A faixa vermelho-escura sob a coluna. Produz sangue e mantém o equilíbrio do sal.
+Músculo vermelho
+Para viagens longas. É cheio de sangue e não se cansa fácil.
+Intestino sem estômago
+Peixes da família da carpa não têm estômago. O alimento vai direto ao longo intestino.
+Bexiga natatória com muitas câmaras
+A bexiga natatória do agulhão-vela é dividida em muitas bolhas pequenas.
+Glândulas de veneno
+Ficam junto aos espinhos da nadadeira dorsal. A pressão no espinho faz o veneno subir.
+O órgão elétrico principal
+#1470
+Milhares de células planas em fila, como uma pilha. Dá os choques fortes.
+Os órgãos elétricos menores
+Bolsa de tinta
+Solta uma nuvem preta enquanto a lula foge.
+Cérebro
+Em forma de anel. O esôfago passa bem pelo meio.
+Um de três corações
+Dois bombeiam sangue às brânquias e um ao resto do corpo.
+Glândula digestiva
+A massa verde faz o trabalho do fígado e do pâncreas.
+Estômago com dentes
+A lagosta termina de mastigar com três dentes no estômago.
+Músculo da garra
+Ocupa quase toda a garra e lhe dá força.
+Atravessa reto o abdômen até a cauda.
+Coração nas costas
+Fica logo abaixo do escudo. O sangue da lagosta é azulado.
+Crânio
+Feito de muitos ossos pequenos, bem mais que o humano.
+Mandíbulas
+A forma das mandíbulas e dos dentes diz do que o peixe vive.
+Coluna vertebral
+Uma corrente de vértebras. Dobra de um lado a outro quando a cauda bate.
+Costelas
+Protegem os órgãos. Não se encontram na frente como as suas.
+Raios da nadadeira
+Mantêm a nadadeira aberta e se dobram como um leque.
+Placa caudal
+As últimas vértebras formam um leque que sustenta a nadadeira caudal.
+Opérculo
+#1500
+Placas ósseas que protegem as brânquias e bombeiam a água.
+Nadadeira peitoral
+Fica num arco de osso atrás da cabeça e equivale ao seu braço.
+Nadadeira pélvica
+Equivale às suas pernas, mas dirige e freia.
+Vara de pescar
+Um raio da nadadeira que avançou até a testa.
+Espada
+A mandíbula superior alongada. O peixe golpeia peixinhos com ela.
+Bico de mandíbulas longas
+As duas mandíbulas se alongam numa pinça fina cheia de dentes.
+Ossos verdes
+A cor vem de um pigmento da bile e é inofensiva.
+Armadura de placas
+Placas ósseas de seis lados que se encaixam como um favo.
+Espinhos venenosos
+Rígidos e afiados. Um sulco leva o veneno à ponta.
+Os órgãos ficam aqui
+As costelas cobrem só um trecho curto. O resto é cauda.
+Pena
+Bico
+Duro e curvo como o de um papagaio. Fica no meio dos braços.
+Sem ossos
+Braços e corpo são puro músculo.
+Escudo
+Uma grande placa sobre cabeça e tórax.
+Anéis
+Seis segmentos que se fecham de estalo para fugir de ré.
+Garra
+Só um dos dois dedos se mexe.
+#1530
+Pernas
+A lagosta tem dez pernas. As duas da frente viraram garras.
+Leque caudal
+Cinco placas que se abrem como um remo.
+A nadadeira peitoral dirige e freia
+Mancha 41. Pigmento escuro, não sujeira
+A carne contém um pouco de vitamina B. Precisa de 62 graus por quatro minutos.
+Só em Lake Everstill! Os murlocs o levam no bolso. Eles têm bolsos?
+Oito ninhos em 12 m² de areia. O macho persegue tudo, até minha bota.
+Leitura fraca no medidor de mana, só ao sol. As manchas marcam zero.
+Pouquíssima gordura no intestino. O sabor está no fígado.
+As costelas se dissolvem em vinagre em dois dias. O resto é cal.
+O olho fica perto do bico
+Ponta: camada dura de esmalte
+A carne conduz mana melhor que o cobre. Depois de comer, a corrente corre mais rápido pelos dedos.
+Às vezes em cardumes. Lance para o sul, onde o mar é quente.
+Salta ao amanhecer, 2 m no máximo. Sempre para o sol.
+O bico reúne mana na ponta. Medido: 22 unidades acima do normal.
+O intestino é reto e curto. O alimento passa em três horas.
+O pigmento verde é biliverdina. Resiste à fervura e não é tóxico.
+Pequena nadadeira dorsal como uma vela
+Camada de muco. Mantém-no úmido em terra
+Rico em ferro da lama. Os músculos recebem mais oxigênio e a pegada fica mais forte.
+Em toda água doce calma. Tente o lago mais próximo!
+Visto em terra por 11 minutos. As marcas na lama seguem a margem.
+Puxa fraca magia da terra pelas peitorais quando descansa em terra.
+Enxaguar três vezes. Há lama até no estômago.
+Os ossos da peitoral são mais densos que o resto. Sustentam o peso dele.
+A boca aponta para cima, para os insetos
+Cristais de guanina. Refletem a luz
+#1560
+Contém traços de neoadrenalina, 0,2 mg por peixe. O efeito é medível, mas mal se sente.
+Bom para começar! Morde em Elwynn Forest, Durotar e Teldrassil.
+Cardume de uns 300. Todos viram juntos em 0,1 segundo.
+As escamas refletem feitiços fracos. Um cardume pode ofuscar um aprendiz.
+Come-se inteiro. Os órgãos dão um gosto meio amargo.
+Cinza após a queima: menos de um grama. Fosfato de cálcio quase puro.
+Cauda esfiapada
+Anemia. As brânquias estão pálidas
+Quase sem proteína. Muita água e uma substância desconhecida que tira o apetite.
+Força vital: 11 de 100. Está em 11 há três semanas.
+Fígado sem gordura. Não recomendado, nem em sopa.
+Pouco cálcio. As vértebras dobram com os dedos.
+Cauda em meia-lua para velocidade
+Muco de baixo atrito
+A gordura é líquida a 4 graus. Lubrifica as juntas e dá ao braço um golpe mais longo.
+Só água salgada! Nenhuma fisgada no riacho.
+O cardume passa 4 m abaixo da superfície. As gaivotas mostram o caminho.
+Feitiços de prender escorregam. Sete tentativas, nenhum acerto.
+O óleo se separa a 70 graus. Nunca misture com manteiga.
+Os ossos estão encharcados de óleo e queimam com chama clara.
+Cauda robusta para nadar com calma
+Papilas gustativas aqui também, 20 por mm²
+Os barbilhões contêm uma substância que acalma o tremor das mãos. Dura uns 15 minutos.
+Mais de trinta zonas! Onde ele NÃO está?
+Ativo desde o anoitecer. Tateia o fundo, de ré quando há perigo.
+Os barbilhões captam mana na água a dois metros.
+Gosto de fundo de rio. Melhor deixar de molho no leite durante a noite.
+Sem cálcio nos barbilhões. Só cartilagem e nervos.
+Nadadeira dorsal alta que o mantém em pé
+Força da mordida: 90 newtons
+#1590
+Rico num hormônio que aguça o olfato. Você acha o peixe antes da boia.
+Só em Loch Modan!! Mantenha os dedos dentro do barco.
+Um lagostim sumiu em 40 segundos. Uns 25 peixes participaram.
+Fica inquieto na lua cheia. O medidor de mana oscila no ritmo das mordidas.
+Ácido estomacal forte. Fritar rápido em fogo alto.
+Os dentes são trocados a cada 20 dias. O esmalte risca vidro.
+Nadadeira caudal esfarrapada
+Dentes escondidos atrás do lábio
+O óleo reduz o atrito em 80 por cento. Na pele, cordas e redes não pegam.
+Procure cardumes pela costa. Muito mais de uma vez!
+Cardumes pela costa, de 5 a 8 m de fundo. Depois a água parece gordurosa.
+O óleo bloqueia mana. O medidor apaga ao lado dele.
+A mandíbula está encharcada de óleo preto. Não há como limpar.
+Temperatura da pele: 41 graus
+O óleo inflama a 60 graus e solta calor devagar. Reforça soluções à base de fogo.
+Quase sempre em cardumes. Stranglethorn Vale, Azshara, Tanaris ...
+A água em volta do cardume é 2 graus mais quente que o resto.
+Traços de magia do fogo nas glândulas. Duram quatro dias após a captura.
+Cozinha sozinho a 60 graus. Não use frigideira.
+Os ossos aguentam 900 graus sem rachar.
+Pequena peitoral para andar devagar
+Teor de ferro: 31 por cento
+As escamas não amolecem ao ferver. Depois de 14 horas foi a panela que cedeu.
+MUITO raro. Wetlands? Ashenvale? Leve almoço.
+Fica no fundo. Caracóis nas costas, sete espécies contadas.
+Atraído por ímãs. A agulha da bússola gira dez graus a bordo.
+Duas facas arruinadas. Os órgãos são normais e de gosto suave.
+Densidade de ferro fundido. Não flutua em nenhum líquido conhecido.
+Pínulas que deixam a água lisa
+A cor muda com o ângulo
+#1620
+Cada cor equivale a um comprimento de onda de mana. Quase se anulam, então o efeito é pequeno.
+Siga as costas do norte. Westfall também deu fisgadas!
+Vai ao norte em pequenos grupos. A cor se vê a 30 m.
+Sete cores, sete leituras. O violeta é o mais forte.
+Carne clara, 24 por cento de proteína. Seca acima de 50 graus.
+Sem pigmento nos ossos. As cores ficam só na pele.
+Cauda larga, quase reta
+Algas e sílica entre as escamas
+A carne gasta pouco oxigênio. Comida quente, baixa o pulso e dá para ficar parado mais tempo.
+Diante de costas rochosas. Lance perto das pedras!
+Confundido com uma pedra duas vezes hoje. Um caranguejo cometeu o mesmo erro.
+Emite a mesma magia fraca da terra que a rocha onde repousa.
+Seixos no estômago, 40 gramas. Coar antes de servir.
+Sílica nos ossos. Solta faíscas no aço.
+Cauda larga de borda reta
+Película de óleo, 0,1 mm
+O óleo vem da água, não do peixe. Contém enxofre e traços de combustível de foguete.
+Só onde a água tem uma película de óleo. Nenhuma outra espécie vista.
+Sem magia no óleo. Muito pouca no peixe.
+Gosto de lamparina. Fogo aberto não é aconselhável.
+Camada preta nas vértebras. Sai com sabão e areia.
+Cauda vermelha com riscos amarelos
+Lobo frontal aumentado
+Magia instável na carne. Muda a forma do corpo por até uma hora. Resultado imprevisível.
+Só nos oásis de The Barrens e dentro de Wailing Caverns!!? Experimento de um mago?
+Segue minha mão pela margem. Não mostra reação de fuga.
+O medidor mostrou magia dos sonhos. O mesmo padrão de um druida dormindo.
+Um intestino extra sem função conhecida. Corte fora.
+O número de costelas varia de amostra para amostra: 22, 25 e 31.
+Boca inclinada que abocanha insetos
+#1650
+Dureza das escamas: 6 na escala
+Rico em neoadrenalina, com traços de mithril. Aumenta a força do golpe por uns 15 minutos.
+Água clara, de preferência no alto. Feralas e The Hinterlands são bons.
+Fica no mesmo lugar da corrente o dia todo. Território: uns 3 m.
+A cabeça reflete mana. O corpo absorve como de costume.
+Não dá para cozinhar a cabeça. A carne atrás dela é firme e lembra nozes.
+O crânio tem 4 por cento de mithril. Não compensa extrair.
+Nadadeira dorsal com espinhos rígidos
+Volume da boca: 11 litros
+Muito colágeno. Seis horas a 90 graus dão gelatina, não filé.
+Só na costa de Darkshore. Pergunte em Auberdine!
+Vive numa caverna a 9 m. Só se vê a cabeça.
+Cria uma sucção que também puxa mana solta.
+O estômago pode esticar até quatro vezes o tamanho.
+A mandíbula abre 110 graus. A junta é lubrificada com ácidos graxos.
+Cauda minúscula bem no fim
+A pele endurece sob pressão
+O óleo contém cal dissolvida que se junta na pele e a endurece. A flexibilidade cai um pouco.
+Em cardumes e sozinho. Parece uma pedra até morder!
+A cauda sai de uma fenda, a cabeça de outra.
+A magia da terra segue a coluna numa longa onda. Leva onze segundos.
+Digestão lenta: 30 horas. A carne é gorda e pede sal.
+140 vértebras contadas. Camadas alternadas de cal e sílica.
+Nadadeira dorsal alta com espinhos
+Camada de cera. Repele água
+Contém muita neoadrenalina, sobretudo no músculo da mandíbula. Serve para poções de ataque e força.
+Azshara, Tanaris, Feralas. Diante de Jaguero Isle também!
+De frente para a corrente no recife. Não pisca. Não consegue piscar.
+O olho junta luz e mana no mesmo foco.
+O músculo da mandíbula é a melhor parte. Oito minutos na brasa.
+#1680
+A órbita ocupa 18 por cento do crânio.
+A pele muda de cor num instante
+Oito braços, 200 ventosas em cada
+As fibras nervosas levam impulsos mais rápido que as humanas. Grelhadas, encurtam o tempo de reação.
+Sobe até a lanterna à meia-noite. O grupo muda de cor em ondas.
+A pele muda de cor 0,2 segundo antes de um feitiço acertar.
+Dois minutos ou duas horas. Tudo no meio fica duro.
+A pena é quitina pura. A tinta contém melanina e ferro.
+Duas nadadeiras dorsais, a da frente com espinhos
+Pigmento amarelo: caroteno
+Rico em vitamina D. Conserva-se melhor no vapor, 8 minutos.
+Só na metade quente do ano? Some quando esfria!
+Visto de março a setembro. Busca os 50 cm de água mais quentes.
+A mana sobe com o sol. Maior leitura ao meio-dia em julho.
+A camada de gordura é mais grossa em agosto. O sabor também.
+A vitamina D faz ossos densos. Nenhuma fratura encontrada.
+Olhos muito pequenos
+Tensão medida aqui: 600 volts
+A carne guarda a carga por dois dias. Só toque a amostra com luvas de borracha.
+Lagos e rios, não o mar! Mantenha os pés secos.
+Peixinhos ficam atordoados a menos de 1 m. Mantenha distância.
+Eletricidade e mana correm nas mesmas vias. Uma atrapalha a outra.
+Descarregar em água salgada por duas horas antes de usar a faca.
+Os minerais ficam em camadas, como numa pilha.
+O olho fica no alto
+Rico em vasos sanguíneos. Troca de gases
+As brânquias contêm uma substância que baixa o pulso em oito batidas. A mão na vara fica mais firme.
+Água doce em dezessete zonas. Un'Goro Crater, se tiver coragem?
+As brânquias escurecem em água pobre em oxigênio. Bom indicador para o lago.
+O sangue leva oxigênio e mana. A proporção é de 40 para 1.
+#1710
+Retire as brânquias logo. Elas dão gosto de ferro.
+Os arcos branquiais são de osso mole. Manchas de ferro na superfície.
+Cauda grande e bifurcada
+Pupila quadrada. Ampla visão noturna
+Os órgãos guardam mana no escuro. Uma sopa libera tudo de uma vez e fortalece feitiços.
+Só aparece à noite? Melhor depois da meia-noite!
+Primeira fisgada às 00h10. Última às 05h50. Depois, nada.
+Leitura à meia-noite: alta. Leitura ao meio-dia: nenhuma.
+Cozinhar em fogo baixo, em panela escura. A luz estraga o sabor.
+Os ossos brilham de leve após quatro horas no escuro. Fósforo.
+Pequena nadadeira adiposa
+As escamas absorvem calor, +3 graus
+Rico em neoadrenalina e ômega-3. Os músculos trabalham mais quentes e fortes.
+À tarde! À noite não peguei nada.
+Salta mais entre 12h e 18h. Contados: 31 saltos.
+Guarda magia do sol nas costas de dia e gasta à noite.
+Escalfar a 65 graus. A gordura derrete a 28.
+Traços de ouro na coluna: 0,003 por cento.
+Olhos em hastes
+Casca de quitina em quatro camadas
+A casca isola a mana. Só ao ferver ela passa para a carne, e daí para quem come.
+Anda em fila pela areia. Espaço: uma antena.
+A garra marca mais que o resto do animal inteiro.
+Onze minutos em água do mar. Ferver a casca para o caldo.
+O pigmento da casca é astaxantina. Fica vermelho a 70 graus.
+Pequena nadadeira adiposa antes da cauda
+Magnetita no focinho. Uma bússola interna
+A carne contém mana pura e filtrada, sem amargor. Absorvida quase por inteiro.
+Água fria. Winterspring! Meu chá congelou.
+Salta uma queda de 1,8 m. Consegue uma em cada seis tentativas.
+#1740
+Segue as correntes mágicas do fundo do mar. Desvio: menos de um grau.
+Estômago vazio. Não come enquanto sobe o rio.
+O cálcio veio do mar. O do rio é mais mole.
+Olho pequeno numa brecha da armadura
+Espessura da placa: 9 mm
+Os minerais saem no cozimento lento. Protegem a pele de cortes por quinze minutos.
+Winterspring, Silithus ... e Stratholme?! Quem pesca em Stratholme?
+Move-se devagar, 0,3 m por segundo. Sem inimigos naturais.
+As placas espalham o feitiço, e nenhuma leva um golpe forte.
+Abre melhor pela barriga. Limpe a serra com limão.
+As placas são de osso com uma camada de esmalte. O ácido não as ataca.
+Cauda grande e larga
+Reserva de gordura. Energia para 40 dias
+A maior leitura de neoadrenalina do livro: 38 mg por 100 g. Não tomar antes de dormir.
+O maior empurra peixinhos para a caverna. Os outros esperam atrás.
+Os músculos guardam força, não mana. O medidor marca zero.
+No estômago cabem três litros. A parede dá para um assado.
+Largas inserções musculares em cada vértebra. Alta densidade.
+Longa peitoral para planar
+O olho não tem pálpebra
+Os músculos ficam a 28 graus em água fria. O calor que sobra vira velocidade.
+Só em Verdantis River, em Feralas! Nat Pagle quer este.
+Passou pela margem 14 vezes em uma hora. Não descansou.
+Deixa um rastro de mana. Visível por quatro segundos.
+Muito sangue. Resfriar logo, ou a carne fica cinza.
+Muita mioglobina no músculo junto à coluna. Daí a cor vermelha.
+Células de cor. Mudam em 2 segundos
+A pele curva a luz ao redor. A amostra sumiu na mesa e reapareceu após 40 minutos.
+Dia 6: nenhum visto ainda. Achado só pela sombra.
+Fraca magia de ilusão. Acaba quando nota que é observado.
+#1770
+A carne também é listrada. As listras somem a 55 graus.
+Os ossos não têm células de cor e por isso ficam bem visíveis.
+Corpo esguio sem arrasto
+A vela esfria o sangue
+A membrana da vela contém elastina. Um extrato deixa as cordas mais flexíveis.
+A vela sobe quando dois machos se encontram. O mais baixo vai embora.
+A vela capta magia do vento. Mais forte com ventania do oeste.
+Carne magra, 1 por cento de gordura. Precisa de marinada.
+Os raios da nadadeira são ocos. Peso por metro: 3 gramas.
+Manchas escuras no lado
+Canto da boca virado para baixo de nascença
+A carne não reage com ácido, base ou álcool. A amostra segue igual após sete dias.
+Volta todo dia à mesma pedra. Retirado três vezes.
+Resiste ao controle da mente. Doze tentativas sem efeito.
+Carne firme. Leva 40 por cento mais tempo que outros peixes.
+Cavidade na testa, cheia de ar. Amortece pancadas.
+Peitoral que se recolhe em velocidade
+Zona lisa. Reduz o arrasto
+Só durante o concurso de domingo! Esconde-se nos cardumes.
+Velocidade estimada em 60 km/h. O relógio não acompanhou.
+Dois relógios foram postos no peixe. Um adiantou quatro minutos.
+Comer no mesmo dia. Estraga depois de quatro horas.
+Boca pontuda para catar coisas pequenas
+Nadadeira em fio com nervos sensíveis
+Fraca magia sagrada nas nadadeiras. Some em quatro horas, seja como for guardado.
+Só aos domingos! Quatro horas e estraga. CORRA para Booty Bay.
+Nada em pares, sempre na mesma altura. Evita água turva.
+Brilha com 2 lúmens durante a prece. Fora isso, nenhuma leitura.
+Fino como um prato. Um minuto de cada lado.
+A crista do crânio é cartilagem e se dissolve em vinagre.
+#1800
+Olho pequeno e escuro
+Maior fêmea. Define a ordem do grupo
+O muco protege das células urticantes. Enxaguar em água morna, não quente.
+Só durante o concurso de domingo! Ela se faz esperar.
+Esconde-se entre tentáculos urticantes. Afasta-se no máximo 30 cm.
+Outros peixes ficam a 30 cm. Nenhuma magia detectada.
+As ovas são laranja e levemente salgadas. Medem 2 mm.
+O sexo não se lê no esqueleto. Ele muda.
+O olho fica perto da boca
+Células creme com gordura
+Açúcar natural de 3 por cento. A pele carameliza a 160 graus.
+Domingo a partir das 14h! Só em cardumes. Preciso de QUARENTA!
+Pasta algas no recife, 5 mordidas por minuto. Mais depois do meio-dia.
+As pintas formam uma constelação. Não bate com nenhum céu conhecido.
+Intestino longo para comida vegetal. Gosto suave e doce.
+A medula é gorda e doce. Incomum num peixe.
+Nadadeira estreita logo atrás da cabeça
+Glândula de veneno sob cada raio
+MUITO raro. A costa de Stranglethorn Vale? Ou era uma pedra?
+Fica imóvel a 6 m. Só o olho acompanha.
+Todo feitiço de busca o registra como pedra.
+A presa é engolida inteira. Um caranguejo achado, ainda vivo.
+O veneno é uma proteína. Corre num sulco ao longo do raio.
+A nadadeira dorsal fica perto da cabeça
+Bolhas de gás na camada de lama
+Só em Zul'Gurub, onde a água se agita! Cinco deles chamam ALGO GRANDE.
+Revolve o fundo. Visibilidade: 4 cm. Achado pelo cheiro.
+O cheiro atravessa um escudo mágico. Mecanismo desconhecido.
+Enxaguar em água corrente por dois dias. Cheirar de novo.
+Enxofre nos ossos. A prata escurece ao toque.
+#1830
+Dorso azul com escamas grandes
+Glândulas de cheiro. O mesmo óleo da sálvia
+A carne aumenta a produção de mana do próprio corpo. O efeito é constante e dura quinze minutos.
+Só em cardumes. Loch Modan e Hillsbrad Foothills. Procure respingos!
+Anéis na água a cada 20 segundos. O cardume come perto da margem.
+A mana flui calma, sem oscilar. Ótima para calibrar o medidor.
+Come ervas. Tempero, portanto, é desnecessário.
+Óleos essenciais até no fundo da medula.
+Cauda fina e bifurcada
+O olho vê em duas direções
+O dobro da substância que forma mana do pequeno Sagefish. O efeito é mais forte na mesma medida.
+Só em cardumes. Alterac Mountains, frio mas vale a pena.
+Vai mais fundo que a espécie pequena, 7 a 10 m. Prefere sombra.
+O cérebro solta mana dormindo. Umas 6 unidades por minuto.
+Fritar no próprio óleo. Se faltar, junte uma erva.
+Medula mais densa que na espécie pequena. 9 por cento de óleo.
+Escamas grandes e douradas
+Área sensível. Reage ao toque
+A carne contém magia que afrouxa a forma fixa do corpo. A forma volta sozinha.
+Só em Redridge Mountains, a leste de Lake Everstill! Por que só lá??
+Brinca com uma folha por 12 minutos. Nenhum propósito encontrado.
+A leitura salta entre três tipos de magia sem padrão.
+Solta gás do riso ao fritar. Areje o local.
+Os dentes da frente crescem a vida toda, 2 mm por mês.
+O peixe mais espalhado do livro: água doce em mais de trinta zonas, de Redridge Mountains e The Barrens a Stranglethorn Vale.
+Em cardumes em lagos e rios. Visto em Loch Modan, Silverpine Forest, Hillsbrad Foothills, Ashenvale e Stonetalon Mountains.
+Pesca-se onde há óleo na água. Tente Stonetalon Mountains e The Barrens. Gahz'ranka, em Zul'Gurub, também pode carregar um.
+Só onde há óleo na água? Sim! Stonetalon Mountains e The Barrens.
+Água salgada nas primeiras costas: Durotar, Teldrassil, Tirisfal Glades, Westfall, Silverpine Forest, The Barrens e Darkshore.
+Só no inverno?! Nenhuma fisgada de abril até o fim de setembro.
+#1860
+Azshara. Bay of Storms!! Use luvas.
+Azshara. Scalebeard's Cave! Ele puxou primeiro.
+Só diante de Sar'theris Strand, em Desolace! Paciência.
+Só diante de Savage Coast, em Stranglethorn Vale! Segure bem a vara.
+Só diante de Misty Reed Strand, em Swamp of Sorrows! Leve um mosquiteiro.
+Água doce em Undercity, Tirisfal Glades e Silverpine Forest. Gahz'ranka, o monstro do lago de Zul'Gurub, também pode carregar um.
+Undercity e Tirisfal Glades! Tape o nariz. Talvez também na barriga de Gahz'ranka!
+Um em cada cinco peixes de Tirisfal Glades está doente. Ficam parados sob as raízes.
+Um siluro sente gosto com o corpo todo. As papilas são mais densas nos barbilhões.
+Spotted Sunfish é igualmente redondo, mas turquesa com manchas pretas e boca pequena sem dentes visíveis.
+Nesta espécie só a fêmea leva uma vara de pescar na testa. O macho só chega a uns três centímetros.
+Ahi é o nome havaiano do atum. Um atum nunca fica totalmente parado. Precisa nadar para ter oxigênio, mesmo quando descansa.
+Água salgada em Azshara: Hetaera's Clutch, Bay of Storms e Scalebeard's Cave. Também visto na costa de Eastern Plaguelands.
+O tempo passa mais rápido na carne, e dá para medir. Quatro horas lá fora são dois dias aqui dentro.
+O veneno não aguenta calor e se decompõe na fervura. Use pinças até a panela ferver.
+O cheiro tem 212 substâncias. A maior parte é sulfeto de hidrogênio e amônia.
+Os anéis de crescimento mostram nove anos. O peixe foi pego com dois.
+Curto nos predadores, longo nos que também comem plantas.
+/gillmates abre e fecha. Você também pode acrescentar book, screensaver, guide, small, big, photo, night ou visit Nome.
+Água salgada nas costas, entre elas Azshara, Stranglethorn Vale, Desolace, Dustwallow Marsh e Tanaris.
+Também pode ser defumado com Culinária 300.
+O peixe-pedra é o peixe mais venenoso do mundo. O veneno está nos espinhos das nadadeiras, sobretudo no dorso, e no fundo ele parece uma pedra.
+Fica perto da superfície e apanha insetos.
+Fica na superfície com os olhos para cima.
+Peixe
+Mostrar setas
+Ocultar setas
+Seus peixes agora têm um livro
+Seus peixes agora têm um livro. Digite /gillmates book.
+Cada espécie ganha a própria página
+#1890
+Texto novo em O Livro dos Peixes
+Clique para ler a página
+Clique para ler a página dele no livro
+Um dá pulsos fracos que ajudam a enguia a se orientar na água turva. O outro ajuda nos fortes.
+Uma lâmina rígida e transparente que sustenta o corpo. Também há cartilagem em volta do cérebro.
+Aperte Arrumar e desenterre %d coisas da areia
